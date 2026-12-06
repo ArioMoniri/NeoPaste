@@ -12,6 +12,8 @@ struct OnboardingView: View {
 
     @State private var step = 0
     @State private var forward = true
+    /// Flips once, shortly after the first save, to give the checkmark a single bounce.
+    @State private var celebrate = false
     @State private var folder = SaveLocation.folder()
     @State private var launchAtLogin = LoginItem.isEnabled
     @AppStorage(Keys.postNotifications) private var postNotifications = false
@@ -25,25 +27,38 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Group {
-                switch step {
-                case 0: welcome
-                case 1: location
-                default: tryIt
-                }
+            // A ZStack so the leaving and arriving steps overlap instead of sharing the height.
+            ZStack {
+                page
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.horizontal, 40)
+                    .padding(.top, 44)
+                    .id(step)
+                    .transition(stepTransition)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.horizontal, 40)
-            .padding(.top, 44)
-            .id(step)
-            .transition(reduceMotion ? .opacity : .asymmetric(
-                insertion: .offset(x: forward ? 24 : -24).combined(with: .opacity),
-                removal: .offset(x: forward ? -24 : 24).combined(with: .opacity)))
 
             footer
         }
         .frame(width: 520, height: 440)
         .background(.background)
+    }
+
+    @ViewBuilder private var page: some View {
+        switch step {
+        case 0: welcome
+        case 1: location
+        default: tryIt
+        }
+    }
+
+    /// A short directional slide with a fade; a plain cross-fade with Reduce Motion.
+    private var stepTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        let distance: CGFloat = 28
+        return .asymmetric(
+            insertion: .offset(x: forward ? distance : -distance).combined(with: .opacity),
+            removal: .offset(x: forward ? -distance : distance).combined(with: .opacity))
     }
 
     // MARK: Steps
@@ -53,6 +68,7 @@ struct OnboardingView: View {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .frame(width: 84, height: 84)
+                .modifier(HeroArrival())
                 .accessibilityHidden(true)
             Text("Save your clipboard as a file")
                 .font(.title2.bold())
@@ -72,8 +88,7 @@ struct OnboardingView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(14)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .card()
             .padding(.top, 6)
             Spacer(minLength: 0)
         }
@@ -115,18 +130,18 @@ struct OnboardingView: View {
                 }
                 #endif
             }
-            .padding(14)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .card()
             .padding(.top, 6)
             Spacer(minLength: 0)
         }
     }
 
     private var tryIt: some View {
-        VStack(spacing: 14) {
-            stepIcon(saver.recents.isEmpty ? "sparkles" : "checkmark.circle.fill",
-                     tint: saver.recents.isEmpty ? .accentColor : .green)
-            Text(saver.recents.isEmpty ? "Try it" : "That’s it")
+        let saved = !saver.recents.isEmpty
+        return VStack(spacing: 14) {
+            stepIcon(saved ? "checkmark.circle.fill" : "sparkles", tint: saved ? .green : .accentColor)
+                .symbolBounce(on: celebrate)
+            Text(saved ? "That’s it" : "Try it")
                 .font(.title2.bold())
                 .contentTransition(.opacity)
             HStack(spacing: 6) {
@@ -159,10 +174,16 @@ struct OnboardingView: View {
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
             }
-            .padding(14)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .card()
             .padding(.top, 6)
             Spacer(minLength: 0)
+        }
+        // The first save swaps the symbol and cross-fades the title.
+        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: saved)
+        .onChangeCompat(of: saved) { nowSaved in
+            guard nowSaved, !reduceMotion else { return }
+            // Bounce once the swap has settled, so the two effects don't fight.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { celebrate.toggle() }
         }
     }
 
@@ -186,53 +207,87 @@ struct OnboardingView: View {
             .foregroundStyle(tint)
             .frame(height: 84)
             .symbolSwapTransition()
+            .modifier(HeroArrival())
             .accessibilityHidden(true)
     }
 
     // MARK: Footer
 
     private var footer: some View {
-        HStack {
-            if step > 0 {
-                Button("Back") { go(to: step - 1) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-            } else {
-                Button("Skip") { complete() }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            HStack(spacing: 6) {
-                ForEach(0...lastStep, id: \.self) { index in
-                    Circle()
-                        .fill(index == step ? Color.accentColor : Color.secondary.opacity(0.3))
-                        .frame(width: 6, height: 6)
+        // Dots are centred on the window, independent of the buttons; both buttons keep a
+        // fixed footprint so nothing shifts when their titles change.
+        ZStack {
+            pageDots
+            HStack {
+                Button {
+                    if step > 0 { go(to: step - 1) } else { complete() }
+                } label: {
+                    Text(step > 0 ? "Back" : "Skip")
+                        .frame(width: 72, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                Spacer()
+                Button {
+                    if step == lastStep { complete() } else { go(to: step + 1) }
+                } label: {
+                    Text(step == lastStep ? "Done" : "Continue")
+                        .frame(minWidth: 76)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
             }
-            .accessibilityElement()
-            .accessibilityLabel("Step \(step + 1) of \(lastStep + 1)")
-            Spacer()
-            Button(step == lastStep ? "Done" : "Continue") {
-                step == lastStep ? complete() : go(to: step + 1)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .keyboardShortcut(.defaultAction)
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 20)
     }
 
+    /// The active dot stretches into a short capsule; the row keeps a constant width.
+    private var pageDots: some View {
+        HStack(spacing: 6) {
+            ForEach(0...lastStep, id: \.self) { index in
+                Capsule(style: .continuous)
+                    .fill(index == step ? Color.accentColor : Color.secondary.opacity(0.3))
+                    .frame(width: index == step ? 18 : 6, height: 6)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel("Step \(step + 1) of \(lastStep + 1)")
+    }
+
     private func go(to next: Int) {
+        guard next != step, (0...lastStep).contains(next) else { return }
+        // Set the direction first, in its own update, so the step that is leaving picks up
+        // the right removal edge before the animated change.
         forward = next > step
-        withAnimation(reduceMotion ? .easeInOut(duration: 0.15) : .easeInOut(duration: 0.28)) {
-            step = next
+        DispatchQueue.main.async {
+            withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
+                step = next
+            }
         }
     }
 
     private func complete() {
         UserDefaults.standard.set(true, forKey: Keys.onboardingDone)
         finish()
+    }
+}
+
+/// The hero image of a step settles in with a small scale and fade (fade only with Reduce Motion).
+private struct HeroArrival: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var arrived = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(arrived || reduceMotion ? 1 : 0.86)
+            .opacity(arrived ? 1 : 0)
+            .onAppear {
+                withAnimation(Motion.resolve(Motion.gentle, reduceMotion: reduceMotion).delay(0.06)) {
+                    arrived = true
+                }
+            }
     }
 }

@@ -86,8 +86,8 @@ enum SmartFormat {
              hits(["const ", "let ", "function ", "export ", "import ", "async function ", "module.exports"],
                   containing: ["=> {", "console.log(", "require("])),
             (Detected(ext: "sql", label: "SQL"),
-             hits(["SELECT ", "INSERT INTO ", "UPDATE ", "CREATE TABLE ", "FROM ", "WHERE ", "JOIN ",
-                   "select ", "insert into ", "create table ", "from ", "where "])),
+             hits(["SELECT ", "INSERT INTO ", "UPDATE ", "DELETE FROM ", "CREATE TABLE ", "ALTER TABLE ",
+                   "FROM ", "WHERE ", "JOIN ", "LEFT JOIN ", "GROUP BY ", "ORDER BY "])),
             (Detected(ext: "css", label: "CSS"),
              hits(["@media ", "@import ", "."], containing: ["px;", "color:", "display:", "margin:", "padding:"])),
             (Detected(ext: "c", label: "C"),
@@ -98,8 +98,10 @@ enum SmartFormat {
             line.hasSuffix("{") || line.hasSuffix("}") || line.hasSuffix(";") || line.hasSuffix(":")
                 || line.hasSuffix(")") || line.hasSuffix(",")
         }.count
-        guard trimmed.count >= 2, codeLike * 2 >= trimmed.filter({ !$0.isEmpty }).count else { return nil }
-        guard let best = candidates.max(by: { $0.1 < $1.1 }), best.1 >= 2 else { return nil }
+        guard trimmed.count >= 2, let best = candidates.max(by: { $0.1 < $1.1 }), best.1 >= 2 else { return nil }
+        // Upper-case SQL keywords at the start of two lines are a strong enough signal on their own.
+        let looksLikeCode = codeLike * 2 >= trimmed.filter({ !$0.isEmpty }).count
+        guard looksLikeCode || best.0.ext == "sql" else { return nil }
         // Ties are ambiguous (for example `let` is Swift and JavaScript): keep the language-specific hints decisive.
         let top = candidates.filter { $0.1 == best.1 }
         if top.count > 1 {

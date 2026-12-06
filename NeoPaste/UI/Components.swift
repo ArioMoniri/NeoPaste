@@ -137,9 +137,11 @@ struct PermissionRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             Image(systemName: symbol)
-                .font(.system(size: 18))
+                .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.secondary)
-                .frame(width: 26)
+                .frame(width: 28, height: 28)
+                .background(.quaternary.opacity(0.6), in: RoundedRectangle.squircle(7))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                 Text(reason).font(.callout).foregroundStyle(.secondary)
@@ -147,8 +149,7 @@ struct PermissionRow: View {
             }
             Spacer(minLength: 12)
             trailing
-                .animation(reduceMotion ? .easeInOut(duration: 0.15) : .spring(response: 0.35, dampingFraction: 0.8),
-                           value: state)
+                .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: state)
         }
         .padding(.vertical, 2)
     }
@@ -182,8 +183,8 @@ struct KeyCap: View {
             .font(.system(size: 13, weight: .semibold, design: .rounded))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(.quaternary, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.primary.opacity(0.12)))
+            .background(.quaternary, in: RoundedRectangle.squircle(6))
+            .overlay(RoundedRectangle.squircle(6).strokeBorder(.primary.opacity(0.12)))
     }
 }
 

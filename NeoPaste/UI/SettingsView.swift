@@ -28,25 +28,187 @@ final class SettingsSelection: ObservableObject {
 
 struct SettingsView: View {
     @ObservedObject var selection: SettingsSelection
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TabView(selection: $selection.tab) {
-            ForEach(SettingsTab.allCases) { tab in
-                Group {
-                    switch tab {
-                    case .general: GeneralSettings()
-                    case .saving: SavingSettings()
-                    case .shortcuts: ShortcutSettings()
-                    case .privacy: PrivacySettings()
-                    case .about: AboutSettings()
-                    }
+        HStack(spacing: 0) {
+            SettingsSidebar(selection: selection)
+            detail
+        }
+        .frame(width: SettingsLayout.width, height: SettingsLayout.height)
+        .background(Color(nsColor: .windowBackgroundColor))
+        // The window uses a transparent, full-size title bar: lay out under it.
+        .ignoresSafeArea()
+    }
+
+    private var detail: some View {
+        ZStack {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(selection.tab.title)
+                    .font(.title.weight(.bold))
+                    .padding(.horizontal, 20)
+                    .padding(.top, 18)
+                    .accessibilityAddTraits(.isHeader)
+                pane(for: selection.tab)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .id(selection.tab)
+            .transition(paneTransition)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
+        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: selection.tab)
+    }
+
+    @ViewBuilder
+    private func pane(for tab: SettingsTab) -> some View {
+        switch tab {
+        case .general: GeneralSettings()
+        case .saving: SavingSettings()
+        case .shortcuts: ShortcutSettings()
+        case .privacy: PrivacySettings()
+        case .about: AboutSettings()
+        }
+    }
+
+    /// The new pane fades in while rising a few points; the old one just fades.
+    private var paneTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        return .asymmetric(insertion: AnyTransition.opacity.combined(with: .offset(x: 0, y: 6)),
+                           removal: .opacity)
+    }
+}
+
+private enum SettingsLayout {
+    static let width: CGFloat = 720
+    static let height: CGFloat = 500
+    static let sidebarWidth: CGFloat = 190
+    /// Room for the traffic-light buttons above the first sidebar row.
+    static let titleBarClearance: CGFloat = 36
+    /// How far the floating glass sidebar sits from the window edge (macOS 26).
+    static let glassInset: CGFloat = 8
+    static let rowHeight: CGFloat = 30
+    static let rowRadius: CGFloat = 8
+}
+
+// MARK: - Sidebar
+
+private struct SettingsSidebar: View {
+    @ObservedObject var selection: SettingsSelection
+
+    var body: some View {
+        if #available(macOS 26.0, *) {
+            // Liquid Glass: a floating panel inset from the window edge, like system sidebars.
+            rows(topClearance: SettingsLayout.titleBarClearance - SettingsLayout.glassInset)
+                .frame(width: SettingsLayout.sidebarWidth)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .glassSurface(cornerRadius: Radius.card)
+                .padding([.leading, .top, .bottom], SettingsLayout.glassInset)
+        } else {
+            rows(topClearance: SettingsLayout.titleBarClearance)
+                .frame(width: SettingsLayout.sidebarWidth)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .background(SidebarMaterial())
+                .overlay(alignment: .trailing) {
+                    Rectangle()
+                        .fill(Color(nsColor: .separatorColor))
+                        .frame(width: 1)
                 }
-                .tabItem { Label(tab.title, systemImage: tab.symbol) }
-                .tag(tab)
+        }
+    }
+
+    private func rows(topClearance: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(Array(SettingsTab.allCases.enumerated()), id: \.element) { index, tab in
+                SidebarRow(tab: tab, selected: selection.tab == tab) {
+                    selection.tab = tab
+                }
+                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
             }
         }
-        .padding(.top, 10)
-        .frame(width: 580, height: 520)
+        .padding(.horizontal, 10)
+        .padding(.top, topClearance)
+        .padding(.bottom, 10)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Settings sections")
+    }
+}
+
+private struct SidebarRow: View {
+    let tab: SettingsTab
+    let selected: Bool
+    let action: () -> Void
+
+    @State private var hovering = false
+    @Environment(\.controlActiveState) private var activeState
+
+    /// The accent highlight is only shown while the window is active, as in System Settings.
+    private var emphasized: Bool { selected && activeState != .inactive }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: tab.symbol)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(emphasized ? Color.white : Color.accentColor)
+                    .frame(width: 22)
+                    .accessibilityHidden(true)
+                Text(tab.title)
+                    .font(.system(size: 13))
+                    .lineLimit(1)
+            }
+        }
+        .buttonStyle(SidebarRowStyle(selected: selected, emphasized: emphasized, hovering: hovering))
+        .onHover { hovering = $0 }
+        .animation(Motion.quick, value: hovering)
+        .animation(Motion.quick, value: selected)
+        .accessibilityLabel(tab.title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+private struct SidebarRowStyle: ButtonStyle {
+    let selected: Bool
+    let emphasized: Bool
+    let hovering: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(emphasized ? Color.white : Color.primary)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: SettingsLayout.rowHeight)
+            .background(fill(pressed: configuration.isPressed),
+                        in: RoundedRectangle.squircle(SettingsLayout.rowRadius))
+            .contentShape(RoundedRectangle.squircle(SettingsLayout.rowRadius))
+    }
+
+    private func fill(pressed: Bool) -> Color {
+        if emphasized { return Color.accentColor.opacity(pressed ? 0.85 : 1) }
+        if selected { return Color.primary.opacity(0.12) }
+        if pressed { return Color.primary.opacity(0.12) }
+        return Color.primary.opacity(hovering ? 0.07 : 0)
+    }
+}
+
+/// The system sidebar material, for systems without Liquid Glass.
+private struct SidebarMaterial: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .sidebar
+        view.blendingMode = .behindWindow
+        view.state = .followsWindowActiveState
+        return view
+    }
+
+    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {}
+}
+
+private extension View {
+    /// Grouped form that sits directly on the detail pane's background.
+    func settingsPane() -> some View {
+        formStyle(.grouped)
+            .scrollContentBackground(.hidden)
     }
 }
 
@@ -142,7 +304,7 @@ private struct GeneralSettings: View {
                 .onChangeCompat(of: theme) { _ in Appearance.apply() }
             }
         }
-        .formStyle(.grouped)
+        .settingsPane()
     }
 }
 
@@ -230,7 +392,7 @@ private struct SavingSettings: View {
                 }
             }
         }
-        .formStyle(.grouped)
+        .settingsPane()
     }
 
     private var example: String {
@@ -261,7 +423,7 @@ private struct ShortcutSettings: View {
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
-        .formStyle(.grouped)
+        .settingsPane()
     }
 }
 
@@ -317,7 +479,7 @@ private struct PrivacySettings: View {
                 #endif
             }
         }
-        .formStyle(.grouped)
+        .settingsPane()
         .onAppear {
             permissions.refresh()
             folder = SaveLocation.folder()
@@ -399,7 +561,7 @@ private struct AboutSettings: View {
                 Button("Reset All Settings…", role: .destructive) { confirmReset = true }
             }
         }
-        .formStyle(.grouped)
+        .settingsPane()
         .confirmationDialog("Reset all NeoPaste settings?", isPresented: $confirmReset) {
             Button("Reset", role: .destructive, action: reset)
         } message: {

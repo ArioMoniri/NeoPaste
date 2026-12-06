@@ -150,8 +150,14 @@ enum Windows {
 
     static func showSettings(tab: SettingsTab? = nil) {
         if let tab { settingsSelection.tab = tab }
-        show("settings", title: "NeoPaste Settings", style: [.titled, .closable, .miniaturizable]) {
+        show("settings", title: "NeoPaste Settings",
+             style: [.titled, .closable, .miniaturizable, .fullSizeContentView]) {
             SettingsView(selection: settingsSelection)
+        } configure: { window in
+            // The sidebar runs to the top edge, under the traffic lights, as in System Settings.
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.isMovableByWindowBackground = true
         }
     }
 

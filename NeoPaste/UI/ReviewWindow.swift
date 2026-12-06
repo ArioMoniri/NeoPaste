@@ -45,6 +45,8 @@ private struct ReviewView: View {
     @State private var name: String
     @State private var quality: Double = Prefs.imageQuality
     @State private var encodedSize: Int?
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let formats: [String]
     private let image: NSImage?
@@ -77,6 +79,9 @@ private struct ReviewView: View {
             controls
                 .padding(16)
         }
+        .onAppear {
+            withAnimation(Motion.resolve(Motion.gentle, reduceMotion: reduceMotion)) { appeared = true }
+        }
         .task(id: "\(format)-\(quality)") { await measure() }
     }
 
@@ -89,6 +94,8 @@ private struct ReviewView: View {
                     .scaledToFit()
                     .padding(20)
                     .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+                    .scaleEffect(appeared || reduceMotion ? 1 : 0.97)
+                    .opacity(appeared ? 1 : 0)
                     .accessibilityLabel("Image from the clipboard")
             }
         } else {
@@ -96,6 +103,7 @@ private struct ReviewView: View {
                 .font(.system(size: 13, design: .monospaced))
                 .scrollContentBackground(.hidden)
                 .padding(10)
+                .opacity(appeared ? 1 : 0)
                 .background(Color(nsColor: .textBackgroundColor))
                 .accessibilityLabel("Text to save")
         }
@@ -118,12 +126,18 @@ private struct ReviewView: View {
                     Text("Quality")
                     Slider(value: $quality, in: 0.3...1.0, step: 0.05)
                         .accessibilityValue("\(Int(quality * 100)) percent")
-                    Text("\(Int(quality * 100))%").monospacedDigit().frame(width: 40, alignment: .trailing)
+                    Text("\(Int(quality * 100))%").monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
+                .transition(.opacity)
             }
             HStack {
-                Text(detail).font(.callout).foregroundStyle(.secondary)
-                Spacer()
+                Text(detail)
+                    .font(.callout)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Spacer(minLength: 12)
                 Button("Cancel", role: .cancel, action: close)
                     .keyboardShortcut(.cancelAction)
                 Button("Save As…") {
@@ -136,6 +150,8 @@ private struct ReviewView: View {
                     .disabled(!isImage && text.isEmpty)
             }
         }
+        // The Quality row fades while the rows around it glide to their new place.
+        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: lossy)
     }
 
     private var detail: String {
@@ -192,6 +208,7 @@ private struct ReviewView: View {
 struct WhatsNewView: View {
     let close: () -> Void
     @ObservedObject private var updater = Updater.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -210,14 +227,16 @@ struct WhatsNewView: View {
                         .textSelection(.enabled)
                         .padding(12)
                 }
-                .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
+                .clipShape(RoundedRectangle.squircle(Radius.card))
 
-                if case .downloading = updater.state {
+                if isDownloading {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small)
                         Text("Downloading and verifying… NeoPaste will reopen by itself.")
                             .foregroundStyle(.secondary)
                     }
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
                 }
                 HStack {
                     Link("Full changelog", destination: release.page)
@@ -248,6 +267,12 @@ struct WhatsNewView: View {
         }
         .padding(20)
         .frame(width: 460, height: 480)
+        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: isDownloading)
+    }
+
+    private var isDownloading: Bool {
+        if case .downloading = updater.state { return true }
+        return false
     }
 
     private var failed: String? {

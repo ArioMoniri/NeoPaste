@@ -28,7 +28,7 @@ struct SmartFormatTests {
         #expect(SmartFormat.detect("def main():\n    print(\"hi\")\n\nif __name__ == \"__main__\":\n    main()")?.ext == "py")
         #expect(SmartFormat.detect("const a = 1;\nfunction go() {\n  console.log(a);\n}")?.ext == "js")
         #expect(SmartFormat.detect("#!/bin/bash\necho hi")?.ext == "sh")
-        #expect(SmartFormat.detect("SELECT id, name\nFROM users\nWHERE id = 1;") != nil)
+        #expect(SmartFormat.detect("SELECT id, name\nFROM users\nWHERE id = 1;")?.ext == "sql")
         #expect(SmartFormat.detect("Let me know when you are free.\nFrom there we can plan the import of the data.") == nil)
         #expect(SmartFormat.detect("Shopping:\nmilk,\neggs,\nbread") == nil)
     }
