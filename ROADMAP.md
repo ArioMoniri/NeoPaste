@@ -1,51 +1,42 @@
 # Roadmap
 
-## Core Features
-- Clipboard monitoring and detection.
-- Multi-format content support (text, images, and code snippets).
-- Instant file-saving in active Finder tabs or default locations.
-- Global keyboard shortcut for quick pasting.
-- Quick preview clipboard mode with editing capability.
-- Enhanced preferences page UI/UX, including:
-  - **Help Tab**: Direct links to GitHub resources for easy access.
-  - **Updates Tab**: Automatic checks and updates via GitHub releases.
+This is where NeoPaste stands and where it is likely to go. It is maintained by one person, so nothing under "Next" has a promised date.
 
----
+## Shipped in 1.5.0
 
-## Upcoming Features
-- **Cross-Device Clipboard Sync**: Seamlessly sync clipboard content across multiple devices.
-- **Compression Support**: Automatically compress image files during saving for efficient storage.
-- **Advanced Save Options**: Customizable naming conventions and file structures for organized saving.
-- **Theme Support**: Add light, dark, and system-based themes for better visual comfort.
-- **Cloud Integration**: Support saving and syncing content with cloud services like Google Drive and Dropbox.
+- Redesigned onboarding, with permissions asked only when a feature needs them
+- Redesigned Settings
+- Save HUD and optional notifications
+- Batch Mode: auto-save every copy into a dated folder
+- Save All for recent clipboard items
+- Review & Edit window before saving
+- Image compression (quality and maximum size)
+- Light, dark and system appearance
+- File-name templates and subfolders by date or type
+- Smart formats: links as `.webloc`, JSON, CSV, SVG, HTML, XML and Markdown
+- BMP, image to PDF and text to PDF
+- Append to the last text file
+- `neopaste://` URL scheme (see [docs/URL-SCHEME.md](docs/URL-SCHEME.md))
+- Finder Services entry "Save Clipboard Here"
+- Safer updater in the direct build, with checksum and signature verification
+- Mac App Store build
+- Homebrew cask
+- Designed DMG
 
----
+## Next
 
-## Release Milestones
+In no particular order:
 
-- **v1.5.0**
-  - Add **Compression Support** for image files.
-  - Introduce **Theme Support** for light and dark modes.
-  - Expand preferences with advanced save options.
+- Localisation of the app
+- Finder Sync extension, for right-clicking on a folder's background
+- App Intents for Shortcuts
+- More table formats
+- Command-line tool
 
-- **v2.0.0**
-  - Launch **Cross-Device Clipboard Sync** feature.
-  - Integrate with cloud services for saving and sharing.
-  - Implement AI-powered smart clipboard suggestions and auto-formatting.
+## Not planned for now
 
-- **v2.1.0**
-  - Enhance **Advanced Save Options** with structured file organization and customizable naming templates.
-  - Add support for bulk pasting operations.
-  - Append clipboard content to another file or replace an existing file.
-  - Add **Batch Mode** to monitor clipboard and save content as you copy.
-  - Add support for the following formats: SVG, JPG, CSV, URL, PDF, DIF, SLK, EMF, BMP, PCX, TGA, TIF, and file droplist.
-  - Add **Command Line Tools** to perform paste operations.
-  - Add the option to paste as a file when right-clicking in Finder.
-  - Create automatic PDF files from clipboard content.
+- **Cross-device sync, Google Drive and Dropbox APIs**: these need accounts and servers, which NeoPaste deliberately does not have. Save into an iCloud Drive folder or another synced folder instead.
+- **AI features**: they would mean sending clipboard content off the Mac or shipping a large model, and neither fits a small local utility.
+- **Windows and Linux**: NeoPaste is built on macOS frameworks, and a port would be a separate app.
 
----
-
-## Long-Term Goals
-- **Community Contributions**: Encourage feedback, contributions, and feature requests from the open-source community.
-- **Platform Expansion**: Build compatibility for Windows and Linux systems, increasing accessibility.
-- **AI Integration**: Leverage AI for advanced clipboard operations and smart formatting.
+Ideas are welcome. Open a [feature request](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).

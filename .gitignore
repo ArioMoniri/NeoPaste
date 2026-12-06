@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Swift Package Manager
+.build/
+
+# fastlane
+fastlane/report.xml
+
+# Node
+node_modules/
+
+# Remotion
+video/out/

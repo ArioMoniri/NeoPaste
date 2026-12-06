@@ -1,33 +1,128 @@
 //
-// Copyright 2025 Ariorad Moniri
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
 //
 
-//
-//  NeoPasteTests.swift
-//  NeoPasteTests
-//
-//  Created by Ariorad Moniri on 06/01/2025.
-//
-
+import AppKit
+import Foundation
 import Testing
 @testable import NeoPaste
 
-struct NeoPasteTests {
-
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+struct SmartFormatTests {
+    @Test func detectsLinks() {
+        #expect(SmartFormat.detect("https://example.com/a?b=1")?.ext == "webloc")
+        #expect(SmartFormat.detect("see https://example.com") == nil)
     }
 
+    @Test func detectsStructuredText() {
+        #expect(SmartFormat.detect("{\"a\": [1, 2]}")?.ext == "json")
+        #expect(SmartFormat.detect("{not json}") == nil)
+        #expect(SmartFormat.detect("<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>")?.ext == "svg")
+        #expect(SmartFormat.detect("<!DOCTYPE html><html></html>")?.ext == "html")
+        #expect(SmartFormat.detect("<?xml version=\"1.0\"?><a/>")?.ext == "xml")
+        #expect(SmartFormat.detect("# Title\n\nSome text")?.ext == "md")
+    }
+
+    @Test func detectsCode() {
+        #expect(SmartFormat.detect("import SwiftUI\n\nstruct A: View {\n    var body: some View {\n        Text(\"hi\")\n    }\n}")?.ext == "swift")
+        #expect(SmartFormat.detect("def main():\n    print(\"hi\")\n\nif __name__ == \"__main__\":\n    main()")?.ext == "py")
+        #expect(SmartFormat.detect("const a = 1;\nfunction go() {\n  console.log(a);\n}")?.ext == "js")
+        #expect(SmartFormat.detect("#!/bin/bash\necho hi")?.ext == "sh")
+        #expect(SmartFormat.detect("SELECT id, name\nFROM users\nWHERE id = 1;")?.ext == "sql")
+        #expect(SmartFormat.detect("Let me know when you are free.\nFrom there we can plan the import of the data.") == nil)
+        #expect(SmartFormat.detect("Shopping:\nmilk,\neggs,\nbread") == nil)
+    }
+
+    @Test func detectsTables() {
+        #expect(SmartFormat.detect("a\tb\n1\t2")?.ext == "csv")
+        #expect(SmartFormat.detect("a,b\n1,2\n3,4")?.ext == "csv")
+        #expect(SmartFormat.detect("Hello, world.\nThis is prose, mostly, really.") == nil)
+    }
+
+    @Test func plainTextStaysPlain() {
+        #expect(SmartFormat.detect("just some words") == nil)
+        #expect(SmartFormat.detect("   ") == nil)
+    }
+}
+
+struct FileNamerTests {
+    @Test func fillsTemplate() {
+        let date = Date(timeIntervalSince1970: 0)
+        let name = FileNamer.name(template: "{type}-{n}", type: "Image", date: date, counter: 7)
+        #expect(name == "Image-7")
+        let dated = FileNamer.name(template: "{date}", type: "Text", date: date)
+        #expect(dated.count == 10 && dated.contains("-"))
+    }
+
+    @Test func sanitizesIllegalCharacters() {
+        #expect(FileNamer.sanitize("a/b:c") == "a-b-c")
+        #expect(FileNamer.sanitize("..hidden") == "hidden")
+        #expect(FileNamer.sanitize("   ") == "Clipboard")
+    }
+
+    @Test func avoidsOverwriting() {
+        let taken: Set<String> = ["/tmp/x/Note.txt", "/tmp/x/Note 2.txt"]
+        let url = FileNamer.unique(URL(fileURLWithPath: "/tmp/x/Note.txt")) { taken.contains($0.path) }
+        #expect(url.lastPathComponent == "Note 3.txt")
+        let free = FileNamer.unique(URL(fileURLWithPath: "/tmp/x/Other.txt")) { taken.contains($0.path) }
+        #expect(free.lastPathComponent == "Other.txt")
+    }
+}
+
+struct VersionTests {
+    @Test func comparesVersions() {
+        #expect(Version.isNewer("v1.5.0", than: "1.4"))
+        #expect(Version.isNewer("1.10", than: "1.9.9"))
+        #expect(!Version.isNewer("1.5", than: "1.5.0"))
+        #expect(!Version.isNewer("v1.4.0", than: "1.5.0"))
+    }
+}
+
+@MainActor
+struct CodecTests {
+    private func samplePNG(width: Int = 40, height: Int = 20) -> Data {
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height,
+                                   bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                   colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        return rep.representation(using: .png, properties: [:])!
+    }
+
+    @Test func convertsImages() throws {
+        let png = samplePNG()
+        #expect(ImageCodec.pixelSize(of: png) == ImageCodec.PixelSize(width: 40, height: 20))
+        #expect(try ImageCodec.encode(png, as: "png", quality: 0.8, maxDimension: 0) == png)
+        let jpeg = try ImageCodec.encode(png, as: "jpg", quality: 0.8, maxDimension: 0)
+        #expect(jpeg.prefix(2) == Data([0xFF, 0xD8]))
+        let small = try ImageCodec.encode(png, as: "png", quality: 0.8, maxDimension: 10)
+        #expect(ImageCodec.pixelSize(of: small)?.width == 10)
+        let pdf = try ImageCodec.encode(png, as: "pdf", quality: 0.8, maxDimension: 0)
+        #expect(String(decoding: pdf.prefix(4), as: UTF8.self) == "%PDF")
+    }
+
+    @Test func convertsText() throws {
+        #expect(TextCodec.csv(from: "a\tb,c\n1\t2") == "a,\"b,c\"\n1,2")
+        let webloc = try TextCodec.encode(plain: "https://example.com", rich: nil, as: "webloc")
+        let plist = try PropertyListSerialization.propertyList(from: webloc, format: nil) as? [String: String]
+        #expect(plist?["URL"] == "https://example.com")
+        let pdf = try TextCodec.encode(plain: String(repeating: "line\n", count: 300), rich: nil, as: "pdf")
+        #expect(String(decoding: pdf.prefix(4), as: UTF8.self) == "%PDF")
+        let html = try TextCodec.encode(plain: "a < b", rich: nil, as: "html")
+        #expect(String(decoding: html, as: UTF8.self).contains("a &lt; b"))
+    }
+
+    @Test func savesFilesWithoutOverwriting() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let first = try FileSaver.save(.text("one"), format: "txt", into: folder)
+        let second = try FileSaver.save(.text("two"), format: "txt", into: folder)
+        #expect(first != second)
+        #expect(try String(contentsOf: first, encoding: .utf8) == "one")
+        try FileSaver.append("three", to: first)
+        #expect(try String(contentsOf: first, encoding: .utf8) == "one\n\nthree")
+
+        let zip = try FileSaver.save(.files([first, second]), format: "zip", into: folder)
+        #expect((try zip.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0) > 0)
+        let copies = try FileSaver.save(.files([first, second]), format: "folder", into: folder)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: copies.path).count == 2)
+    }
 }

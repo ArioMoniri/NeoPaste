@@ -1,12 +1,60 @@
 # Changelog
 
-All notable changes to this project will be documented here.
+All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.0] - 2026-12-06
 
-All notable changes to this project will be documented here.
+### Added
+
+- Batch Mode: auto-save every copy into a dated folder.
+- Save All for recent clipboard items.
+- Review & Edit window before saving.
+- Save HUD and optional notifications.
+- Image compression, with quality and maximum size settings.
+- Light, dark and system appearance.
+- File-name templates and subfolders by date or type.
+- Smart formats: links as `.webloc`, JSON, CSV, SVG, HTML, XML and Markdown.
+- BMP, image to PDF and text to PDF.
+- Append to the last text file.
+- `neopaste://` URL scheme for scripts and Shortcuts (see `docs/URL-SCHEME.md`).
+- Finder Services entry "Save Clipboard Here".
+- Mac App Store build.
+- Homebrew cask.
+- Designed DMG.
+
+### Changed
+
+- The license is now PolyForm Noncommercial 1.0.0. Versions 1.4.0 and earlier remain under Apache 2.0.
+- Redesigned onboarding; permissions are asked only when a feature needs them.
+- Redesigned Settings.
+
+### Fixed
+
+- Launch is no longer blocked by permission prompts, and NeoPaste no longer requests Accessibility.
+- Launch no longer clears the clipboard.
+- Only a single menu-bar icon is shown.
+- The chosen save folder is honoured.
+- Files copied in Finder are detected as files.
+- ZIP archives contain every file.
+- File names are unique, so nothing is overwritten silently.
+- Retina screenshots keep their resolution.
+- The default shortcut ⌘⇧S is registered correctly.
+
+### Removed
+
+- AppleScript-driven preview via Preview and TextEdit.
+- Unused entitlements.
+- The Sparkle appcast.
+
+### Security
+
+- File paths are no longer interpolated into shell or AppleScript strings.
+- The updater in the direct build verifies the download's checksum and code signature before installing.
 
 ## [1.4.0] - 2025-01-16
+
 ### Added
+
 - **Quick Preview Clipboard Mode**: Accessible from the menu bar, allowing users to preview clipboard content before pasting.
 - **Edit Before Pasting**: Users can now edit text or images in the clipboard prior to pasting, providing greater flexibility.
 - **Help Tab in Preferences**: Enhanced accessibility with links to GitHub resources directly within the app.
@@ -16,41 +64,47 @@ All notable changes to this project will be documented here.
 - **Settings Options for Saving**: Choose whether to use shortcuts or menu bar save buttons for direct saving or saving with a dialogue.
 - **Permissions Tab in Settings**: Monitor and manage app permissions directly.
 
-### Improved
+### Changed
+
 - **Enhanced Preferences Page UI/UX**: Redesigned for better navigation and user experience, making it easier to access settings and features.
 - **UI/UX Enhancements Across the App**: Provides a more intuitive and user-friendly interface.
+
+### Fixed
+
 - **Clipboard Content Capture Fix**: Resolved issue with clipboard not capturing new content.
 
----
-
 ## [1.3.0] - 2025-01-13
+
+Version 1.2.0 was skipped to mark the significant leap of this version.
+
 ### Added
+
 - Introduced **active Finder tab pasting**: Automatically paste clipboard contents into the currently active Finder tab.
 - Added publishing support for **Homebrew** to simplify installation for macOS users.
 
-### Improved
-- Skipped version 1.2.0 to mark the excitement and significant leap of this version.
+### Changed
+
 - Enhanced user interface and streamlined pasting operations for better usability.
 
----
-
 ## [1.1.0] - 2025-01-12
-### Improved
+
+### Added
+
+- View recent saved files via the menu bar icon for quicker access.
+
+### Changed
+
 - Enhanced security by requesting fewer system permissions.
 
-### Added
-- View recent saved files via the menu bar icon for quicker access.
+### Fixed
+
 - Fixed the fading-out issue of menu bar icon saving options.
 
----
-
 ## [1.0.0] - 2025-01-08
+
 ### Added
+
 - Initial release of NeoPaste.
 - Clipboard monitoring and detection.
 - Multi-format content support (images, text, and code snippets).
 - Instant file-saving functionality.
-
-### Upcoming
-- Cross-device clipboard sync.
-- Advanced format options.

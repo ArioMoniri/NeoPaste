@@ -1,0 +1,432 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import AppKit
+import ImageIO
+import PDFKit
+import UniformTypeIdentifiers
+
+// MARK: - Smart text detection
+
+/// Recognises what a piece of copied text really is, so it gets a useful file extension.
+enum SmartFormat {
+    struct Detected: Equatable {
+        let ext: String
+        let label: String
+    }
+
+    static func detect(_ raw: String) -> Detected? {
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        let lower = text.prefix(200).lowercased()
+        let lines = text.split(whereSeparator: \.isNewline)
+
+        if lines.count == 1, !text.contains(" "),
+           let url = URL(string: text), let scheme = url.scheme?.lowercased(),
+           ["http", "https"].contains(scheme), url.host != nil {
+            return Detected(ext: "webloc", label: "Link")
+        }
+        if lower.hasPrefix("<svg") || (lower.hasPrefix("<?xml") && text.contains("<svg")) {
+            return Detected(ext: "svg", label: "SVG")
+        }
+        if lower.hasPrefix("<!doctype html") || lower.hasPrefix("<html") {
+            return Detected(ext: "html", label: "HTML")
+        }
+        if lower.hasPrefix("<?xml") {
+            return Detected(ext: "xml", label: "XML")
+        }
+        if let first = text.first, first == "{" || first == "[",
+           let data = text.data(using: .utf8),
+           (try? JSONSerialization.jsonObject(with: data)) != nil {
+            return Detected(ext: "json", label: "JSON")
+        }
+        if lines.count >= 2 {
+            let tabs = lines.map { $0.filter { $0 == "\t" }.count }
+            if let first = tabs.first, first >= 1, tabs.allSatisfy({ $0 == first }) {
+                return Detected(ext: "csv", label: "Table")
+            }
+        }
+        if lines.count >= 3 {
+            let commas = lines.map { $0.filter { $0 == "," }.count }
+            if let first = commas.first, first >= 1, commas.allSatisfy({ $0 == first }),
+               lines.allSatisfy({ $0.count < 400 }) {
+                return Detected(ext: "csv", label: "CSV")
+            }
+        }
+        if let code = detectCode(text, lines: lines.map(String.init)) { return code }
+        if text.contains("```") || lines.contains(where: { $0.hasPrefix("# ") || $0.hasPrefix("## ") }) {
+            return Detected(ext: "md", label: "Markdown")
+        }
+        return nil
+    }
+
+    /// Source code, recognised only from strong signals so that prose is never renamed.
+    /// A language needs two matching lines, or a shebang.
+    private static func detectCode(_ text: String, lines: [String]) -> Detected? {
+        let trimmed = lines.map { $0.trimmingCharacters(in: .whitespaces) }
+        if let first = trimmed.first, first.hasPrefix("#!") {
+            if first.contains("python") { return Detected(ext: "py", label: "Python") }
+            if first.contains("node") { return Detected(ext: "js", label: "JavaScript") }
+            return Detected(ext: "sh", label: "Script")
+        }
+        func hits(_ prefixes: [String], containing: [String] = []) -> Int {
+            trimmed.filter { line in
+                prefixes.contains(where: line.hasPrefix) || containing.contains(where: line.contains)
+            }.count
+        }
+        let candidates: [(Detected, Int)] = [
+            (Detected(ext: "swift", label: "Swift"),
+             hits(["import SwiftUI", "import Foundation", "import AppKit", "import UIKit", "func ", "let ", "var ",
+                   "struct ", "guard ", "@MainActor", "extension ", "private func ", "static func "])),
+            (Detected(ext: "py", label: "Python"),
+             hits(["def ", "import ", "from ", "class ", "elif ", "print(", "if __name__"], containing: ["self."])),
+            (Detected(ext: "js", label: "JavaScript"),
+             hits(["const ", "let ", "function ", "export ", "import ", "async function ", "module.exports"],
+                  containing: ["=> {", "console.log(", "require("])),
+            (Detected(ext: "sql", label: "SQL"),
+             hits(["SELECT ", "INSERT INTO ", "UPDATE ", "DELETE FROM ", "CREATE TABLE ", "ALTER TABLE ",
+                   "FROM ", "WHERE ", "JOIN ", "LEFT JOIN ", "GROUP BY ", "ORDER BY "])),
+            (Detected(ext: "css", label: "CSS"),
+             hits(["@media ", "@import ", "."], containing: ["px;", "color:", "display:", "margin:", "padding:"])),
+            (Detected(ext: "c", label: "C"),
+             hits(["#include ", "int main(", "#define ", "typedef ", "void "])),
+        ]
+        // Braces, semicolons or a colon-terminated block: prose rarely has them on most lines.
+        let codeLike = trimmed.filter { line in
+            line.hasSuffix("{") || line.hasSuffix("}") || line.hasSuffix(";") || line.hasSuffix(":")
+                || line.hasSuffix(")") || line.hasSuffix(",")
+        }.count
+        guard trimmed.count >= 2, let best = candidates.max(by: { $0.1 < $1.1 }), best.1 >= 2 else { return nil }
+        // Upper-case SQL keywords at the start of two lines are a strong enough signal on their own.
+        let looksLikeCode = codeLike * 2 >= trimmed.filter({ !$0.isEmpty }).count
+        guard looksLikeCode || best.0.ext == "sql" else { return nil }
+        // Ties are ambiguous (for example `let` is Swift and JavaScript): keep the language-specific hints decisive.
+        let top = candidates.filter { $0.1 == best.1 }
+        if top.count > 1 {
+            if text.contains("func ") || text.contains("guard ") { return Detected(ext: "swift", label: "Swift") }
+            if text.contains("def ") || text.contains("self.") { return Detected(ext: "py", label: "Python") }
+            if text.contains("=>") || text.contains("const ") || text.contains("function ") {
+                return Detected(ext: "js", label: "JavaScript")
+            }
+            return nil
+        }
+        return best.0
+    }
+
+    static let imageFormats = ["png", "jpg", "heic", "tiff", "gif", "bmp", "pdf"]
+    static let textFormats = ["txt", "md", "rtf", "html", "pdf"]
+
+    /// Formats offered in the "Save As" menu for the given content, best guess first.
+    static func formats(for content: ClipboardContent) -> [String] {
+        switch content {
+        case .image: return imageFormats
+        case .text(let text):
+            if let detected = detect(text), !textFormats.contains(detected.ext) {
+                return [detected.ext] + textFormats
+            }
+            return textFormats
+        case .richText: return ["rtf", "txt", "md", "html", "pdf"]
+        case .pdf: return ["pdf"]
+        case .files(let urls): return urls.count == 1 ? ["copy", "zip"] : ["zip", "folder"]
+        case .empty: return []
+        }
+    }
+
+    /// The format used when the user just presses the shortcut.
+    static func defaultFormat(for content: ClipboardContent) -> String {
+        switch content {
+        case .image: return Prefs.imageFormat
+        case .text(let text):
+            if Prefs.smartFormats, let detected = detect(text) { return detected.ext }
+            return Prefs.textFormat
+        case .richText: return Prefs.textFormat == "txt" ? "rtf" : Prefs.textFormat
+        case .pdf: return "pdf"
+        case .files(let urls): return urls.count == 1 ? "copy" : "zip"
+        case .empty: return ""
+        }
+    }
+
+    static func title(for format: String) -> String {
+        switch format {
+        case "copy": return "Copy of the File"
+        case "folder": return "Folder of Copies"
+        case "zip": return "ZIP Archive"
+        case "webloc": return "Web Link (.webloc)"
+        case "md": return "Markdown"
+        case "txt": return "Plain Text"
+        case "jpg": return "JPEG"
+        case "py": return "Python"
+        case "js": return "JavaScript"
+        case "swift": return "Swift"
+        case "sh": return "Shell Script"
+        default: return format.uppercased()
+        }
+    }
+}
+
+// MARK: - Images
+
+enum ImageCodec {
+    struct PixelSize: Equatable { let width: Int; let height: Int }
+
+    static func pixelSize(of data: Data) -> PixelSize? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = props[kCGImagePropertyPixelWidth] as? Int,
+              let height = props[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        return PixelSize(width: width, height: height)
+    }
+
+    private static func utType(for format: String) -> UTType? {
+        switch format {
+        case "png": return .png
+        case "jpg", "jpeg": return .jpeg
+        case "heic": return .heic
+        case "tiff": return .tiff
+        case "gif": return .gif
+        case "bmp": return .bmp
+        default: return nil
+        }
+    }
+
+    /// Converts encoded image bytes to `format`. Quality applies to JPEG and HEIC;
+    /// `maxDimension` (0 = keep) scales the longest side down.
+    static func encode(_ data: Data, as format: String, quality: Double, maxDimension: Int) throws -> Data {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
+            throw SaveError.conversionFailed
+        }
+        if format == "pdf" {
+            guard let image = NSImage(data: data), let page = PDFPage(image: image) else {
+                throw SaveError.conversionFailed
+            }
+            let document = PDFDocument()
+            document.insert(page, at: 0)
+            guard let pdf = document.dataRepresentation() else { throw SaveError.conversionFailed }
+            return pdf
+        }
+        guard let type = utType(for: format) else { throw SaveError.unsupportedFormat(format) }
+
+        let size = pixelSize(of: data)
+        let needsResize = maxDimension > 0 && max(size?.width ?? 0, size?.height ?? 0) > maxDimension
+        let lossy = type == .jpeg || type == .heic
+        if !needsResize, !lossy, let sourceType = CGImageSourceGetType(source) as String?,
+           sourceType == type.identifier {
+            return data // Same format and nothing to change: keep the original bytes.
+        }
+
+        let image: CGImage?
+        if needsResize {
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: maxDimension
+            ]
+            image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        } else {
+            image = CGImageSourceCreateImageAtIndex(source, 0, nil)
+        }
+        guard let cgImage = image else { throw SaveError.conversionFailed }
+
+        let output = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(output, type.identifier as CFString, 1, nil) else {
+            throw SaveError.unsupportedFormat(format)
+        }
+        var properties: [CFString: Any] = [:]
+        if lossy { properties[kCGImageDestinationLossyCompressionQuality] = quality }
+        // Carry the resolution over so Retina screenshots keep their point size.
+        if !needsResize,
+           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] {
+            if let dpi = props[kCGImagePropertyDPIWidth] { properties[kCGImagePropertyDPIWidth] = dpi }
+            if let dpi = props[kCGImagePropertyDPIHeight] { properties[kCGImagePropertyDPIHeight] = dpi }
+        }
+        CGImageDestinationAddImage(destination, cgImage, properties as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { throw SaveError.conversionFailed }
+        return output as Data
+    }
+}
+
+// MARK: - Text
+
+@MainActor
+enum TextCodec {
+    static func encode(plain text: String, rich: Data?, as format: String) throws -> Data {
+        switch format {
+        case "rtf":
+            if let rich { return rich }
+            let attributed = NSAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 13)])
+            guard let data = attributed.rtf(from: NSRange(location: 0, length: attributed.length)) else {
+                throw SaveError.conversionFailed
+            }
+            return data
+        case "html":
+            if let rich, let attributed = NSAttributedString(rtf: rich, documentAttributes: nil) {
+                return try attributed.data(
+                    from: NSRange(location: 0, length: attributed.length),
+                    documentAttributes: [.documentType: NSAttributedString.DocumentType.html])
+            }
+            if SmartFormat.detect(text)?.ext == "html" { return Data(text.utf8) }
+            let escaped = text
+                .replacingOccurrences(of: "&", with: "&amp;")
+                .replacingOccurrences(of: "<", with: "&lt;")
+                .replacingOccurrences(of: ">", with: "&gt;")
+            let html = """
+            <!DOCTYPE html>
+            <html><head><meta charset="utf-8"><title>Clipboard</title></head>
+            <body><pre>\(escaped)</pre></body></html>
+            """
+            return Data(html.utf8)
+        case "pdf":
+            return try pdf(from: text, rich: rich)
+        case "webloc":
+            let link = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return try PropertyListSerialization.data(fromPropertyList: ["URL": link], format: .xml, options: 0)
+        case "csv":
+            return Data(csv(from: text).utf8)
+        default:
+            return Data(text.utf8)
+        }
+    }
+
+    /// Turns tab-separated text (as copied from spreadsheets) into CSV. Real CSV passes through.
+    static func csv(from text: String) -> String {
+        guard text.contains("\t") else { return text }
+        return text.components(separatedBy: .newlines).map { line in
+            line.components(separatedBy: "\t").map { field -> String in
+                if field.contains(",") || field.contains("\"") || field.contains("\n") {
+                    return "\"" + field.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+                }
+                return field
+            }.joined(separator: ",")
+        }.joined(separator: "\n")
+    }
+
+    /// Lays the text out on US Letter / A4-sized pages and returns a paginated PDF.
+    static func pdf(from text: String, rich: Data?) throws -> Data {
+        let attributed: NSAttributedString
+        if let rich, let value = NSAttributedString(rtf: rich, documentAttributes: nil) {
+            attributed = value
+        } else {
+            attributed = NSAttributedString(string: text, attributes: [
+                .font: NSFont.monospacedSystemFont(ofSize: 11, weight: .regular),
+                .foregroundColor: NSColor.black
+            ])
+        }
+        let pageSize = NSSize(width: 595, height: 842)
+        let margin: CGFloat = 48
+        let contentSize = NSSize(width: pageSize.width - margin * 2, height: pageSize.height - margin * 2)
+
+        let storage = NSTextStorage(attributedString: attributed)
+        let layout = NSLayoutManager()
+        storage.addLayoutManager(layout)
+
+        let output = NSMutableData()
+        var mediaBox = CGRect(origin: .zero, size: pageSize)
+        guard let consumer = CGDataConsumer(data: output),
+              let context = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else {
+            throw SaveError.conversionFailed
+        }
+        var glyphsDone = 0
+        let total = layout.numberOfGlyphs
+        var pages = 0
+        repeat {
+            let container = NSTextContainer(size: contentSize)
+            container.lineFragmentPadding = 0
+            layout.addTextContainer(container)
+            let range = layout.glyphRange(for: container)
+            context.beginPDFPage(nil)
+            let graphics = NSGraphicsContext(cgContext: context, flipped: true)
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = graphics
+            context.translateBy(x: 0, y: pageSize.height)
+            context.scaleBy(x: 1, y: -1)
+            layout.drawBackground(forGlyphRange: range, at: NSPoint(x: margin, y: margin))
+            layout.drawGlyphs(forGlyphRange: range, at: NSPoint(x: margin, y: margin))
+            NSGraphicsContext.restoreGraphicsState()
+            context.endPDFPage()
+            glyphsDone = NSMaxRange(range)
+            pages += 1
+            if range.length == 0 { break }
+        } while glyphsDone < total && pages < 2000
+        context.closePDF()
+        return output as Data
+    }
+}
+
+// MARK: - File names
+
+enum FileNamer {
+    /// Fills a template such as `{type}_{date}_{time}`. Unknown tokens are left as typed.
+    static func name(template: String, type: String, date: Date = Date(), counter: Int = 1) -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        let day = dateFormatter.string(from: date)
+        dateFormatter.dateFormat = "HH.mm.ss"
+        let time = dateFormatter.string(from: date)
+
+        var name = template
+        for (token, value) in ["{type}": type, "{date}": day, "{time}": time, "{n}": String(counter)] {
+            name = name.replacingOccurrences(of: token, with: value)
+        }
+        return sanitize(name)
+    }
+
+    static func sanitize(_ name: String) -> String {
+        let illegal = CharacterSet(charactersIn: "/:\\\0\n\r\t")
+        var cleaned = name.components(separatedBy: illegal).joined(separator: "-")
+            .trimmingCharacters(in: .whitespaces)
+        while cleaned.hasPrefix(".") { cleaned.removeFirst() }
+        if cleaned.isEmpty { cleaned = "Clipboard" }
+        return String(cleaned.prefix(200))
+    }
+
+    /// Returns `url`, or the first "name 2.ext", "name 3.ext"… that does not exist yet.
+    static func unique(_ url: URL, exists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }) -> URL {
+        guard exists(url) else { return url }
+        let ext = url.pathExtension
+        let base = url.deletingPathExtension().lastPathComponent
+        let folder = url.deletingLastPathComponent()
+        var index = 2
+        while true {
+            let name = ext.isEmpty ? "\(base) \(index)" : "\(base) \(index).\(ext)"
+            let candidate = folder.appendingPathComponent(name)
+            if !exists(candidate) { return candidate }
+            index += 1
+        }
+    }
+
+    static func typeName(for content: ClipboardContent) -> String {
+        switch content {
+        case .image: return "Image"
+        case .text(let text):
+            if let label = SmartFormat.detect(text)?.label, Prefs.smartFormats { return label }
+            return "Text"
+        case .richText: return "Text"
+        case .pdf: return "Document"
+        case .files: return "Files"
+        case .empty: return "Clipboard"
+        }
+    }
+}
+
+// MARK: - Errors
+
+enum SaveError: LocalizedError, Equatable {
+    case nothingToSave
+    case conversionFailed
+    case unsupportedFormat(String)
+    case folderUnavailable
+    case cancelled
+
+    var errorDescription: String? {
+        switch self {
+        case .nothingToSave: return "There is nothing on the clipboard to save."
+        case .conversionFailed: return "The clipboard content could not be converted to that format."
+        case .unsupportedFormat(let format): return "“\(format)” is not a format NeoPaste can write."
+        case .folderUnavailable: return "NeoPaste cannot write to the save folder. Choose it again in Settings."
+        case .cancelled: return "Cancelled."
+        }
+    }
+}

@@ -1,0 +1,17 @@
+NeoPaste is a menu bar app. It has no Dock icon and no main window; after launch, look for the NeoPaste icon on the right side of the menu bar.
+
+No account, sign-in or purchase is needed. The app does not use the network.
+
+How to test:
+1. Launch NeoPaste. Its icon appears in the menu bar.
+2. Copy something: select some text in any app and press Command-C, or take a screenshot to the clipboard with Control-Shift-Command-4.
+3. Press Command-Shift-S (the default global shortcut), or click the menu bar icon and choose the save command.
+4. A file with the clipboard content appears in the Downloads folder and a notification confirms the save. If the app asks you to choose a save folder first, pick Downloads; the choice is remembered.
+5. The file also appears under recent saves in the menu bar menu.
+
+Other things to try from the menu bar menu:
+- Review & Edit: opens a window to check and edit the clipboard content, file name and format before saving.
+- Batch Mode: while it is on, everything you copy is saved automatically into a dated folder. Turn it off from the same menu.
+- Settings: file formats, image quality and maximum size, file-name templates, subfolders, the shortcut and the appearance.
+
+The app is sandboxed.

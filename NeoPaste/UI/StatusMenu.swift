@@ -1,0 +1,264 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import AppKit
+import Combine
+import QuartzCore
+
+/// The menu-bar icon and its menu. The menu is rebuilt each time it opens.
+@MainActor
+final class StatusMenuController: NSObject, NSMenuDelegate {
+    static let shared = StatusMenuController()
+
+    private var item: NSStatusItem?
+    private let monitor = ClipboardMonitor.shared
+    private let saver = SaveCoordinator.shared
+    private let shortcuts = ShortcutManager.shared
+    private var cancellables = Set<AnyCancellable>()
+    private var flashing = false
+    private var flashTask: Task<Void, Never>?
+    private var shownSymbol: String?
+
+    func install() {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        let menu = NSMenu()
+        menu.delegate = self
+        menu.autoenablesItems = false
+        item.menu = menu
+        self.item = item
+        refreshIcon()
+
+        saver.$batchActive.combineLatest(saver.$batchCount)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
+        #if !APPSTORE
+        Updater.shared.$state
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
+        #endif
+    }
+
+    /// Briefly shows a checkmark in the menu bar after a successful save, then returns to the
+    /// usual icon. In Batch Mode the filled stack and its count already say it, so nothing changes.
+    func flashSaved() {
+        guard let item, !saver.batchActive else { return }
+        flashTask?.cancel()
+        // Hold the current width so neighbouring menu-bar items don't shift for a moment.
+        if !flashing, let width = item.button?.frame.width, width > 0 {
+            item.length = width
+        }
+        flashing = true
+        refreshIcon()
+        flashTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard !Task.isCancelled, let self else { return }
+            self.flashing = false
+            self.flashTask = nil
+            self.refreshIcon()
+        }
+    }
+
+    private func refreshIcon() {
+        guard let item, let button = item.button else { return }
+        let batch = saver.batchActive
+        var symbol = batch ? "square.stack.3d.down.right.fill" : "doc.on.clipboard"
+        var label = batch ? "NeoPaste, Batch Mode on" : "NeoPaste"
+        #if !APPSTORE
+        if !batch, Updater.shared.available != nil {
+            symbol = "arrow.down.circle"
+            label = "NeoPaste, update available"
+        }
+        #endif
+        let showsCheck = flashing && !batch
+        if showsCheck {
+            symbol = "checkmark.circle"
+            label = "NeoPaste, saved"
+        } else if item.length != NSStatusItem.variableLength {
+            item.length = NSStatusItem.variableLength
+        }
+        // Symbol changes cross-fade; the first icon and plain count updates appear directly.
+        if let shownSymbol, shownSymbol != symbol, let layer = button.layer {
+            let fade = CATransition()
+            fade.type = .fade
+            fade.duration = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0.12 : 0.22
+            fade.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            layer.add(fade, forKey: "neopaste.symbolSwap")
+        }
+        shownSymbol = symbol
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
+        image?.isTemplate = true
+        button.image = image
+        button.imagePosition = .imageLeading
+        button.title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
+        button.toolTip = batch ? "NeoPaste — Batch Mode is saving every copy" : "NeoPaste"
+    }
+
+    // MARK: Menu
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+        let content = monitor.content
+
+        let header = NSMenuItem(title: content.isEmpty ? "Clipboard is empty — copy something first"
+                                : "Clipboard: \(content.summary)", action: nil, keyEquivalent: "")
+        header.isEnabled = false
+        header.image = NSImage(systemSymbolName: content.symbol, accessibilityDescription: nil)
+        menu.addItem(header)
+        menu.addItem(.separator())
+
+        let save = add(menu, "Save Now", #selector(saveNow), enabled: !content.isEmpty, symbol: "square.and.arrow.down")
+        if let combo = shortcuts.combos[.save], let key = combo.key?.description, key.count == 1 {
+            save.keyEquivalent = key.lowercased()
+            save.keyEquivalentModifierMask = combo.modifiers
+        }
+
+        let formats = SmartFormat.formats(for: content)
+        let saveAs = NSMenuItem(title: "Save As", action: nil, keyEquivalent: "")
+        saveAs.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
+        saveAs.isEnabled = !formats.isEmpty
+        if !formats.isEmpty {
+            let sub = NSMenu()
+            sub.autoenablesItems = false
+            let preferred = SmartFormat.defaultFormat(for: content)
+            for format in formats {
+                let entry = add(sub, SmartFormat.title(for: format), #selector(saveAs(_:)))
+                entry.representedObject = format
+                if format == preferred { entry.state = .on }
+            }
+            saveAs.submenu = sub
+        }
+        menu.addItem(saveAs)
+
+        add(menu, "Review and Edit…", #selector(review), enabled: ReviewWindowController.canReview(content),
+            symbol: "eye")
+
+        if content.plainText != nil, let last = saver.lastTextFile {
+            add(menu, "Append to “\(last.lastPathComponent)”", #selector(append), symbol: "text.append")
+        }
+        menu.addItem(.separator())
+
+        let batch = add(menu, "Batch Mode — Save Every Copy", #selector(toggleBatch),
+                        symbol: "square.stack.3d.down.right")
+        batch.state = saver.batchActive ? .on : .off
+        if let combo = shortcuts.combos[.toggleBatch], let key = combo.key?.description, key.count == 1 {
+            batch.keyEquivalent = key.lowercased()
+            batch.keyEquivalentModifierMask = combo.modifiers
+        }
+
+        let history = monitor.history
+        if !history.isEmpty {
+            let recentCopies = NSMenuItem(title: "Recent Copies", action: nil, keyEquivalent: "")
+            recentCopies.image = NSImage(systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: nil)
+            let sub = NSMenu()
+            sub.autoenablesItems = false
+            for (index, entry) in history.prefix(10).enumerated() {
+                let row = add(sub, Self.clip(entry.content.summary), #selector(saveHistoryItem(_:)))
+                row.tag = index
+                row.image = NSImage(systemSymbolName: entry.content.symbol, accessibilityDescription: nil)
+                row.toolTip = "Save this copy as a file"
+            }
+            sub.addItem(.separator())
+            add(sub, "Save All \(history.count) as Files", #selector(saveAll))
+            add(sub, "Forget These Copies", #selector(clearHistory))
+            recentCopies.submenu = sub
+            menu.addItem(recentCopies)
+        }
+
+        let recents = saver.recents
+        if !recents.isEmpty {
+            let recentSaves = NSMenuItem(title: "Recent Saves", action: nil, keyEquivalent: "")
+            recentSaves.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: nil)
+            let sub = NSMenu()
+            sub.autoenablesItems = false
+            for url in recents {
+                let reveal = add(sub, url.lastPathComponent, #selector(reveal(_:)))
+                reveal.representedObject = url
+                reveal.toolTip = "Show in Finder (hold ⌥ to open)"
+                let open = add(sub, "Open \(url.lastPathComponent)", #selector(open(_:)))
+                open.representedObject = url
+                open.isAlternate = true
+                open.keyEquivalentModifierMask = .option
+            }
+            sub.addItem(.separator())
+            add(sub, "Clear List", #selector(clearRecents))
+            recentSaves.submenu = sub
+            menu.addItem(recentSaves)
+        }
+
+        add(menu, "Open Save Folder", #selector(openFolder), symbol: "folder")
+        menu.addItem(.separator())
+
+        #if !APPSTORE
+        if let release = Updater.shared.available {
+            add(menu, "Update to \(release.version)…", #selector(showUpdate), symbol: "arrow.down.circle")
+        }
+        #endif
+        let settings = add(menu, "Settings…", #selector(showSettings), symbol: "gearshape")
+        settings.keyEquivalent = ","
+        let quit = NSMenuItem(title: "Quit NeoPaste", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
+        menu.addItem(quit)
+    }
+
+    @discardableResult
+    private func add(_ menu: NSMenu, _ title: String, _ action: Selector, enabled: Bool = true,
+                     symbol: String? = nil) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+        if let symbol { item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil) }
+        item.target = self
+        item.isEnabled = enabled
+        menu.addItem(item)
+        return item
+    }
+
+    private static func clip(_ text: String) -> String {
+        text.count > 44 ? String(text.prefix(43)) + "…" : text
+    }
+
+    // MARK: Actions
+
+    @objc private func saveNow() { saver.saveNow(source: .menu) }
+
+    @objc private func saveAs(_ sender: NSMenuItem) {
+        guard let format = sender.representedObject as? String else { return }
+        saver.saveNow(source: .menu, format: format)
+    }
+
+    @objc private func review() { saver.review() }
+    @objc private func append() { saver.appendToLastTextFile() }
+    @objc private func toggleBatch() { saver.toggleBatch() }
+    @objc private func saveAll() { saver.saveAllHistory() }
+    @objc private func clearHistory() { monitor.clearHistory() }
+    @objc private func clearRecents() { saver.clearRecents() }
+
+    @objc private func saveHistoryItem(_ sender: NSMenuItem) {
+        let history = monitor.history
+        guard history.indices.contains(sender.tag) else { return }
+        let content = history[sender.tag].content
+        saver.saveDirectly(content, format: SmartFormat.defaultFormat(for: content))
+    }
+
+    @objc private func reveal(_ sender: NSMenuItem) {
+        guard let url = sender.representedObject as? URL else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    @objc private func open(_ sender: NSMenuItem) {
+        guard let url = sender.representedObject as? URL else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    @objc private func openFolder() {
+        NSWorkspace.shared.open(SaveLocation.folder())
+    }
+
+    @objc private func showSettings() { Windows.showSettings() }
+
+    #if !APPSTORE
+    @objc private func showUpdate() { Windows.showWhatsNew() }
+    #endif
+}

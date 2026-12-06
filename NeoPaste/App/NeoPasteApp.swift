@@ -1,0 +1,221 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import AppKit
+import SwiftUI
+
+@main
+struct NeoPasteApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
+    var body: some Scene {
+        // NeoPaste lives in the menu bar; its windows are created on demand by `Windows`.
+        Settings { EmptyView() }
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var updateTimer: Timer?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        Prefs.registerDefaults()
+        Appearance.apply()
+        Notifier.shared.install()
+        PermissionCenter.shared.refresh()
+
+        ClipboardMonitor.shared.start()
+        ShortcutManager.shared.handler = { action in
+            switch action {
+            case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
+            case .toggleBatch: SaveCoordinator.shared.toggleBatch()
+            }
+        }
+        ShortcutManager.shared.start()
+        StatusMenuController.shared.install()
+        NSApp.servicesProvider = ServiceProvider.shared
+
+        #if !APPSTORE
+        Updater.shared.checkIfDue()
+        let timer = Timer(timeInterval: 6 * 3600, repeats: true) { _ in
+            Task { @MainActor in Updater.shared.checkIfDue() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        updateTimer = timer
+        #endif
+
+        let defaults = UserDefaults.standard
+        if !defaults.bool(forKey: Keys.onboardingDone) {
+            Windows.showOnboarding()
+        } else if let seen = defaults.string(forKey: Keys.lastSeenVersion), seen != AppInfo.version {
+            HUD.shared.info("NeoPaste updated to \(AppInfo.version)",
+                            subtitle: "See what’s new in Settings → About.", symbol: "sparkles")
+        }
+        defaults.set(AppInfo.version, forKey: Keys.lastSeenVersion)
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        // Opening the app again (Spotlight, Finder) is how people look for a menu-bar app.
+        Windows.showSettings()
+        return false
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        urls.forEach(URLCommands.handle)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+}
+
+/// `neopaste://` commands for scripts, Shortcuts and launchers. See docs/URL-SCHEME.md.
+@MainActor
+enum URLCommands {
+    static func handle(_ url: URL) {
+        guard url.scheme?.lowercased() == "neopaste" else { return }
+        let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        func value(_ name: String) -> String? {
+            components?.queryItems?.first { $0.name == name }?.value
+        }
+        switch (url.host ?? "").lowercased() {
+        case "save":
+            let format = value("format")?.lowercased()
+            SaveCoordinator.shared.saveNow(source: .automation, format: format == "jpeg" ? "jpg" : format)
+        case "batch":
+            switch value("on") {
+            case "1", "true", "yes": SaveCoordinator.shared.setBatch(true)
+            case "0", "false", "no": SaveCoordinator.shared.setBatch(false)
+            default: SaveCoordinator.shared.toggleBatch()
+            }
+        case "review":
+            SaveCoordinator.shared.review()
+        case "settings":
+            Windows.showSettings(tab: value("tab").flatMap(SettingsTab.init(rawValue:)))
+        case "onboarding":
+            Windows.showOnboarding()
+        default:
+            break
+        }
+    }
+}
+
+/// Finder ▸ Services ▸ "Save Clipboard Here" on a selected folder.
+@MainActor
+final class ServiceProvider: NSObject {
+    static let shared = ServiceProvider()
+
+    @objc func saveClipboardHere(_ pasteboard: NSPasteboard, userData: String,
+                                 error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        guard let urls = pasteboard.readObjects(forClasses: [NSURL.self],
+                                                options: [.urlReadingFileURLsOnly: true]) as? [URL],
+              let folder = urls.first(where: { $0.hasDirectoryPath }) else {
+            error.pointee = "Select a folder to save the clipboard into."
+            return
+        }
+        let content = ClipboardMonitor.shared.content
+        guard !content.isEmpty else {
+            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+                            symbol: "doc.on.clipboard")
+            return
+        }
+        let access = folder.startAccessingSecurityScopedResource()
+        defer { if access { folder.stopAccessingSecurityScopedResource() } }
+        do {
+            let url = try FileSaver.save(content, format: SmartFormat.defaultFormat(for: content), into: folder)
+            HUD.shared.saved(url)
+        } catch {
+            HUD.shared.error("Couldn’t save into \(folder.lastPathComponent)",
+                             hint: "NeoPaste may not have access to that folder.")
+        }
+    }
+}
+
+@MainActor
+enum Appearance {
+    static func apply() {
+        switch Prefs.theme {
+        case .system: NSApp.appearance = nil
+        case .light: NSApp.appearance = NSAppearance(named: .aqua)
+        case .dark: NSApp.appearance = NSAppearance(named: .darkAqua)
+        }
+    }
+}
+
+/// Creates and reuses the app's few windows.
+@MainActor
+enum Windows {
+    private static var windows: [String: NSWindow] = [:]
+    static let settingsSelection = SettingsSelection()
+
+    static func showSettings(tab: SettingsTab? = nil) {
+        if let tab { settingsSelection.tab = tab }
+        show("settings", title: "NeoPaste Settings",
+             style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
+             size: NSSize(width: 680, height: 470)) {
+            SettingsView(selection: settingsSelection)
+        } configure: { window in
+            // The sidebar runs to the top edge, under the traffic lights, as in System Settings.
+            window.titlebarAppearsTransparent = true
+            window.isMovableByWindowBackground = true
+        }
+    }
+
+    static func showOnboarding() {
+        show("onboarding", title: "Welcome to NeoPaste", style: [.titled, .closable, .fullSizeContentView],
+             size: NSSize(width: 520, height: 440)) {
+            OnboardingView { close("onboarding") }
+        } configure: { window in
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.isMovableByWindowBackground = true
+        }
+    }
+
+    #if !APPSTORE
+    static func showWhatsNew() {
+        show("whatsnew", title: "Software Update", style: [.titled, .closable]) {
+            WhatsNewView { close("whatsnew") }
+        }
+    }
+    #endif
+
+    static func show<Content: View>(_ id: String, title: String, style: NSWindow.StyleMask, size: NSSize? = nil,
+                                    @ViewBuilder content: () -> Content,
+                                    configure: (NSWindow) -> Void = { _ in }) {
+        if let window = windows[id] {
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            return
+        }
+        let controller = NSHostingController(rootView: content())
+        let window = NSWindow(contentViewController: controller)
+        window.styleMask = style
+        window.title = title
+        window.isReleasedWhenClosed = false
+        configure(window)
+        // The hosting view has no size until it is laid out; without this the window opens off-centre.
+        // With a full-size content view the title bar overlaps the content, so size to the content alone.
+        if let size {
+            // Stop the hosting controller from re-sizing the window to content plus the title-bar inset.
+            controller.sizingOptions = []
+            window.setContentSize(size)
+            window.contentMinSize = size
+            window.contentMaxSize = size
+        } else {
+            window.setContentSize(controller.view.fittingSize)
+        }
+        window.center()
+        windows[id] = window
+        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
+                                               queue: .main) { _ in
+            Task { @MainActor in windows[id] = nil }
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    static func close(_ id: String) {
+        windows[id]?.close()
+    }
+}

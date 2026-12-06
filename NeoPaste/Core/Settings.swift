@@ -1,0 +1,129 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import Foundation
+
+/// Central place for every preference the app stores.
+enum Keys {
+    static let saveFolderBookmark = "saveFolderBookmark"
+    static let useFinderWindow = "useFinderWindow"
+    static let shortcutSaveStyle = "shortcutSaveStyle"
+    static let menuSaveStyle = "menuBarSaveStyle"
+    static let reviewBeforeSave = "previewBeforeSave"
+    static let imageFormat = "defaultImageFormat"
+    static let textFormat = "defaultTextFormat"
+    static let smartFormats = "smartFormats"
+    static let imageQuality = "imageQuality"
+    static let imageMaxDimension = "imageMaxDimension"
+    static let nameTemplate = "nameTemplate"
+    static let folderOrganisation = "folderOrganisation"
+    static let theme = "theme"
+    static let showHUD = "showHUD"
+    static let postNotifications = "showNotifications"
+    static let playSound = "playSound"
+    static let askedForNotifications = "askedForNotifications"
+    static let onboardingDone = "onboardingDone"
+    static let recentFiles = "RecentFiles"
+    static let lastTextFile = "lastTextFile"
+    static let batchSubfolder = "batchSubfolder"
+    static let autoCheckUpdates = "automaticUpdates"
+    static let lastUpdateCheck = "lastUpdateCheck"
+    static let lastSeenVersion = "lastSeenVersion"
+    static let shortcutSave = "SaveClipboardShortcut"
+    static let shortcutBatch = "ToggleBatchShortcut"
+}
+
+enum SaveStyle: String, CaseIterable, Identifiable {
+    case direct, dialog
+    var id: String { rawValue }
+    var title: String { self == .direct ? "Save straight away" : "Ask where to save" }
+}
+
+enum Theme: String, CaseIterable, Identifiable {
+    case system, light, dark
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+}
+
+enum FolderOrganisation: String, CaseIterable, Identifiable {
+    case none, byDate, byType
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .none: return "No subfolders"
+        case .byDate: return "A folder per day"
+        case .byType: return "A folder per type"
+        }
+    }
+}
+
+enum AppInfo {
+    static let name = "NeoPaste"
+    static let repo = "ArioMoniri/NeoPaste"
+    static let repoURL = URL(string: "https://github.com/ArioMoniri/NeoPaste")!
+    static let websiteURL = URL(string: "https://neopaste.replit.app")!
+    static let defaultTemplate = "{type}_{date}_{time}"
+
+    static var version: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0"
+    }
+    static var build: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"
+    }
+    /// True for the Mac App Store build, which is sandboxed and updated by the store.
+    static var isAppStore: Bool {
+        #if APPSTORE
+        return true
+        #else
+        return false
+        #endif
+    }
+}
+
+struct Prefs {
+    private static var d: UserDefaults { .standard }
+
+    static func registerDefaults() {
+        d.register(defaults: [
+            Keys.shortcutSaveStyle: SaveStyle.direct.rawValue,
+            Keys.menuSaveStyle: SaveStyle.direct.rawValue,
+            Keys.imageFormat: "png",
+            Keys.textFormat: "txt",
+            Keys.smartFormats: true,
+            Keys.imageQuality: 0.85,
+            Keys.imageMaxDimension: 0,
+            Keys.nameTemplate: AppInfo.defaultTemplate,
+            Keys.folderOrganisation: FolderOrganisation.none.rawValue,
+            Keys.theme: Theme.system.rawValue,
+            Keys.showHUD: true,
+            Keys.postNotifications: false,
+            Keys.playSound: false,
+            Keys.batchSubfolder: true,
+            Keys.autoCheckUpdates: true
+        ])
+    }
+
+    static var shortcutStyle: SaveStyle { SaveStyle(rawValue: d.string(forKey: Keys.shortcutSaveStyle) ?? "") ?? .direct }
+    static var menuStyle: SaveStyle { SaveStyle(rawValue: d.string(forKey: Keys.menuSaveStyle) ?? "") ?? .direct }
+    static var reviewBeforeSave: Bool { d.bool(forKey: Keys.reviewBeforeSave) }
+    static var useFinderWindow: Bool { d.bool(forKey: Keys.useFinderWindow) }
+    static var imageFormat: String { d.string(forKey: Keys.imageFormat) ?? "png" }
+    static var textFormat: String { d.string(forKey: Keys.textFormat) ?? "txt" }
+    static var smartFormats: Bool { d.bool(forKey: Keys.smartFormats) }
+    static var imageQuality: Double { min(1, max(0.1, d.double(forKey: Keys.imageQuality))) }
+    static var imageMaxDimension: Int { d.integer(forKey: Keys.imageMaxDimension) }
+    static var nameTemplate: String {
+        let t = d.string(forKey: Keys.nameTemplate) ?? ""
+        return t.trimmingCharacters(in: .whitespaces).isEmpty ? AppInfo.defaultTemplate : t
+    }
+    static var organisation: FolderOrganisation {
+        FolderOrganisation(rawValue: d.string(forKey: Keys.folderOrganisation) ?? "") ?? .none
+    }
+    static var theme: Theme { Theme(rawValue: d.string(forKey: Keys.theme) ?? "") ?? .system }
+    static var showHUD: Bool { d.bool(forKey: Keys.showHUD) }
+    static var postNotifications: Bool { d.bool(forKey: Keys.postNotifications) }
+    static var playSound: Bool { d.bool(forKey: Keys.playSound) }
+    static var batchSubfolder: Bool { d.bool(forKey: Keys.batchSubfolder) }
+}
