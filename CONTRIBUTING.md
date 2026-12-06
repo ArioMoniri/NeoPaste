@@ -6,7 +6,7 @@ Thank you for considering contributing to NeoPaste. Bug reports, ideas, code and
 
 You need:
 
-- a Mac running macOS 14 or later
+- a Mac running macOS 13 or later
 - Xcode 16 or later
 
 Then:
