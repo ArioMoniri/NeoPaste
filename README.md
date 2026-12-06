@@ -19,24 +19,43 @@
   <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-1c2430">
 </p>
 
-## What it does
-
-You copied something and you want it as a file. Normally that means opening an app, pasting, and going through a save dialog.
-
-With NeoPaste you press **⇧⌘S**. The file is written to your folder and a small confirmation appears at the top of the screen.
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
+</p>
 
 <p align="center">
-  <img src="docs/media/flow.svg" alt="Copy, press Shift-Command-S, get a file" width="720">
+  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
 </p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="#automation">Automation</a> ·
+  <a href="#permissions-and-privacy">Permissions and privacy</a> ·
+  <a href="#build-from-source">Build</a>
+</p>
+
+## What it does
+
+You copied something and you want it as a file. Normally that means opening an app, pasting, and going through a save dialog. With NeoPaste you press **⇧⌘S**: the file is written to your folder and a small confirmation appears at the top of the screen.
+
+NeoPaste looks at what you copied and picks the file type:
 
 | You copy | You get |
 | --- | --- |
-| Text | `.txt` (or `.md`, `.rtf`) |
+| Text | `.txt` (or `.md`, `.rtf`, `.html`, `.pdf`) |
 | Code | `.swift`, `.py`, `.js`, `.sh`, `.sql`, `.css`, `.c` |
 | JSON, HTML, XML, SVG, a table | `.json`, `.html`, `.xml`, `.svg`, `.csv` |
 | A link | `.webloc` |
 | A screenshot or image | `.png` (or JPEG, HEIC, TIFF, GIF, BMP, PDF) |
 | Files in Finder | A copy, a `.zip`, or a folder |
+
+<details>
+<summary><b>The same thing as a diagram</b></summary>
+
+<br>
 
 ```mermaid
 flowchart LR
@@ -49,15 +68,17 @@ flowchart LR
     D & E & F & G --> H["Saved in your folder<br/>confirmation on screen"]
 ```
 
-<p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
-</p>
-
-<p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
-</p>
+</details>
 
 ## Install
+
+Requires macOS 13 Ventura or later, on Apple silicon or Intel.
+
+| Way | How | Updates |
+| --- | --- | --- |
+| [Download](#download) | Open the DMG, drag NeoPaste to Applications | In the app |
+| [Homebrew](#homebrew) | `brew install --cask neopaste` | `brew upgrade` |
+| [Mac App Store](#mac-app-store) | Waiting for Apple’s review | By the App Store |
 
 ### Download
 
@@ -122,16 +143,13 @@ brew uninstall --cask neopaste
 
 Waiting for Apple’s review; the button above will link to the store once it is approved. The store version is sandboxed and is updated by the App Store.
 
-## How to use it
+## Use
 
 1. Copy anything.
 2. Press **⇧⌘S**. You can pick a different shortcut on first launch or in Settings.
 3. Click the confirmation to show the file in Finder.
 
-<details open>
-<summary><b>The menu-bar menu</b></summary>
-
-<br>
+Everything else is in the menu-bar menu:
 
 | Menu item | What it does |
 | --- | --- |
@@ -141,12 +159,7 @@ Waiting for Apple’s review; the button above will link to the store once it is
 | Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
 | Recent Saves | Reopen something you saved. |
 
-</details>
-
-<details>
-<summary><b>Settings</b> — folder, file names, formats</summary>
-
-<br>
+## Settings
 
 | Setting | Options |
 | --- | --- |
@@ -166,12 +179,7 @@ Link_2026-12-06_17.12.18.webloc
 
 A save never overwrites an existing file.
 
-</details>
-
-<details>
-<summary><b>Automation</b> — URL scheme and Finder service</summary>
-
-<br>
+## Automation
 
 NeoPaste answers `neopaste://` URLs, so Shortcuts, Raycast, Alfred or a shell script can drive it:
 
@@ -191,9 +199,7 @@ screencapture -c -i && open "neopaste://save?format=png"
 
 In Finder, right-click a folder → Services → “Save Clipboard Here”. Full reference: [docs/URL-SCHEME.md](docs/URL-SCHEME.md).
 
-</details>
-
-## Permissions
+## Permissions and privacy
 
 None at first launch. NeoPaste asks once, at the moment you turn on a feature that needs it.
 
@@ -205,7 +211,7 @@ None at first launch. NeoPaste asks once, at the moment you turn on a feature th
 
 It never asks for Accessibility or Full Disk Access.
 
-## Privacy
+What happens to your data:
 
 - Clipboard content stays on your Mac. There is no account and no analytics.
 - Recent copies are held in memory only and are gone when you quit.
