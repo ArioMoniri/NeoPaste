@@ -604,13 +604,15 @@ private struct UpdateBanner<Action: View>: View {
     @State private var drift = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private static let colors: [Color] = [
-        Color(red: 0.10, green: 0.74, blue: 0.82),
-        Color(red: 0.20, green: 0.84, blue: 0.58),
-        Color(red: 0.36, green: 0.52, blue: 0.96),
-        Color(red: 0.64, green: 0.44, blue: 0.94),
-        Color(red: 0.10, green: 0.74, blue: 0.82),
-    ]
+    private var colors: [Color] {
+        [
+            Color(red: 0.10, green: 0.74, blue: 0.82),
+            Color(red: 0.20, green: 0.84, blue: 0.58),
+            Color(red: 0.36, green: 0.52, blue: 0.96),
+            Color(red: 0.64, green: 0.44, blue: 0.94),
+            Color(red: 0.10, green: 0.74, blue: 0.82),
+        ]
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -635,7 +637,7 @@ private struct UpdateBanner<Action: View>: View {
             ZStack {
                 LinearGradient(colors: [Color(red: 0.04, green: 0.36, blue: 0.48), Color(red: 0.12, green: 0.24, blue: 0.58)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
-                AngularGradient(colors: Self.colors, center: .center)
+                AngularGradient(colors: colors, center: .center)
                     .frame(width: 620, height: 620)
                     .rotationEffect(.degrees(drift ? 360 : 0))
                     .blur(radius: 46)
