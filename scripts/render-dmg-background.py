@@ -7,98 +7,158 @@ packaging/dmg-background@2x.png (1320x840).
 Requires Pillow:  python3 -m pip install Pillow
 Usage:            python3 scripts/render-dmg-background.py
 
-All coordinates below are in points (1x). They must stay in sync with the
-icon positions in scripts/make-dmg.sh: app at (165, 190), Applications at
-(495, 190).
+All coordinates are in points (1x). They must stay in sync with the icon
+positions in scripts/make-dmg.sh: app at (170, 218), Applications at (490, 218).
 """
 
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 WIDTH, HEIGHT = 660, 420
-TOP = (0xF7, 0xF7, 0xF9)
-BOTTOM = (0xEC, 0xEC, 0xF1)
-ARROW = (0xB4, 0xB4, 0xBE)
-TEXT = (0x55, 0x55, 0x5F)
+S = 4  # supersample: draw large, then downscale for smooth edges
 
-ARROW_Y = 190
-ARROW_X0, ARROW_X1 = 250, 410
-ARROW_WIDTH = 3.0
-CHEVRON = 11  # horizontal and vertical extent of each chevron stroke
+APP_X, APPS_X, ICON_Y = 170, 490, 218
+TILE_W, TILE_H, TILE_R = 188, 196, 40
+TILE_TOP = 128
 
-CAPTION = "Drag NeoPaste to Applications"
-CAPTION_Y = 330
-CAPTION_SIZE = 15
+INK = (28, 36, 48)
+MUTED = (96, 108, 122)
+TEAL = (22, 168, 160)
 
-SUPERSAMPLE = 4  # draw large, then downscale for smooth edges
-
-FONT_CANDIDATES = [
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/Library/Fonts/DejaVuSans.ttf",
-    "DejaVuSans.ttf",  # Pillow can usually locate this one by name
-    "/System/Library/Fonts/Helvetica.ttc",
-]
+FONT_DIRS = ["/usr/share/fonts/opentype/inter/", "/Library/Fonts/", ""]
 
 
-def load_font(size):
-    for candidate in FONT_CANDIDATES:
+def font(names, size):
+    for name in names:
+        for folder in FONT_DIRS:
+            try:
+                return ImageFont.truetype(folder + name, size * S)
+            except OSError:
+                continue
+    for fallback in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                     "/System/Library/Fonts/Helvetica.ttc", "DejaVuSans.ttf"):
         try:
-            return ImageFont.truetype(candidate, size)
+            return ImageFont.truetype(fallback, size * S)
         except OSError:
             continue
-    sys.exit("No usable sans-serif font found; install DejaVu Sans.")
+    sys.exit("No usable sans-serif font found; install Inter or DejaVu Sans.")
 
 
-def round_line(draw, p0, p1, width, fill):
-    """A line with round caps."""
-    draw.line([p0, p1], fill=fill, width=int(round(width)))
-    r = width / 2.0
-    for x, y in (p0, p1):
-        draw.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+def symbols(size):
+    for candidate in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                      "/System/Library/Fonts/Apple Symbols.ttf", "DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(candidate, size * S)
+        except OSError:
+            continue
+    return font([], size)
 
 
-def render(scale):
-    s = scale * SUPERSAMPLE
-    w, h = WIDTH * s, HEIGHT * s
+def bloom(canvas, centre, radius, colour, alpha):
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    x, y = centre[0] * S, centre[1] * S
+    r = radius * S
+    ImageDraw.Draw(layer).ellipse([x - r, y - r, x + r, y + r], fill=colour + (alpha,))
+    return Image.alpha_composite(canvas, layer.filter(ImageFilter.GaussianBlur(radius * S * 0.55)))
 
-    # Vertical gradient: one column, stretched horizontally.
-    column = Image.new("RGB", (1, h))
-    for y in range(h):
-        t = y / (h - 1)
-        column.putpixel(
-            (0, y), tuple(round(a + (b - a) * t) for a, b in zip(TOP, BOTTOM))
-        )
-    image = column.resize((w, h), Image.NEAREST)
-    draw = ImageDraw.Draw(image)
 
-    # Arrow: shaft plus a two-stroke chevron head.
-    y = ARROW_Y * s
-    tip = (ARROW_X1 * s, y)
-    stroke = ARROW_WIDTH * s
-    round_line(draw, (ARROW_X0 * s, y), tip, stroke, ARROW)
-    for direction in (-1, 1):
-        tail = ((ARROW_X1 - CHEVRON) * s, y + direction * CHEVRON * s)
-        round_line(draw, tail, tip, stroke, ARROW)
+def glass_tile(canvas, cx):
+    """A frosted tile behind an icon: soft shadow, translucent fill, bright rim."""
+    box = [(cx - TILE_W / 2) * S, TILE_TOP * S, (cx + TILE_W / 2) * S, (TILE_TOP + TILE_H) * S]
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle(
+        [box[0], box[1] + 10 * S, box[2], box[3] + 10 * S], TILE_R * S, fill=(30, 70, 100, 34))
+    canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(16 * S)))
+    tile = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(tile)
+    draw.rounded_rectangle(box, TILE_R * S, fill=(255, 255, 255, 150))
+    draw.rounded_rectangle(box, TILE_R * S, outline=(255, 255, 255, 235), width=int(1.5 * S))
+    return Image.alpha_composite(canvas, tile)
 
-    # Caption, centred on (WIDTH / 2, CAPTION_Y).
-    font = load_font(CAPTION_SIZE * s)
-    draw.text((w / 2, CAPTION_Y * s), CAPTION, font=font, fill=TEXT, anchor="mm")
 
-    return image.resize((WIDTH * scale, HEIGHT * scale), Image.LANCZOS)
+def chevrons(canvas):
+    """Three chevrons that grow stronger towards Applications."""
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    y = (TILE_TOP + TILE_H / 2) * S
+    for index, alpha in enumerate((70, 140, 230)):
+        x = (304 + index * 22) * S
+        half = 11 * S
+        points = [(x, y - half), (x + half, y), (x, y + half)]
+        draw.line(points, fill=TEAL + (alpha,), width=int(4 * S), joint="curve")
+        r = 2 * S
+        for px, py in (points[0], points[2]):
+            draw.ellipse([px - r, py - r, px + r, py + r], fill=TEAL + (alpha,))
+    return Image.alpha_composite(canvas, layer)
+
+
+def centred(draw, text, y, face, fill):
+    width = draw.textlength(text, font=face)
+    draw.text(((WIDTH * S - width) / 2, y * S), text, font=face, fill=fill)
+
+
+def keycap(draw, x, y, label, face):
+    w = max(26 * S, draw.textlength(label, font=face) + 14 * S)
+    draw.rounded_rectangle([x, y, x + w, y + 24 * S], 7 * S, fill=(255, 255, 255, 215),
+                           outline=(170, 184, 198, 255), width=S)
+    tw = draw.textlength(label, font=face)
+    bbox = face.getbbox(label)
+    draw.text((x + (w - tw) / 2, y + (24 * S - (bbox[3] + bbox[1])) / 2), label, font=face, fill=INK)
+    return w
+
+
+def render():
+    canvas = Image.new("RGBA", (WIDTH * S, HEIGHT * S))
+    draw = ImageDraw.Draw(canvas)
+    top, bottom = (247, 251, 252), (226, 236, 242)
+    for y in range(HEIGHT * S):
+        t = y / (HEIGHT * S - 1)
+        draw.line([(0, y), (WIDTH * S, y)],
+                  fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
+
+    # Colour blooms in the logo's palette: the halo the app uses, at rest behind the icons.
+    canvas = bloom(canvas, (APP_X, ICON_Y + 6), 120, (70, 226, 196), 120)
+    canvas = bloom(canvas, (APP_X - 70, ICON_Y + 70), 80, (90, 190, 250), 70)
+    canvas = bloom(canvas, (APPS_X, ICON_Y + 6), 120, (110, 180, 255), 110)
+    canvas = bloom(canvas, (APPS_X + 80, ICON_Y - 60), 80, (160, 150, 250), 50)
+
+    canvas = glass_tile(canvas, APP_X)
+    canvas = glass_tile(canvas, APPS_X)
+    canvas = chevrons(canvas)
+
+    draw = ImageDraw.Draw(canvas)
+    centred(draw, "Install NeoPaste", 34, font(["InterDisplay-SemiBold.otf", "Inter-SemiBold.otf"], 27), INK)
+    centred(draw, "Drag the app onto the Applications folder", 74,
+            font(["Inter-Regular.otf"], 14), MUTED)
+
+    # Footer: what to do next, with the default shortcut as key caps.
+    text_face = font(["Inter-Regular.otf"], 13)
+    key_face = symbols(13)
+    letter_face = font(["Inter-SemiBold.otf"], 13)
+    lead, tail = "Then copy anything and press", "to save it as a file"
+    gap = 6 * S
+    caps = [("⇧", key_face), ("⌘", key_face), ("S", letter_face)]
+    cap_w = sum(max(26 * S, draw.textlength(c, font=f) + 14 * S) for c, f in caps) + gap * 2
+    total = draw.textlength(lead, font=text_face) + gap * 1.5 + cap_w + gap * 1.5 + draw.textlength(tail, font=text_face)
+    x = (WIDTH * S - total) / 2
+    y = 366 * S
+    draw.text((x, y + 3 * S), lead, font=text_face, fill=MUTED)
+    x += draw.textlength(lead, font=text_face) + gap * 1.5
+    for label, face in caps:
+        x += keycap(draw, x, y, label, face) + gap
+    x += gap * 0.5
+    draw.text((x, y + 3 * S), tail, font=text_face, fill=MUTED)
+    return canvas.convert("RGB")
 
 
 def main():
-    out_dir = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "packaging"
-    )
-    os.makedirs(out_dir, exist_ok=True)
-    for scale, name in ((1, "dmg-background.png"), (2, "dmg-background@2x.png")):
-        path = os.path.join(out_dir, name)
-        # 72 dpi at 1x and 144 dpi at 2x, so tiffutil -cathidpicheck pairs them.
-        render(scale).save(path, dpi=(72 * scale, 72 * scale), optimize=True)
-        print("wrote", path)
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "packaging")
+    image = render()
+    image.resize((WIDTH, HEIGHT), Image.LANCZOS).save(os.path.join(out, "dmg-background.png"))
+    image.resize((WIDTH * 2, HEIGHT * 2), Image.LANCZOS).save(os.path.join(out, "dmg-background@2x.png"))
+    print("wrote packaging/dmg-background.png and dmg-background@2x.png")
 
 
 if __name__ == "__main__":
