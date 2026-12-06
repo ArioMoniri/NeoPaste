@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ShortcutManager.shared.handler = { action in
             switch action {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
+            case .saveAsking: SaveCoordinator.shared.saveNow(source: .shortcut, override: .askWhere)
             case .toggleBatch: SaveCoordinator.shared.toggleBatch()
             }
         }
@@ -81,7 +82,30 @@ enum URLCommands {
         switch (url.host ?? "").lowercased() {
         case "save":
             let format = value("format")?.lowercased()
-            SaveCoordinator.shared.saveNow(source: .automation, format: format == "jpeg" ? "jpg" : format)
+            var folder: URL?
+            #if !APPSTORE
+            // The sandboxed build can only write where the user has pointed it, so it ignores this.
+            if let path = value("folder"), !path.isEmpty {
+                folder = URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true)
+            }
+            #endif
+            let asks = ["1", "true", "yes"].contains(value("ask") ?? "")
+            SaveCoordinator.shared.saveNow(source: .automation, format: format == "jpeg" ? "jpg" : format,
+                                           override: asks ? .askWhere : .none, folder: folder)
+        case "replace":
+            SaveCoordinator.shared.replaceLastSave()
+        case "copy":
+            if let path = value("path"), !path.isEmpty {
+                SaveCoordinator.shared.copyContents(of: URL(fileURLWithPath: (path as NSString).expandingTildeInPath))
+            } else {
+                SaveCoordinator.shared.chooseFileToCopy()
+            }
+        case "pause":
+            switch value("on") {
+            case "1", "true", "yes": ClipboardMonitor.shared.paused = true
+            case "0", "false", "no": ClipboardMonitor.shared.paused = false
+            default: ClipboardMonitor.shared.paused.toggle()
+            }
         case "batch":
             switch value("on") {
             case "1", "true", "yes": SaveCoordinator.shared.setBatch(true)
@@ -100,10 +124,21 @@ enum URLCommands {
     }
 }
 
-/// Finder ▸ Services ▸ "Save Clipboard Here" on a selected folder.
+/// Finder ▸ Services: "Save Clipboard Here" on a folder, "Copy Contents to Clipboard" on a file.
 @MainActor
 final class ServiceProvider: NSObject {
     static let shared = ServiceProvider()
+
+    @objc func copyFileContents(_ pasteboard: NSPasteboard, userData: String,
+                                error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        guard let urls = pasteboard.readObjects(forClasses: [NSURL.self],
+                                                options: [.urlReadingFileURLsOnly: true]) as? [URL],
+              let file = urls.first(where: { !$0.hasDirectoryPath }) else {
+            error.pointee = "Select a file to copy the contents of."
+            return
+        }
+        SaveCoordinator.shared.copyContents(of: file)
+    }
 
     @objc func saveClipboardHere(_ pasteboard: NSPasteboard, userData: String,
                                  error: AutoreleasingUnsafeMutablePointer<NSString>) {

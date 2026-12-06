@@ -427,6 +427,7 @@ private struct ReviewView: View {
 
     private func save() {
         let content = current
+        if format != SmartFormat.defaultFormat(for: original) { SmartFormat.noteChosen(format, for: content) }
         close()
         if lossy {
             do {

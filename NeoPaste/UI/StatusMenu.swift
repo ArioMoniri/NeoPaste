@@ -45,6 +45,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.refreshIcon() }
             .store(in: &cancellables)
+        monitor.$paused
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.refreshIcon() }
@@ -94,6 +98,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let batch = saver.batchActive
         var symbol = batch ? "square.stack.3d.down.right.fill" : "doc.on.clipboard"
         var label = batch ? "NeoPaste, Batch Mode on" : "NeoPaste"
+        // Paused: the icon is dimmed, as menu-bar apps do when they are standing by.
+        button.appearsDisabled = monitor.paused
         if !batch, Prefs.menuBarIcon == .content, !monitor.content.isEmpty {
             symbol = Self.symbol(for: monitor.content)
             label = "NeoPaste, \(monitor.content.kind.lowercased()) on the clipboard"
@@ -120,6 +126,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             layer.add(fade, forKey: "neopaste.symbolSwap")
         }
         let title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
+        button.toolTip = monitor.paused ? "NeoPaste — paused"
+            : (batch ? "NeoPaste — Batch Mode is saving every copy" : "NeoPaste")
         if shownSymbol == symbol, button.title == title, button.image != nil { return }
         shownSymbol = symbol
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
@@ -127,7 +135,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         button.image = image
         button.imagePosition = .imageLeading
         button.title = title
-        button.toolTip = batch ? "NeoPaste — Batch Mode is saving every copy" : "NeoPaste"
     }
 
     // MARK: Menu
@@ -149,6 +156,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             save.keyEquivalentModifierMask = combo.modifiers
         }
 
+        save.toolTip = "Hold ⌥ to choose where, ⇧ to review and edit first"
+
         let formats = SmartFormat.formats(for: content)
         let saveAs = NSMenuItem(title: "Save As", action: nil, keyEquivalent: "")
         saveAs.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
@@ -160,6 +169,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             for format in formats {
                 let entry = add(sub, SmartFormat.title(for: format), #selector(saveAs(_:)))
                 entry.representedObject = format
+                entry.toolTip = "Hold ⌥ to choose where, ⇧ to review and edit first"
                 if format == preferred { entry.state = .on }
             }
             saveAs.submenu = sub
@@ -172,6 +182,11 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if content.plainText != nil, let last = saver.lastTextFile {
             add(menu, "Append to “\(last.lastPathComponent)”", #selector(append), symbol: "text.append")
         }
+        if let last = saver.lastSave, SaveCoordinator.replacementFormat(for: last, content: content) != nil {
+            add(menu, "Replace “\(last.lastPathComponent)”", #selector(replaceLast),
+                symbol: "arrow.triangle.2.circlepath")
+        }
+        add(menu, "Copy a File’s Contents…", #selector(copyContents), symbol: "doc.on.clipboard")
         menu.addItem(.separator())
 
         let batch = add(menu, "Batch Mode — Save Every Copy", #selector(toggleBatch),
@@ -181,6 +196,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             batch.keyEquivalent = key.lowercased()
             batch.keyEquivalentModifierMask = combo.modifiers
         }
+
+        let pause = add(menu, "Pause — Keep and Save Nothing", #selector(togglePause), symbol: "pause.circle")
+        pause.state = monitor.paused ? .on : .off
+        pause.toolTip = "While paused, copies are not added to Recent Copies and Batch Mode saves nothing."
 
         let history = monitor.history
         if !history.isEmpty {
@@ -254,12 +273,25 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     // MARK: Actions
 
-    @objc private func saveNow() { saver.saveNow(source: .menu) }
+    /// A modifier held while choosing a menu item changes that one save, whatever Settings say.
+    static func override(for flags: NSEvent.ModifierFlags) -> SaveCoordinator.Override {
+        if flags.contains(.option) { return .askWhere }
+        if flags.contains(.shift) { return .review }
+        return .none
+    }
+
+    @objc private func saveNow() {
+        saver.saveNow(source: .menu, override: Self.override(for: NSEvent.modifierFlags))
+    }
 
     @objc private func saveAs(_ sender: NSMenuItem) {
         guard let format = sender.representedObject as? String else { return }
-        saver.saveNow(source: .menu, format: format)
+        saver.saveNow(source: .menu, format: format, override: Self.override(for: NSEvent.modifierFlags))
     }
+
+    @objc private func replaceLast() { saver.replaceLastSave() }
+    @objc private func copyContents() { saver.chooseFileToCopy() }
+    @objc private func togglePause() { monitor.paused.toggle() }
 
     @objc private func review() { saver.review() }
     @objc private func append() { saver.appendToLastTextFile() }

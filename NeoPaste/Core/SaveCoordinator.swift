@@ -12,6 +12,8 @@ final class SaveCoordinator: ObservableObject {
     static let shared = SaveCoordinator()
 
     enum Source { case shortcut, menu, automation }
+    /// A one-off change to how a single save happens, whatever Settings say.
+    enum Override { case none, askWhere, review }
 
     @Published private(set) var recents: [URL] = []
     @Published private(set) var batchActive = false
@@ -31,7 +33,7 @@ final class SaveCoordinator: ObservableObject {
 
     // MARK: Saving
 
-    func saveNow(source: Source, format: String? = nil) {
+    func saveNow(source: Source, format: String? = nil, override: Override = .none, folder: URL? = nil) {
         let content = monitor.content
         guard !content.isEmpty else {
             HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
@@ -44,15 +46,95 @@ final class SaveCoordinator: ObservableObject {
             return
         }
         let chosen = format ?? SmartFormat.defaultFormat(for: content)
-        if Prefs.reviewBeforeSave, source != .automation, ReviewWindowController.canReview(content) {
+        // A format picked from the menu is a choice worth remembering; one from a script is not.
+        if format != nil, source == .menu { SmartFormat.noteChosen(chosen, for: content) }
+        let wantsReview = override == .review || (override == .none && Prefs.reviewBeforeSave && source != .automation)
+        if wantsReview, ReviewWindowController.canReview(content) {
             ReviewWindowController.shared.show(content, format: chosen)
             return
         }
-        let style: SaveStyle = source == .shortcut ? Prefs.shortcutStyle : (source == .menu ? Prefs.menuStyle : .direct)
+        var style: SaveStyle = source == .shortcut ? Prefs.shortcutStyle : (source == .menu ? Prefs.menuStyle : .direct)
+        if override == .askWhere { style = .dialog }
         switch style {
-        case .direct: saveDirectly(content, format: chosen)
+        case .direct: saveDirectly(content, format: chosen, folder: folder)
         case .dialog: saveWithPanel(content, format: chosen)
         }
+    }
+
+    // MARK: Replacing and reading back
+
+    /// The most recent save, when it still exists.
+    var lastSave: URL? {
+        recents.first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
+    /// The format to rewrite `url` in with `content`, or nil when the two don't fit together.
+    static func replacementFormat(for url: URL, content: ClipboardContent) -> String? {
+        var ext = url.pathExtension.lowercased()
+        if ext == "jpeg" { ext = "jpg" }
+        if case .image = content, ext == "txt" { return nil }
+        if case .files = content { return nil }
+        return SmartFormat.formats(for: content).contains(ext) ? ext : nil
+    }
+
+    /// Writes the clipboard over the last saved file, keeping its name and place.
+    func replaceLastSave() {
+        let content = monitor.content
+        guard !content.isEmpty else {
+            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+                            symbol: "doc.on.clipboard")
+            return
+        }
+        guard let url = lastSave else {
+            HUD.shared.info("Nothing to replace yet", subtitle: "Save something first.", symbol: "arrow.triangle.2.circlepath")
+            return
+        }
+        guard let format = Self.replacementFormat(for: url, content: content) else {
+            HUD.shared.error("Can’t replace \(url.lastPathComponent)",
+                             hint: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file.")
+            return
+        }
+        do {
+            try SaveLocation.withAccess(to: SaveLocation.folder()) {
+                _ = try FileSaver.write(content, format: format, to: url)
+            }
+            remember(url)
+            applyAfterSave(url)
+            HUD.shared.saved(url, title: "Replaced \(url.lastPathComponent)")
+            Sound.saved()
+        } catch {
+            report(error)
+        }
+    }
+
+    /// Puts what is inside a file on the clipboard: its text, its image, its PDF.
+    func copyContents(of url: URL) {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        do {
+            let content = try FileReader.content(of: url)
+            monitor.place(content)
+            HUD.shared.info("Copied the contents of \(url.lastPathComponent)",
+                            subtitle: content.summary, symbol: "doc.on.clipboard.fill")
+        } catch let error as SaveError {
+            HUD.shared.error("Can’t copy \(url.lastPathComponent)", hint: error.errorDescription ?? "")
+        } catch {
+            HUD.shared.error("Can’t read \(url.lastPathComponent)", hint: error.localizedDescription)
+        }
+    }
+
+    /// Asks for a file, then puts its contents on the clipboard.
+    func chooseFileToCopy() {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Copy Contents"
+        panel.message = "Choose a text file, an image or a PDF. Its contents go on the clipboard."
+        panel.directoryURL = lastSave?.deletingLastPathComponent() ?? SaveLocation.folder()
+        NSApp.activate(ignoringOtherApps: true)
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        copyContents(of: url)
     }
 
     func review() {
@@ -65,9 +147,11 @@ final class SaveCoordinator: ObservableObject {
     }
 
     @discardableResult
-    func saveDirectly(_ content: ClipboardContent, format: String, name: String? = nil, quiet: Bool = false) -> URL? {
+    func saveDirectly(_ content: ClipboardContent, format: String, name: String? = nil, quiet: Bool = false,
+                      folder override: URL? = nil) -> URL? {
         do {
-            let folder = FileSaver.destinationFolder(for: content, batchFolder: batchActive ? batchFolder : nil)
+            let folder = override
+                ?? FileSaver.destinationFolder(for: content, batchFolder: batchActive ? batchFolder : nil)
             let url: URL
             if let name {
                 url = try SaveLocation.withAccess(to: SaveLocation.folder()) {
@@ -104,6 +188,7 @@ final class SaveCoordinator: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let saved = try FileSaver.write(content, format: picker.selected, to: url)
+            if picker.changed { SmartFormat.noteChosen(picker.selected, for: content) }
             finish(saved, quiet: false)
         } catch {
             report(error)
@@ -307,6 +392,8 @@ private final class FormatPicker: NSObject {
     private let content: ClipboardContent
     private weak var panel: NSSavePanel?
     private(set) var selected: String
+    /// True once the user has picked a format in the panel themselves.
+    private(set) var changed = false
 
     init(formats: [String], selected: String, content: ClipboardContent, panel: NSSavePanel) {
         self.formats = formats
@@ -331,6 +418,7 @@ private final class FormatPicker: NSObject {
         let index = popup.indexOfSelectedItem
         guard formats.indices.contains(index) else { return }
         selected = formats[index]
+        changed = true
         apply()
     }
 

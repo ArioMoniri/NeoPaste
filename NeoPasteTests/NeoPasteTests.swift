@@ -179,6 +179,151 @@ struct CodecTests {
         #expect(String(decoding: html, as: UTF8.self).contains("a &lt; b"))
     }
 
+    @Test func convertsHTMLToMarkdown() {
+        let html = """
+        <html><head><title>x</title><style>p { color: red }</style></head><body>
+        <h1>Title</h1>
+        <p>Some <strong>bold</strong> and <em>soft</em> text with a <a href="https://example.com">link</a>.</p>
+        <ul><li>one</li><li>two</li></ul>
+        <ol><li>first</li><li>second</li></ol>
+        <pre><code>let a = 1 &lt; 2</code></pre>
+        <p>Fish &amp; chips &#8212; &#x41;</p>
+        </body></html>
+        """
+        let markdown = Markdown.from(html: html)
+        #expect(markdown.hasPrefix("# Title\n\n"))
+        #expect(markdown.contains("Some **bold** and *soft* text with a [link](https://example.com)."))
+        #expect(markdown.contains("- one\n- two"))
+        #expect(markdown.contains("1. first\n2. second"))
+        #expect(markdown.contains("```\nlet a = 1 < 2\n```"))
+        #expect(markdown.contains("Fish & chips — A"))
+        #expect(!markdown.contains("color: red") && !markdown.contains("<p>") && !markdown.contains("</"))
+        #expect(!markdown.contains("\n\n\n"))
+    }
+
+    @Test func convertsRichTextToMarkdown() {
+        let rich = NSMutableAttributedString(string: "Heading\n", attributes: [.font: NSFont.boldSystemFont(ofSize: 24)])
+        rich.append(NSAttributedString(string: "plain ", attributes: [.font: NSFont.systemFont(ofSize: 13)]))
+        rich.append(NSAttributedString(string: "bold", attributes: [.font: NSFont.boldSystemFont(ofSize: 13)]))
+        rich.append(NSAttributedString(string: " and ", attributes: [.font: NSFont.systemFont(ofSize: 13)]))
+        rich.append(NSAttributedString(string: "a link", attributes: [
+            .font: NSFont.systemFont(ofSize: 13), .link: URL(string: "https://example.com")!
+        ]))
+        #expect(Markdown.from(attributed: rich) == "# Heading\n\nplain **bold** and [a link](https://example.com)\n")
+    }
+
+    @Test func convertsTablesToJSON() throws {
+        #expect(TableCodec.rows(from: "a,b\n\"x, y\",\"say \"\"hi\"\"\"\n") == [["a", "b"], ["x, y", "say \"hi\""]])
+        let json = try TableCodec.json(from: "name\tage\tzip\tok\nAda\t36\t01234\ttrue\nBob\t\t99\tfalse")
+        let rows = try #require(try JSONSerialization.jsonObject(with: json) as? [[String: Any]])
+        #expect(rows.count == 2)
+        #expect(rows[0]["name"] as? String == "Ada")
+        #expect(rows[0]["age"] as? Int == 36)
+        #expect(rows[0]["zip"] as? String == "01234")
+        #expect(rows[0]["ok"] as? Bool == true)
+        #expect(rows[1]["age"] is NSNull)
+        #expect(throws: (any Error).self) { try TableCodec.json(from: "only one row") }
+        // Offered for tables only, and used by the text encoder.
+        #expect(SmartFormat.formats(for: .text("a,b\n1,2\n3,4")).contains("json"))
+        #expect(!SmartFormat.formats(for: .text("plain words")).contains("json"))
+        let encoded = try TextCodec.encode(plain: "a,b\n1,2\n3,4", rich: nil, as: "json")
+        #expect((try JSONSerialization.jsonObject(with: encoded) as? [[String: Any]])?.count == 2)
+    }
+
+    @Test func writesExtraFormats() throws {
+        #expect(SmartFormat.detect("BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR")?.ext == "ics")
+        #expect(SmartFormat.detect("BEGIN:VCARD\nVERSION:3.0\nEND:VCARD")?.ext == "vcf")
+
+        let page = "<!DOCTYPE html><html><body><p>Hi</p></body></html>"
+        #expect(SmartFormat.formats(for: .text(page)).contains("webarchive"))
+        let archive = try TextCodec.encode(plain: page, rich: nil, as: "webarchive")
+        let plist = try #require(try PropertyListSerialization.propertyList(from: archive, format: nil) as? [String: Any])
+        let main = try #require(plist["WebMainResource"] as? [String: Any])
+        #expect(main["WebResourceData"] as? Data == Data(page.utf8))
+        #expect(String(decoding: try TextCodec.encode(plain: page, rich: nil, as: "md"), as: UTF8.self) == "Hi\n")
+
+        let big = samplePNG(width: 600, height: 300)
+        let icon = try ImageCodec.encode(big, as: "ico", quality: 1, maxDimension: 0)
+        #expect(icon.prefix(6) == Data([0, 0, 1, 0, 1, 0]))
+        #expect(icon[6] == 0 && icon[7] == 128) // 256 × 128
+        #expect(ImageCodec.pixelSize(of: icon.dropFirst(22)) == ImageCodec.PixelSize(width: 256, height: 128))
+        #expect(SmartFormat.formats(for: .image(big)).contains("ico"))
+    }
+
+    @Test func readsFilesBack() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-tests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let text = folder.appendingPathComponent("note.md")
+        try Data("# Hello".utf8).write(to: text)
+        #expect(try FileReader.content(of: text) == .text("# Hello"))
+
+        let png = samplePNG()
+        let image = folder.appendingPathComponent("shot.png")
+        try png.write(to: image)
+        #expect(try FileReader.content(of: image) == .image(png))
+
+        let link = try FileSaver.save(.text("https://example.com"), format: "webloc", into: folder)
+        #expect(try FileReader.content(of: link) == .text("https://example.com"))
+
+        let binary = folder.appendingPathComponent("blob.bin")
+        try Data([0, 1, 2, 3, 0, 255]).write(to: binary)
+        #expect(throws: SaveError.unreadableFile) { try FileReader.content(of: binary) }
+        #expect(throws: (any Error).self) { try FileReader.content(of: folder) }
+    }
+
+    @Test func choosesReplacementFormat() {
+        let png = samplePNG()
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.png"), content: .image(png)) == "png")
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.JPEG"), content: .image(png)) == "jpg")
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.txt"), content: .image(png)) == nil)
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.txt"), content: .text("hi")) == "txt")
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.png"), content: .text("hi")) == nil)
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.zip"),
+                                                  content: .files([URL(fileURLWithPath: "/tmp/b")])) == nil)
+    }
+
+    @Test func ignoresCopiesItShouldNotKeep() {
+        let plain: [NSPasteboard.PasteboardType] = [.string]
+        let secret = plain + [NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType")]
+        #expect(ClipboardMonitor.keeps(types: plain, frontApp: "com.apple.Safari", excluded: [], paused: false))
+        #expect(!ClipboardMonitor.keeps(types: plain, frontApp: "com.apple.Safari", excluded: [], paused: true))
+        #expect(!ClipboardMonitor.keeps(types: plain, frontApp: "com.bank.app", excluded: ["com.bank.app"], paused: false))
+        #expect(ClipboardMonitor.keeps(types: plain, frontApp: nil, excluded: ["com.bank.app"], paused: false))
+        #expect(!ClipboardMonitor.keeps(types: secret, frontApp: nil, excluded: [], paused: false))
+    }
+
+    @Test func modifiersChangeOneSave() {
+        #expect(StatusMenuController.override(for: []) == .none)
+        #expect(StatusMenuController.override(for: [.option]) == .askWhere)
+        #expect(StatusMenuController.override(for: [.shift]) == .review)
+        #expect(StatusMenuController.override(for: [.option, .shift]) == .askWhere)
+    }
+
+    @Test func remembersChosenFormat() {
+        let defaults = UserDefaults.standard
+        let before = (defaults.object(forKey: Keys.rememberFormat), defaults.object(forKey: Keys.lastFormats),
+                      defaults.object(forKey: Keys.imageFormat))
+        defer {
+            defaults.set(before.0, forKey: Keys.rememberFormat)
+            defaults.set(before.1, forKey: Keys.lastFormats)
+            defaults.set(before.2, forKey: Keys.imageFormat)
+        }
+        let png = samplePNG()
+        defaults.set("png", forKey: Keys.imageFormat)
+        defaults.set(true, forKey: Keys.rememberFormat)
+        defaults.removeObject(forKey: Keys.lastFormats)
+        #expect(SmartFormat.defaultFormat(for: .image(png)) == "png")
+        SmartFormat.noteChosen("heic", for: .image(png))
+        #expect(SmartFormat.defaultFormat(for: .image(png)) == "heic")
+        // Reading text out of one image is not a habit, and what was recognised still wins for text.
+        SmartFormat.noteChosen("ocr", for: .image(png))
+        #expect(SmartFormat.defaultFormat(for: .image(png)) == "heic")
+        defaults.set(false, forKey: Keys.rememberFormat)
+        #expect(SmartFormat.defaultFormat(for: .image(png)) == "png")
+    }
+
     @Test func savesFilesWithoutOverwriting() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-tests-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }

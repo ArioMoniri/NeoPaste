@@ -33,12 +33,16 @@ enum Keys {
     static let afterSave = "afterSave"
     static let openAfterSave = "openAfterSave"
     static let batchFilter = "batchFilter"
+    static let rememberFormat = "rememberLastFormat"
+    static let lastFormats = "lastFormats"
+    static let excludedApps = "excludedApps"
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
     static let announcedUpdate = "announcedUpdateVersion"
     static let shortcutSave = "SaveClipboardShortcut"
     static let shortcutBatch = "ToggleBatchShortcut"
+    static let shortcutSaveAsking = "SaveAskingShortcut"
 }
 
 enum SaveStyle: String, CaseIterable, Identifiable {
@@ -157,6 +161,7 @@ struct Prefs {
             Keys.afterSave: AfterSave.nothing.rawValue,
             Keys.openAfterSave: false,
             Keys.batchFilter: BatchFilter.everything.rawValue,
+            Keys.rememberFormat: false,
             Keys.autoCheckUpdates: true
         ])
     }
@@ -187,4 +192,19 @@ struct Prefs {
     static var afterSave: AfterSave { AfterSave(rawValue: d.string(forKey: Keys.afterSave) ?? "") ?? .nothing }
     static var openAfterSave: Bool { d.bool(forKey: Keys.openAfterSave) }
     static var batchFilter: BatchFilter { BatchFilter(rawValue: d.string(forKey: Keys.batchFilter) ?? "") ?? .everything }
+    static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
+    /// Bundle identifiers of apps whose copies are never kept or auto-saved.
+    static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }
+
+    /// The format last chosen by hand for a kind of content ("image", "text"…), if it is being remembered.
+    static func lastFormat(for kind: String) -> String? {
+        guard rememberFormat else { return nil }
+        return (d.dictionary(forKey: Keys.lastFormats) as? [String: String])?[kind]
+    }
+
+    static func setLastFormat(_ format: String, for kind: String) {
+        var all = (d.dictionary(forKey: Keys.lastFormats) as? [String: String]) ?? [:]
+        all[kind] = format
+        d.set(all, forKey: Keys.lastFormats)
+    }
 }

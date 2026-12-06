@@ -1,0 +1,100 @@
+#!/bin/bash
+#
+# neopaste — drive NeoPaste from Terminal and shell scripts.
+# Copyright © 2025-2026 Ariorad Moniri. PolyForm Noncommercial License 1.0.0.
+#
+# Every command opens a neopaste:// URL, so NeoPaste does the work and starts if needed.
+
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: neopaste <command> [options]
+
+  save [--format FORMAT] [--to FOLDER] [--ask] [-]
+                        Save the clipboard as a file. With "-", read standard
+                        input onto the clipboard first.
+  replace               Write the clipboard over the last saved file.
+  copy FILE             Put a file's text, image or PDF on the clipboard.
+  batch [on|off]        Turn Batch Mode on or off, or switch it.
+  pause [on|off]        Stop or resume keeping copies, or switch.
+  review                Open Review and Edit for the clipboard.
+  settings              Open Settings.
+  help                  Show this text.
+
+Formats: png jpg heic tiff gif bmp pdf ico ocr txt md rtf html csv json
+         webarchive zip. A format must fit what is on the clipboard.
+
+Examples:
+  neopaste save --format md
+  git diff | neopaste save - --to ~/Desktop
+  neopaste copy notes.txt
+USAGE
+}
+
+# Percent-encode a string for use in a URL query.
+encode() {
+  local LC_ALL=C string="$1" out="" i char
+  for ((i = 0; i < ${#string}; i++)); do
+    char="${string:i:1}"
+    case "$char" in
+      [a-zA-Z0-9._~/-]) out+="$char" ;;
+      *) out+="$(printf '%%%02X' "'$char")" ;;
+    esac
+  done
+  printf '%s' "$out"
+}
+
+absolute() {
+  case "$1" in
+    /*) printf '%s' "$1" ;;
+    "~"*) printf '%s' "${1/#\~/$HOME}" ;;
+    *) printf '%s/%s' "$PWD" "$1" ;;
+  esac
+}
+
+switch() {
+  case "${1:-}" in
+    "") printf '' ;;
+    on|1|true|yes) printf '?on=1' ;;
+    off|0|false|no) printf '?on=0' ;;
+    *) echo "neopaste: expected on or off, got '$1'" >&2; exit 64 ;;
+  esac
+}
+
+send() { open -g "$1"; }
+
+command="${1:-help}"
+[ "$#" -gt 0 ] && shift
+
+case "$command" in
+  save)
+    query=""
+    add() { if [ -z "$query" ]; then query="?$1"; else query="$query&$1"; fi; }
+    while [ "$#" -gt 0 ]; do
+      case "$1" in
+        -f|--format) [ "$#" -ge 2 ] || { echo "neopaste: --format needs a value" >&2; exit 64; }
+                     add "format=$(encode "$2")"; shift 2 ;;
+        -t|--to)     [ "$#" -ge 2 ] || { echo "neopaste: --to needs a folder" >&2; exit 64; }
+                     add "folder=$(encode "$(absolute "$2")")"; shift 2 ;;
+        -a|--ask)    add "ask=1"; shift ;;
+        -)           pbcopy; sleep 0.6; shift ;;
+        *) echo "neopaste: unknown option '$1'" >&2; exit 64 ;;
+      esac
+    done
+    send "neopaste://save$query"
+    ;;
+  replace)  send "neopaste://replace" ;;
+  copy)
+    [ "$#" -ge 1 ] || { echo "neopaste: copy needs a file" >&2; exit 64; }
+    file="$(absolute "$1")"
+    [ -f "$file" ] || { echo "neopaste: no such file: $1" >&2; exit 66; }
+    send "neopaste://copy?path=$(encode "$file")"
+    ;;
+  batch)    send "neopaste://batch$(switch "${1:-}")" ;;
+  pause)    send "neopaste://pause$(switch "${1:-}")" ;;
+  review)   send "neopaste://review" ;;
+  settings) send "neopaste://settings" ;;
+  help|-h|--help) usage ;;
+  *) echo "neopaste: unknown command '$command'" >&2; usage >&2; exit 64 ;;
+esac

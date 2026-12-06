@@ -15,7 +15,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .general: return "Save folder, confirmation, menu bar and startup"
         case .saving: return "Formats, image size, file names and Batch Mode"
         case .shortcuts: return "Keyboard shortcuts that work in every app"
-        case .privacy: return "Permissions and what happens to your data"
+        case .privacy: return "Permissions, apps to ignore and what happens to your data"
         case .about: return "Version, updates and help"
         }
     }
@@ -297,6 +297,7 @@ private struct SavingSettings: View {
     @AppStorage(Keys.imageFormat) private var imageFormat = "png"
     @AppStorage(Keys.textFormat) private var textFormat = "txt"
     @AppStorage(Keys.smartFormats) private var smartFormats = true
+    @AppStorage(Keys.rememberFormat) private var rememberFormat = false
     @AppStorage(Keys.imageQuality) private var imageQuality = 0.85
     @AppStorage(Keys.imageMaxDimension) private var imageMaxDimension = 0
     @AppStorage(Keys.nameTemplate) private var nameTemplate = AppInfo.defaultTemplate
@@ -321,6 +322,10 @@ private struct SavingSettings: View {
                 Toggle(isOn: $smartFormats) {
                     Text("Recognise what I copied")
                     Text("Links become .webloc, tables .csv, and JSON, SVG, HTML, XML and Markdown get their own extension.")
+                }
+                Toggle(isOn: $rememberFormat) {
+                    Text("Remember the format I chose last")
+                    Text("After you pick a format from Save As, the save panel or Review and Edit, the next image or text is saved the same way.")
                 }
             }
 
@@ -426,7 +431,20 @@ private struct ShortcutSettings: View {
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }
-                Text("Use it from Shortcuts, Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here.")
+                Text("Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.")
+                    .font(.callout).foregroundStyle(.secondary)
+                LabeledContent("Shortcuts app") {
+                    Button("Open Shortcuts") {
+                        if let url = URL(string: "shortcuts://") { NSWorkspace.shared.open(url) }
+                    }
+                }
+                Text("NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.")
+                    .font(.callout).foregroundStyle(.secondary)
+                LabeledContent("Command line") {
+                    Button("Copy Install Command") { CommandLineTool.copyInstallCommand() }
+                        .disabled(CommandLineTool.url == nil)
+                }
+                Text("Run the copied command in Terminal once, then use `neopaste save`, `neopaste copy notes.txt` or `neopaste batch on` in scripts.")
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
@@ -441,6 +459,12 @@ private struct PrivacySettings: View {
     @AppStorage(Keys.postNotifications) private var postNotifications = false
     @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
     @State private var folder = SaveLocation.folder()
+    @State private var excluded = Prefs.excludedApps
+
+    private func setExcluded(_ list: [String]) {
+        excluded = list
+        UserDefaults.standard.set(list, forKey: Keys.excludedApps)
+    }
 
     var body: some View {
         Form {
@@ -468,6 +492,32 @@ private struct PrivacySettings: View {
                 Text("Permissions")
             } footer: {
                 Text("NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            Section {
+                ForEach(excluded, id: \.self) { bundleID in
+                    LabeledContent {
+                        Button("Remove") { setExcluded(excluded.filter { $0 != bundleID }) }
+                            .controlSize(.small)
+                    } label: {
+                        Label {
+                            Text(ExcludedApps.name(for: bundleID))
+                        } icon: {
+                            Image(nsImage: ExcludedApps.icon(for: bundleID))
+                                .resizable().frame(width: 18, height: 18)
+                        }
+                    }
+                }
+                Button("Add an App…") {
+                    if let bundleID = ExcludedApps.choose(), !excluded.contains(bundleID) {
+                        setExcluded(excluded + [bundleID])
+                    }
+                }
+            } header: {
+                Text("Apps to ignore")
+            } footer: {
+                Text("Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
