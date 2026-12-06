@@ -20,11 +20,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
+  <img src="docs/media/demo.gif" alt="Formatted text and an image are each saved as a file with Shift-Command-S, then an image is rotated in Review and Edit and saved" width="860">
 </p>
 
 <p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
+  <a href="docs/media/neopaste-launch.mp4">Watch the 37-second video</a>
 </p>
 
 <p align="center">

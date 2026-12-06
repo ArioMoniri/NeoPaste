@@ -31,23 +31,19 @@ const Intro: React.FC = () => {
   );
 };
 
-/** The screen recording inside the MacBook frame, with each step named underneath. */
+/** The Recordly screen recording, with each step named underneath. */
 const Demo: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const seconds = (frame / fps) * RATE;
   const rise = spring({frame, fps, config: {damping: 20, stiffness: 90}});
-  const width = 1420;
-  const k = width / 3944;
+  const width = 1560;
   return (
     <AbsoluteFill style={{opacity: fade(frame, DEMO, 14), alignItems: 'center'}}>
-      <div style={{position: 'relative', width, height: 2564 * k, marginTop: 10, transform: `translateY(${(1 - rise) * 60}px) scale(${0.96 + 0.04 * rise})`}}>
-        <div style={{position: 'absolute', left: 458 * k, top: 298 * k, width: 3028 * k, height: 1968 * k, overflow: 'hidden', borderRadius: 16, background: 'black'}}>
-          <OffthreadVideo src={staticFile('screen.mp4')} playbackRate={RATE} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-        </div>
-        <Img src={staticFile('macbook-frame.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+      <div style={{width, height: (width * 9) / 16, marginTop: 34, borderRadius: 28, overflow: 'hidden', boxShadow: '0 40px 110px rgba(8,30,50,0.5)', transform: `translateY(${(1 - rise) * 60}px) scale(${0.96 + 0.04 * rise})`}}>
+        <OffthreadVideo src={staticFile('screen.mp4')} playbackRate={RATE} muted style={{width: '100%', height: '100%'}} />
       </div>
-      <div style={{position: 'absolute', bottom: 44, height: 96, display: 'flex', alignItems: 'center'}}>
+      <div style={{position: 'absolute', bottom: 28, height: 96, display: 'flex', alignItems: 'center'}}>
         <StepCaption seconds={seconds} scale={1.1} />
       </div>
     </AbsoluteFill>
@@ -56,7 +52,7 @@ const Demo: React.FC = () => {
 
 const CARDS = [
   {image: 'menu.png', zoom: 2.6, origin: '100% 0%', title: 'Everything in the menu bar', text: 'Pick a format, reopen a recent file, append to the last one.'},
-  {image: 'review.png', zoom: 1.12, origin: '50% 0%', title: 'Review before saving', text: 'Edit the text, name the file, choose the format.'},
+  {image: 'review.png', zoom: 1, origin: '50% 0%', title: 'Review and Edit', text: 'Rotate, crop or resize an image; edit text; choose the format.'},
   {image: 'batch.png', zoom: 1.4, origin: '50% 0%', title: 'Batch Mode', text: 'Every copy is saved into one dated folder.'},
 ];
 

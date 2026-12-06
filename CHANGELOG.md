@@ -21,6 +21,7 @@ All notable changes to this project are documented here. The format is based on 
 
 - Settings has a larger window with the window buttons inside the sidebar panel, and each pane has a header that says what it holds.
 - The update status in Settings → About is a colourful banner that reacts to the pointer.
+- The demo GIF, the launch video and the App Store preview are a new Recordly recording with step captions.
 - The disk image window is taller, so the shortcut line is no longer cut off when Finder shows its path bar and status bar.
 
 ## [1.5.0] - 2026-12-06
