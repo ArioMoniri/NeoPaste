@@ -1,49 +1,97 @@
-name: Build for macOS  platform
+name: Build and test
 
 on:
   push:
     branches:
-      - '*'
+      - main
   pull_request:
-    branches:
-      - '*'
 
-# https://stackoverflow.com/a/72408109/6942800
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
+env:
+  PROJECT: NeoPaste.xcodeproj
+  SCHEME: NeoPaste
+  XCODEBUILD_LOG_DIR: build/logs
+
 jobs:
   build:
-    name: Build neopaste
-    strategy:
-      matrix:
-        platform:
-          - macOS
-        scheme:
-          - NeoPaste
-    runs-on: macos-latest
+    name: Build and unit tests
+    runs-on: macos-15
+    timeout-minutes: 45
     steps:
-    - name: Switch Xcode to latest-stable
-      uses: maxim-lobanov/setup-xcode@v1.2.3
-      with:
-        xcode-version: latest-stable
-    - name: Code Checkout
-      uses: actions/checkout@v2
-    - name: Check Xcodebuild version
-      run: xcodebuild -version
-    - name: Check Xcode embedded SDKs
-      run: xcodebuild -showsdks
-    - name: Show buildable schemes
-      run: xcodebuild -list -project NeoPaste.xcodeproj
-    
-    - name: Show eligible build destinations for ${{ matrix.scheme }}
-      run: xcodebuild -showdestinations -scheme ${{ matrix.scheme }} -project NeoPaste.xcodeproj
-    - uses: mxcl/xcodebuild@v3
-      with:
-        platform: ${{ matrix.platform }}
-        scheme: ${{ matrix.scheme }}
-        action: build
-        verbosity: xcpretty
-        upload-logs: always
-        configuration: release
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select latest stable Xcode
+        run: scripts/ci-select-xcode.sh
+
+      - name: Resolve Swift packages
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh resolve-packages \
+            -resolvePackageDependencies \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -derivedDataPath build/DerivedData
+
+      - name: Build (direct download variant)
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh build-direct \
+            build \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
+      # Signing is switched off (CODE_SIGNING_ALLOWED=NO) rather than ad-hoc
+      # (CODE_SIGN_IDENTITY=-): an ad-hoc signature would still apply the
+      # hardened runtime and the entitlements, and hardened-runtime library
+      # validation can then refuse to load the (differently signed) test bundle
+      # into the host app. With signing off, the linker's plain ad-hoc signature
+      # on Apple silicon is enough to launch, nothing is sandboxed, and no
+      # certificate or keychain is needed on the runner.
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh unit-tests \
+            test \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -destination 'platform=macOS' \
+            -only-testing:NeoPasteTests \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO
+
+      # Separate DerivedData so the APPSTORE compilation condition never mixes
+      # with the objects of the direct build.
+      - name: Build (Mac App Store variant)
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh build-appstore \
+            build \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData-AppStore \
+            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) APPSTORE' \
+            CODE_SIGN_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload xcodebuild logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: build/logs
+          if-no-files-found: ignore
+          retention-days: 14
