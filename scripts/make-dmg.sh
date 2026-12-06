@@ -155,6 +155,11 @@ MOUNT_POINT="$(printf '%s\n' "$ATTACH_OUTPUT" | sed -n 's|^.*\(/Volumes/.*\)$|\1
 MOUNTED_NAME="$(basename "$MOUNT_POINT")"
 
 # --- Volume icon -------------------------------------------------------------
+# hdiutil does not always carry .VolumeIcon.icns over from the source folder,
+# so place it on the mounted volume directly.
+if [ -n "$ICON_PATH" ] && [ ! -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
+  cp "$ICON_PATH" "$MOUNT_POINT/.VolumeIcon.icns" || warn "could not copy the volume icon"
+fi
 if [ -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
   # The "has custom icon" flag on the volume root makes Finder use
   # .VolumeIcon.icns for the mounted disk.
