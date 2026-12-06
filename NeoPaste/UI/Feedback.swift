@@ -33,6 +33,8 @@ final class HUDModel: ObservableObject {
     @Published var hovering = false
     /// Goes up whenever the symbol should bounce once.
     @Published var pulse = 0
+    /// On a display with a camera housing: its height and width. Zero on other displays.
+    @Published var notch = CGSize.zero
 }
 
 private enum HUDMetrics {
@@ -206,24 +208,40 @@ final class HUD {
     /// Sizes the panel to the pill plus its transparent margin and pins it under the menu bar.
     /// While a message is being replaced the panel only grows, so the pill never jumps.
     private func layout(_ panel: NSPanel, for content: HUDContent, growOnly: Bool) {
-        let measured = NSHostingController(rootView: HUDPill(content: content))
+        let screen = (growOnly ? panel.screen : nil) ?? NSScreen.main ?? NSScreen.screens.first
+        let notch = screen.map(Self.notch(of:)) ?? .zero
+        if model.notch != notch { model.notch = notch }
+        let hasNotch = notch.height > 0
+        // With a notch the message hangs from it, so it starts at the very top of the display.
+        let top = hasNotch ? 0 : HUDMetrics.top
+
+        let measured = NSHostingController(rootView: HUDPill(content: content, notch: notch))
             .sizeThatFits(in: CGSize(width: HUDMetrics.maxPillWidth, height: 400))
         let pill = CGSize(width: min(HUDMetrics.maxPillWidth, max(80, measured.width.rounded(.up))),
                           height: max(40, measured.height.rounded(.up)))
         var size = CGSize(width: pill.width + HUDMetrics.side * 2,
-                          height: pill.height + HUDMetrics.top + HUDMetrics.bottom)
+                          height: pill.height + top + HUDMetrics.bottom)
         if growOnly {
             size.width = max(size.width, panel.frame.width)
             size.height = max(size.height, panel.frame.height)
         }
-        let screen = (growOnly ? panel.screen : nil) ?? NSScreen.main ?? NSScreen.screens.first
-        if let visible = screen?.visibleFrame {
-            let origin = NSPoint(x: (visible.midX - size.width / 2).rounded(), y: visible.maxY - size.height)
+        if let screen {
+            let area = hasNotch ? screen.frame : screen.visibleFrame
+            let origin = NSPoint(x: (area.midX - size.width / 2).rounded(), y: area.maxY - size.height)
             panel.setFrame(NSRect(origin: origin, size: size), display: true)
         } else {
             panel.setContentSize(size)
         }
+        container?.topMargin = top
         container?.pillSize = pill
+    }
+
+    /// The camera housing of a built-in display: its height and width, or zero when there is none.
+    private static func notch(of screen: NSScreen) -> CGSize {
+        guard let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea,
+              screen.safeAreaInsets.top > 0 else { return .zero }
+        let width = screen.frame.width - left.width - right.width
+        return width > 0 ? CGSize(width: width, height: screen.safeAreaInsets.top) : .zero
     }
 }
 
@@ -235,11 +253,15 @@ private final class HUDContainerView: NSView {
     var pillSize: CGSize = .zero {
         didSet { if pillSize != oldValue { rebuildTrackingArea() } }
     }
+    /// Transparent room above the pill; zero when it hangs from the notch.
+    var topMargin: CGFloat = HUDMetrics.top {
+        didSet { if topMargin != oldValue { rebuildTrackingArea() } }
+    }
     private var trackingArea: NSTrackingArea?
 
     private var pillRect: NSRect {
         NSRect(x: (bounds.width - pillSize.width) / 2,
-               y: bounds.height - HUDMetrics.top - pillSize.height,
+               y: bounds.height - topMargin - pillSize.height,
                width: pillSize.width, height: pillSize.height)
     }
 
@@ -279,13 +301,17 @@ private struct HUDView: View {
 
     var body: some View {
         let shown = model.visible
-        HUDPill(content: model.content, hovering: model.hovering, pulse: model.pulse, reduceMotion: reduceMotion)
-            .scaleEffect(shown || reduceMotion ? 1 : 0.96, anchor: .top)
-            .offset(y: shown || reduceMotion ? 0 : -8)
+        let hasNotch = model.notch.height > 0
+        HUDPill(content: model.content, hovering: model.hovering, pulse: model.pulse, reduceMotion: reduceMotion,
+                notch: model.notch)
+            // Under the menu bar the pill drops in; from the notch it grows out of it.
+            .scaleEffect(x: shown || reduceMotion ? 1 : (hasNotch ? 0.7 : 0.96),
+                         y: shown || reduceMotion ? 1 : (hasNotch ? 0.5 : 0.96), anchor: .top)
+            .offset(y: shown || reduceMotion || hasNotch ? 0 : -8)
             .opacity(shown ? 1 : 0)
             .animation(Motion.resolve(shown ? Motion.gentle : .easeIn(duration: 0.2), reduceMotion: reduceMotion),
                        value: shown)
-            .padding(.top, HUDMetrics.top)
+            .padding(.top, hasNotch ? 0 : HUDMetrics.top)
             .padding(.horizontal, HUDMetrics.side)
             .padding(.bottom, HUDMetrics.bottom)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -299,6 +325,8 @@ private struct HUDPill: View {
     var hovering = false
     var pulse = 0
     var reduceMotion = false
+    /// The display's camera housing; zero when there is none.
+    var notch = CGSize.zero
 
     /// Counters ("Batch Mode · 3 saved") roll their digits; other titles cross-fade.
     private var titleTransition: ContentTransition {
@@ -306,7 +334,43 @@ private struct HUDPill: View {
         return content.title.contains(where: { $0.isNumber }) ? .numericText() : .opacity
     }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if notch.height > 0 {
+            // An extension of the notch: black, square against the bezel, rounded below.
+            row
+                .padding(.horizontal, 18)
+                .padding(.top, notch.height + 6)
+                .padding(.bottom, 10)
+                .frame(minWidth: notch.width + 44)
+                .background(
+                    UnevenRoundedRectangle(bottomLeadingRadius: 20, bottomTrailingRadius: 20, style: .continuous)
+                        .fill(Color.black)
+                        .overlay(
+                            UnevenRoundedRectangle(bottomLeadingRadius: 20, bottomTrailingRadius: 20, style: .continuous)
+                                .fill(Color.white.opacity(hovering ? 0.08 : 0))
+                                .animation(Motion.quick, value: hovering)
+                        )
+                )
+                .environment(\.colorScheme, .dark)
+                .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
+        } else {
+            row
+                .padding(.leading, 14)
+                .padding(.trailing, 20)
+                .padding(.vertical, 9)
+                .frame(minHeight: 46)
+                .background(
+                    // A quiet lift under the pointer: the pill can be clicked.
+                    RoundedRectangle.squircle(HUDMetrics.cornerRadius)
+                        .fill(Color.primary.opacity(hovering ? 0.07 : 0))
+                        .animation(Motion.quick, value: hovering)
+                )
+                .glassSurface(cornerRadius: HUDMetrics.cornerRadius)
+                .modifier(HUDFallbackShadow())
+        }
+    }
+
+    private var row: some View {
         HStack(spacing: 11) {
             Image(systemName: content.symbol)
                 .font(.system(size: 22, weight: .medium))
@@ -332,18 +396,6 @@ private struct HUDPill: View {
                 }
             }
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 20)
-        .padding(.vertical, 9)
-        .frame(minHeight: 46)
-        .background(
-            // A quiet lift under the pointer: the pill can be clicked.
-            RoundedRectangle.squircle(HUDMetrics.cornerRadius)
-                .fill(Color.primary.opacity(hovering ? 0.07 : 0))
-                .animation(Motion.quick, value: hovering)
-        )
-        .glassSurface(cornerRadius: HUDMetrics.cornerRadius)
-        .modifier(HUDFallbackShadow())
     }
 }
 

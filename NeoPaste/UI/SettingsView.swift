@@ -192,7 +192,7 @@ private struct GeneralSettings: View {
             }
 
             Section("Confirmation") {
-                Toggle("Show a confirmation under the menu bar", isOn: $showHUD)
+                Toggle("Show a confirmation at the top of the screen", isOn: $showHUD)
                 Toggle(isOn: $postNotifications) {
                     Text("Also post a notification")
                     if permissions.notifications == .denied {

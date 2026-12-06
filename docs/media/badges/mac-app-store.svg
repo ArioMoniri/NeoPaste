@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="60" viewBox="0 0 214 60" role="img" aria-label="Coming soon to the Mac App Store">
+  <rect x="1" y="1" width="212" height="58" rx="11" fill="#0b0d12" stroke="#f2f4f7" stroke-width="1.5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="17" width="26" height="26" rx="7"/><path d="M28 37l6-12 6 12"/><path d="M30.5 33h7"/></g>
+  <g fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="62" y="25" font-size="11.5" opacity="0.85">Coming soon to the</text>
+    <text x="62" y="45" font-size="19" font-weight="600">Mac App Store</text>
+  </g>
+</svg>
