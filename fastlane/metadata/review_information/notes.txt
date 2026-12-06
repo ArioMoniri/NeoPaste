@@ -15,3 +15,12 @@ Other things to try from the menu bar menu:
 - Settings: file formats, image quality and maximum size, file-name templates, subfolders, the shortcut and the appearance.
 
 The app is sandboxed.
+
+About the earlier rejection of version 1.0 (guideline 2.4.5): this is a rewritten app.
+- All temporary entitlement exceptions were removed (no mach-lookup, no Apple Events, no home-relative paths).
+- The movies, music and pictures entitlements were removed.
+- The app no longer sets itself to open at login. "Open NeoPaste when I log in" is off by default and only the user can turn it on (Settings > General).
+
+The remaining entitlements and where they are used:
+- com.apple.security.files.downloads.read-write: Downloads is the default save folder, so the first save works without a dialog (step 4 above).
+- com.apple.security.files.user-selected.read-write and files.bookmarks.app-scope: the user can choose another save folder in Settings > General, or use "Save As"; the choice is remembered with a security-scoped bookmark.
