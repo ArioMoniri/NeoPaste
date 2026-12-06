@@ -77,13 +77,25 @@ if [ ! -f "$ICON_PATH" ]; then
     ICON_PATH="$APP_PATH/Contents/Resources/${ICON_FILE%.icns}.icns"
   fi
 fi
-if [ ! -f "$ICON_PATH" ]; then
-  warn "no .icns found in $APP_NAME/Contents/Resources; the DMG will use default icons"
-  ICON_PATH=""
-fi
 
 # --- Work area ---------------------------------------------------------------
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/neopaste-dmg.XXXXXX")"
+
+if [ ! -f "$ICON_PATH" ]; then
+  # Recent Xcode versions compile the icon into Assets.car only. Build the
+  # .icns from the asset catalog's source images instead (they already use
+  # iconutil's file names).
+  ICONSET_SRC="$REPO_ROOT/NeoPaste/Assets.xcassets/AppIcon.appiconset"
+  ICON_PATH=""
+  if [ -d "$ICONSET_SRC" ]; then
+    mkdir -p "$WORK_DIR/AppIcon.iconset"
+    cp "$ICONSET_SRC"/icon_*.png "$WORK_DIR/AppIcon.iconset/"
+    if iconutil -c icns "$WORK_DIR/AppIcon.iconset" -o "$WORK_DIR/AppIcon.icns" 2>/dev/null; then
+      ICON_PATH="$WORK_DIR/AppIcon.icns"
+    fi
+  fi
+  [ -n "$ICON_PATH" ] || warn "could not find or build an .icns; the DMG will use default icons"
+fi
 STAGE_DIR="$WORK_DIR/stage"
 RW_DMG="$WORK_DIR/rw.dmg"
 DEVICE=""
