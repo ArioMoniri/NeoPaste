@@ -197,7 +197,15 @@ enum Windows {
         configure(window)
         // The hosting view has no size until it is laid out; without this the window opens off-centre.
         // With a full-size content view the title bar overlaps the content, so size to the content alone.
-        window.setContentSize(size ?? controller.view.fittingSize)
+        if let size {
+            // Stop the hosting controller from re-sizing the window to content plus the title-bar inset.
+            controller.sizingOptions = []
+            window.setContentSize(size)
+            window.contentMinSize = size
+            window.contentMaxSize = size
+        } else {
+            window.setContentSize(controller.view.fittingSize)
+        }
         window.center()
         windows[id] = window
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
