@@ -7,6 +7,7 @@ NeoPaste does not collect, store or share any personal information. There are no
 ## Clipboard content
 
 - Clipboard content is processed locally on your Mac. It is only written to the place where you save it.
+- Reading the text in an image uses Apple’s Vision framework on your Mac. The image is not sent anywhere.
 - Recent clipboard items are kept in memory only and are cleared when you quit NeoPaste.
 - Items that a password manager marks as concealed are never saved automatically and are never kept in the recent items.
 
