@@ -38,12 +38,23 @@ With NeoPaste you press **⇧⌘S**. The file is written to your folder and a sm
 | A screenshot or image | `.png` (or JPEG, HEIC, TIFF, GIF, BMP, PDF) |
 | Files in Finder | A copy, a `.zip`, or a folder |
 
+```mermaid
+flowchart LR
+    A["Copy anything<br/>⌘C"] --> B["Press ⇧⌘S"]
+    B --> C{"What is it?"}
+    C -->|text or code| D[".txt .md .py .swift …"]
+    C -->|image| E[".png .jpg .heic .pdf …"]
+    C -->|link| F[".webloc"]
+    C -->|files| G["copy, .zip or folder"]
+    D & E & F & G --> H["Saved in your folder<br/>confirmation on screen"]
+```
+
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Text, a link and a screenshot, each saved with Shift-Command-S" width="820">
+  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
 </p>
 
 <p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 26-second video</a>
+  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
 </p>
 
 ## Install
@@ -52,7 +63,10 @@ With NeoPaste you press **⇧⌘S**. The file is written to your folder and a sm
 
 [**Download NeoPaste 1.5.0 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.5.0/NeoPaste-1.5.0.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
 
-### Which Macs it runs on
+<details>
+<summary><b>Which Macs it runs on</b> — macOS 13 to 26, Apple silicon and Intel</summary>
+
+<br>
 
 | Your Mac | What to download |
 | --- | --- |
@@ -62,19 +76,51 @@ With NeoPaste you press **⇧⌘S**. The file is written to your folder and a sm
 
 On macOS 26 the app uses Liquid Glass. On macOS 13–15 it uses the standard system look; the features are the same. Every version is kept on the [releases page](https://github.com/ArioMoniri/NeoPaste/releases).
 
+</details>
+
+<details>
+<summary><b>Check the download</b> (optional)</summary>
+
+<br>
+
+Each release has a `.sha256` file next to the DMG. With both in the same folder:
+
+```bash
+shasum -a 256 -c NeoPaste-1.5.0.dmg.sha256
+```
+
+```text
+NeoPaste-1.5.0.dmg: OK
+```
+
+To confirm the app is signed and notarized:
+
+```bash
+spctl --assess --type open --context context:primary-signature -v NeoPaste-1.5.0.dmg
+```
+
+</details>
+
 ### Homebrew
 
 ```bash
 brew tap ariomoniri/neopaste https://github.com/ArioMoniri/NeoPaste
+brew install --cask neopaste
+```
+
+To update or remove it later:
+
+```bash
+brew upgrade --cask neopaste
 ```
 
 ```bash
-brew install --cask neopaste
+brew uninstall --cask neopaste
 ```
 
 ### Mac App Store
 
-Submitted to Apple; the button above will link to the store once it is approved. The store version is sandboxed and is updated by the App Store.
+Waiting for Apple’s review; the button above will link to the store once it is approved. The store version is sandboxed and is updated by the App Store.
 
 ## How to use it
 
@@ -82,7 +128,10 @@ Submitted to Apple; the button above will link to the store once it is approved.
 2. Press **⇧⌘S**. You can pick a different shortcut on first launch or in Settings.
 3. Click the confirmation to show the file in Finder.
 
-The menu-bar icon has the rest:
+<details open>
+<summary><b>The menu-bar menu</b></summary>
+
+<br>
 
 | Menu item | What it does |
 | --- | --- |
@@ -92,9 +141,57 @@ The menu-bar icon has the rest:
 | Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
 | Recent Saves | Reopen something you saved. |
 
-In Settings you can change the save folder, sort files into subfolders by date or type, set a file-name template such as `{type}_{date}_{time}`, and choose image format, quality and maximum size. A save never overwrites an existing file.
+</details>
 
-For automation there is a `neopaste://` URL scheme ([reference](docs/URL-SCHEME.md)) and a Finder Services entry, “Save Clipboard Here”.
+<details>
+<summary><b>Settings</b> — folder, file names, formats</summary>
+
+<br>
+
+| Setting | Options |
+| --- | --- |
+| Save folder | Downloads by default, or any folder you choose. Optionally the frontmost Finder window (DMG version). |
+| Subfolders | None, by date, or by type. |
+| File names | A template built from `{type}`, `{date}`, `{time}` and `{n}`. |
+| Images | Format, quality for JPEG and HEIC, and a maximum size. |
+| Text | Plain text, Markdown, RTF, HTML or PDF; smart formats can be switched off. |
+
+With the default template a save is named like this:
+
+```text
+Text_2026-12-06_17.12.12.txt
+Image_2026-12-06_17.12.24.png
+Link_2026-12-06_17.12.18.webloc
+```
+
+A save never overwrites an existing file.
+
+</details>
+
+<details>
+<summary><b>Automation</b> — URL scheme and Finder service</summary>
+
+<br>
+
+NeoPaste answers `neopaste://` URLs, so Shortcuts, Raycast, Alfred or a shell script can drive it:
+
+```bash
+open "neopaste://save"              # save the clipboard now
+open "neopaste://save?format=png"   # save it in a given format
+open "neopaste://batch?on=1"        # Batch Mode on
+open "neopaste://batch?on=0"        # Batch Mode off
+open "neopaste://settings"          # open Settings
+```
+
+For example, save a screenshot of a region straight to a file:
+
+```bash
+screencapture -c -i && open "neopaste://save?format=png"
+```
+
+In Finder, right-click a folder → Services → “Save Clipboard Here”. Full reference: [docs/URL-SCHEME.md](docs/URL-SCHEME.md).
+
+</details>
 
 ## Permissions
 
@@ -119,7 +216,10 @@ Details: [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-Requires Xcode 26 or later.
+<details>
+<summary>Requires Xcode 26 or later</summary>
+
+<br>
 
 ```bash
 git clone https://github.com/ArioMoniri/NeoPaste.git
@@ -129,7 +229,23 @@ git clone https://github.com/ArioMoniri/NeoPaste.git
 cd NeoPaste && xcodebuild -project NeoPaste.xcodeproj -scheme NeoPaste -configuration Debug build
 ```
 
+Run the unit tests:
+
+```bash
+xcodebuild test -project NeoPaste.xcodeproj -scheme NeoPaste -destination 'platform=macOS'
+```
+
+The same target builds two variants. The App Store one is sandboxed and has no updater:
+
+```bash
+xcodebuild -project NeoPaste.xcodeproj -scheme NeoPaste -configuration Release build \
+  NEOPASTE_VARIANT_FLAGS=APPSTORE \
+  NEOPASTE_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements
+```
+
 How releases, the DMG and the App Store upload are produced: [packaging/README.md](packaging/README.md).
+
+</details>
 
 ## Project
 

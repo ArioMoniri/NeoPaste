@@ -45,7 +45,8 @@ env:
 jobs:
   appstore:
     name: Archive and upload
-    runs-on: macos-26
+    # The macOS 27 image with Xcode 27, so uploads use the newest SDK.
+    runs-on: xcode-27
     timeout-minutes: 120
     steps:
       - name: Check out
