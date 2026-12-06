@@ -187,6 +187,8 @@ enum Windows {
         window.title = title
         window.isReleasedWhenClosed = false
         configure(window)
+        // The hosting view has no size until it is laid out; without this the window opens off-centre.
+        window.setContentSize(controller.view.fittingSize)
         window.center()
         windows[id] = window
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,

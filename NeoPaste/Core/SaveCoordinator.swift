@@ -21,7 +21,7 @@ final class SaveCoordinator: ObservableObject {
     private var batchFolder: URL?
     private var batchIdleTask: Task<Void, Never>?
     private let batchIdleMinutes = 10
-    private static let appendable: Set<String> = ["txt", "md", "csv", "json", "html", "xml", "svg"]
+    private static let appendable: Set<String> = ["txt", "md", "csv", "json", "html", "xml", "svg", "py", "js", "swift", "sh", "sql", "css", "c"]
 
     private init() {
         let paths = UserDefaults.standard.stringArray(forKey: Keys.recentFiles) ?? []

@@ -101,7 +101,7 @@ private struct HUDView: View {
             Image(systemName: model.symbol)
                 .font(.system(size: 24, weight: .medium))
                 .foregroundStyle(model.tint)
-                .contentTransition(.symbolEffect(.replace))
+                .symbolSwapTransition()
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.title)
                     .font(.system(size: 13, weight: .semibold))

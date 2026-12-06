@@ -55,10 +55,62 @@ enum SmartFormat {
                 return Detected(ext: "csv", label: "CSV")
             }
         }
+        if let code = detectCode(text, lines: lines.map(String.init)) { return code }
         if text.contains("```") || lines.contains(where: { $0.hasPrefix("# ") || $0.hasPrefix("## ") }) {
             return Detected(ext: "md", label: "Markdown")
         }
         return nil
+    }
+
+    /// Source code, recognised only from strong signals so that prose is never renamed.
+    /// A language needs two matching lines, or a shebang.
+    private static func detectCode(_ text: String, lines: [String]) -> Detected? {
+        let trimmed = lines.map { $0.trimmingCharacters(in: .whitespaces) }
+        if let first = trimmed.first, first.hasPrefix("#!") {
+            if first.contains("python") { return Detected(ext: "py", label: "Python") }
+            if first.contains("node") { return Detected(ext: "js", label: "JavaScript") }
+            return Detected(ext: "sh", label: "Script")
+        }
+        func hits(_ prefixes: [String], containing: [String] = []) -> Int {
+            trimmed.filter { line in
+                prefixes.contains(where: line.hasPrefix) || containing.contains(where: line.contains)
+            }.count
+        }
+        let candidates: [(Detected, Int)] = [
+            (Detected(ext: "swift", label: "Swift"),
+             hits(["import SwiftUI", "import Foundation", "import AppKit", "import UIKit", "func ", "let ", "var ",
+                   "struct ", "guard ", "@MainActor", "extension ", "private func ", "static func "])),
+            (Detected(ext: "py", label: "Python"),
+             hits(["def ", "import ", "from ", "class ", "elif ", "print(", "if __name__"], containing: ["self."])),
+            (Detected(ext: "js", label: "JavaScript"),
+             hits(["const ", "let ", "function ", "export ", "import ", "async function ", "module.exports"],
+                  containing: ["=> {", "console.log(", "require("])),
+            (Detected(ext: "sql", label: "SQL"),
+             hits(["SELECT ", "INSERT INTO ", "UPDATE ", "CREATE TABLE ", "FROM ", "WHERE ", "JOIN ",
+                   "select ", "insert into ", "create table ", "from ", "where "])),
+            (Detected(ext: "css", label: "CSS"),
+             hits(["@media ", "@import ", "."], containing: ["px;", "color:", "display:", "margin:", "padding:"])),
+            (Detected(ext: "c", label: "C"),
+             hits(["#include ", "int main(", "#define ", "typedef ", "void "])),
+        ]
+        // Braces, semicolons or a colon-terminated block: prose rarely has them on most lines.
+        let codeLike = trimmed.filter { line in
+            line.hasSuffix("{") || line.hasSuffix("}") || line.hasSuffix(";") || line.hasSuffix(":")
+                || line.hasSuffix(")") || line.hasSuffix(",")
+        }.count
+        guard trimmed.count >= 2, codeLike * 2 >= trimmed.filter({ !$0.isEmpty }).count else { return nil }
+        guard let best = candidates.max(by: { $0.1 < $1.1 }), best.1 >= 2 else { return nil }
+        // Ties are ambiguous (for example `let` is Swift and JavaScript): keep the language-specific hints decisive.
+        let top = candidates.filter { $0.1 == best.1 }
+        if top.count > 1 {
+            if text.contains("func ") || text.contains("guard ") { return Detected(ext: "swift", label: "Swift") }
+            if text.contains("def ") || text.contains("self.") { return Detected(ext: "py", label: "Python") }
+            if text.contains("=>") || text.contains("const ") || text.contains("function ") {
+                return Detected(ext: "js", label: "JavaScript")
+            }
+            return nil
+        }
+        return best.0
     }
 
     static let imageFormats = ["png", "jpg", "heic", "tiff", "gif", "bmp", "pdf"]
@@ -103,6 +155,10 @@ enum SmartFormat {
         case "md": return "Markdown"
         case "txt": return "Plain Text"
         case "jpg": return "JPEG"
+        case "py": return "Python"
+        case "js": return "JavaScript"
+        case "swift": return "Swift"
+        case "sh": return "Shell Script"
         default: return format.uppercased()
         }
     }

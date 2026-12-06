@@ -70,7 +70,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(header)
         menu.addItem(.separator())
 
-        let save = add(menu, "Save Now", #selector(saveNow), enabled: !content.isEmpty)
+        let save = add(menu, "Save Now", #selector(saveNow), enabled: !content.isEmpty, symbol: "square.and.arrow.down")
         if let combo = shortcuts.combos[.save], let key = combo.key?.description, key.count == 1 {
             save.keyEquivalent = key.lowercased()
             save.keyEquivalentModifierMask = combo.modifiers
@@ -78,6 +78,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         let formats = SmartFormat.formats(for: content)
         let saveAs = NSMenuItem(title: "Save As", action: nil, keyEquivalent: "")
+        saveAs.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
         saveAs.isEnabled = !formats.isEmpty
         if !formats.isEmpty {
             let sub = NSMenu()
@@ -92,14 +93,16 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         menu.addItem(saveAs)
 
-        add(menu, "Review and Edit…", #selector(review), enabled: ReviewWindowController.canReview(content))
+        add(menu, "Review and Edit…", #selector(review), enabled: ReviewWindowController.canReview(content),
+            symbol: "eye")
 
         if content.plainText != nil, let last = saver.lastTextFile {
-            add(menu, "Append to “\(last.lastPathComponent)”", #selector(append))
+            add(menu, "Append to “\(last.lastPathComponent)”", #selector(append), symbol: "text.append")
         }
         menu.addItem(.separator())
 
-        let batch = add(menu, "Batch Mode — Save Every Copy", #selector(toggleBatch))
+        let batch = add(menu, "Batch Mode — Save Every Copy", #selector(toggleBatch),
+                        symbol: "square.stack.3d.down.right")
         batch.state = saver.batchActive ? .on : .off
         if let combo = shortcuts.combos[.toggleBatch], let key = combo.key?.description, key.count == 1 {
             batch.keyEquivalent = key.lowercased()
@@ -109,6 +112,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let history = monitor.history
         if !history.isEmpty {
             let recentCopies = NSMenuItem(title: "Recent Copies", action: nil, keyEquivalent: "")
+            recentCopies.image = NSImage(systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: nil)
             let sub = NSMenu()
             sub.autoenablesItems = false
             for (index, entry) in history.prefix(10).enumerated() {
@@ -127,6 +131,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let recents = saver.recents
         if !recents.isEmpty {
             let recentSaves = NSMenuItem(title: "Recent Saves", action: nil, keyEquivalent: "")
+            recentSaves.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: nil)
             let sub = NSMenu()
             sub.autoenablesItems = false
             for url in recents {
@@ -144,23 +149,26 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             menu.addItem(recentSaves)
         }
 
-        add(menu, "Open Save Folder", #selector(openFolder))
+        add(menu, "Open Save Folder", #selector(openFolder), symbol: "folder")
         menu.addItem(.separator())
 
         #if !APPSTORE
         if let release = Updater.shared.available {
-            add(menu, "Update to \(release.version)…", #selector(showUpdate))
+            add(menu, "Update to \(release.version)…", #selector(showUpdate), symbol: "arrow.down.circle")
         }
         #endif
-        let settings = add(menu, "Settings…", #selector(showSettings))
+        let settings = add(menu, "Settings…", #selector(showSettings), symbol: "gearshape")
         settings.keyEquivalent = ","
         let quit = NSMenuItem(title: "Quit NeoPaste", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quit)
     }
 
     @discardableResult
-    private func add(_ menu: NSMenu, _ title: String, _ action: Selector, enabled: Bool = true) -> NSMenuItem {
+    private func add(_ menu: NSMenu, _ title: String, _ action: Selector, enabled: Bool = true,
+                     symbol: String? = nil) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+        if let symbol { item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil) }
         item.target = self
         item.isEnabled = enabled
         menu.addItem(item)

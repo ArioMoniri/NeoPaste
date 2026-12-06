@@ -88,7 +88,7 @@ private struct GeneralSettings: View {
                     Text("Save into the frontmost Finder window")
                     Text("Falls back to the save folder when no Finder window is open.")
                 }
-                .onChange(of: useFinderWindow) { _, on in
+                .onChangeCompat(of: useFinderWindow) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestFinder() == .denied { useFinderWindow = false }
@@ -118,7 +118,7 @@ private struct GeneralSettings: View {
                         Text("Notifications are turned off for NeoPaste in System Settings.")
                     }
                 }
-                .onChange(of: postNotifications) { _, on in
+                .onChangeCompat(of: postNotifications) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestNotifications() != .granted {
@@ -132,14 +132,14 @@ private struct GeneralSettings: View {
 
             Section("App") {
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
-                    .onChange(of: launchAtLogin) { _, on in
+                    .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .pickerStyle(.segmented)
-                .onChange(of: theme) { _, _ in Appearance.apply() }
+                .onChangeCompat(of: theme) { _ in Appearance.apply() }
             }
         }
         .formStyle(.grouped)

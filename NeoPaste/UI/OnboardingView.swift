@@ -104,9 +104,10 @@ struct OnboardingView: View {
                         Text("Save into the frontmost Finder window")
                         Text(finderHint).font(.callout).foregroundStyle(.secondary)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .toggleStyle(.switch)
-                .onChange(of: useFinderWindow) { _, on in
+                .onChangeCompat(of: useFinderWindow) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestFinder() == .denied { useFinderWindow = false }
@@ -140,18 +141,21 @@ struct OnboardingView: View {
                         Text("Also notify me when a file is saved")
                         Text(notificationHint).font(.callout).foregroundStyle(.secondary)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .toggleStyle(.switch)
-                .onChange(of: postNotifications) { _, on in
+                .onChangeCompat(of: postNotifications) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestNotifications() != .granted { postNotifications = false }
                     }
                 }
                 Divider()
-                Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
+                Toggle(isOn: $launchAtLogin) {
+                    Text("Open NeoPaste when I log in").frame(maxWidth: .infinity, alignment: .leading)
+                }
                     .toggleStyle(.switch)
-                    .onChange(of: launchAtLogin) { _, on in
+                    .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
             }
@@ -181,7 +185,7 @@ struct OnboardingView: View {
             .font(.system(size: 52, weight: .regular))
             .foregroundStyle(tint)
             .frame(height: 84)
-            .contentTransition(.symbolEffect(.replace))
+            .symbolSwapTransition()
             .accessibilityHidden(true)
     }
 
