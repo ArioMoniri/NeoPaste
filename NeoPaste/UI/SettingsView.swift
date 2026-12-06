@@ -57,22 +57,16 @@ struct SettingsView: View {
 
     private var detail: some View {
         ZStack {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(selection.tab.title)
-                    .font(.title.weight(.bold))
-                    .padding(.horizontal, 22)
-                    .padding(.top, 20)
-                    .padding(.bottom, 2)
-                    .accessibilityAddTraits(.isHeader)
-                pane(for: selection.tab)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            pane(for: selection.tab)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .id(selection.tab)
             .transition(paneTransition)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
         .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: selection.tab)
+        // The title bar names the pane, as in System Settings.
+        .navigationTitle(selection.tab.title)
     }
 
     @ViewBuilder
@@ -424,18 +418,20 @@ private struct AboutSettings: View {
     var body: some View {
         Form {
             Section {
+                LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
+                LabeledContent("License", value: "Free for personal, non-commercial use")
+            } header: {
                 VStack(spacing: 4) {
                     LogoView(size: 76)
                         .padding(.bottom, 8)
-                    Text("NeoPaste").font(.title2.bold())
-                    Text("Version \(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
-                        .foregroundStyle(.secondary)
-                    Text("Made by Ario Moniri. Free for personal, non-commercial use.")
+                    Text("NeoPaste").font(.title2.bold()).foregroundStyle(.primary)
+                    Text("Save your clipboard as a file. Made by Ario Moniri.")
                         .font(.callout).foregroundStyle(.secondary)
                 }
+                .textCase(nil)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
-                .listRowBackground(Color.clear)
+                .padding(.top, 4)
+                .padding(.bottom, 14)
             }
 
             #if !APPSTORE

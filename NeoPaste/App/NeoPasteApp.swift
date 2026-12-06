@@ -157,7 +157,6 @@ enum Windows {
         } configure: { window in
             // The sidebar runs to the top edge, under the traffic lights, as in System Settings.
             window.titlebarAppearsTransparent = true
-            window.titleVisibility = .hidden
             window.isMovableByWindowBackground = true
         }
     }
