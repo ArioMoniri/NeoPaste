@@ -52,7 +52,7 @@ Nothing is queued. The list that was here came from comparing NeoPaste with tool
 
 Open for help:
 
-- **More languages, and corrections to the four translations.** They live in `NeoPaste/Localizable.xcstrings`. A fluent speaker's review is welcome.
+- **More languages, and corrections to the four translations.** They live in `packaging/translations.txt`, one block per sentence. A fluent speaker's review is welcome.
 
 ## Not planned for now
 
