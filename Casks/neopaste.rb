@@ -1,0 +1,24 @@
+cask "neopaste" do
+  version "1.5.0"
+  sha256 :no_check
+
+  url "https://github.com/ArioMoniri/NeoPaste/releases/download/v#{version}/NeoPaste-#{version}.dmg"
+  name "NeoPaste"
+  desc "Save clipboard contents as a file with one shortcut"
+  homepage "https://github.com/ArioMoniri/NeoPaste"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  auto_updates true
+  depends_on macos: ">= :sonoma"
+
+  app "NeoPaste.app"
+
+  zap trash: [
+    "~/Library/Application Support/com.Falcon.NeoPaste",
+    "~/Library/Preferences/com.Falcon.NeoPaste.plist",
+  ]
+end

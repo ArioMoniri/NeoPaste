@@ -1,0 +1,5 @@
+app_identifier("com.Falcon.NeoPaste")
+team_id("FF68N39FU5")
+
+# No apple_id here: authentication uses an App Store Connect API key
+# (ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY), see fastlane/Fastfile.

@@ -1,0 +1,364 @@
+name: Release (direct download)
+
+# Builds the direct-download variant, packages it as NeoPaste-<version>.dmg and
+# publishes it on the GitHub Release for the tag.
+#
+# With the Developer ID and App Store Connect secrets present the DMG is signed
+# with Developer ID and notarized. Without them the workflow still runs and
+# publishes an ad-hoc-signed "unsigned preview build" as a pre-release.
+# See packaging/README.md for the secrets.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 1.5.0 (the release tag will be v<version>)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROJECT: NeoPaste.xcodeproj
+  SCHEME: NeoPaste
+  TEAM_ID: FF68N39FU5
+  XCODEBUILD_LOG_DIR: build/logs
+
+jobs:
+  release:
+    name: Build, sign, notarize, publish
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select latest stable Xcode
+        run: scripts/ci-select-xcode.sh
+
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            RAW="$INPUT_VERSION"
+          else
+            RAW="$GITHUB_REF_NAME"
+          fi
+          VERSION="${RAW#v}"
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+            echo "::error::'$RAW' is not a version like 1.5.0 or v1.5.0"
+            exit 1
+          fi
+          {
+            echo "VERSION=$VERSION"
+            echo "TAG=v$VERSION"
+            echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER"
+            echo "DMG_NAME=NeoPaste-$VERSION.dmg"
+          } >> "$GITHUB_ENV"
+          echo "Releasing $VERSION (build $GITHUB_RUN_NUMBER)"
+
+      # ---------------------------------------------------------------- signing
+      - name: Import Developer ID certificate
+        env:
+          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEVELOPER_ID_P12_BASE64" ] || [ -z "$DEVELOPER_ID_P12_PASSWORD" ]; then
+            echo "::warning::DEVELOPER_ID_P12_BASE64 / DEVELOPER_ID_P12_PASSWORD are not set: building an unsigned preview."
+            echo "SIGN_IDENTITY=" >> "$GITHUB_ENV"
+            exit 0
+          fi
+
+          KEYCHAIN="$RUNNER_TEMP/neopaste-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+          P12="$RUNNER_TEMP/developer-id.p12"
+
+          printf '%s' "$DEVELOPER_ID_P12_BASE64" | base64 --decode > "$P12"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$P12" -k "$KEYCHAIN" -P "$DEVELOPER_ID_P12_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          rm -f "$P12"
+          security set-key-partition-list -S apple-tool:,apple: -s \
+            -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          # Put the temporary keychain on the search list, keeping the others.
+          security list-keychains -d user | sed -e 's/^[[:space:]]*//' -e 's/"//g' > "$RUNNER_TEMP/keychains.txt"
+          KEYCHAINS=("$KEYCHAIN")
+          while IFS= read -r line; do
+            if [ -n "$line" ]; then KEYCHAINS+=("$line"); fi
+          done < "$RUNNER_TEMP/keychains.txt"
+          security list-keychains -d user -s "${KEYCHAINS[@]}"
+
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" \
+            | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -n 1)"
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::The .p12 does not contain a valid 'Developer ID Application' identity."
+            security find-identity -v "$KEYCHAIN" || true
+            exit 1
+          fi
+          echo "Using identity: $IDENTITY"
+          {
+            echo "SIGN_IDENTITY=$IDENTITY"
+            echo "SIGN_KEYCHAIN=$KEYCHAIN"
+          } >> "$GITHUB_ENV"
+
+      # ------------------------------------------------------------------ build
+      # The archive is always built with manual, ad-hoc signing so this step is
+      # identical with and without secrets. The Developer ID signature is
+      # applied explicitly in the next step.
+      - name: Archive (Release, direct download variant)
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh archive-direct \
+            archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/NeoPaste.xcarchive \
+            -derivedDataPath build/DerivedData \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            NEOPASTE_ENTITLEMENTS=NeoPaste/NeoPaste.entitlements \
+            ENABLE_HARDENED_RUNTIME=YES \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+
+      - name: Extract and sign the app
+        run: |
+          set -euo pipefail
+          ARCHIVED_APP="build/NeoPaste.xcarchive/Products/Applications/NeoPaste.app"
+          if [ ! -d "$ARCHIVED_APP" ]; then
+            echo "::error::$ARCHIVED_APP not found in the archive"
+            ls -R build/NeoPaste.xcarchive/Products || true
+            exit 1
+          fi
+          mkdir -p build/export
+          rm -rf build/export/NeoPaste.app
+          ditto "$ARCHIVED_APP" build/export/NeoPaste.app
+          APP="build/export/NeoPaste.app"
+
+          BUILT_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
+          if [ "$BUILT_VERSION" != "$VERSION" ]; then
+            echo "::warning::The built app reports version $BUILT_VERSION, expected $VERSION. Info.plist should use \$(MARKETING_VERSION)."
+          fi
+
+          if [ -z "${SIGN_IDENTITY:-}" ]; then
+            echo "No Developer ID identity: keeping the ad-hoc signature."
+            codesign --verify --deep --strict --verbose=2 "$APP"
+            exit 0
+          fi
+
+          # Entitlements as Xcode resolved them for the archive; fall back to
+          # the source file.
+          ENTITLEMENTS="$RUNNER_TEMP/NeoPaste.entitlements"
+          codesign -d --entitlements - --xml "$APP" > "$ENTITLEMENTS" 2>/dev/null || true
+          if [ ! -s "$ENTITLEMENTS" ] || ! plutil -lint "$ENTITLEMENTS" >/dev/null 2>&1; then
+            cp NeoPaste/NeoPaste.entitlements "$ENTITLEMENTS"
+          fi
+          plutil -convert xml1 "$ENTITLEMENTS"
+
+          # Nested code first (there is none while the Swift packages link
+          # statically, but this keeps working if that changes), then the app.
+          find "$APP/Contents" -depth \
+            \( -name '*.dylib' -o -name '*.framework' -o -name '*.xpc' -o -name '*.appex' -o -name '*.bundle' \) \
+            -print0 | while IFS= read -r -d '' ITEM; do
+              codesign --force --timestamp --options runtime \
+                --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_IDENTITY" "$ITEM"
+            done
+
+          codesign --force --timestamp --options runtime \
+            --entitlements "$ENTITLEMENTS" \
+            --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_IDENTITY" "$APP"
+
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -d --verbose=2 "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|flags|Timestamp' || true
+
+      # -------------------------------------------------------------------- dmg
+      - name: Build DMG
+        run: |
+          set -euo pipefail
+          export CODESIGN_IDENTITY="${SIGN_IDENTITY:-}"
+          export CODESIGN_KEYCHAIN="${SIGN_KEYCHAIN:-}"
+          scripts/make-dmg.sh build/export/NeoPaste.app "$VERSION" dist
+          ls -l dist
+
+      - name: Notarize and staple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          echo "NOTARIZED=false" >> "$GITHUB_ENV"
+          if [ -z "${SIGN_IDENTITY:-}" ]; then
+            echo "Not signed with Developer ID: skipping notarization."
+            exit 0
+          fi
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_PRIVATE_KEY" ]; then
+            echo "::warning::ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY are not all set: the DMG is signed but NOT notarized."
+            exit 0
+          fi
+
+          KEY_FILE="$RUNNER_TEMP/AuthKey_notary.p8"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          trap 'rm -f "$KEY_FILE"' EXIT
+
+          DMG="dist/$DMG_NAME"
+          RESULT="$RUNNER_TEMP/notary-result.json"
+          xcrun notarytool submit "$DMG" \
+            --key "$KEY_FILE" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
+            --wait --timeout 45m --output-format json > "$RESULT" || true
+          cat "$RESULT" || true
+          echo
+
+          STATUS="$(plutil -extract status raw -o - "$RESULT" 2>/dev/null || true)"
+          SUBMISSION_ID="$(plutil -extract id raw -o - "$RESULT" 2>/dev/null || true)"
+          if [ "$STATUS" != "Accepted" ]; then
+            echo "::error::Notarization did not succeed (status: ${STATUS:-unknown})."
+            if [ -n "$SUBMISSION_ID" ]; then
+              xcrun notarytool log "$SUBMISSION_ID" \
+                --key "$KEY_FILE" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" || true
+            fi
+            exit 1
+          fi
+
+          xcrun stapler staple "$DMG"
+          xcrun stapler validate "$DMG"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG" || true
+
+          # Stapling rewrote the file: refresh the checksum.
+          (cd dist && shasum -a 256 "$DMG_NAME" > "$DMG_NAME.sha256")
+          cat "dist/$DMG_NAME.sha256"
+          echo "NOTARIZED=true" >> "$GITHUB_ENV"
+
+      # ---------------------------------------------------------------- publish
+      - name: Write release notes
+        run: |
+          set -euo pipefail
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          : > "$NOTES"
+          if [ "$NOTARIZED" = "true" ]; then
+            echo "PREVIEW=false" >> "$GITHUB_ENV"
+            echo "RELEASE_TITLE=NeoPaste $VERSION" >> "$GITHUB_ENV"
+            echo "ASSET_LABEL=NeoPaste $VERSION (disk image)" >> "$GITHUB_ENV"
+          else
+            echo "PREVIEW=true" >> "$GITHUB_ENV"
+            echo "RELEASE_TITLE=NeoPaste $VERSION (unsigned preview build)" >> "$GITHUB_ENV"
+            echo "ASSET_LABEL=NeoPaste $VERSION - unsigned preview build (disk image)" >> "$GITHUB_ENV"
+            {
+              echo "> **Unsigned preview build.** This disk image is not signed with a Developer ID"
+              echo "> certificate and/or not notarized by Apple, so Gatekeeper will block it on first"
+              echo "> launch. To open it anyway: right-click NeoPaste in Applications and choose Open,"
+              echo "> or allow it under System Settings > Privacy & Security."
+              echo
+            } >> "$NOTES"
+          fi
+          if ! scripts/changelog-section.sh "$VERSION" CHANGELOG.md >> "$NOTES"; then
+            echo "::warning::CHANGELOG.md has no section for $VERSION."
+            echo "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md) for details." >> "$NOTES"
+          fi
+          {
+            echo
+            echo "---"
+            echo
+            echo "Requires macOS 13 or later. SHA-256:"
+            echo
+            echo '```'
+            cat "dist/$DMG_NAME.sha256"
+            echo '```'
+          } >> "$NOTES"
+          cat "$NOTES"
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          DMG="dist/$DMG_NAME"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "$RELEASE_TITLE" --notes-file "$NOTES" --prerelease="$PREVIEW"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "$RELEASE_TITLE" --notes-file "$NOTES" --prerelease="$PREVIEW"
+          fi
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "$DMG#$ASSET_LABEL" \
+            "$DMG.sha256"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY"
+
+      - name: Upload DMG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeoPaste-${{ env.VERSION }}-dmg
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          retention-days: 30
+
+      # Only for signed + notarized releases. A failure here (for example a
+      # protected main branch) does not fail the release.
+      - name: Update Homebrew cask on main
+        run: |
+          set -euo pipefail
+          if [ "$PREVIEW" = "true" ]; then
+            echo "Unsigned preview: leaving Casks/neopaste.rb alone."
+            exit 0
+          fi
+          SHA256="$(awk '{print $1}' "dist/$DMG_NAME.sha256")"
+          CASK_TREE="$RUNNER_TEMP/cask-main"
+          git fetch --depth 1 origin main
+          git worktree add --detach "$CASK_TREE" FETCH_HEAD
+          cd "$CASK_TREE"
+          if [ ! -f Casks/neopaste.rb ]; then
+            echo "::warning::Casks/neopaste.rb is not on main; skipping the cask update."
+            exit 0
+          fi
+          "$GITHUB_WORKSPACE/scripts/update-cask.sh" "$VERSION" "$SHA256" Casks/neopaste.rb
+          if git diff --quiet; then
+            echo "Cask already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update Homebrew cask to $VERSION" Casks/neopaste.rb
+          if ! git push origin HEAD:main; then
+            echo "::warning::Could not push the cask update to main. Run scripts/update-cask.sh $VERSION $SHA256 and commit the result."
+          fi
+
+      # ---------------------------------------------------------------- cleanup
+      - name: Upload xcodebuild logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: build/logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Delete temporary keychain
+        if: ${{ always() }}
+        run: |
+          if [ -n "${SIGN_KEYCHAIN:-}" ] && [ -f "$SIGN_KEYCHAIN" ]; then
+            security delete-keychain "$SIGN_KEYCHAIN" || true
+          fi
