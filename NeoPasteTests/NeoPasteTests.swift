@@ -54,6 +54,16 @@ struct FileNamerTests {
         #expect(dated.count == 10 && dated.contains("-"))
     }
 
+    @Test func namesFilesFromText() {
+        let date = Date(timeIntervalSince1970: 0)
+        #expect(FileNamer.snippet(from: "\n  Meeting notes: Q3/Q4 plan!\nsecond line") == "Meeting notes Q3 Q4 plan")
+        #expect(FileNamer.snippet(from: " \n ... ") == nil)
+        let long = FileNamer.snippet(from: String(repeating: "word ", count: 30))
+        #expect((long?.count ?? 99) <= 40)
+        #expect(FileNamer.name(template: "{text}", type: "Text", date: date, text: "Hello, world") == "Hello world")
+        #expect(FileNamer.name(template: "{text}", type: "Image", date: date) == "Image")
+    }
+
     @Test func sanitizesIllegalCharacters() {
         #expect(FileNamer.sanitize("a/b:c") == "a-b-c")
         #expect(FileNamer.sanitize("..hidden") == "hidden")
@@ -121,6 +131,37 @@ struct CodecTests {
         #expect(ImageCodec.pixelSize(of: half) == ImageCodec.PixelSize(width: 20, height: 10))
         #expect(ImageCodec.apply(.crop(.zero), to: png) == nil)
         #expect(ImageCodec.apply(.rotateLeft, to: Data("not an image".utf8)) == nil)
+    }
+
+    @Test func readsTextInImages() throws {
+        let size = NSSize(width: 640, height: 200)
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 640, pixelsHigh: 200,
+                                   bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                   colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        NSColor.white.setFill()
+        NSRect(origin: .zero, size: size).fill()
+        NSAttributedString(string: "HELLO NEOPASTE", attributes: [
+            .font: NSFont.boldSystemFont(ofSize: 56), .foregroundColor: NSColor.black
+        ]).draw(at: NSPoint(x: 30, y: 60))
+        NSGraphicsContext.restoreGraphicsState()
+        let png = try #require(rep.representation(using: .png, properties: [:]))
+        let text = try TextRecognizer.text(in: png)
+        #expect(text.uppercased().contains("HELLO"))
+        #expect(throws: SaveError.noTextFound) { try TextRecognizer.text(in: samplePNG()) }
+        #expect(SmartFormat.formats(for: .image(png)).contains("ocr"))
+        #expect(FileSaver.fileExtension(for: "ocr", content: .image(png)) == "txt")
+    }
+
+    @Test func filtersBatchCopies() {
+        #expect(BatchFilter.everything.accepts(.text("a")))
+        #expect(!BatchFilter.everything.accepts(.empty))
+        #expect(BatchFilter.text.accepts(.richText(Data())))
+        #expect(!BatchFilter.text.accepts(.image(Data())))
+        #expect(BatchFilter.images.accepts(.image(Data())))
+        #expect(BatchFilter.files.accepts(.files([URL(fileURLWithPath: "/tmp/a")])))
+        #expect(!BatchFilter.files.accepts(.text("a")))
     }
 
     @Test func cleansUpText() {

@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format is based on 
 - The menu-bar icon can follow the clipboard: a photo for an image, lines for text, a link, a document for files. Settings → General → “Menu bar icon shows”.
 - Batch Mode can ask for a folder each time it starts. Settings → Saving → Batch Mode.
 - With “Save into the frontmost Finder window” on, a selected folder is saved into, and a selected file or app is saved next to.
+- After saving, NeoPaste can put the saved file on the clipboard, so ⌘V in Finder, Mail or a chat pastes the file itself. It can also clear the clipboard or open the file. Settings → Saving → After Saving.
+- Save As → “Text in the Image” reads the text in a copied image and saves it as a `.txt` file. The image never leaves the Mac. Also available as `neopaste://save?format=ocr`.
+- `{text}` in the file-name template: the first words of the copied text.
+- Batch Mode can save only text, only images or only files.
 
 ### Changed
 

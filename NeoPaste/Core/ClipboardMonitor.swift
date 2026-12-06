@@ -123,6 +123,25 @@ final class ClipboardMonitor: ObservableObject {
     /// Lets the app ignore a change it made itself (for example "Copy path").
     func ignoreCurrentChange() { changeCount = pasteboard.changeCount }
 
+    /// Replaces the clipboard with a file, so ⌘V in Finder, Mail or a chat pastes the file itself.
+    /// Not counted as a new copy: nothing is added to the history and Batch Mode ignores it.
+    func placeFile(_ url: URL) {
+        pasteboard.clearContents()
+        pasteboard.writeObjects([url as NSURL])
+        adoptCurrentChange()
+    }
+
+    /// Empties the clipboard without counting that as a new copy.
+    func clearClipboard() {
+        pasteboard.clearContents()
+        adoptCurrentChange()
+    }
+
+    private func adoptCurrentChange() {
+        changeCount = pasteboard.changeCount
+        content = Self.read(pasteboard)
+    }
+
     private func poll() {
         let current = pasteboard.changeCount
         guard current != changeCount else { return }

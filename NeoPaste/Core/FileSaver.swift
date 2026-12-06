@@ -148,6 +148,7 @@ enum FileSaver {
             if case .files(let urls) = content, let first = urls.first { return first.pathExtension }
             return ""
         case "folder": return ""
+        case "ocr": return "txt"
         default: return format
         }
     }
@@ -157,7 +158,8 @@ enum FileSaver {
         if format == "copy", case .files(let urls) = content, let first = urls.first {
             return first.deletingPathExtension().lastPathComponent
         }
-        return FileNamer.name(template: Prefs.nameTemplate, type: FileNamer.typeName(for: content), counter: counter)
+        return FileNamer.name(template: Prefs.nameTemplate, type: FileNamer.typeName(for: content),
+                              counter: counter, text: content.plainText)
     }
 
     /// Saves into `folder` under an automatically chosen, non-clashing name.
@@ -185,6 +187,8 @@ enum FileSaver {
         switch content {
         case .empty:
             throw SaveError.nothingToSave
+        case .image(let data) where format == "ocr":
+            try Data(TextRecognizer.text(in: data).utf8).write(to: url, options: .atomic)
         case .image(let data):
             let encoded = try ImageCodec.encode(data, as: format, quality: options.quality,
                                                 maxDimension: options.maxDimension)

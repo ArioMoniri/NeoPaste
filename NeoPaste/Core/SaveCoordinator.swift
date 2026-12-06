@@ -224,7 +224,7 @@ final class SaveCoordinator: ObservableObject {
     }
 
     private func handleNewCopy(_ content: ClipboardContent) {
-        guard batchActive else { return }
+        guard batchActive, Prefs.batchFilter.accepts(content) else { return }
         let format = SmartFormat.defaultFormat(for: content)
         guard let url = saveDirectly(content, format: format, quiet: true) else { return }
         batchCount += 1
@@ -251,9 +251,21 @@ final class SaveCoordinator: ObservableObject {
     private func finish(_ url: URL, quiet: Bool) {
         remember(url)
         guard !quiet else { return }
+        applyAfterSave(url)
         HUD.shared.saved(url)
         Notifier.shared.saved(url)
         Sound.saved()
+    }
+
+    /// The "After saving" choices. Skipped in Batch Mode, where the clipboard keeps changing anyway.
+    private func applyAfterSave(_ url: URL) {
+        guard !batchActive else { return }
+        switch Prefs.afterSave {
+        case .nothing: break
+        case .copyFile: monitor.placeFile(url)
+        case .clear: monitor.clearClipboard()
+        }
+        if Prefs.openAfterSave { NSWorkspace.shared.open(url) }
     }
 
     private func remember(_ url: URL) {

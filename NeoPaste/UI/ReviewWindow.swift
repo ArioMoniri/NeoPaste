@@ -434,7 +434,7 @@ private struct ReviewView: View {
                 let options = FileSaver.Options(quality: quality, maxDimension: Prefs.imageMaxDimension)
                 let url = try SaveLocation.withAccess(to: SaveLocation.folder()) { () -> URL in
                     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                    let target = folder.appendingPathComponent(FileNamer.sanitize(name)).appendingPathExtension(format)
+                    let target = folder.appendingPathComponent(FileNamer.sanitize(name)).appendingPathExtension(FileSaver.fileExtension(for: format, content: content))
                     return try FileSaver.write(content, format: format, to: FileNamer.unique(target), options: options)
                 }
                 SaveCoordinator.shared.didSave(url)

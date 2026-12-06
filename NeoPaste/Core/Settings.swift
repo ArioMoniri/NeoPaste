@@ -30,6 +30,9 @@ enum Keys {
     static let batchSubfolder = "batchSubfolder"
     static let batchAskFolder = "batchAskFolder"
     static let menuBarIcon = "menuBarIcon"
+    static let afterSave = "afterSave"
+    static let openAfterSave = "openAfterSave"
+    static let batchFilter = "batchFilter"
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
@@ -49,6 +52,44 @@ enum MenuBarIcon: String, CaseIterable, Identifiable {
     case fixed, content
     var id: String { rawValue }
     var title: String { self == .fixed ? "Always the same" : "What’s on the clipboard" }
+}
+
+/// What happens to the clipboard once a file has been saved.
+enum AfterSave: String, CaseIterable, Identifiable {
+    case nothing, copyFile, clear
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .nothing: return "Leave the clipboard as it is"
+        case .copyFile: return "Put the saved file on the clipboard"
+        case .clear: return "Clear the clipboard"
+        }
+    }
+}
+
+/// Which copies Batch Mode saves.
+enum BatchFilter: String, CaseIterable, Identifiable {
+    case everything, text, images, files
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .everything: return "Everything"
+        case .text: return "Text only"
+        case .images: return "Images only"
+        case .files: return "Files only"
+        }
+    }
+
+    func accepts(_ content: ClipboardContent) -> Bool {
+        switch (self, content) {
+        case (_, .empty): return false
+        case (.everything, _): return true
+        case (.text, .text), (.text, .richText): return true
+        case (.images, .image): return true
+        case (.files, .files), (.files, .pdf): return true
+        default: return false
+        }
+    }
 }
 
 enum Theme: String, CaseIterable, Identifiable {
@@ -113,6 +154,9 @@ struct Prefs {
             Keys.batchSubfolder: true,
             Keys.batchAskFolder: false,
             Keys.menuBarIcon: MenuBarIcon.fixed.rawValue,
+            Keys.afterSave: AfterSave.nothing.rawValue,
+            Keys.openAfterSave: false,
+            Keys.batchFilter: BatchFilter.everything.rawValue,
             Keys.autoCheckUpdates: true
         ])
     }
@@ -140,4 +184,7 @@ struct Prefs {
     static var batchSubfolder: Bool { d.bool(forKey: Keys.batchSubfolder) }
     static var batchAskFolder: Bool { d.bool(forKey: Keys.batchAskFolder) }
     static var menuBarIcon: MenuBarIcon { MenuBarIcon(rawValue: d.string(forKey: Keys.menuBarIcon) ?? "") ?? .fixed }
+    static var afterSave: AfterSave { AfterSave(rawValue: d.string(forKey: Keys.afterSave) ?? "") ?? .nothing }
+    static var openAfterSave: Bool { d.bool(forKey: Keys.openAfterSave) }
+    static var batchFilter: BatchFilter { BatchFilter(rawValue: d.string(forKey: Keys.batchFilter) ?? "") ?? .everything }
 }

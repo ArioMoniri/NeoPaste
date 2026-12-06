@@ -298,6 +298,9 @@ private struct SavingSettings: View {
     @AppStorage(Keys.imageQuality) private var imageQuality = 0.85
     @AppStorage(Keys.imageMaxDimension) private var imageMaxDimension = 0
     @AppStorage(Keys.nameTemplate) private var nameTemplate = AppInfo.defaultTemplate
+    @AppStorage(Keys.afterSave) private var afterSave = AfterSave.nothing.rawValue
+    @AppStorage(Keys.openAfterSave) private var openAfterSave = false
+    @AppStorage(Keys.batchFilter) private var batchFilter = BatchFilter.everything.rawValue
     @AppStorage(Keys.folderOrganisation) private var organisation = FolderOrganisation.none.rawValue
     @AppStorage(Keys.batchSubfolder) private var batchSubfolder = true
     @AppStorage(Keys.batchAskFolder) private var batchAskFolder = false
@@ -357,7 +360,7 @@ private struct SavingSettings: View {
                 }
                 HStack(spacing: 6) {
                     Text("Insert").foregroundStyle(.secondary)
-                    ForEach(["{type}", "{date}", "{time}", "{n}"], id: \.self) { token in
+                    ForEach(["{type}", "{date}", "{time}", "{n}", "{text}"], id: \.self) { token in
                         Button(token) { nameTemplate += token }
                             .controlSize(.small)
                     }
@@ -370,7 +373,20 @@ private struct SavingSettings: View {
                 }
             }
 
+            Section("After Saving") {
+                Picker("Clipboard", selection: $afterSave) {
+                    ForEach(AfterSave.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                Toggle(isOn: $openAfterSave) {
+                    Text("Open the file")
+                    Text("With a file on the clipboard, ⌘V in Finder, Mail or a chat pastes the file itself.")
+                }
+            }
+
             Section("Batch Mode") {
+                Picker("Save", selection: $batchFilter) {
+                    ForEach(BatchFilter.allCases) { Text($0.title).tag($0.rawValue) }
+                }
                 Toggle(isOn: $batchAskFolder) {
                     Text("Ask where to save when Batch Mode starts")
                     Text("Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.")
