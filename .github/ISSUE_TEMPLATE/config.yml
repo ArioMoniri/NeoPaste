@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and help
+    url: https://github.com/ArioMoniri/NeoPaste/blob/main/SUPPORT.md
+    about: Where to ask questions and what to include when you ask for help.
+  - name: Report a security vulnerability
+    url: https://github.com/ArioMoniri/NeoPaste/security/advisories/new
+    about: Please report security problems privately, not in a public issue.

@@ -1,27 +1,26 @@
+## Summary
 
----
-name: Pull Request
-about: Submit changes to the project
-title: "[PR]"
-labels: pull request
-assignees: ''
+<!-- What does this change, and why? -->
 
----
+## Linked issue
 
-**Description**
-A clear and concise description of what this pull request accomplishes.
+<!-- For example: Fixes #123. Write "None" if there is no issue. -->
 
-**Related Issue**
-If applicable, reference the issue this pull request addresses. (e.g., Fixes #123)
+## How it was tested
 
-**Proposed Changes**
-- Change 1
-- Change 2
+<!-- What you ran or tried by hand, and on which macOS version. -->
 
-**Checklist**
-- [ ] I have read the CONTRIBUTING.md document.
-- [ ] I have added tests to cover my changes.
-- [ ] All new and existing tests passed.
+- macOS version:
+- Build tested: direct download / Mac App Store (`APPSTORE`) / both
 
-**Screenshots**
-If applicable, add screenshots to help visualize your changes.
+## Screenshots
+
+<!-- For UI changes, add before and after screenshots, in light and dark appearance if relevant. Delete this section otherwise. -->
+
+## Checklist
+
+- [ ] I have read `CONTRIBUTING.md` and agree to the CLA.
+- [ ] The app builds and the tests pass.
+- [ ] New Swift files start with the license header.
+- [ ] No new permissions or entitlements, or they were discussed in an issue first.
+- [ ] `CHANGELOG.md` is updated for user-visible changes.
