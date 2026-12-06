@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: true
+      existing_build:
+        description: 'Build number already on App Store Connect: skip the archive and upload, and use that build'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
       - name: Check inputs and secrets
         env:
           INPUT_VERSION: ${{ inputs.version }}
+          EXISTING_BUILD: ${{ inputs.existing_build }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
@@ -68,16 +74,23 @@ jobs:
             echo "::error::'$INPUT_VERSION' is not a version like 1.5.0"
             exit 1
           fi
+          BUILD="${EXISTING_BUILD:-$GITHUB_RUN_NUMBER}"
+          if ! printf '%s' "$BUILD" | grep -Eq '^[0-9]+$'; then
+            echo "::error::'$BUILD' is not a build number"
+            exit 1
+          fi
           {
             echo "VERSION=$VERSION"
-            echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER"
+            echo "BUILD_NUMBER=$BUILD"
           } >> "$GITHUB_ENV"
-          echo "App Store build $VERSION ($GITHUB_RUN_NUMBER)"
+          echo "App Store build $VERSION ($BUILD)"
 
       - name: Select latest stable Xcode
+        if: ${{ inputs.existing_build == '' }}
         run: scripts/ci-select-xcode.sh
 
       - name: Write App Store Connect API key
+        if: ${{ inputs.existing_build == '' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
@@ -93,6 +106,7 @@ jobs:
           fi
 
       - name: Archive (Release, App Store variant)
+        if: ${{ inputs.existing_build == '' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -118,6 +132,7 @@ jobs:
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
 
       - name: Check the archived app
+        if: ${{ inputs.existing_build == '' }}
         run: |
           set -euo pipefail
           APP="build/NeoPaste-AppStore.xcarchive/Products/Applications/NeoPaste.app"
@@ -132,6 +147,7 @@ jobs:
 
       # destination=upload in the export options: this step uploads the build.
       - name: Export and upload to App Store Connect
+        if: ${{ inputs.existing_build == '' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -169,7 +185,21 @@ jobs:
           FASTLANE_HIDE_CHANGELOG: '1'
           LC_ALL: en_US.UTF-8
           LANG: en_US.UTF-8
-        run: bundle exec fastlane mac metadata
+        run: |
+          set -uo pipefail
+          LOG="$RUNNER_TEMP/fastlane.log"
+          if bundle exec fastlane mac metadata 2>&1 | tee "$LOG"; then exit 0; fi
+          # A build that was just uploaded takes Apple a while to process. Until then the
+          # submission cannot find it, so wait and try the submission alone again.
+          if [ "$SUBMIT_FOR_REVIEW" != "true" ] || ! grep -q "does not exist" "$LOG"; then exit 1; fi
+          for attempt in $(seq 1 20); do
+            echo "Build $APP_BUILD_NUMBER is not processed yet; waiting (attempt $attempt of 20)."
+            sleep 90
+            if UPLOAD_METADATA=false bundle exec fastlane mac metadata 2>&1 | tee "$LOG"; then exit 0; fi
+            grep -q "does not exist" "$LOG" || exit 1
+          done
+          echo "::error::Build $APP_BUILD_NUMBER was still not available after 30 minutes. Run the workflow again with existing_build=$APP_BUILD_NUMBER."
+          exit 1
 
       - name: Remove API key
         if: ${{ always() }}
