@@ -152,7 +152,7 @@ enum Windows {
         if let tab { settingsSelection.tab = tab }
         show("settings", title: "NeoPaste Settings",
              style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
-             size: NSSize(width: 720, height: 500)) {
+             size: NSSize(width: 680, height: 470)) {
             SettingsView(selection: settingsSelection)
         } configure: { window in
             // The sidebar runs to the top edge, under the traffic lights, as in System Settings.

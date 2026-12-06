@@ -31,14 +31,28 @@ struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(spacing: 0) {
-            SettingsSidebar(selection: selection)
+        // The system split view gives the real sidebar: floating Liquid Glass on macOS 26,
+        // the classic translucent sidebar before that.
+        NavigationSplitView(columnVisibility: .constant(.all)) {
+            List(selection: tabBinding) {
+                ForEach(SettingsTab.allCases) { tab in
+                    Label(tab.title, systemImage: tab.symbol)
+                        .tag(tab)
+                }
+            }
+            .listStyle(.sidebar)
+            .safeAreaInset(edge: .bottom, spacing: 0) { SidebarFooter() }
+            .navigationSplitViewColumnWidth(SettingsLayout.sidebarWidth)
+            .hidingSidebarToggle()
+        } detail: {
             detail
         }
+        .navigationSplitViewStyle(.balanced)
         .frame(width: SettingsLayout.width, height: SettingsLayout.height)
-        .background(Color(nsColor: .windowBackgroundColor))
-        // The window uses a transparent, full-size title bar: lay out under it.
-        .ignoresSafeArea()
+    }
+
+    private var tabBinding: Binding<SettingsTab?> {
+        Binding(get: { selection.tab }, set: { if let tab = $0 { selection.tab = tab } })
     }
 
     private var detail: some View {
@@ -46,8 +60,9 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(selection.tab.title)
                     .font(.title.weight(.bold))
-                    .padding(.horizontal, 20)
-                    .padding(.top, 18)
+                    .padding(.horizontal, 22)
+                    .padding(.top, 20)
+                    .padding(.bottom, 2)
                     .accessibilityAddTraits(.isHeader)
                 pane(for: selection.tab)
             }
@@ -80,128 +95,38 @@ struct SettingsView: View {
 }
 
 private enum SettingsLayout {
-    static let width: CGFloat = 720
-    static let height: CGFloat = 500
-    static let sidebarWidth: CGFloat = 190
-    /// Room for the traffic-light buttons above the first sidebar row.
-    static let titleBarClearance: CGFloat = 36
-    /// How far the floating glass sidebar sits from the window edge (macOS 26).
-    static let glassInset: CGFloat = 8
-    static let rowHeight: CGFloat = 30
-    static let rowRadius: CGFloat = 8
+    static let width: CGFloat = 680
+    static let height: CGFloat = 470
+    static let sidebarWidth: CGFloat = 176
 }
 
-// MARK: - Sidebar
-
-private struct SettingsSidebar: View {
-    @ObservedObject var selection: SettingsSelection
-
+/// The app's identity, resting quietly at the foot of the sidebar.
+private struct SidebarFooter: View {
     var body: some View {
-        if #available(macOS 26.0, *) {
-            // Liquid Glass: a floating panel inset from the window edge, like system sidebars.
-            rows(topClearance: SettingsLayout.titleBarClearance - SettingsLayout.glassInset)
-                .frame(width: SettingsLayout.sidebarWidth)
-                .frame(maxHeight: .infinity, alignment: .top)
-                .glassSurface(cornerRadius: Radius.card)
-                .padding([.leading, .top, .bottom], SettingsLayout.glassInset)
+        HStack(spacing: 8) {
+            LogoView(size: 26)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("NeoPaste").font(.system(size: 12, weight: .semibold))
+                Text("Version \(AppInfo.version)").font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private extension View {
+    /// The sidebar is the only navigation, so it can never be collapsed.
+    @ViewBuilder
+    func hidingSidebarToggle() -> some View {
+        if #available(macOS 14.0, *) {
+            toolbar(removing: .sidebarToggle)
         } else {
-            rows(topClearance: SettingsLayout.titleBarClearance)
-                .frame(width: SettingsLayout.sidebarWidth)
-                .frame(maxHeight: .infinity, alignment: .top)
-                .background(SidebarMaterial())
-                .overlay(alignment: .trailing) {
-                    Rectangle()
-                        .fill(Color(nsColor: .separatorColor))
-                        .frame(width: 1)
-                }
+            self
         }
     }
-
-    private func rows(topClearance: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            ForEach(Array(SettingsTab.allCases.enumerated()), id: \.element) { index, tab in
-                SidebarRow(tab: tab, selected: selection.tab == tab) {
-                    selection.tab = tab
-                }
-                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
-            }
-        }
-        .padding(.horizontal, 10)
-        .padding(.top, topClearance)
-        .padding(.bottom, 10)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Settings sections")
-    }
-}
-
-private struct SidebarRow: View {
-    let tab: SettingsTab
-    let selected: Bool
-    let action: () -> Void
-
-    @State private var hovering = false
-    @Environment(\.controlActiveState) private var activeState
-
-    /// The accent highlight is only shown while the window is active, as in System Settings.
-    private var emphasized: Bool { selected && activeState != .inactive }
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: tab.symbol)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(emphasized ? Color.white : Color.accentColor)
-                    .frame(width: 22)
-                    .accessibilityHidden(true)
-                Text(tab.title)
-                    .font(.system(size: 13))
-                    .lineLimit(1)
-            }
-        }
-        .buttonStyle(SidebarRowStyle(selected: selected, emphasized: emphasized, hovering: hovering))
-        .onHover { hovering = $0 }
-        .animation(Motion.quick, value: hovering)
-        .animation(Motion.quick, value: selected)
-        .accessibilityLabel(tab.title)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-}
-
-private struct SidebarRowStyle: ButtonStyle {
-    let selected: Bool
-    let emphasized: Bool
-    let hovering: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(emphasized ? Color.white : Color.primary)
-            .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: SettingsLayout.rowHeight)
-            .background(fill(pressed: configuration.isPressed),
-                        in: RoundedRectangle.squircle(SettingsLayout.rowRadius))
-            .contentShape(RoundedRectangle.squircle(SettingsLayout.rowRadius))
-    }
-
-    private func fill(pressed: Bool) -> Color {
-        if emphasized { return Color.accentColor.opacity(pressed ? 0.85 : 1) }
-        if selected { return Color.primary.opacity(0.12) }
-        if pressed { return Color.primary.opacity(0.12) }
-        return Color.primary.opacity(hovering ? 0.07 : 0)
-    }
-}
-
-/// The system sidebar material, for systems without Liquid Glass.
-private struct SidebarMaterial: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = .sidebar
-        view.blendingMode = .behindWindow
-        view.state = .followsWindowActiveState
-        return view
-    }
-
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {}
 }
 
 private extension View {
@@ -499,17 +424,18 @@ private struct AboutSettings: View {
     var body: some View {
         Form {
             Section {
-                HStack(spacing: 14) {
-                    LogoView(size: 56)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("NeoPaste").font(.title3.bold())
-                        Text("Version \(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
-                            .foregroundStyle(.secondary)
-                        Text("Made by Ario Moniri. Free for personal, non-commercial use.")
-                            .font(.callout).foregroundStyle(.secondary)
-                    }
+                VStack(spacing: 4) {
+                    LogoView(size: 76)
+                        .padding(.bottom, 8)
+                    Text("NeoPaste").font(.title2.bold())
+                    Text("Version \(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
+                        .foregroundStyle(.secondary)
+                    Text("Made by Ario Moniri. Free for personal, non-commercial use.")
+                        .font(.callout).foregroundStyle(.secondary)
                 }
-                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+                .listRowBackground(Color.clear)
             }
 
             #if !APPSTORE
