@@ -155,26 +155,29 @@ MOUNT_POINT="$(printf '%s\n' "$ATTACH_OUTPUT" | sed -n 's|^.*\(/Volumes/.*\)$|\1
 MOUNTED_NAME="$(basename "$MOUNT_POINT")"
 
 # --- Volume icon -------------------------------------------------------------
-# hdiutil does not always carry .VolumeIcon.icns over from the source folder,
-# so place it on the mounted volume directly.
-if [ -n "$ICON_PATH" ] && [ ! -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
-  cp "$ICON_PATH" "$MOUNT_POINT/.VolumeIcon.icns" || warn "could not copy the volume icon"
-fi
-if [ -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
-  # The "has custom icon" flag on the volume root makes Finder use
-  # .VolumeIcon.icns for the mounted disk.
-  if command -v SetFile >/dev/null 2>&1; then
-    SetFile -a C "$MOUNT_POINT" || warn "SetFile failed; the mounted volume will show a generic icon"
-  elif xcrun --find SetFile >/dev/null 2>&1; then
-    xcrun SetFile -a C "$MOUNT_POINT" || warn "SetFile failed; the mounted volume will show a generic icon"
-  else
-    # SetFile ships with the Xcode command line tools. Without it, write the
-    # same flag (kHasCustomIcon, 0x0400, at offset 8 of the FinderInfo) directly.
-    xattr -wx com.apple.FinderInfo \
-      "0000000000000000040000000000000000000000000000000000000000000000" \
-      "$MOUNT_POINT" || warn "could not flag the volume icon; the mounted volume will show a generic icon"
+apply_volume_icon() {
+  # hdiutil does not always carry .VolumeIcon.icns over from the source folder,
+  # so place it on the mounted volume directly.
+  if [ -n "$ICON_PATH" ] && [ ! -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
+    cp "$ICON_PATH" "$MOUNT_POINT/.VolumeIcon.icns" || warn "could not copy the volume icon"
   fi
-fi
+  if [ -f "$MOUNT_POINT/.VolumeIcon.icns" ]; then
+    # The "has custom icon" flag on the volume root makes Finder use
+    # .VolumeIcon.icns for the mounted disk.
+    if command -v SetFile >/dev/null 2>&1; then
+      SetFile -a C "$MOUNT_POINT" || warn "SetFile failed; the mounted volume will show a generic icon"
+    elif xcrun --find SetFile >/dev/null 2>&1; then
+      xcrun SetFile -a C "$MOUNT_POINT" || warn "SetFile failed; the mounted volume will show a generic icon"
+    else
+      # SetFile ships with the Xcode command line tools. Without it, write the
+      # same flag (kHasCustomIcon, 0x0400, at offset 8 of the FinderInfo) directly.
+      xattr -wx com.apple.FinderInfo \
+        "0000000000000000040000000000000000000000000000000000000000000000" \
+        "$MOUNT_POINT" || warn "could not flag the volume icon; the mounted volume will show a generic icon"
+    fi
+  fi
+}
+apply_volume_icon
 
 # --- Finder window layout ----------------------------------------------------
 layout_window() {
@@ -231,6 +234,8 @@ sleep 2
 if [ "$LAYOUT_DONE" -eq 1 ] && [ ! -f "$MOUNT_POINT/.DS_Store" ]; then
   warn "Finder did not write .DS_Store; the window layout may be missing"
 fi
+# Finder can drop the volume icon while it rewrites the window layout, so set it again last.
+apply_volume_icon
 rm -rf "$MOUNT_POINT/.fseventsd" "$MOUNT_POINT/.Trashes" 2>/dev/null || true
 chmod -Rf go-w "$MOUNT_POINT" 2>/dev/null || true
 sync
