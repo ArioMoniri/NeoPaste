@@ -1,0 +1,319 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import AppKit
+import UniformTypeIdentifiers
+
+/// The one place that decides how a save happens and what the user is told about it.
+@MainActor
+final class SaveCoordinator: ObservableObject {
+    static let shared = SaveCoordinator()
+
+    enum Source { case shortcut, menu, automation }
+
+    @Published private(set) var recents: [URL] = []
+    @Published private(set) var batchActive = false
+    @Published private(set) var batchCount = 0
+
+    private let monitor = ClipboardMonitor.shared
+    private var batchFolder: URL?
+    private var batchIdleTask: Task<Void, Never>?
+    private let batchIdleMinutes = 10
+    private static let appendable: Set<String> = ["txt", "md", "csv", "json", "html", "xml", "svg"]
+
+    private init() {
+        let paths = UserDefaults.standard.stringArray(forKey: Keys.recentFiles) ?? []
+        recents = paths.map { URL(fileURLWithPath: $0) }
+        monitor.onNewCopy = { [weak self] content in self?.handleNewCopy(content) }
+    }
+
+    // MARK: Saving
+
+    func saveNow(source: Source, format: String? = nil) {
+        let content = monitor.content
+        guard !content.isEmpty else {
+            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+                            symbol: "doc.on.clipboard")
+            return
+        }
+        if let format, !SmartFormat.formats(for: content).contains(format) {
+            HUD.shared.error("Can’t save this as \(format.uppercased())",
+                             hint: "The clipboard holds \(content.kind.lowercased()).")
+            return
+        }
+        let chosen = format ?? SmartFormat.defaultFormat(for: content)
+        if Prefs.reviewBeforeSave, source != .automation, ReviewWindowController.canReview(content) {
+            ReviewWindowController.shared.show(content, format: chosen)
+            return
+        }
+        let style: SaveStyle = source == .shortcut ? Prefs.shortcutStyle : (source == .menu ? Prefs.menuStyle : .direct)
+        switch style {
+        case .direct: saveDirectly(content, format: chosen)
+        case .dialog: saveWithPanel(content, format: chosen)
+        }
+    }
+
+    func review() {
+        let content = monitor.content
+        guard ReviewWindowController.canReview(content) else {
+            HUD.shared.info("Nothing to review", subtitle: "Copy text or an image first.", symbol: "doc.on.clipboard")
+            return
+        }
+        ReviewWindowController.shared.show(content, format: SmartFormat.defaultFormat(for: content))
+    }
+
+    @discardableResult
+    func saveDirectly(_ content: ClipboardContent, format: String, name: String? = nil, quiet: Bool = false) -> URL? {
+        do {
+            let folder = FileSaver.destinationFolder(for: content, batchFolder: batchActive ? batchFolder : nil)
+            let url: URL
+            if let name {
+                url = try SaveLocation.withAccess(to: SaveLocation.folder()) {
+                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                    var target = folder.appendingPathComponent(FileNamer.sanitize(name))
+                    let ext = FileSaver.fileExtension(for: format, content: content)
+                    if !ext.isEmpty { target = target.appendingPathExtension(ext) }
+                    return try FileSaver.write(content, format: format, to: FileNamer.unique(target))
+                }
+            } else {
+                url = try FileSaver.save(content, format: format, into: folder, counter: batchCount + 1)
+            }
+            finish(url, quiet: quiet)
+            return url
+        } catch {
+            report(error)
+            return nil
+        }
+    }
+
+    func saveWithPanel(_ content: ClipboardContent, format: String, suggestedName: String? = nil) {
+        let formats = SmartFormat.formats(for: content)
+        let panel = NSSavePanel()
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.directoryURL = FileSaver.destinationFolder(for: content)
+        panel.nameFieldStringValue = suggestedName ?? FileSaver.suggestedName(for: content, format: format)
+
+        let picker = FormatPicker(formats: formats, selected: format, content: content, panel: panel)
+        if formats.count > 1 { panel.accessoryView = picker.view }
+        picker.apply()
+
+        NSApp.activate(ignoringOtherApps: true)
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let saved = try FileSaver.write(content, format: picker.selected, to: url)
+            finish(saved, quiet: false)
+        } catch {
+            report(error)
+        }
+    }
+
+    /// Saves every item copied since NeoPaste started (kept in memory only).
+    func saveAllHistory() {
+        let items = monitor.history
+        guard !items.isEmpty else { return }
+        var saved: [URL] = []
+        for (index, item) in items.reversed().enumerated() {
+            do {
+                let folder = FileSaver.destinationFolder(for: item.content)
+                let url = try FileSaver.save(item.content, format: SmartFormat.defaultFormat(for: item.content),
+                                             into: folder, counter: index + 1)
+                saved.append(url)
+                remember(url)
+            } catch {
+                continue
+            }
+        }
+        guard let last = saved.last else {
+            HUD.shared.error("Couldn’t save the recent copies", hint: "Check the save folder in Settings.")
+            return
+        }
+        HUD.shared.saved(last, title: "Saved \(saved.count) recent \(saved.count == 1 ? "copy" : "copies")")
+        Notifier.shared.saved(last, title: "Saved \(saved.count) recent copies")
+        Sound.saved()
+    }
+
+    func appendToLastTextFile() {
+        guard let text = monitor.content.plainText else {
+            HUD.shared.info("Nothing to append", subtitle: "Copy some text first.", symbol: "text.append")
+            return
+        }
+        guard let url = lastTextFile else {
+            HUD.shared.info("No text file yet", subtitle: "Save some text first, then append to it.",
+                            symbol: "text.append")
+            return
+        }
+        do {
+            try FileSaver.append(text, to: url)
+            HUD.shared.saved(url, title: "Added to \(url.lastPathComponent)")
+            Sound.saved()
+        } catch {
+            report(error)
+        }
+    }
+
+    var lastTextFile: URL? {
+        guard let path = UserDefaults.standard.string(forKey: Keys.lastTextFile),
+              FileManager.default.fileExists(atPath: path) else { return nil }
+        return URL(fileURLWithPath: path)
+    }
+
+    func clearRecents() {
+        recents = []
+        UserDefaults.standard.removeObject(forKey: Keys.recentFiles)
+    }
+
+    // MARK: Batch mode
+
+    func toggleBatch() { setBatch(!batchActive) }
+
+    func setBatch(_ on: Bool) {
+        guard on != batchActive else { return }
+        if on {
+            let base = FileSaver.destinationFolder(for: .empty)
+            if Prefs.batchSubfolder {
+                let formatter = DateFormatter()
+                formatter.locale = Locale(identifier: "en_US_POSIX")
+                formatter.dateFormat = "yyyy-MM-dd HH.mm"
+                batchFolder = base.appendingPathComponent("NeoPaste Batch \(formatter.string(from: Date()))", isDirectory: true)
+            } else {
+                batchFolder = base
+            }
+            batchCount = 0
+            batchActive = true
+            HUD.shared.info("Batch Mode is on", subtitle: "Everything you copy is saved automatically.",
+                            symbol: "square.stack.3d.down.right.fill")
+            restartBatchIdleTimer()
+        } else {
+            batchIdleTask?.cancel()
+            batchActive = false
+            let folder = batchFolder
+            batchFolder = nil
+            if batchCount > 0, let folder {
+                let files = batchCount == 1 ? "1 file" : "\(batchCount) files"
+                HUD.shared.info("Batch finished — \(files) saved",
+                                subtitle: "In \(SaveLocation.displayPath(folder)) — click to show",
+                                symbol: "checkmark.circle.fill", url: folder)
+                Notifier.shared.saved(folder, title: "Batch finished — \(files) saved",
+                                      body: "In \(SaveLocation.displayPath(folder)). Click to show in Finder.")
+            } else {
+                HUD.shared.info("Batch Mode is off", symbol: "square.stack.3d.down.right")
+            }
+        }
+    }
+
+    private func handleNewCopy(_ content: ClipboardContent) {
+        guard batchActive else { return }
+        let format = SmartFormat.defaultFormat(for: content)
+        guard let url = saveDirectly(content, format: format, quiet: true) else { return }
+        batchCount += 1
+        HUD.shared.saved(url, title: "Batch Mode · \(batchCount) saved")
+        Sound.saved()
+        restartBatchIdleTimer()
+    }
+
+    private func restartBatchIdleTimer() {
+        batchIdleTask?.cancel()
+        let minutes = batchIdleMinutes
+        batchIdleTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(minutes) * 60 * 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.setBatch(false)
+        }
+    }
+
+    // MARK: Results
+
+    /// For saves performed elsewhere (the review window) that still need recents and feedback.
+    func didSave(_ url: URL) { finish(url, quiet: false) }
+
+    private func finish(_ url: URL, quiet: Bool) {
+        remember(url)
+        guard !quiet else { return }
+        HUD.shared.saved(url)
+        Notifier.shared.saved(url)
+        Sound.saved()
+    }
+
+    private func remember(_ url: URL) {
+        var list = recents.filter { $0 != url }
+        list.insert(url, at: 0)
+        recents = Array(list.prefix(8))
+        UserDefaults.standard.set(recents.map(\.path), forKey: Keys.recentFiles)
+        if Self.appendable.contains(url.pathExtension.lowercased()) {
+            UserDefaults.standard.set(url.path, forKey: Keys.lastTextFile)
+        }
+    }
+
+    private func report(_ error: Error) {
+        if let saveError = error as? SaveError, saveError == .cancelled { return }
+        let cocoa = error as NSError
+        let message: String
+        var hint = "Choose a save folder in Settings → General."
+        if cocoa.domain == NSCocoaErrorDomain,
+           [NSFileWriteNoPermissionError, NSFileReadNoPermissionError, NSFileWriteVolumeReadOnlyError].contains(cocoa.code) {
+            message = "NeoPaste can’t write to that folder"
+        } else if let saveError = error as? SaveError {
+            message = saveError.errorDescription ?? "Couldn’t save the clipboard"
+            if saveError != .folderUnavailable { hint = "" }
+        } else {
+            message = "Couldn’t save: \(error.localizedDescription)"
+            hint = ""
+        }
+        HUD.shared.error(message, hint: hint)
+        Notifier.shared.failed(message)
+    }
+}
+
+/// The "Format" pop-up shown in the save panel. Changing it updates the file extension.
+@MainActor
+private final class FormatPicker: NSObject {
+    let view: NSView
+    private let popup: NSPopUpButton
+    private let formats: [String]
+    private let content: ClipboardContent
+    private weak var panel: NSSavePanel?
+    private(set) var selected: String
+
+    init(formats: [String], selected: String, content: ClipboardContent, panel: NSSavePanel) {
+        self.formats = formats
+        self.selected = formats.contains(selected) ? selected : (formats.first ?? selected)
+        self.content = content
+        self.panel = panel
+        popup = NSPopUpButton(frame: .zero, pullsDown: false)
+        popup.addItems(withTitles: formats.map(SmartFormat.title))
+        let label = NSTextField(labelWithString: "Format:")
+        let stack = NSStackView(views: [label, popup])
+        stack.orientation = .horizontal
+        stack.spacing = 8
+        stack.edgeInsets = NSEdgeInsets(top: 12, left: 20, bottom: 12, right: 20)
+        view = stack
+        super.init()
+        popup.target = self
+        popup.action = #selector(changed)
+        if let index = formats.firstIndex(of: self.selected) { popup.selectItem(at: index) }
+    }
+
+    @objc private func changed() {
+        let index = popup.indexOfSelectedItem
+        guard formats.indices.contains(index) else { return }
+        selected = formats[index]
+        apply()
+    }
+
+    func apply() {
+        guard let panel else { return }
+        let ext = FileSaver.fileExtension(for: selected, content: content)
+        if selected == "folder" || ext.isEmpty {
+            panel.allowedContentTypes = []
+        } else if let type = UTType(filenameExtension: ext) {
+            panel.allowedContentTypes = [type]
+        } else {
+            panel.allowedContentTypes = []
+            let base = (panel.nameFieldStringValue as NSString).deletingPathExtension
+            panel.nameFieldStringValue = "\(base).\(ext)"
+        }
+    }
+}

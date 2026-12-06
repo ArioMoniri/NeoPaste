@@ -1,0 +1,131 @@
+//
+// NeoPaste — Copyright © 2025-2026 Ariorad Moniri
+// Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+//
+
+import AppKit
+import Carbon.HIToolbox
+import HotKey
+
+enum ShortcutAction: String, CaseIterable, Identifiable {
+    case save
+    case toggleBatch
+
+    var id: String { rawValue }
+
+    var defaultsKey: String {
+        switch self {
+        case .save: return Keys.shortcutSave
+        case .toggleBatch: return Keys.shortcutBatch
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .save: return "Save clipboard"
+        case .toggleBatch: return "Turn Batch Mode on or off"
+        }
+    }
+
+    var defaultCombo: KeyCombo? {
+        switch self {
+        case .save: return KeyCombo(key: .s, modifiers: [.command, .shift])
+        case .toggleBatch: return nil
+        }
+    }
+}
+
+private struct StoredCombo: Codable {
+    let keyCode: UInt32
+    let modifiers: UInt32
+}
+
+/// Registers the global shortcuts. Uses Carbon hot keys, which need no special permission.
+@MainActor
+final class ShortcutManager: ObservableObject {
+    static let shared = ShortcutManager()
+
+    @Published private(set) var combos: [ShortcutAction: KeyCombo] = [:]
+    var handler: ((ShortcutAction) -> Void)?
+
+    private var hotKeys: [ShortcutAction: HotKey] = [:]
+    private static let carbonMask = UInt32(cmdKey | shiftKey | optionKey | controlKey)
+
+    func start() {
+        for action in ShortcutAction.allCases {
+            let data = UserDefaults.standard.data(forKey: action.defaultsKey)
+            if let data, data.isEmpty { continue } // The user removed this shortcut on purpose.
+            if let combo = data.flatMap(Self.decode) ?? action.defaultCombo {
+                combos[action] = combo
+                register(action)
+            }
+        }
+    }
+
+    func set(_ combo: KeyCombo?, for action: ShortcutAction) {
+        hotKeys[action] = nil
+        if let combo {
+            combos[action] = combo
+            let stored = StoredCombo(keyCode: combo.carbonKeyCode, modifiers: combo.carbonModifiers)
+            UserDefaults.standard.set(try? JSONEncoder().encode(stored), forKey: action.defaultsKey)
+            register(action)
+        } else {
+            combos[action] = nil
+            // An empty value means "the user removed it", as opposed to "never set".
+            UserDefaults.standard.set(Data(), forKey: action.defaultsKey)
+        }
+    }
+
+    func resetToDefaults() {
+        for action in ShortcutAction.allCases {
+            UserDefaults.standard.removeObject(forKey: action.defaultsKey)
+            hotKeys[action] = nil
+            combos[action] = nil
+        }
+        start()
+    }
+
+    /// Pauses the shortcuts while the user is recording a new one.
+    func setPaused(_ paused: Bool) {
+        hotKeys.values.forEach { $0.isPaused = paused }
+    }
+
+    /// The action already using `combo`, if any (other than `action`).
+    func conflict(for combo: KeyCombo, excluding action: ShortcutAction) -> ShortcutAction? {
+        combos.first { $0.key != action && $0.value == combo }?.key
+    }
+
+    func display(_ action: ShortcutAction) -> String {
+        combos[action].map(Self.display) ?? ""
+    }
+
+    static func display(_ combo: KeyCombo) -> String {
+        var text = ""
+        let flags = combo.modifiers
+        if flags.contains(.control) { text += "⌃" }
+        if flags.contains(.option) { text += "⌥" }
+        if flags.contains(.shift) { text += "⇧" }
+        if flags.contains(.command) { text += "⌘" }
+        text += combo.key?.description ?? "?"
+        return text
+    }
+
+    private static func decode(_ data: Data) -> KeyCombo? {
+        guard let stored = try? JSONDecoder().decode(StoredCombo.self, from: data) else { return nil }
+        // Versions before 1.5 stored AppKit flags here by mistake; fall back to the default then.
+        guard stored.modifiers & ~carbonMask == 0, stored.modifiers != 0 else { return nil }
+        return KeyCombo(carbonKeyCode: stored.keyCode, carbonModifiers: stored.modifiers)
+    }
+
+    private func register(_ action: ShortcutAction) {
+        guard let combo = combos[action], combo.key != nil else {
+            combos[action] = nil
+            return
+        }
+        let hotKey = HotKey(keyCombo: combo)
+        hotKey.keyDownHandler = { [weak self] in
+            Task { @MainActor in self?.handler?(action) }
+        }
+        hotKeys[action] = hotKey
+    }
+}

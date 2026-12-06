@@ -2,48 +2,72 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>NeoPaste</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.Falcon.NeoPaste</string>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>NeoPaste</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.4</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>CFBundleExecutable</key>
-	<string>NeoPaste</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.Falcon.NeoPaste.commands</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>neopaste</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
-	<key>LSBackgroundOnly</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>LSMultipleInstancesProhibited</key>
 	<true/>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>NeoPaste asks Finder which folder is open, so it can save your clipboard there.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
-	<key>NSSupportsAutomaticGraphicsSwitching</key>
-	<true/>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.utilities</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2025-2026 Ariorad Moniri</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>NSNotificationUsageDescription</key>
-	<string>NeoPaste needs notifications permission to alert you when files are saved.</string>
-	<key>NSAccessibilityUsageDescription</key>
-	<string>NeoPaste needs accessibility permission to work with keyboard shortcuts.</string>
-	<key>NSAppleEventsUsageDescription</key>
-	<string>This app needs to control preview apps for file previewing.</string>
-	<key>NSDocumentsFolderUsageDescription</key>
-	<string>NeoPaste needs access to save files in your chosen locations.</string>
-	<key>NSDownloadsFolderUsageDescription</key>
-	<string>NeoPaste needs access to save files to your Downloads folder.</string>
-	<key>LSMultipleInstancesProhibited</key>
-	<true/>
-    <key>SUPublicEDKey</key>
-    <string>WJW6oDc04x7UBySwM3UPsuzgcyJafp+682VWdVNSt/g=</string>
-
-    <key>SUFeedURL</key>
-    <string>https://raw.githubusercontent.com/ArioMoniri/NeoPaste/refs/heads/Updates/appcast.xml</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Save Clipboard Here</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>saveClipboardHere</string>
+			<key>NSPortName</key>
+			<string>NeoPaste</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.folder</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
