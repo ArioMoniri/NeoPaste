@@ -1,79 +1,125 @@
 <p align="center">
-  <img src="docs/media/header.png" alt="NeoPaste — save your clipboard as a file" width="100%">
+  <img src="docs/media/header.png" alt="NeoPaste" width="100%">
+</p>
+
+<h3 align="center">Save whatever is on your clipboard as a file, with one shortcut.</h3>
+
+<p align="center">
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.5.0/NeoPaste-1.5.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="52"></a>
+  &nbsp;
+  <a href="#mac-app-store"><img src="docs/media/badges/mac-app-store.svg" alt="Coming soon to the Mac App Store" height="52"></a>
+  &nbsp;
+  <a href="#homebrew"><img src="docs/media/badges/homebrew.svg" alt="Install with Homebrew" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=release&color=16a8a0"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest&color=16a8a0"></a>
   <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" src="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml/badge.svg"></a>
-  <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-1c2430">
-  <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-1c2430"></a>
+  <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%20Ventura%20or%20later-1c2430">
+  <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-1c2430">
 </p>
 
-NeoPaste is a small menu-bar app for macOS. Copy something — text, code, a screenshot, a link, files — press **⇧⌘S**, and it is saved as a file in the folder you chose. No window to open and no dialog to click through, unless you want one.
+## What it does
+
+You copied something and you want it as a file. Normally that means opening an app, pasting, and going through a save dialog.
+
+With NeoPaste you press **⇧⌘S**. The file is written to your folder and a small confirmation appears at the top of the screen.
 
 <p align="center">
-  <img src="docs/media/flow.svg" alt="Copy anything, press Shift-Command-S, and it becomes a file" width="760">
+  <img src="docs/media/flow.svg" alt="Copy, press Shift-Command-S, get a file" width="720">
+</p>
+
+| You copy | You get |
+| --- | --- |
+| Text | `.txt` (or `.md`, `.rtf`) |
+| Code | `.swift`, `.py`, `.js`, `.sh`, `.sql`, `.css`, `.c` |
+| JSON, HTML, XML, SVG, a table | `.json`, `.html`, `.xml`, `.svg`, `.csv` |
+| A link | `.webloc` |
+| A screenshot or image | `.png` (or JPEG, HEIC, TIFF, GIF, BMP, PDF) |
+| Files in Finder | A copy, a `.zip`, or a folder |
+
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Text, a link and a screenshot, each saved with Shift-Command-S" width="820">
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="NeoPaste saving text, a link and a screenshot with one shortcut" width="860">
-</p>
-
-<p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 26-second launch video</a>
+  <a href="docs/media/neopaste-launch.mp4">Watch the 26-second video</a>
 </p>
 
 ## Install
 
-| | |
+### Download
+
+[**Download NeoPaste 1.5.0 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.5.0/NeoPaste-1.5.0.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
+
+### Which Macs it runs on
+
+| Your Mac | What to download |
 | --- | --- |
-| **Download** | Get `NeoPaste-<version>.dmg` from the [latest release](https://github.com/ArioMoniri/NeoPaste/releases/latest), open it, and drag NeoPaste onto Applications. |
-| **Homebrew** | `brew tap ariomoniri/neopaste https://github.com/ArioMoniri/NeoPaste` then `brew install --cask neopaste` |
-| **Mac App Store** | In preparation. The link will be added here once the app is approved. |
+| macOS 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe | The current release above. One download covers all of them. |
+| Apple silicon or Intel | The same file. It is a universal app. |
+| macOS 12 or earlier | Not supported. |
 
-NeoPaste needs macOS 13 Ventura or later and runs on Apple silicon and Intel Macs. On macOS 26 it uses Liquid Glass; on earlier versions it uses the standard system materials.
+On macOS 26 the app uses Liquid Glass. On macOS 13–15 it uses the standard system look; the features are the same. Every version is kept on the [releases page](https://github.com/ArioMoniri/NeoPaste/releases).
 
-Each release also ships a `.sha256` file. To check a download:
+### Homebrew
 
 ```bash
-shasum -a 256 -c NeoPaste-1.5.0.dmg.sha256
+brew tap ariomoniri/neopaste https://github.com/ArioMoniri/NeoPaste
 ```
 
-## Use
+```bash
+brew install --cask neopaste
+```
+
+### Mac App Store
+
+Submitted to Apple; the button above will link to the store once it is approved. The store version is sandboxed and is updated by the App Store.
+
+## How to use it
 
 1. Copy anything.
-2. Press **⇧⌘S** (you can change the shortcut on first launch or in Settings).
-3. A small confirmation appears under the menu bar. Click it to show the file in Finder.
+2. Press **⇧⌘S**. You can pick a different shortcut on first launch or in Settings.
+3. Click the confirmation to show the file in Finder.
 
-Everything else is in the menu-bar icon: save in a specific format, review and edit before saving, append to the last text file, or reopen something you saved.
+The menu-bar icon has the rest:
 
-## What it does
+| Menu item | What it does |
+| --- | --- |
+| Save As | Choose the format for this one save. |
+| Review and Edit | Check or edit the text, name the file and pick the format before saving. |
+| Append to last text file | Add the copied text to the file you saved before. |
+| Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
+| Recent Saves | Reopen something you saved. |
 
-- **Understands what you copied.** Links become `.webloc`, tables become `.csv`, JSON, SVG, HTML, XML and Markdown get their own extension, and code snippets are saved as `.swift`, `.py`, `.js`, `.sh`, `.sql`, `.css` or `.c`.
-- **Images your way.** PNG, JPEG, HEIC, TIFF, GIF, BMP or PDF, with a quality setting and an optional maximum size.
-- **Files too.** Copied files are saved as a copy, a ZIP archive or a folder.
-- **Batch Mode.** Switch it on and every copy is saved automatically into one dated folder. It switches itself off after ten idle minutes.
-- **Review before saving.** Check or edit the text, name the file and pick the format first.
-- **Tidy by default.** File-name templates (`{type} {date} {time} {n}`), subfolders by date or type, and saves never overwrite an existing file.
-- **Automation.** A `neopaste://` URL scheme ([docs](docs/URL-SCHEME.md)) and a Finder Services entry, “Save Clipboard Here”.
+In Settings you can change the save folder, sort files into subfolders by date or type, set a file-name template such as `{type}_{date}_{time}`, and choose image format, quality and maximum size. A save never overwrites an existing file.
 
-## Permissions and privacy
+For automation there is a `neopaste://` URL scheme ([reference](docs/URL-SCHEME.md)) and a Finder Services entry, “Save Clipboard Here”.
 
-NeoPaste asks for nothing at first launch. It asks once, in place, when you switch on a feature that needs it:
+## Permissions
 
-| Permission | Asked when | Used for |
+None at first launch. NeoPaste asks once, at the moment you turn on a feature that needs it.
+
+| Permission | When it is asked | Why |
 | --- | --- | --- |
-| Notifications | You turn on “Also post a notification” | A banner when a file is saved. The built-in confirmation works without it. |
-| Finder automation | You turn on “Save into the frontmost Finder window” (direct download only) | Asking Finder which folder is open. |
-| A folder | You choose a save folder | Writing files there. Downloads works out of the box. |
+| Notifications | You turn on “Also post a notification” | A system banner when a file is saved. The built-in confirmation works without it. |
+| Finder automation | You turn on “Save into the frontmost Finder window” (DMG version only) | To ask Finder which folder is open. |
+| A folder | You choose a save folder other than Downloads | To write files there. |
 
-It never needs Accessibility or Full Disk Access.
+It never asks for Accessibility or Full Disk Access.
 
-Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are kept in memory only and forgotten when you quit, and copies that password managers mark as secret are never kept or auto-saved. The direct-download build makes one kind of network request: the update check to GitHub, which you can turn off in Settings → About. The Mac App Store build makes none. Details are in [PRIVACY.md](PRIVACY.md).
+## Privacy
+
+- Clipboard content stays on your Mac. There is no account and no analytics.
+- Recent copies are held in memory only and are gone when you quit.
+- Copies that password managers mark as secret are never kept or auto-saved.
+- The DMG version makes one kind of network request: the update check to GitHub. You can turn it off in Settings → About. The App Store version makes none.
+
+Details: [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-You need Xcode 26 or later (the project uses the macOS 26 SDK and deploys back to macOS 13).
+Requires Xcode 26 or later.
 
 ```bash
 git clone https://github.com/ArioMoniri/NeoPaste.git
@@ -83,23 +129,26 @@ git clone https://github.com/ArioMoniri/NeoPaste.git
 cd NeoPaste && xcodebuild -project NeoPaste.xcodeproj -scheme NeoPaste -configuration Debug build
 ```
 
-The same target builds two variants; the Mac App Store one is sandboxed and has no updater. See [packaging/README.md](packaging/README.md) for how releases, the DMG and the App Store upload are produced.
+How releases, the DMG and the App Store upload are produced: [packaging/README.md](packaging/README.md).
 
 ## Project
 
-- [Roadmap](ROADMAP.md) — what shipped and what may come next
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Support](SUPPORT.md) — how to get help or [report a problem](https://github.com/ArioMoniri/NeoPaste/issues/new/choose)
-- [Security policy](SECURITY.md)
-- [Website](https://neopaste.replit.app/)
+| | |
+| --- | --- |
+| Report a bug or ask for a feature | [New issue](https://github.com/ArioMoniri/NeoPaste/issues/new/choose) |
+| What changed in each version | [CHANGELOG.md](CHANGELOG.md) |
+| What may come next | [ROADMAP.md](ROADMAP.md) |
+| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Getting help | [SUPPORT.md](SUPPORT.md) |
+| Reporting a vulnerability | [SECURITY.md](SECURITY.md) |
+| Website | [neopaste.replit.app](https://neopaste.replit.app/) |
 
 ## License
 
-NeoPaste is free for personal and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use is not permitted; for a commercial license, contact the author. The name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
+Copyright © 2025–2026 Ariorad Moniri.
 
-## Author
-
-Made by [Ario Moniri](https://github.com/ArioMoniri). If NeoPaste is useful to you, you can [buy me a coffee](https://buymeacoffee.com/ariomoniri).
+NeoPaste is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, study and modify it for personal and other non-commercial purposes. Commercial use needs a separate license from the author. The name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
 
 NeoPaste uses [HotKey](https://github.com/soffes/HotKey) and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation).
+
+Made by [Ariorad Moniri](https://github.com/ArioMoniri). If NeoPaste is useful to you, you can [buy me a coffee](https://buymeacoffee.com/ariomoniri).

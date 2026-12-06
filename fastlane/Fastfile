@@ -54,6 +54,8 @@ platform :mac do
       force: true,
       submit_for_review: submit,
       automatic_release: true,
+      # precheck cannot sign in with an API key for all of its checks and fails on its own.
+      run_precheck_before_submit: false,
       precheck_include_in_app_purchases: false,
       submission_information: {
         export_compliance_uses_encryption: false,

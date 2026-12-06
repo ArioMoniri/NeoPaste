@@ -34,4 +34,12 @@ VERSION="$VERSION" SHA256="$SHA256" perl -pi -e '
 grep -q "version \"$VERSION\"" "$CASK" || { echo "error: version line not updated in $CASK" >&2; exit 1; }
 grep -q "sha256 \"$SHA256\"" "$CASK" || { echo "error: sha256 line not updated in $CASK" >&2; exit 1; }
 
+# The README's download button links straight to the DMG of the current release.
+README="$(dirname "$CASK")/../README.md"
+if [ -f "$README" ]; then
+  VERSION="$VERSION" perl -pi -e '
+    s{releases/download/v[0-9.]+/NeoPaste-[0-9.]+\.dmg}{releases/download/v$ENV{VERSION}/NeoPaste-$ENV{VERSION}.dmg}g;
+  ' "$README"
+fi
+
 echo "Updated $CASK to $VERSION ($SHA256)"

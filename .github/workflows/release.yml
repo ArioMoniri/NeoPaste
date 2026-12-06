@@ -341,7 +341,7 @@ jobs:
           fi
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "Update Homebrew cask to $VERSION" Casks/neopaste.rb
+              commit -m "Update Homebrew cask and download link to $VERSION" Casks/neopaste.rb README.md
           if ! git push origin HEAD:main; then
             echo "::warning::Could not push the cask update to main. Run scripts/update-cask.sh $VERSION $SHA256 and commit the result."
           fi
