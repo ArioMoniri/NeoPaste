@@ -1,0 +1,18 @@
+{
+  "name": "neopaste-video",
+  "private": true,
+  "description": "Remotion sources for the NeoPaste launch video and App Store preview.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:launch": "remotion render src/index.ts Launch out/neopaste-launch.mp4",
+    "render:preview": "remotion render src/index.ts AppPreview out/neopaste-app-preview.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

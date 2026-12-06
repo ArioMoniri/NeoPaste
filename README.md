@@ -19,6 +19,10 @@ NeoPaste is a small menu-bar app for macOS. Copy something — text, code, a scr
   <img src="docs/media/demo.gif" alt="NeoPaste saving text, a link and a screenshot with one shortcut" width="860">
 </p>
 
+<p align="center">
+  <a href="docs/media/neopaste-launch.mp4">Watch the 26-second launch video</a>
+</p>
+
 ## Install
 
 | | |

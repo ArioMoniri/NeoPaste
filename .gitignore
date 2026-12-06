@@ -15,3 +15,6 @@ fastlane/report.xml
 
 # Node
 node_modules/
+
+# Remotion
+video/out/
