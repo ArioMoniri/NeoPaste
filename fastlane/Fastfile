@@ -8,7 +8,6 @@
 #   APP_BUILD_NUMBER   build to attach when submitting (optional)
 #   UPLOAD_METADATA    "true" to upload metadata and screenshots (default true)
 #   SUBMIT_FOR_REVIEW  "true" to submit the version for App Review (default false)
-#   SKIP_PRICE_TIER    "true" to leave the price alone (default: set to free)
 
 default_platform(:mac)
 
@@ -62,8 +61,8 @@ platform :mac do
       }
     }
 
-    # Free app. Only touched together with the metadata.
-    options[:price_tier] = 0 if upload_metadata && !env_true?("SKIP_PRICE_TIER", false)
+    # The price is not set here: App Store Connect no longer accepts the request fastlane
+    # sends for it. Set "Free" once under Pricing and Availability in the browser.
 
     build_number = ENV["APP_BUILD_NUMBER"].to_s.strip
     options[:build_number] = build_number if submit && !build_number.empty?

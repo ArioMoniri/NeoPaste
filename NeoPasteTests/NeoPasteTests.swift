@@ -80,6 +80,14 @@ struct VersionTests {
 
 @MainActor
 struct CodecTests {
+    #if !APPSTORE
+    @Test func summarisesReleaseNotes() {
+        let notes = "## What’s new\n\n- **Batch Mode.** Saves every copy.\n- Smart formats for code\n- A third thing"
+        #expect(Updater.highlights(of: notes) == "Batch Mode · Smart formats for code")
+        #expect(Updater.highlights(of: "No bullets here") == "")
+    }
+    #endif
+
     private func samplePNG(width: Int = 40, height: Int = 20) -> Data {
         let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height,
                                    bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,

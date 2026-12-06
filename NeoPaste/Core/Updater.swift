@@ -96,9 +96,34 @@ final class Updater: ObservableObject {
                 page: URL(string: release.html_url) ?? AppInfo.repoURL,
                 dmg: dmg.flatMap { URL(string: $0.browser_download_url) },
                 checksum: sum.flatMap { URL(string: $0.browser_download_url) }))
+            announce()
         } catch {
             state = .failed("Couldn’t check for updates. Check your connection and try again.")
         }
+    }
+
+    /// Shows the update banner once per version, with the first lines of its release notes.
+    private func announce() {
+        guard let release = available,
+              UserDefaults.standard.string(forKey: Keys.announcedUpdate) != release.version else { return }
+        UserDefaults.standard.set(release.version, forKey: Keys.announcedUpdate)
+        HUD.shared.update(version: release.version, highlights: Self.highlights(of: release.notes)) {
+            Windows.showWhatsNew()
+        }
+    }
+
+    /// The first two bullet points of the release notes, as one short line.
+    static func highlights(of notes: String, limit: Int = 2) -> String {
+        notes.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.hasPrefix("- ") || $0.hasPrefix("* ") }
+            .prefix(limit)
+            .map { line -> String in
+                var text = String(line.dropFirst(2)).replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "`", with: "")
+                if let stop = text.firstIndex(where: { $0 == "." || $0 == ":" }) { text = String(text[..<stop]) }
+                return text.count > 48 ? String(text.prefix(47)) + "…" : text
+            }
+            .joined(separator: " · ")
     }
 
     /// Downloads the update, verifies it, swaps the app and relaunches.

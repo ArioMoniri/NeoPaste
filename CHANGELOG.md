@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- When an update is found, a banner names the new version and its first two changes; clicking it opens the full release notes.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

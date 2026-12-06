@@ -16,6 +16,12 @@ struct HUDContent: Equatable {
     var title = ""
     var subtitle = ""
     var fileURL: URL?
+    /// Run on click instead of showing a file.
+    var action: (() -> Void)?
+
+    static func == (a: HUDContent, b: HUDContent) -> Bool {
+        a.symbol == b.symbol && a.tint == b.tint && a.title == b.title && a.subtitle == b.subtitle && a.fileURL == b.fileURL
+    }
 }
 
 @MainActor
@@ -63,6 +69,15 @@ final class HUD {
     func info(_ title: String, subtitle: String = "", symbol: String = "info.circle.fill", url: URL? = nil) {
         show(HUDContent(symbol: symbol, tint: .accentColor, title: title, subtitle: subtitle, fileURL: url),
              duration: 2.6)
+    }
+
+    /// An update is ready: the version, what is in it, and one click to see the details.
+    func update(version: String, highlights: String, action: @escaping () -> Void) {
+        show(HUDContent(symbol: "arrow.down.circle.fill", tint: .accentColor,
+                        title: "NeoPaste \(version) is available",
+                        subtitle: highlights.isEmpty ? "Click to see what’s new" : "\(highlights) — click for details",
+                        fileURL: nil, action: action),
+             duration: 9, always: true)
     }
 
     func error(_ message: String, hint: String = "") {
@@ -150,7 +165,9 @@ final class HUD {
 
     private func clicked() {
         guard model.visible else { return }
-        if let url = model.content.fileURL {
+        if let action = model.content.action {
+            action()
+        } else if let url = model.content.fileURL {
             NSWorkspace.shared.activateFileViewerSelecting([url])
         }
         hide()

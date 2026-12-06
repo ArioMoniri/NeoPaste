@@ -31,6 +31,7 @@ enum Keys {
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
+    static let announcedUpdate = "announcedUpdateVersion"
     static let shortcutSave = "SaveClipboardShortcut"
     static let shortcutBatch = "ToggleBatchShortcut"
 }
