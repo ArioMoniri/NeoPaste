@@ -5,15 +5,16 @@ export const INK = '#141a22';
 export const TEAL = '#16a8a0';
 export const FONT = 'Inter, "Helvetica Neue", "DejaVu Sans", sans-serif';
 
-/** Shortcuts pressed in the screen recording, in seconds from its start. */
-export const KEYS: {from: number; to: number; keys: string[]; label: string}[] = [
-  {from: 1.5, to: 2.6, keys: ['⌘', 'A'], label: 'Select'},
-  {from: 2.6, to: 3.9, keys: ['⌘', 'C'], label: 'Copy'},
-  {from: 3.9, to: 6.6, keys: ['⇧', '⌘', 'S'], label: 'Saved as a file'},
-  {from: 8.5, to: 9.8, keys: ['⌘', 'C'], label: 'Copy a link'},
-  {from: 9.8, to: 12.5, keys: ['⇧', '⌘', 'S'], label: 'Saved as a file'},
-  {from: 14.4, to: 15.7, keys: ['⇧', '⌃', '⌘', '4'], label: 'Copy a screenshot'},
-  {from: 15.7, to: 18.4, keys: ['⇧', '⌘', 'S'], label: 'Saved as a file'},
+/** Length of the screen recording (made with Recordly; the key caps in it are KeyViz). */
+export const SCREEN_SECONDS = 26.5;
+
+/** What is happening in the screen recording, in seconds from its start. */
+export const STEPS: {from: number; to: number; step: string; label: string}[] = [
+  {from: 0.8, to: 5.8, step: '1', label: 'Copy anything. Here: formatted text'},
+  {from: 5.8, to: 11.2, step: '⇧⌘S', label: 'Saved as an .rtf file, formatting kept'},
+  {from: 11.2, to: 14.6, step: '2', label: 'Copy a screenshot'},
+  {from: 14.6, to: 19.8, step: '⇧⌘S', label: 'Saved as a .png image'},
+  {from: 19.8, to: 26.3, step: '3', label: 'A copied link becomes a .webloc file'},
 ];
 
 export const Backdrop: React.FC<{video?: boolean; dim?: number}> = ({video = false, dim = 0}) => (
@@ -48,55 +49,47 @@ export const Logo: React.FC<{size: number}> = ({size}) => {
   );
 };
 
-const Key: React.FC<{children: string; scale: number}> = ({children, scale}) => (
-  <div
-    style={{
-      minWidth: 58 * scale,
-      height: 58 * scale,
-      padding: `0 ${12 * scale}px`,
-      boxSizing: 'border-box',
-      borderRadius: 14 * scale,
-      background: 'linear-gradient(#ffffff, #eef1f4)',
-      boxShadow: `0 ${2 * scale}px 0 rgba(0,0,0,0.25), inset 0 0 0 1px rgba(20,26,34,0.12)`,
-      color: INK,
-      fontSize: 30 * scale,
-      fontWeight: 600,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }}
-  >
-    {children}
-  </div>
-);
-
-/** A pill that names the shortcut being pressed at `seconds` of the recording. */
-export const KeyCaption: React.FC<{seconds: number; scale?: number}> = ({seconds, scale = 1}) => {
+/** A pill that says what the recording shows at `seconds`. */
+export const StepCaption: React.FC<{seconds: number; scale?: number}> = ({seconds, scale = 1}) => {
   const {fps} = useVideoConfig();
-  const current = KEYS.find((k) => seconds >= k.from && seconds < k.to);
+  const current = STEPS.find((k) => seconds >= k.from && seconds < k.to);
   if (!current) return null;
-  const local = (seconds - current.from) * fps;
-  const pop = spring({frame: local, fps, config: {damping: 16, stiffness: 220}});
+  const pop = spring({frame: (seconds - current.from) * fps, fps, config: {damping: 16, stiffness: 220}});
   const out = interpolate(seconds, [current.to - 0.2, current.to], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <div
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: 12 * scale,
-        padding: `${12 * scale}px ${26 * scale}px ${12 * scale}px ${14 * scale}px`,
+        gap: 16 * scale,
+        padding: `${10 * scale}px ${28 * scale}px ${10 * scale}px ${10 * scale}px`,
         borderRadius: 999,
-        background: 'rgba(20,26,34,0.86)',
+        background: 'rgba(20,26,34,0.88)',
         boxShadow: '0 18px 50px rgba(20,26,34,0.28)',
         fontFamily: FONT,
         opacity: Math.min(pop, 1) * out,
         transform: `scale(${0.9 + 0.1 * pop})`,
       }}
     >
-      {current.keys.map((k, i) => (
-        <Key key={i} scale={scale}>{k}</Key>
-      ))}
-      <span style={{color: 'white', fontSize: 30 * scale, fontWeight: 500, marginLeft: 8 * scale}}>{current.label}</span>
+      <div
+        style={{
+          minWidth: 52 * scale,
+          height: 52 * scale,
+          padding: `0 ${14 * scale}px`,
+          boxSizing: 'border-box',
+          borderRadius: 999,
+          background: TEAL,
+          color: 'white',
+          fontSize: 28 * scale,
+          fontWeight: 700,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {current.step}
+      </div>
+      <span style={{color: 'white', fontSize: 30 * scale, fontWeight: 500}}>{current.label}</span>
     </div>
   );
 };

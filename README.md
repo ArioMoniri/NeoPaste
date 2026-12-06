@@ -50,11 +50,11 @@ flowchart LR
 ```
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Text, a link and a screenshot, each saved with Shift-Command-S" width="820">
+  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
 </p>
 
 <p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 26-second video</a>
+  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
 </p>
 
 ## Install
@@ -154,7 +154,7 @@ Waiting for Apple’s review; the button above will link to the store once it is
 | Subfolders | None, by date, or by type. |
 | File names | A template built from `{type}`, `{date}`, `{time}` and `{n}`. |
 | Images | Format, quality for JPEG and HEIC, and a maximum size. |
-| Text | Plain text, Markdown or RTF; smart formats can be switched off. |
+| Text | Plain text, Markdown, RTF, HTML or PDF; smart formats can be switched off. |
 
 With the default template a save is named like this:
 

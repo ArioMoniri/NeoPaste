@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Backdrop, FONT, INK, KeyCaption, Logo} from './shared';
+import {Backdrop, FONT, INK, Logo, SCREEN_SECONDS, StepCaption} from './shared';
 
 const INTRO = 90;
-const RATE = 1.3;
-const DEMO = Math.round((19.5 / RATE) * 30);
+const RATE = 1.15;
+const DEMO = Math.round((SCREEN_SECONDS / RATE) * 30);
 const FEATURES = 150;
 const OUTRO = 105;
 const SHADOW = '0 2px 24px rgba(8,30,50,0.45)';
@@ -31,7 +31,7 @@ const Intro: React.FC = () => {
   );
 };
 
-/** The screen recording inside the MacBook frame, with the pressed shortcut named underneath. */
+/** The screen recording inside the MacBook frame, with each step named underneath. */
 const Demo: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -48,14 +48,14 @@ const Demo: React.FC = () => {
         <Img src={staticFile('macbook-frame.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
       </div>
       <div style={{position: 'absolute', bottom: 44, height: 96, display: 'flex', alignItems: 'center'}}>
-        <KeyCaption seconds={seconds} scale={1.1} />
+        <StepCaption seconds={seconds} scale={1.1} />
       </div>
     </AbsoluteFill>
   );
 };
 
 const CARDS = [
-  {image: 'menu.png', zoom: 1.7, origin: '84% 0%', title: 'Everything in the menu bar', text: 'Pick a format, reopen a recent file, append to the last one.'},
+  {image: 'menu.png', zoom: 2.6, origin: '100% 0%', title: 'Everything in the menu bar', text: 'Pick a format, reopen a recent file, append to the last one.'},
   {image: 'review.png', zoom: 1.12, origin: '50% 0%', title: 'Review before saving', text: 'Edit the text, name the file, choose the format.'},
   {image: 'batch.png', zoom: 1.4, origin: '50% 0%', title: 'Batch Mode', text: 'Every copy is saved into one dated folder.'},
 ];

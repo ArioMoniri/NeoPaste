@@ -20,8 +20,13 @@ env:
 
 jobs:
   build:
-    name: Build and unit tests
-    runs-on: macos-26
+    name: Build and unit tests (${{ matrix.runner }})
+    # macos-26 carries Xcode 26; xcode-27 is the macOS 27 image with Xcode 27.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
       - name: Check out
@@ -91,7 +96,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: xcodebuild-logs
+          name: xcodebuild-logs-${{ matrix.runner }}
           path: build/logs
           if-no-files-found: ignore
           retention-days: 14
