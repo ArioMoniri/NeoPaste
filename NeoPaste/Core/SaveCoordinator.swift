@@ -172,7 +172,12 @@ final class SaveCoordinator: ObservableObject {
     func setBatch(_ on: Bool) {
         guard on != batchActive else { return }
         if on {
-            let base = FileSaver.destinationFolder(for: .empty)
+            var base = FileSaver.destinationFolder(for: .empty)
+            if Prefs.batchAskFolder {
+                // Cancelling the panel means "not now": Batch Mode stays off.
+                guard let chosen = Self.askForBatchFolder(startingAt: base) else { return }
+                base = chosen
+            }
             if Prefs.batchSubfolder {
                 let formatter = DateFormatter()
                 formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -204,8 +209,22 @@ final class SaveCoordinator: ObservableObject {
         }
     }
 
+    private static func askForBatchFolder(startingAt folder: URL) -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Start Batch Mode"
+        panel.message = "Choose where this Batch Mode run saves what you copy."
+        panel.directoryURL = folder
+        NSApp.activate(ignoringOtherApps: true)
+        guard panel.runModal() == .OK else { return nil }
+        return panel.url
+    }
+
     private func handleNewCopy(_ content: ClipboardContent) {
-        guard batchActive else { return }
+        guard batchActive, Prefs.batchFilter.accepts(content) else { return }
         let format = SmartFormat.defaultFormat(for: content)
         guard let url = saveDirectly(content, format: format, quiet: true) else { return }
         batchCount += 1
@@ -232,9 +251,21 @@ final class SaveCoordinator: ObservableObject {
     private func finish(_ url: URL, quiet: Bool) {
         remember(url)
         guard !quiet else { return }
+        applyAfterSave(url)
         HUD.shared.saved(url)
         Notifier.shared.saved(url)
         Sound.saved()
+    }
+
+    /// The "After saving" choices. Skipped in Batch Mode, where the clipboard keeps changing anyway.
+    private func applyAfterSave(_ url: URL) {
+        guard !batchActive else { return }
+        switch Prefs.afterSave {
+        case .nothing: break
+        case .copyFile: monitor.placeFile(url)
+        case .clear: monitor.clearClipboard()
+        }
+        if Prefs.openAfterSave { NSWorkspace.shared.open(url) }
     }
 
     private func remember(_ url: URL) {

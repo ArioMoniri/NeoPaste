@@ -72,12 +72,26 @@ enum SaveLocation {
     }
 
     #if !APPSTORE
-    /// The folder shown in the frontmost Finder window, if there is one.
+    /// Where a save should land according to Finder: inside the selected folder, next to the
+    /// selected file or app, or else in the folder the frontmost window shows.
     /// The first call makes macOS ask once whether NeoPaste may talk to Finder.
     static func frontFinderFolder() -> URL? {
         let source = """
         tell application "Finder"
             if (count of Finder windows) is 0 then return ""
+            try
+                set chosen to selection
+                if (count of chosen) is 1 then
+                    set theItem to item 1 of chosen
+                    if class of theItem is folder then
+                        return POSIX path of (theItem as alias)
+                    else
+                        return POSIX path of ((container of theItem) as alias)
+                    end if
+                else if (count of chosen) > 1 then
+                    return POSIX path of ((container of item 1 of chosen) as alias)
+                end if
+            end try
             try
                 return POSIX path of (target of front Finder window as alias)
             on error
@@ -134,6 +148,7 @@ enum FileSaver {
             if case .files(let urls) = content, let first = urls.first { return first.pathExtension }
             return ""
         case "folder": return ""
+        case "ocr": return "txt"
         default: return format
         }
     }
@@ -143,7 +158,8 @@ enum FileSaver {
         if format == "copy", case .files(let urls) = content, let first = urls.first {
             return first.deletingPathExtension().lastPathComponent
         }
-        return FileNamer.name(template: Prefs.nameTemplate, type: FileNamer.typeName(for: content), counter: counter)
+        return FileNamer.name(template: Prefs.nameTemplate, type: FileNamer.typeName(for: content),
+                              counter: counter, text: content.plainText)
     }
 
     /// Saves into `folder` under an automatically chosen, non-clashing name.
@@ -171,6 +187,8 @@ enum FileSaver {
         switch content {
         case .empty:
             throw SaveError.nothingToSave
+        case .image(let data) where format == "ocr":
+            try Data(TextRecognizer.text(in: data).utf8).write(to: url, options: .atomic)
         case .image(let data):
             let encoded = try ImageCodec.encode(data, as: format, quality: options.quality,
                                                 maxDimension: options.maxDimension)

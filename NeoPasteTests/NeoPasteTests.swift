@@ -54,6 +54,16 @@ struct FileNamerTests {
         #expect(dated.count == 10 && dated.contains("-"))
     }
 
+    @Test func namesFilesFromText() {
+        let date = Date(timeIntervalSince1970: 0)
+        #expect(FileNamer.snippet(from: "\n  Meeting notes: Q3/Q4 plan!\nsecond line") == "Meeting notes Q3 Q4 plan")
+        #expect(FileNamer.snippet(from: " \n ... ") == nil)
+        let long = FileNamer.snippet(from: String(repeating: "word ", count: 30))
+        #expect((long?.count ?? 99) <= 40)
+        #expect(FileNamer.name(template: "{text}", type: "Text", date: date, text: "Hello, world") == "Hello world")
+        #expect(FileNamer.name(template: "{text}", type: "Image", date: date) == "Image")
+    }
+
     @Test func sanitizesIllegalCharacters() {
         #expect(FileNamer.sanitize("a/b:c") == "a-b-c")
         #expect(FileNamer.sanitize("..hidden") == "hidden")
@@ -105,6 +115,57 @@ struct CodecTests {
         #expect(ImageCodec.pixelSize(of: small)?.width == 10)
         let pdf = try ImageCodec.encode(png, as: "pdf", quality: 0.8, maxDimension: 0)
         #expect(String(decoding: pdf.prefix(4), as: UTF8.self) == "%PDF")
+    }
+
+    @Test func editsImages() throws {
+        let png = samplePNG() // 40 × 20
+        let rotated = try #require(ImageCodec.apply(.rotateRight, to: png))
+        #expect(ImageCodec.pixelSize(of: rotated) == ImageCodec.PixelSize(width: 20, height: 40))
+        let back = try #require(ImageCodec.apply(.rotateLeft, to: rotated))
+        #expect(ImageCodec.pixelSize(of: back) == ImageCodec.PixelSize(width: 40, height: 20))
+        let flipped = try #require(ImageCodec.apply(.flipHorizontal, to: png))
+        #expect(ImageCodec.pixelSize(of: flipped) == ImageCodec.PixelSize(width: 40, height: 20))
+        let cropped = try #require(ImageCodec.apply(.crop(CGRect(x: 0.25, y: 0, width: 0.5, height: 0.5)), to: png))
+        #expect(ImageCodec.pixelSize(of: cropped) == ImageCodec.PixelSize(width: 20, height: 10))
+        let half = try #require(ImageCodec.apply(.scale(0.5), to: png))
+        #expect(ImageCodec.pixelSize(of: half) == ImageCodec.PixelSize(width: 20, height: 10))
+        #expect(ImageCodec.apply(.crop(.zero), to: png) == nil)
+        #expect(ImageCodec.apply(.rotateLeft, to: Data("not an image".utf8)) == nil)
+    }
+
+    /// The recognition itself needs Vision's language model, which hosted CI runners do not
+    /// always have, so only the plumbing around it is checked here.
+    @Test func offersTextInImages() {
+        let png = samplePNG()
+        #expect(SmartFormat.formats(for: .image(png)).contains("ocr"))
+        #expect(!SmartFormat.formats(for: .text("a")).contains("ocr"))
+        #expect(FileSaver.fileExtension(for: "ocr", content: .image(png)) == "txt")
+        #expect(throws: (any Error).self) { try TextRecognizer.text(in: Data("not an image".utf8)) }
+    }
+
+    @Test func filtersBatchCopies() {
+        #expect(BatchFilter.everything.accepts(.text("a")))
+        #expect(!BatchFilter.everything.accepts(.empty))
+        #expect(BatchFilter.text.accepts(.richText(Data())))
+        #expect(!BatchFilter.text.accepts(.image(Data())))
+        #expect(BatchFilter.images.accepts(.image(Data())))
+        #expect(BatchFilter.files.accepts(.files([URL(fileURLWithPath: "/tmp/a")])))
+        #expect(!BatchFilter.files.accepts(.text("a")))
+    }
+
+    @Test func cleansUpText() {
+        #expect(TextTools.trimLineEnds("a  \nb\t\n c") == "a\nb\n c")
+        #expect(TextTools.removeEmptyLines("a\n\n  \nb") == "a\nb")
+        #expect(TextTools.removeDuplicateLines("a\nb\na\nc\nb") == "a\nb\nc")
+        #expect(TextTools.sortLines("item 10\nitem 2\nitem 1") == "item 1\nitem 2\nitem 10")
+    }
+
+    @Test func picksMenuBarSymbol() {
+        #expect(StatusMenuController.symbol(for: .empty) == "doc.on.clipboard")
+        #expect(StatusMenuController.symbol(for: .image(Data())) == "photo")
+        #expect(StatusMenuController.symbol(for: .text("https://example.com")) == "link")
+        #expect(StatusMenuController.symbol(for: .text("just some words")) == "text.alignleft")
+        #expect(StatusMenuController.symbol(for: .files([URL(fileURLWithPath: "/a"), URL(fileURLWithPath: "/b")])) == "doc.on.doc")
     }
 
     @Test func convertsText() throws {

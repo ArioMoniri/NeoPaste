@@ -5,16 +5,18 @@ export const INK = '#141a22';
 export const TEAL = '#16a8a0';
 export const FONT = 'Inter, "Helvetica Neue", "DejaVu Sans", sans-serif';
 
-/** Length of the screen recording (made with Recordly; the key caps in it are KeyViz). */
-export const SCREEN_SECONDS = 26.5;
+/** Length of the screen recording. It was recorded and exported with Recordly (frame, shadow,
+ *  cursor zooms); the key caps in it are KeyViz. */
+export const SCREEN_SECONDS = 29.6;
 
 /** What is happening in the screen recording, in seconds from its start. */
 export const STEPS: {from: number; to: number; step: string; label: string}[] = [
-  {from: 0.8, to: 5.8, step: '1', label: 'Copy anything. Here: formatted text'},
-  {from: 5.8, to: 11.2, step: '⇧⌘S', label: 'Saved as an .rtf file, formatting kept'},
-  {from: 11.2, to: 14.6, step: '2', label: 'Copy a screenshot'},
-  {from: 14.6, to: 19.8, step: '⇧⌘S', label: 'Saved as a .png image'},
-  {from: 19.8, to: 26.3, step: '3', label: 'A copied link becomes a .webloc file'},
+  {from: 0.3, to: 3.9, step: '1', label: 'Copy anything. Here: formatted text'},
+  {from: 3.9, to: 8.3, step: '⇧⌘S', label: 'It is a file: .rtf, formatting kept'},
+  {from: 8.3, to: 13.3, step: '2', label: 'Copy an image'},
+  {from: 13.3, to: 17.8, step: '⇧⌘S', label: 'Saved as a .png, next to the first file'},
+  {from: 17.8, to: 26.8, step: '3', label: 'Menu bar → Review and Edit: rotate, crop, resize'},
+  {from: 26.8, to: 29.5, step: '✓', label: 'The edited image is saved too'},
 ];
 
 export const Backdrop: React.FC<{video?: boolean; dim?: number}> = ({video = false, dim = 0}) => (

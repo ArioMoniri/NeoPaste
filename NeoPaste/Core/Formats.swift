@@ -7,6 +7,7 @@ import AppKit
 import ImageIO
 import PDFKit
 import UniformTypeIdentifiers
+import Vision
 
 // MARK: - Smart text detection
 
@@ -121,7 +122,7 @@ enum SmartFormat {
     /// Formats offered in the "Save As" menu for the given content, best guess first.
     static func formats(for content: ClipboardContent) -> [String] {
         switch content {
-        case .image: return imageFormats
+        case .image: return imageFormats + ["ocr"]
         case .text(let text):
             if let detected = detect(text), !textFormats.contains(detected.ext) {
                 return [detected.ext] + textFormats
@@ -153,6 +154,7 @@ enum SmartFormat {
         case "copy": return "Copy of the File"
         case "folder": return "Folder of Copies"
         case "zip": return "ZIP Archive"
+        case "ocr": return "Text in the Image (.txt)"
         case "webloc": return "Web Link (.webloc)"
         case "md": return "Markdown"
         case "txt": return "Plain Text"
@@ -244,6 +246,92 @@ enum ImageCodec {
         CGImageDestinationAddImage(destination, cgImage, properties as CFDictionary)
         guard CGImageDestinationFinalize(destination) else { throw SaveError.conversionFailed }
         return output as Data
+    }
+}
+
+/// One editing step in the Review window. Rectangles are in unit coordinates, origin top-left.
+enum ImageEdit: Equatable {
+    case rotateLeft, rotateRight, flipHorizontal, flipVertical
+    case crop(CGRect)
+    case scale(Double)
+}
+
+extension ImageCodec {
+    /// Applies `edit` to encoded image bytes and returns the result as PNG, or nil when it can't be done.
+    static func apply(_ edit: ImageEdit, to data: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
+        let width = image.width, height = image.height
+        guard width > 0, height > 0 else { return nil }
+
+        let result: CGImage?
+        switch edit {
+        case .crop(let unit):
+            let rect = CGRect(x: unit.minX * CGFloat(width), y: unit.minY * CGFloat(height),
+                              width: unit.width * CGFloat(width), height: unit.height * CGFloat(height))
+                .integral
+                .intersection(CGRect(x: 0, y: 0, width: width, height: height))
+            guard rect.width >= 1, rect.height >= 1 else { return nil }
+            result = image.cropping(to: rect)
+        case .scale(let factor):
+            guard factor > 0 else { return nil }
+            let newWidth = max(1, Int((Double(width) * factor).rounded()))
+            let newHeight = max(1, Int((Double(height) * factor).rounded()))
+            result = draw(width: newWidth, height: newHeight) { context in
+                context.interpolationQuality = .high
+                context.draw(image, in: CGRect(x: 0, y: 0, width: newWidth, height: newHeight))
+            }
+        case .rotateLeft, .rotateRight:
+            result = draw(width: height, height: width) { context in
+                if edit == .rotateRight {
+                    context.translateBy(x: 0, y: CGFloat(width))
+                    context.rotate(by: -.pi / 2)
+                } else {
+                    context.translateBy(x: CGFloat(height), y: 0)
+                    context.rotate(by: .pi / 2)
+                }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            }
+        case .flipHorizontal, .flipVertical:
+            result = draw(width: width, height: height) { context in
+                if edit == .flipHorizontal {
+                    context.translateBy(x: CGFloat(width), y: 0)
+                    context.scaleBy(x: -1, y: 1)
+                } else {
+                    context.translateBy(x: 0, y: CGFloat(height))
+                    context.scaleBy(x: 1, y: -1)
+                }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            }
+        }
+        guard let edited = result else { return nil }
+
+        let output = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(output, UTType.png.identifier as CFString, 1, nil) else {
+            return nil
+        }
+        var properties: [CFString: Any] = [:]
+        // Keep the resolution, so a Retina screenshot stays the same size in points.
+        var keepsResolution = true
+        if case .scale = edit { keepsResolution = false }
+        if keepsResolution,
+           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] {
+            if let dpi = props[kCGImagePropertyDPIWidth] { properties[kCGImagePropertyDPIWidth] = dpi }
+            if let dpi = props[kCGImagePropertyDPIHeight] { properties[kCGImagePropertyDPIHeight] = dpi }
+        }
+        CGImageDestinationAddImage(destination, edited, properties as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { return nil }
+        return output as Data
+    }
+
+    private static func draw(width: Int, height: Int, _ body: (CGContext) -> Void) -> CGImage? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            return nil
+        }
+        body(context)
+        return context.makeImage()
     }
 }
 
@@ -358,7 +446,9 @@ enum TextCodec {
 
 enum FileNamer {
     /// Fills a template such as `{type}_{date}_{time}`. Unknown tokens are left as typed.
-    static func name(template: String, type: String, date: Date = Date(), counter: Int = 1) -> String {
+    /// `{text}` becomes the first words of the copied text, or the type when there is no text.
+    static func name(template: String, type: String, date: Date = Date(), counter: Int = 1,
+                     text: String? = nil) -> String {
         let dateFormatter = DateFormatter()
         dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = "yyyy-MM-dd"
@@ -367,10 +457,25 @@ enum FileNamer {
         let time = dateFormatter.string(from: date)
 
         var name = template
-        for (token, value) in ["{type}": type, "{date}": day, "{time}": time, "{n}": String(counter)] {
+        let words = text.flatMap(snippet) ?? type
+        for (token, value) in ["{type}": type, "{date}": day, "{time}": time, "{n}": String(counter), "{text}": words] {
             name = name.replacingOccurrences(of: token, with: value)
         }
         return sanitize(name)
+    }
+
+    /// The first words of the first line that has any, short enough for a file name.
+    static func snippet(from text: String) -> String? {
+        guard let line = text.split(whereSeparator: \.isNewline)
+            .map({ $0.trimmingCharacters(in: .whitespaces) })
+            .first(where: { $0.contains(where: { $0.isLetter || $0.isNumber }) }) else { return nil }
+        let allowed = line.map { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" ? $0 : " " }
+        var result = ""
+        for word in String(allowed).split(separator: " ") {
+            if !result.isEmpty, result.count + word.count + 1 > 40 { break }
+            result += result.isEmpty ? String(word.prefix(40)) : " " + word
+        }
+        return result.isEmpty ? nil : result
     }
 
     static func sanitize(_ name: String) -> String {
@@ -411,6 +516,25 @@ enum FileNamer {
     }
 }
 
+// MARK: - Text in images
+
+/// Reads the text in an image with the Vision framework. Everything happens on the Mac.
+enum TextRecognizer {
+    static func text(in data: Data) throws -> String {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+            throw SaveError.conversionFailed
+        }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = true
+        try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+        let lines = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
+        guard !lines.isEmpty else { throw SaveError.noTextFound }
+        return lines.joined(separator: "\n")
+    }
+}
+
 // MARK: - Errors
 
 enum SaveError: LocalizedError, Equatable {
@@ -419,6 +543,7 @@ enum SaveError: LocalizedError, Equatable {
     case unsupportedFormat(String)
     case folderUnavailable
     case cancelled
+    case noTextFound
 
     var errorDescription: String? {
         switch self {
@@ -427,6 +552,7 @@ enum SaveError: LocalizedError, Equatable {
         case .unsupportedFormat(let format): return "“\(format)” is not a format NeoPaste can write."
         case .folderUnavailable: return "NeoPaste cannot write to the save folder. Choose it again in Settings."
         case .cancelled: return "Cancelled."
+        case .noTextFound: return "No text was found in the image."
         }
     }
 }

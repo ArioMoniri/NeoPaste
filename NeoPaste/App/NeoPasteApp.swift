@@ -152,11 +152,13 @@ enum Windows {
         if let tab { settingsSelection.tab = tab }
         show("settings", title: "NeoPaste Settings",
              style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
-             size: NSSize(width: 680, height: 470)) {
+             size: NSSize(width: SettingsLayout.width, height: SettingsLayout.height)) {
             SettingsView(selection: settingsSelection)
         } configure: { window in
-            // The sidebar runs to the top edge, under the traffic lights, as in System Settings.
+            // No title bar of its own: the sidebar panel runs to the top edge and holds the
+            // window buttons, and each pane carries its name as a header.
             window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
             window.isMovableByWindowBackground = true
         }
     }

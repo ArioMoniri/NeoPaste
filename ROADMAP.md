@@ -23,15 +23,34 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Homebrew cask
 - Designed DMG
 
+## Coming in the next release
+
+Already on `main`:
+
+- Review and Edit that edits: rotate, flip, crop and resize images; style rich text; clean up plain text; trim a list of copied files
+- Menu-bar icon that can follow what is on the clipboard
+- After saving: put the saved file on the clipboard, clear the clipboard, or open the file
+- Text in an image saved as a `.txt` file, read on the Mac
+- `{text}` in file-name templates: the first words of the copied text
+- Batch Mode: ask for a folder when it starts, and save only text, only images or only files
+- Finder saves that follow the selection
+- New Settings layout and a taller DMG window
+
 ## Next
 
-In no particular order:
+Roughly in this order. The list comes from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents").
 
-- Localisation of the app
-- Finder Sync extension, for right-clicking on a folder's background
+- Copy a file's contents back to the clipboard (the reverse of a save)
+- Replace the last saved file instead of making a new one
+- HTML to Markdown, and CSV to JSON
+- More formats: web archive, ICS calendar events, ICO
+- Pause, and a list of apps whose copies are never kept
+- Hold a modifier key to change one save (ask where, pick a format)
+- Remember the last format used for each kind of content
 - App Intents for Shortcuts
-- More table formats
 - Command-line tool
+- Finder Sync extension, for right-clicking on a folder's background
+- Localisation of the app
 
 ## Not planned for now
 

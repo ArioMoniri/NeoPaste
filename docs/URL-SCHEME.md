@@ -17,7 +17,9 @@ NeoPaste registers the `neopaste://` URL scheme so that scripts and automation t
 
 `format` accepts any format that is valid for what is currently on the clipboard:
 
-`png`, `jpg`, `heic`, `tiff`, `gif`, `bmp`, `pdf`, `txt`, `md`, `rtf`, `html`, `csv`, `json`, `svg`, `webloc`, `zip`
+`png`, `jpg`, `heic`, `tiff`, `gif`, `bmp`, `pdf`, `txt`, `md`, `rtf`, `html`, `csv`, `json`, `svg`, `webloc`, `zip`, `ocr`
+
+`ocr` saves the text found in a copied image as a `.txt` file.
 
 For example, `format=png` works when the clipboard holds an image and `format=md` when it holds text. A format that does not fit the content cannot be used for that save.
 

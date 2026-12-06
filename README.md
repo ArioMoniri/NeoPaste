@@ -20,11 +20,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text, a screenshot and a link, each saved as a file with Shift-Command-S" width="860">
+  <img src="docs/media/demo.gif" alt="Formatted text and an image are each saved as a file with Shift-Command-S, then an image is rotated in Review and Edit and saved" width="860">
 </p>
 
 <p align="center">
-  <a href="docs/media/neopaste-launch.mp4">Watch the 35-second video</a>
+  <a href="docs/media/neopaste-launch.mp4">Watch the 37-second video</a>
 </p>
 
 <p align="center">
@@ -153,8 +153,8 @@ Everything else is in the menu-bar menu:
 
 | Menu item | What it does |
 | --- | --- |
-| Save As | Choose the format for this one save. |
-| Review and Edit | Check or edit the text, name the file and pick the format before saving. |
+| Save As | Choose the format for this one save. For an image this includes the text in it, as a `.txt` file. |
+| Review and Edit | Rotate, flip, crop or resize an image, edit text, then name the file and pick the format. |
 | Append to last text file | Add the copied text to the file you saved before. |
 | Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
 | Recent Saves | Reopen something you saved. |
@@ -163,11 +163,14 @@ Everything else is in the menu-bar menu:
 
 | Setting | Options |
 | --- | --- |
-| Save folder | Downloads by default, or any folder you choose. Optionally the frontmost Finder window (DMG version). |
+| Save folder | Downloads by default, or any folder you choose. Optionally the frontmost Finder window, or the folder selected in it (DMG version). |
 | Subfolders | None, by date, or by type. |
-| File names | A template built from `{type}`, `{date}`, `{time}` and `{n}`. |
+| File names | A template built from `{type}`, `{date}`, `{time}`, `{n}` and `{text}` (the first words of copied text). |
 | Images | Format, quality for JPEG and HEIC, and a maximum size. |
 | Text | Plain text, Markdown, RTF, HTML or PDF; smart formats can be switched off. |
+| After saving | Leave the clipboard, put the saved file on it, or clear it. Optionally open the file. |
+| Batch Mode | Ask for a folder when it starts; save everything, or only text, images or files. |
+| Menu-bar icon | Always the same, or showing what is on the clipboard. |
 
 With the default template a save is named like this:
 
