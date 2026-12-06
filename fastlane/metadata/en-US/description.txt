@@ -1,0 +1,35 @@
+NeoPaste turns whatever is on your clipboard into a file. Copy something, press ⌘⇧S, and the file is in your save folder. It lives in the menu bar and stays out of the way.
+
+WHAT IT SAVES
+• Text and code
+• Images and screenshots
+• PDFs
+• Files you copied in Finder
+
+HOW YOU SAVE
+• One global shortcut (⌘⇧S by default; you can change it)
+• Or from the menu bar icon
+• Optionally through a Review & Edit window, where you can check and change the content, name and format before saving
+
+FORMATS
+• Smart formats: NeoPaste recognises what you copied. Links are saved as .webloc, and JSON, CSV, SVG, HTML and Markdown get the matching file type.
+• Images: PNG, JPEG, HEIC, TIFF, GIF, BMP or PDF, with adjustable quality and a maximum size.
+• Text: TXT, Markdown, RTF, HTML or PDF.
+
+ORGANISING
+• File-name templates
+• Subfolders by date or by type
+• Append to the last text file instead of creating a new one
+• Recent saves in the menu
+
+BATCH MODE
+Turn on Batch Mode and everything you copy is saved into a dated folder until you turn it off. Useful when collecting quotes, screenshots or references.
+
+OTHER
+• Light, dark or system appearance
+• neopaste:// URL scheme for automation
+
+PRIVACY
+Everything stays on your Mac. There is no account, no analytics and no network use.
+
+NeoPaste is free, with no in-app purchases. It is open source: https://github.com/ArioMoniri/NeoPaste

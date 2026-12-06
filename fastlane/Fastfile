@@ -1,0 +1,73 @@
+# Used by .github/workflows/appstore.yml:
+#
+#   bundle exec fastlane mac metadata
+#
+# Environment:
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY  App Store Connect API key (.p8 contents)
+#   APP_VERSION        marketing version to edit or create, e.g. 1.5.0
+#   APP_BUILD_NUMBER   build to attach when submitting (optional)
+#   UPLOAD_METADATA    "true" to upload metadata and screenshots (default true)
+#   SUBMIT_FOR_REVIEW  "true" to submit the version for App Review (default false)
+#   SKIP_PRICE_TIER    "true" to leave the price alone (default: set to free)
+
+default_platform(:mac)
+
+def env_true?(name, default)
+  value = ENV[name].to_s.strip.downcase
+  return default if value.empty?
+  %w[1 true yes].include?(value)
+end
+
+platform :mac do
+  desc "Upload App Store metadata and screenshots; optionally submit for review"
+  lane :metadata do
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY APP_VERSION].each do |name|
+      UI.user_error!("#{name} is not set") if ENV[name].to_s.strip.empty?
+    end
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_content: ENV["ASC_PRIVATE_KEY"],
+      in_house: false
+    )
+
+    upload_metadata = env_true?("UPLOAD_METADATA", true)
+    submit = env_true?("SUBMIT_FOR_REVIEW", false)
+
+    screenshots = Dir.glob(File.expand_path("screenshots/**/*.{png,jpg,jpeg}", __dir__))
+    upload_screenshots = upload_metadata && !screenshots.empty?
+    if upload_metadata && screenshots.empty?
+      UI.important("No screenshots in fastlane/screenshots; keeping the ones on App Store Connect.")
+    end
+
+    options = {
+      api_key: api_key,
+      app_identifier: "com.Falcon.NeoPaste",
+      app_version: ENV["APP_VERSION"],
+      platform: "osx",
+      metadata_path: File.expand_path("metadata", __dir__),
+      screenshots_path: File.expand_path("screenshots", __dir__),
+      skip_binary_upload: true,
+      skip_metadata: !upload_metadata,
+      skip_screenshots: !upload_screenshots,
+      overwrite_screenshots: upload_screenshots,
+      force: true,
+      submit_for_review: submit,
+      automatic_release: true,
+      precheck_include_in_app_purchases: false,
+      submission_information: {
+        export_compliance_uses_encryption: false,
+        add_id_info_uses_idfa: false
+      }
+    }
+
+    # Free app. Only touched together with the metadata.
+    options[:price_tier] = 0 if upload_metadata && !env_true?("SKIP_PRICE_TIER", false)
+
+    build_number = ENV["APP_BUILD_NUMBER"].to_s.strip
+    options[:build_number] = build_number if submit && !build_number.empty?
+
+    deliver(options)
+  end
+end

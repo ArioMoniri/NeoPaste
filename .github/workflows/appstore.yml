@@ -1,0 +1,185 @@
+name: Mac App Store
+
+# Archives the sandboxed App Store variant, uploads the build to App Store
+# Connect and (optionally) pushes metadata/screenshots and submits for review.
+#
+# Signing is Xcode cloud-managed: only an App Store Connect API key is needed,
+# no certificates or profiles are stored. See packaging/README.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Marketing version, e.g. 1.5.0'
+        required: true
+        type: string
+      submit_for_review:
+        description: 'Submit this version for App Review after uploading'
+        required: false
+        type: boolean
+        default: false
+      upload_metadata:
+        description: 'Upload metadata and screenshots from fastlane/'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appstore
+  cancel-in-progress: false
+
+env:
+  PROJECT: NeoPaste.xcodeproj
+  SCHEME: NeoPaste
+  TEAM_ID: FF68N39FU5
+  XCODEBUILD_LOG_DIR: build/logs
+
+jobs:
+  appstore:
+    name: Archive and upload
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Check inputs and secrets
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          MISSING=""
+          if [ -z "$ASC_KEY_ID" ]; then MISSING="$MISSING ASC_KEY_ID"; fi
+          if [ -z "$ASC_ISSUER_ID" ]; then MISSING="$MISSING ASC_ISSUER_ID"; fi
+          if [ -z "$ASC_PRIVATE_KEY" ]; then MISSING="$MISSING ASC_PRIVATE_KEY"; fi
+          if [ -n "$MISSING" ]; then
+            echo "::error::Missing repository secret(s):$MISSING. Add them under Settings > Secrets and variables > Actions (see packaging/README.md)."
+            exit 1
+          fi
+
+          VERSION="${INPUT_VERSION#v}"
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+            echo "::error::'$INPUT_VERSION' is not a version like 1.5.0"
+            exit 1
+          fi
+          {
+            echo "VERSION=$VERSION"
+            echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER"
+          } >> "$GITHUB_ENV"
+          echo "App Store build $VERSION ($GITHUB_RUN_NUMBER)"
+
+      - name: Select latest stable Xcode
+        run: scripts/ci-select-xcode.sh
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/private_keys"
+          KEY_PATH="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH"; then
+            echo "::error::ASC_PRIVATE_KEY does not look like a .p8 file. Paste the whole file, including the BEGIN/END lines."
+            exit 1
+          fi
+
+      - name: Archive (Release, App Store variant)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh archive-appstore \
+            archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/NeoPaste-AppStore.xcarchive \
+            -derivedDataPath build/DerivedData-AppStore \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) APPSTORE' \
+            CODE_SIGN_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
+            MARKETING_VERSION="$VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+      - name: Check the archived app
+        run: |
+          set -euo pipefail
+          APP="build/NeoPaste-AppStore.xcarchive/Products/Applications/NeoPaste.app"
+          PLIST="$APP/Contents/Info.plist"
+          echo "Version: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+          echo "Build:   $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
+          ENTITLEMENTS="$(codesign -d --entitlements - --xml "$APP" 2>/dev/null || true)"
+          if ! printf '%s' "$ENTITLEMENTS" | grep -q 'com.apple.security.app-sandbox'; then
+            echo "::error::The archived app is not sandboxed; the App Store would reject it. Check NeoPaste/NeoPasteAppStore.entitlements."
+            exit 1
+          fi
+
+      # destination=upload in the export options: this step uploads the build.
+      - name: Export and upload to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          scripts/ci-xcodebuild.sh export-appstore \
+            -exportArchive \
+            -archivePath build/NeoPaste-AppStore.xcarchive \
+            -exportOptionsPlist packaging/ExportOptions-AppStore.plist \
+            -exportPath build/export-appstore \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Install fastlane
+        if: ${{ inputs.upload_metadata || inputs.submit_for_review }}
+        run: |
+          set -euo pipefail
+          ruby --version
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4 --retry 3
+
+      - name: Upload metadata and screenshots
+        if: ${{ inputs.upload_metadata || inputs.submit_for_review }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APP_VERSION: ${{ env.VERSION }}
+          APP_BUILD_NUMBER: ${{ env.BUILD_NUMBER }}
+          UPLOAD_METADATA: ${{ inputs.upload_metadata }}
+          SUBMIT_FOR_REVIEW: ${{ inputs.submit_for_review }}
+          FASTLANE_SKIP_UPDATE_CHECK: '1'
+          FASTLANE_HIDE_CHANGELOG: '1'
+          LC_ALL: en_US.UTF-8
+          LANG: en_US.UTF-8
+        run: bundle exec fastlane mac metadata
+
+      - name: Remove API key
+        if: ${{ always() }}
+        run: rm -rf "$HOME/private_keys"
+
+      - name: Upload xcodebuild logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: build/logs
+          if-no-files-found: ignore
+          retention-days: 14
