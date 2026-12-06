@@ -40,7 +40,7 @@ env:
 jobs:
   appstore:
     name: Archive and upload
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 120
     steps:
       - name: Check out
@@ -112,8 +112,8 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             CODE_SIGN_STYLE=Automatic \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) APPSTORE' \
-            CODE_SIGN_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
+            NEOPASTE_VARIANT_FLAGS=APPSTORE \
+            NEOPASTE_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
 

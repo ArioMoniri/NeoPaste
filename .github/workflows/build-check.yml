@@ -21,7 +21,7 @@ env:
 jobs:
   build:
     name: Build and unit tests
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - name: Check out
@@ -83,8 +83,8 @@ jobs:
             -configuration Debug \
             -destination 'platform=macOS' \
             -derivedDataPath build/DerivedData-AppStore \
-            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) APPSTORE' \
-            CODE_SIGN_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
+            NEOPASTE_VARIANT_FLAGS=APPSTORE \
+            NEOPASTE_ENTITLEMENTS=NeoPaste/NeoPasteAppStore.entitlements \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Upload xcodebuild logs
