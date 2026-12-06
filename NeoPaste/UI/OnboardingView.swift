@@ -65,11 +65,8 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(spacing: 14) {
-            Image(nsImage: NSApp.applicationIconImage)
-                .resizable()
-                .frame(width: 84, height: 84)
+            LogoView(size: 92)
                 .modifier(HeroArrival())
-                .accessibilityHidden(true)
             Text("Save your clipboard as a file")
                 .font(.title2.bold())
             Text("Copy anything — text, code, a screenshot, files. Press your shortcut and it’s a file.")

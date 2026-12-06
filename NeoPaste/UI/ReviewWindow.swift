@@ -214,8 +214,7 @@ struct WhatsNewView: View {
         VStack(alignment: .leading, spacing: 14) {
             if let release = updater.available {
                 HStack(spacing: 12) {
-                    Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 48, height: 48)
-                        .accessibilityHidden(true)
+                    LogoView(size: 48)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("What’s new in \(release.version)").font(.title3.bold())
                         Text("You have \(AppInfo.version).").foregroundStyle(.secondary)

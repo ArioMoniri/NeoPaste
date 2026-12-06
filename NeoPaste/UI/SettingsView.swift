@@ -500,9 +500,7 @@ private struct AboutSettings: View {
         Form {
             Section {
                 HStack(spacing: 14) {
-                    Image(nsImage: NSApp.applicationIconImage)
-                        .resizable().frame(width: 56, height: 56)
-                        .accessibilityHidden(true)
+                    LogoView(size: 56)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("NeoPaste").font(.title3.bold())
                         Text("Version \(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
