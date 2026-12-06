@@ -1,0 +1,83 @@
+name: Bug report
+description: Something in NeoPaste does not work the way it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please do not paste private clipboard content into the report.
+        For security problems, use a private security advisory instead of a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Copy ...
+        2. Press ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: neopaste-version
+    attributes:
+      label: NeoPaste version
+      description: Shown in Settings → About.
+      placeholder: "1.5.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac.
+      placeholder: "15.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      description: Where you got NeoPaste from.
+      options:
+        - Direct download
+        - Mac App Store
+        - Homebrew
+    validations:
+      required: true
+  - type: dropdown
+    id: content-type
+    attributes:
+      label: Content type
+      description: What was on the clipboard when the problem happened.
+      options:
+        - Text
+        - Image or screenshot
+        - Files copied in Finder
+        - Link
+        - Rich text or HTML
+        - Table or structured data (CSV, JSON, XML)
+        - PDF
+        - Other
+        - Not related to clipboard content
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Drag images in here, or paste relevant lines from Console.app (filter by NeoPaste).
+    validations:
+      required: false

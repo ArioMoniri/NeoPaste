@@ -1,86 +1,85 @@
+# Contributing to NeoPaste
 
-# Contributing to NeoPaste 📋
+Thank you for considering contributing to NeoPaste. Bug reports, ideas, code and translations are all welcome. This page covers what you need to get started.
 
-Thank you for considering contributing to NeoPaste! We value your input and contributions to make this project better. Below are the guidelines for contributing.
+## Building
 
----
+You need:
 
-## How to Contribute
+- a Mac running macOS 14 or later
+- Xcode 16 or later
 
-### 1. Fork the Repository
-- Click the "Fork" button on the top-right corner of the repository page.
+Then:
 
-### 2. Clone Your Fork
-'''bash
-git clone https://github.com/your-username/NeoPaste.git
-cd NeoPaste
-'''
+1. Fork the repository and clone your fork.
+2. Open `NeoPaste.xcodeproj` in Xcode.
+3. Select the `NeoPaste` scheme and run it (⌘R).
 
-### 3. Create a Feature Branch
-'''bash
-git checkout -b feature/YourFeatureName
-'''
+NeoPaste is a menu-bar app, so look for its icon in the menu bar after it launches.
 
-### 4. Make Your Changes
-- Implement your feature or bug fix.
-- Follow the code style and best practices of the project.
-- Add comments and documentation if necessary.
+There are two variants of the app. The direct-download build is the default. The Mac App Store variant builds with the `APPSTORE` compilation condition, which leaves out the updater and Finder automation. If your change touches code inside `#if APPSTORE` or `#if !APPSTORE`, check that both variants still build.
 
-### 5. Test Your Changes
-- Ensure your code works as expected and does not break existing features.
+## Project layout
 
-### 6. Commit and Push
-'''bash
-git commit -m "Add YourFeatureName"
-git push origin feature/YourFeatureName
-'''
+| Path | What is in it |
+| --- | --- |
+| `NeoPaste/App` | App entry point and app-level wiring (menu bar, lifecycle) |
+| `NeoPaste/Core` | The logic: clipboard reading, formats, saving, settings, updates |
+| `NeoPaste/UI` | Views and windows |
+| `NeoPasteTests` | Unit tests |
 
-### 7. Open a Pull Request
-- Submit your pull request to the `develop` branch.
-- Provide a clear and concise description of your changes.
-- Mention any related issues or feature requests.
+## Running tests
 
----
+In Xcode, press ⌘U with the `NeoPaste` scheme selected. From Terminal:
+
+```bash
+xcodebuild test -project NeoPaste.xcodeproj -scheme NeoPaste -destination 'platform=macOS'
+```
+
+Please add or update tests when you change anything in `NeoPaste/Core`.
+
+## Coding conventions
+
+- The app is SwiftUI with AppKit where SwiftUI falls short. Follow the style of the code around your change.
+- No new permissions or entitlements without discussing them in an issue first. Asking for less is a feature of this app.
+- No new network requests. The App Store build makes none, and the direct build only checks for updates.
+- User-facing copy is in sentence case, without emoji.
+- Respect Reduce Motion: animations need a reduced or static alternative when the system setting is on.
+- Check new UI in light and dark appearance.
+- New Swift files start with the license header. Run `python3 .github/scripts/add_license_header.py` from the repository root to add it; a check runs on every pull request.
+
+## Branches and pull requests
+
+1. Create a branch from `main`, for example `fix/zip-missing-files`.
+2. Keep the change focused. Separate unrelated fixes into separate pull requests.
+3. Add a line to `CHANGELOG.md` for anything a user would notice.
+4. Open a pull request against `main` and fill in the template: what changed, the linked issue, how you tested it and on which macOS version, and screenshots for UI changes.
+
+For larger changes, please open an issue first so we can agree on the approach before you spend time on it.
 
 ## Contributor License Agreement (CLA)
 
-By contributing to this project, you agree that:
-1.	Your contributions are governed by the terms of the CLA you signed via the CLA assistant.
-2. Your contributions will be licensed under the **Apache License 2.0**.
+Contributors are prompted to sign the CLA through [CLA assistant](https://cla-assistant.io/) before their first contribution is accepted. By contributing to this project, you agree that:
+
+1. Your contributions are governed by the terms of the CLA you signed via the CLA assistant.
+2. You license your contributions to the author, Ariorad Moniri, so that they can be distributed as part of NeoPaste under the project's license.
 3. You have the right to grant this license for your contributions.
 4. You acknowledge that the trademarks of "NeoPaste" (including the name, logo, and branding) remain the exclusive property of Ariorad Moniri and cannot be used without explicit permission.
 
-Contributors will be prompted to sign the CLA before their first contribution is accepted. For more information, see the [CLA assistant documentation](https://cla-assistant.io/).
+## What the license means for your contribution
 
----
+From version 1.5.0, NeoPaste is under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is a source-available license, not an open-source one: anyone may use and modify the code for non-commercial purposes, and commercial use needs the author's written permission. Your contribution is distributed under the same terms, and the CLA lets the author also grant those commercial permissions for the project as a whole. If that does not suit you, please do not submit code. [LICENSE.md](LICENSE.md) has a plain-language summary.
 
-## Reporting Issues
+## Reporting bugs and suggesting ideas
 
-### Bug Reports
-- Provide a detailed description of the issue.
-- Include steps to reproduce the problem.
-- Mention the operating system and app version.
-- Use the [Bug Report Template](.github/ISSUE_TEMPLATE/bug_report.md) to submit bugs.
+- Bugs: use the [bug report form](https://github.com/ArioMoniri/NeoPaste/issues/new?template=bug_report.yml). Include your macOS version, NeoPaste version, which build you use, and steps to reproduce.
+- Ideas: check [ROADMAP.md](ROADMAP.md), then use the [feature request form](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).
+- Security problems: do not open a public issue. See [SECURITY.md](SECURITY.md).
 
-### Feature Requests
-- Clearly describe the feature you’d like to see.
-- Explain why it’s beneficial and how it could be implemented.
-- Use the [Feature Request Template](.github/ISSUE_TEMPLATE/feature_request.md) to propose new features.
-  
-[Open an Issue](https://github.com/ArioMoniri/NeoPaste/issues)
+## Translations
 
+Translations are managed on Crowdin: <https://crowdin.com/project/neopaste>. The project currently covers the website. The app itself is not localised yet; that is on the roadmap.
 
-### Submitting Pull Requests
-- Follow the [Pull Request Template](.github/pull_request.md) when submitting a PR.
+## Community
 
-
----
-
-## Community Guidelines
-
-- Be respectful and professional in all interactions.
-- Follow the project's [Code of Conduct](CODE_OF_CONDUCT.md).
-
----
-
-Thank you for contributing! Your efforts help make NeoPaste better for everyone. 🎉
+Be respectful in all interactions and follow the [Code of Conduct](CODE_OF_CONDUCT.md).

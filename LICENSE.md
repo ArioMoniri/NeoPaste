@@ -1,24 +1,39 @@
-# Apache License, Version 2.0
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at:
+# NeoPaste licensing, in plain language
 
-    http://www.apache.org/licenses/LICENSE-2.0
+Required Notice: Copyright © 2025-2026 Ariorad Moniri (https://github.com/ArioMoniri/NeoPaste)
 
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+From version 1.5.0, NeoPaste is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 
----
+This is a source-available license, not an OSI-approved open-source license. This page is a summary and not legal advice; the [LICENSE](LICENSE) file governs.
 
-## Additional Terms: Contributor License Agreement (CLA)
+## What you can do
+
+You can use, study, modify and share NeoPaste for any non-commercial purpose, as that license defines it. That includes:
+
+- personal use, study, research, experiments and hobby projects
+- use by educational institutions, charities, public research organisations, government institutions and the other non-commercial organisations the license lists
+
+If you pass NeoPaste on to someone else, with or without changes, give them a copy of the license (or its URL) and the "Required Notice" line above.
+
+## What needs permission
+
+Any commercial or business use needs written permission from the author first. That includes using NeoPaste as part of your work for a company, reselling it, or bundling it in a paid product or service.
+
+To ask, open an issue at <https://github.com/ArioMoniri/NeoPaste/issues> or get in touch through the author's GitHub profile, <https://github.com/ArioMoniri>.
+
+## Earlier versions
+
+Versions 1.4.0 and earlier were released under the Apache License, Version 2.0, and remain available under those terms. The change applies to version 1.5.0 and later.
+
+## Name, logo and images
+
+The license covers the software only. The "NeoPaste" name, logo and branding are trademarks of Ariorad Moniri, and the images in this repository are copyrighted by Ariorad Moniri. They are not licensed for reuse. See the [trademark policy](TRADEMARK.md).
+
+## Contributions and the CLA
+
 This project uses **CLA assistant** to manage Contributor License Agreements. Contributors must agree to the CLA terms before their contributions are accepted. By signing the CLA, contributors confirm:
 
-1. They are legally able to license their contributions under the Apache License, Version 2.0.
-2. They acknowledge that all contributions are subject to the terms of this license.
+1. They are legally able to license their contributions to the author, Ariorad Moniri, so that he can distribute them as part of NeoPaste under the PolyForm Noncommercial License 1.0.0 and under separate terms he agrees with others, such as written commercial permissions.
+2. They acknowledge that all contributions are distributed under the terms of this license.
 
----
-
-## Additional Terms: Trademark Clause
-The "NeoPaste" name, logo, and branding are trademarks of Ariorad Moniri. Unauthorized use of these trademarks, including but not limited to commercial use, is strictly prohibited without explicit permission. For details, refer to the Trademark Policy.
-
----
-
-## Additional Terms: Copyright on Images
-All images included in this repository are copyrighted by Ariorad Moniri. Unauthorized use, redistribution, or modification of these images is prohibited without explicit permission.
+More detail is in [CONTRIBUTING.md](CONTRIBUTING.md).
