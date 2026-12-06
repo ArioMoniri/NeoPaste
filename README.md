@@ -5,11 +5,11 @@
 <h3 align="center">Save whatever is on your clipboard as a file, with one shortcut.</h3>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.5.0/NeoPaste-1.5.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="52"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.5.0/NeoPaste-1.5.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="48"></a>
   &nbsp;
-  <a href="#mac-app-store"><img src="docs/media/badges/mac-app-store.svg" alt="Coming soon to the Mac App Store" height="52"></a>
+  <a href="#mac-app-store"><img src="docs/media/badges/mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a>
   &nbsp;
-  <a href="#homebrew"><img src="docs/media/badges/homebrew.svg" alt="Install with Homebrew" height="52"></a>
+  <a href="#homebrew"><img src="docs/media/badges/homebrew.svg" alt="Install with Homebrew" height="48"></a>
 </p>
 
 <p align="center">
