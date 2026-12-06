@@ -51,8 +51,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !defaults.bool(forKey: Keys.onboardingDone) {
             Windows.showOnboarding()
         } else if let seen = defaults.string(forKey: Keys.lastSeenVersion), seen != AppInfo.version {
-            HUD.shared.info("NeoPaste updated to \(AppInfo.version)",
-                            subtitle: "See what’s new in Settings → About.", symbol: "sparkles")
+            HUD.shared.info(String(localized: "NeoPaste updated to \(AppInfo.version)"),
+                            subtitle: String(localized: "See what’s new in Settings → About."), symbol: "sparkles")
         }
         defaults.set(AppInfo.version, forKey: Keys.lastSeenVersion)
     }
@@ -70,7 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }
 
-/// `neopaste://` commands for scripts, Shortcuts and launchers. See docs/URL-SCHEME.md.
+/// `neopaste://` commands for scripts, Shortcuts and launchers. See docs/AUTOMATION.md.
 @MainActor
 enum URLCommands {
     static func handle(_ url: URL) {
@@ -150,7 +150,7 @@ final class ServiceProvider: NSObject {
         }
         let content = ClipboardMonitor.shared.content
         guard !content.isEmpty else {
-            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+            HUD.shared.info(String(localized: "Clipboard is empty"), subtitle: String(localized: "Copy something first, then save."),
                             symbol: "doc.on.clipboard")
             return
         }
@@ -160,8 +160,8 @@ final class ServiceProvider: NSObject {
             let url = try FileSaver.save(content, format: SmartFormat.defaultFormat(for: content), into: folder)
             HUD.shared.saved(url)
         } catch {
-            HUD.shared.error("Couldn’t save into \(folder.lastPathComponent)",
-                             hint: "NeoPaste may not have access to that folder.")
+            HUD.shared.error(String(localized: "Couldn’t save into \(folder.lastPathComponent)"),
+                             hint: String(localized: "NeoPaste may not have access to that folder."))
         }
     }
 }
@@ -185,7 +185,7 @@ enum Windows {
 
     static func showSettings(tab: SettingsTab? = nil) {
         if let tab { settingsSelection.tab = tab }
-        show("settings", title: "NeoPaste Settings",
+        show("settings", title: String(localized: "NeoPaste Settings"),
              style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
              size: NSSize(width: SettingsLayout.width, height: SettingsLayout.height)) {
             SettingsView(selection: settingsSelection)
@@ -199,7 +199,7 @@ enum Windows {
     }
 
     static func showOnboarding() {
-        show("onboarding", title: "Welcome to NeoPaste", style: [.titled, .closable, .fullSizeContentView],
+        show("onboarding", title: String(localized: "Welcome to NeoPaste"), style: [.titled, .closable, .fullSizeContentView],
              size: NSSize(width: 520, height: 440)) {
             OnboardingView { close("onboarding") }
         } configure: { window in
@@ -211,7 +211,7 @@ enum Windows {
 
     #if !APPSTORE
     static func showWhatsNew() {
-        show("whatsnew", title: "Software Update", style: [.titled, .closable]) {
+        show("whatsnew", title: String(localized: "Software Update"), style: [.titled, .closable]) {
             WhatsNewView { close("whatsnew") }
         }
     }

@@ -24,9 +24,9 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .save: return "Save clipboard"
-        case .saveAsking: return "Save and ask where"
-        case .toggleBatch: return "Turn Batch Mode on or off"
+        case .save: return String(localized: "Save clipboard")
+        case .saveAsking: return String(localized: "Save and ask where")
+        case .toggleBatch: return String(localized: "Turn Batch Mode on or off")
         }
     }
 

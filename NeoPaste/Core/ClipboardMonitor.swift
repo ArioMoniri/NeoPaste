@@ -20,12 +20,12 @@ enum ClipboardContent: Equatable {
 
     var kind: String {
         switch self {
-        case .image: return "Image"
-        case .text: return "Text"
-        case .richText: return "Rich Text"
+        case .image: return String(localized: "Image")
+        case .text: return String(localized: "Text")
+        case .richText: return String(localized: "Rich Text")
         case .pdf: return "PDF"
-        case .files(let urls): return urls.count == 1 ? "File" : "\(urls.count) Files"
-        case .empty: return "Empty"
+        case .files(let urls): return urls.count == 1 ? String(localized: "File") : String(localized: "\(urls.count) Files")
+        case .empty: return String(localized: "Empty")
         }
     }
 
@@ -45,19 +45,19 @@ enum ClipboardContent: Equatable {
         switch self {
         case .image(let data):
             if let size = ImageCodec.pixelSize(of: data) {
-                return "Image · \(size.width) × \(size.height)"
+                return String(localized: "Image · \(size.width) × \(size.height)")
             }
-            return "Image"
+            return String(localized: "Image")
         case .text(let text):
             let detected = SmartFormat.detect(text)
             let lines = text.split(whereSeparator: \.isNewline).count
-            let label = detected?.label ?? "Text"
-            return lines > 1 ? "\(label) · \(lines) lines" : "\(label) · \(text.count) characters"
-        case .richText: return "Rich text"
-        case .pdf: return "PDF document"
+            let label = detected?.label ?? String(localized: "Text")
+            return lines > 1 ? String(localized: "\(label) · \(lines) lines") : String(localized: "\(label) · \(text.count) characters")
+        case .richText: return String(localized: "Rich text")
+        case .pdf: return String(localized: "PDF document")
         case .files(let urls):
-            return urls.count == 1 ? urls[0].lastPathComponent : "\(urls.count) files"
-        case .empty: return "Clipboard is empty"
+            return urls.count == 1 ? urls[0].lastPathComponent : String(localized: "\(urls.count) files")
+        case .empty: return String(localized: "Clipboard is empty")
         }
     }
 

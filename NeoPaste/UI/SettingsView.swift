@@ -9,14 +9,22 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case general, saving, shortcuts, privacy, about
 
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .general: return String(localized: "General")
+        case .saving: return String(localized: "Saving")
+        case .shortcuts: return String(localized: "Shortcuts")
+        case .privacy: return String(localized: "Privacy")
+        case .about: return String(localized: "About")
+        }
+    }
     var subtitle: String {
         switch self {
-        case .general: return "Save folder, confirmation, menu bar and startup"
-        case .saving: return "Formats, image size, file names and Batch Mode"
-        case .shortcuts: return "Keyboard shortcuts that work in every app"
-        case .privacy: return "Permissions, apps to ignore and what happens to your data"
-        case .about: return "Version, updates and help"
+        case .general: return String(localized: "Save folder, confirmation, menu bar and startup")
+        case .saving: return String(localized: "Formats, image size, file names and Batch Mode")
+        case .shortcuts: return String(localized: "Keyboard shortcuts that work in every app")
+        case .privacy: return String(localized: "Permissions, apps to ignore and what happens to your data")
+        case .about: return String(localized: "Version, updates and help")
         }
     }
     var symbol: String {
@@ -339,7 +347,7 @@ private struct SavingSettings: View {
                     }
                 }
                 .disabled(!lossy)
-                .help(lossy ? "Lower quality makes smaller files." : "Quality applies to JPEG and HEIC.")
+                .help(lossy ? String(localized: "Lower quality makes smaller files.") : String(localized: "Quality applies to JPEG and HEIC."))
                 Picker("Longest side", selection: $imageMaxDimension) {
                     Text("Original size").tag(0)
                     Text("At most 3840 px").tag(3840)
@@ -469,8 +477,8 @@ private struct PrivacySettings: View {
     var body: some View {
         Form {
             Section {
-                PermissionRow(symbol: "bell", title: "Notifications",
-                              reason: "Show a banner when a file is saved. Optional.",
+                PermissionRow(symbol: "bell", title: String(localized: "Notifications"),
+                              reason: String(localized: "Show a banner when a file is saved. Optional."),
                               state: permissions.notifications,
                               allow: {
                                   Task {
@@ -478,12 +486,12 @@ private struct PrivacySettings: View {
                                   }
                               },
                               openSettings: permissions.openNotificationSettings)
-                PermissionRow(symbol: "folder", title: "Save folder",
-                              reason: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it.",
+                PermissionRow(symbol: "folder", title: String(localized: "Save folder"),
+                              reason: String(localized: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it."),
                               state: .granted, allow: {}, openSettings: {})
                 #if !APPSTORE
-                PermissionRow(symbol: "macwindow", title: "Finder",
-                              reason: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open.",
+                PermissionRow(symbol: "macwindow", title: String(localized: "Finder"),
+                              reason: String(localized: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open."),
                               state: permissions.finder, needed: useFinderWindow || permissions.finder != .notAsked,
                               allow: { Task { await permissions.requestFinder() } },
                               openSettings: permissions.openAutomationSettings)
@@ -556,8 +564,8 @@ private struct AboutSettings: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
-                LabeledContent("License", value: "Free for personal, non-commercial use")
+                LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? String(localized: " · Mac App Store") : ""))
+                LabeledContent("License", value: String(localized: "Free for personal, non-commercial use"))
             } header: {
                 VStack(spacing: 4) {
                     LogoView(size: 76)
@@ -627,19 +635,19 @@ private struct AboutSettings: View {
     #if !APPSTORE
     private var updateTitle: String {
         switch updater.state {
-        case .available(let release): return "Version \(release.version) is available"
-        case .downloading(let release): return "Installing \(release.version)…"
-        case .checking: return "Checking…"
-        case .failed: return "Couldn’t check for updates"
-        case .upToDate: return "NeoPaste is up to date"
-        case .idle: return "Version \(AppInfo.version)"
+        case .available(let release): return String(localized: "Version \(release.version) is available")
+        case .downloading(let release): return String(localized: "Installing \(release.version)…")
+        case .checking: return String(localized: "Checking…")
+        case .failed: return String(localized: "Couldn’t check for updates")
+        case .upToDate: return String(localized: "NeoPaste is up to date")
+        case .idle: return String(localized: "Version \(AppInfo.version)")
         }
     }
 
     private var updateDetail: String {
         if case .failed(let message) = updater.state { return message }
-        if case .downloading = updater.state { return "NeoPaste will reopen when it’s done." }
-        guard let date = updater.lastChecked else { return "Not checked yet." }
+        if case .downloading = updater.state { return String(localized: "NeoPaste will reopen when it’s done.") }
+        guard let date = updater.lastChecked else { return String(localized: "Not checked yet.") }
         return "Last checked \(date.formatted(.relative(presentation: .named)))."
     }
     #endif
@@ -655,7 +663,7 @@ private struct AboutSettings: View {
         SaveCoordinator.shared.clearRecents()
         ShortcutManager.shared.resetToDefaults()
         Appearance.apply()
-        HUD.shared.info("Settings were reset", symbol: "arrow.counterclockwise.circle.fill")
+        HUD.shared.info(String(localized: "Settings were reset"), symbol: "arrow.counterclockwise.circle.fill")
     }
 }
 

@@ -62,7 +62,7 @@ final class HUD {
     func saved(_ url: URL, title: String? = nil) {
         StatusMenuController.shared.flashSaved()
         show(HUDContent(symbol: "checkmark.circle.fill", tint: .green,
-                        title: title ?? "Saved \(url.lastPathComponent)",
+                        title: title ?? String(localized: "Saved \(url.lastPathComponent)"),
                         subtitle: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())) — click to show",
                         fileURL: url),
              duration: 2.6, celebrates: true)
@@ -76,8 +76,8 @@ final class HUD {
     /// An update is ready: the version, what is in it, and one click to see the details.
     func update(version: String, highlights: String, action: @escaping () -> Void) {
         show(HUDContent(symbol: "arrow.down.circle.fill", tint: .accentColor,
-                        title: "NeoPaste \(version) is available",
-                        subtitle: highlights.isEmpty ? "Click to see what’s new" : "\(highlights) — click for details",
+                        title: String(localized: "NeoPaste \(version) is available"),
+                        subtitle: highlights.isEmpty ? String(localized: "Click to see what’s new") : String(localized: "\(highlights) — click for details"),
                         fileURL: nil, action: action),
              duration: 9, always: true)
     }
@@ -424,7 +424,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     func saved(_ url: URL, title: String? = nil, body: String? = nil) {
         guard Prefs.postNotifications, PermissionCenter.shared.notifications == .granted else { return }
         let content = UNMutableNotificationContent()
-        content.title = title ?? "Saved \(url.lastPathComponent)"
+        content.title = title ?? String(localized: "Saved \(url.lastPathComponent)")
         content.body = body ?? "In \(SaveLocation.displayPath(url.deletingLastPathComponent())). Click to show in Finder."
         content.userInfo = ["path": url.path]
         post(content)
@@ -433,7 +433,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     func failed(_ message: String) {
         guard Prefs.postNotifications, PermissionCenter.shared.notifications == .granted else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Couldn’t save the clipboard"
+        content.title = String(localized: "Couldn’t save the clipboard")
         content.body = message
         post(content)
     }

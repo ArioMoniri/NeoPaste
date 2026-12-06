@@ -32,7 +32,7 @@ struct ShortcutRecorder: View {
                 .buttonStyle(.bordered)
                 .tint(recording ? .accentColor : nil)
                 .accessibilityLabel("\(action.title) shortcut")
-                .accessibilityValue(manager.display(action).isEmpty ? "None" : manager.display(action))
+                .accessibilityValue(manager.display(action).isEmpty ? String(localized: "None") : manager.display(action))
 
                 if manager.combos[action] != nil, !recording {
                     Button {
@@ -53,9 +53,9 @@ struct ShortcutRecorder: View {
     }
 
     private var label: String {
-        if recording { return "Press keys…" }
+        if recording { return String(localized: "Press keys…") }
         let text = manager.display(action)
-        return text.isEmpty ? "Record Shortcut" : text
+        return text.isEmpty ? String(localized: "Record Shortcut") : text
     }
 
     private func toggle() { recording ? stop() : start() }
@@ -91,7 +91,7 @@ struct ShortcutRecorder: View {
             break
         }
         guard !flags.intersection([.command, .option, .control]).isEmpty else {
-            hint = "Include ⌘, ⌥ or ⌃ so it doesn’t clash with typing."
+            hint = String(localized: "Include ⌘, ⌥ or ⌃ so it doesn’t clash with typing.")
             return
         }
         var carbon: UInt32 = 0
@@ -101,15 +101,15 @@ struct ShortcutRecorder: View {
         if flags.contains(.shift) { carbon |= UInt32(shiftKey) }
         let combo = KeyCombo(carbonKeyCode: UInt32(event.keyCode), carbonModifiers: carbon)
         guard combo.key != nil else {
-            hint = "That key can’t be used in a shortcut."
+            hint = String(localized: "That key can’t be used in a shortcut.")
             return
         }
         if Self.reserved.contains(ShortcutManager.display(combo)) {
-            hint = "\(ShortcutManager.display(combo)) is used by macOS. Try another."
+            hint = String(localized: "\(ShortcutManager.display(combo)) is used by macOS. Try another.")
             return
         }
         if let other = manager.conflict(for: combo, excluding: action) {
-            hint = "Already used for “\(other.title)”."
+            hint = String(localized: "Already used for “\(other.title)”.")
             return
         }
         stop()

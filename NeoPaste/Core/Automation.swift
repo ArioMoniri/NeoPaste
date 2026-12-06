@@ -116,7 +116,7 @@ enum CommandLineTool {
         guard let path = url?.path else { return }
         let command = "sudo mkdir -p /usr/local/bin && sudo ln -sf '\(path)' /usr/local/bin/neopaste"
         ClipboardMonitor.shared.place(.text(command))
-        HUD.shared.info("Install command copied", subtitle: "Paste it into Terminal and press Return.",
+        HUD.shared.info(String(localized: "Install command copied"), subtitle: String(localized: "Paste it into Terminal and press Return."),
                         symbol: "terminal")
     }
 }
@@ -145,8 +145,8 @@ enum ExcludedApps {
         panel.allowsMultipleSelection = false
         panel.allowedContentTypes = [.applicationBundle]
         panel.directoryURL = URL(fileURLWithPath: "/Applications", isDirectory: true)
-        panel.prompt = "Ignore This App"
-        panel.message = "Choose an app, for example a password manager. NeoPaste will not keep what you copy there."
+        panel.prompt = String(localized: "Ignore This App")
+        panel.message = String(localized: "Choose an app, for example a password manager. NeoPaste will not keep what you copy there.")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         return Bundle(url: url)?.bundleIdentifier

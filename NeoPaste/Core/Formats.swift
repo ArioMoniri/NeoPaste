@@ -178,22 +178,22 @@ enum SmartFormat {
 
     static func title(for format: String) -> String {
         switch format {
-        case "webarchive": return "Web Archive"
-        case "ico": return "Windows Icon (.ico)"
-        case "ics": return "Calendar Event (.ics)"
-        case "vcf": return "Contact Card (.vcf)"
-        case "copy": return "Copy of the File"
-        case "folder": return "Folder of Copies"
-        case "zip": return "ZIP Archive"
-        case "ocr": return "Text in the Image (.txt)"
-        case "webloc": return "Web Link (.webloc)"
-        case "md": return "Markdown"
-        case "txt": return "Plain Text"
+        case "webarchive": return String(localized: "Web Archive")
+        case "ico": return String(localized: "Windows Icon (.ico)")
+        case "ics": return String(localized: "Calendar Event (.ics)")
+        case "vcf": return String(localized: "Contact Card (.vcf)")
+        case "copy": return String(localized: "Copy of the File")
+        case "folder": return String(localized: "Folder of Copies")
+        case "zip": return String(localized: "ZIP Archive")
+        case "ocr": return String(localized: "Text in the Image (.txt)")
+        case "webloc": return String(localized: "Web Link (.webloc)")
+        case "md": return String(localized: "Markdown")
+        case "txt": return String(localized: "Plain Text")
         case "jpg": return "JPEG"
-        case "py": return "Python"
+        case "py": return String(localized: "Python")
         case "js": return "JavaScript"
-        case "swift": return "Swift"
-        case "sh": return "Shell Script"
+        case "swift": return String(localized: "Swift")
+        case "sh": return String(localized: "Shell Script")
         default: return format.uppercased()
         }
     }
@@ -592,13 +592,13 @@ enum SaveError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .nothingToSave: return "There is nothing on the clipboard to save."
-        case .conversionFailed: return "The clipboard content could not be converted to that format."
-        case .unsupportedFormat(let format): return "“\(format)” is not a format NeoPaste can write."
-        case .folderUnavailable: return "NeoPaste cannot write to the save folder. Choose it again in Settings."
+        case .nothingToSave: return String(localized: "There is nothing on the clipboard to save.")
+        case .conversionFailed: return String(localized: "The clipboard content could not be converted to that format.")
+        case .unsupportedFormat(let format): return String(localized: "“\(format)” is not a format NeoPaste can write.")
+        case .folderUnavailable: return String(localized: "NeoPaste cannot write to the save folder. Choose it again in Settings.")
         case .cancelled: return "Cancelled."
-        case .noTextFound: return "No text was found in the image."
-        case .unreadableFile: return "That file is not text, an image or a PDF, so it can’t be put on the clipboard."
+        case .noTextFound: return String(localized: "No text was found in the image.")
+        case .unreadableFile: return String(localized: "That file is not text, an image or a PDF, so it can’t be put on the clipboard.")
         }
     }
 }

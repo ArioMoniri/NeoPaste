@@ -36,13 +36,13 @@ final class SaveCoordinator: ObservableObject {
     func saveNow(source: Source, format: String? = nil, override: Override = .none, folder: URL? = nil) {
         let content = monitor.content
         guard !content.isEmpty else {
-            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+            HUD.shared.info(String(localized: "Clipboard is empty"), subtitle: String(localized: "Copy something first, then save."),
                             symbol: "doc.on.clipboard")
             return
         }
         if let format, !SmartFormat.formats(for: content).contains(format) {
-            HUD.shared.error("Can’t save this as \(format.uppercased())",
-                             hint: "The clipboard holds \(content.kind.lowercased()).")
+            HUD.shared.error(String(localized: "Can’t save this as \(format.uppercased())"),
+                             hint: String(localized: "The clipboard holds \(content.kind.lowercased())."))
             return
         }
         let chosen = format ?? SmartFormat.defaultFormat(for: content)
@@ -81,17 +81,17 @@ final class SaveCoordinator: ObservableObject {
     func replaceLastSave() {
         let content = monitor.content
         guard !content.isEmpty else {
-            HUD.shared.info("Clipboard is empty", subtitle: "Copy something first, then save.",
+            HUD.shared.info(String(localized: "Clipboard is empty"), subtitle: String(localized: "Copy something first, then save."),
                             symbol: "doc.on.clipboard")
             return
         }
         guard let url = lastSave else {
-            HUD.shared.info("Nothing to replace yet", subtitle: "Save something first.", symbol: "arrow.triangle.2.circlepath")
+            HUD.shared.info(String(localized: "Nothing to replace yet"), subtitle: String(localized: "Save something first."), symbol: "arrow.triangle.2.circlepath")
             return
         }
         guard let format = Self.replacementFormat(for: url, content: content) else {
-            HUD.shared.error("Can’t replace \(url.lastPathComponent)",
-                             hint: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file.")
+            HUD.shared.error(String(localized: "Can’t replace \(url.lastPathComponent)"),
+                             hint: String(localized: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file."))
             return
         }
         do {
@@ -100,7 +100,7 @@ final class SaveCoordinator: ObservableObject {
             }
             remember(url)
             applyAfterSave(url)
-            HUD.shared.saved(url, title: "Replaced \(url.lastPathComponent)")
+            HUD.shared.saved(url, title: String(localized: "Replaced \(url.lastPathComponent)"))
             Sound.saved()
         } catch {
             report(error)
@@ -114,12 +114,12 @@ final class SaveCoordinator: ObservableObject {
         do {
             let content = try FileReader.content(of: url)
             monitor.place(content)
-            HUD.shared.info("Copied the contents of \(url.lastPathComponent)",
+            HUD.shared.info(String(localized: "Copied the contents of \(url.lastPathComponent)"),
                             subtitle: content.summary, symbol: "doc.on.clipboard.fill")
         } catch let error as SaveError {
-            HUD.shared.error("Can’t copy \(url.lastPathComponent)", hint: error.errorDescription ?? "")
+            HUD.shared.error(String(localized: "Can’t copy \(url.lastPathComponent)"), hint: error.errorDescription ?? "")
         } catch {
-            HUD.shared.error("Can’t read \(url.lastPathComponent)", hint: error.localizedDescription)
+            HUD.shared.error(String(localized: "Can’t read \(url.lastPathComponent)"), hint: error.localizedDescription)
         }
     }
 
@@ -129,8 +129,8 @@ final class SaveCoordinator: ObservableObject {
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Copy Contents"
-        panel.message = "Choose a text file, an image or a PDF. Its contents go on the clipboard."
+        panel.prompt = String(localized: "Copy Contents")
+        panel.message = String(localized: "Choose a text file, an image or a PDF. Its contents go on the clipboard.")
         panel.directoryURL = lastSave?.deletingLastPathComponent() ?? SaveLocation.folder()
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
@@ -140,7 +140,7 @@ final class SaveCoordinator: ObservableObject {
     func review() {
         let content = monitor.content
         guard ReviewWindowController.canReview(content) else {
-            HUD.shared.info("Nothing to review", subtitle: "Copy text or an image first.", symbol: "doc.on.clipboard")
+            HUD.shared.info(String(localized: "Nothing to review"), subtitle: String(localized: "Copy text or an image first."), symbol: "doc.on.clipboard")
             return
         }
         ReviewWindowController.shared.show(content, format: SmartFormat.defaultFormat(for: content))
@@ -188,7 +188,7 @@ final class SaveCoordinator: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let saved = try FileSaver.write(content, format: picker.selected, to: url)
-            if picker.changed { SmartFormat.noteChosen(picker.selected, for: content) }
+            if picker.userPicked { SmartFormat.noteChosen(picker.selected, for: content) }
             finish(saved, quiet: false)
         } catch {
             report(error)
@@ -212,27 +212,27 @@ final class SaveCoordinator: ObservableObject {
             }
         }
         guard let last = saved.last else {
-            HUD.shared.error("Couldn’t save the recent copies", hint: "Check the save folder in Settings.")
+            HUD.shared.error(String(localized: "Couldn’t save the recent copies"), hint: String(localized: "Check the save folder in Settings."))
             return
         }
-        HUD.shared.saved(last, title: "Saved \(saved.count) recent \(saved.count == 1 ? "copy" : "copies")")
-        Notifier.shared.saved(last, title: "Saved \(saved.count) recent copies")
+        HUD.shared.saved(last, title: String(localized: "Saved \(saved.count) recent copies"))
+        Notifier.shared.saved(last, title: String(localized: "Saved \(saved.count) recent copies"))
         Sound.saved()
     }
 
     func appendToLastTextFile() {
         guard let text = monitor.content.plainText else {
-            HUD.shared.info("Nothing to append", subtitle: "Copy some text first.", symbol: "text.append")
+            HUD.shared.info(String(localized: "Nothing to append"), subtitle: String(localized: "Copy some text first."), symbol: "text.append")
             return
         }
         guard let url = lastTextFile else {
-            HUD.shared.info("No text file yet", subtitle: "Save some text first, then append to it.",
+            HUD.shared.info(String(localized: "No text file yet"), subtitle: String(localized: "Save some text first, then append to it."),
                             symbol: "text.append")
             return
         }
         do {
             try FileSaver.append(text, to: url)
-            HUD.shared.saved(url, title: "Added to \(url.lastPathComponent)")
+            HUD.shared.saved(url, title: String(localized: "Added to \(url.lastPathComponent)"))
             Sound.saved()
         } catch {
             report(error)
@@ -273,7 +273,7 @@ final class SaveCoordinator: ObservableObject {
             }
             batchCount = 0
             batchActive = true
-            HUD.shared.info("Batch Mode is on", subtitle: "Everything you copy is saved automatically.",
+            HUD.shared.info(String(localized: "Batch Mode is on"), subtitle: String(localized: "Everything you copy is saved automatically."),
                             symbol: "square.stack.3d.down.right.fill")
             restartBatchIdleTimer()
         } else {
@@ -282,14 +282,14 @@ final class SaveCoordinator: ObservableObject {
             let folder = batchFolder
             batchFolder = nil
             if batchCount > 0, let folder {
-                let files = batchCount == 1 ? "1 file" : "\(batchCount) files"
-                HUD.shared.info("Batch finished — \(files) saved",
-                                subtitle: "In \(SaveLocation.displayPath(folder)) — click to show",
+                let files = batchCount == 1 ? String(localized: "1 file") : String(localized: "\(batchCount) files")
+                HUD.shared.info(String(localized: "Batch finished — \(files) saved"),
+                                subtitle: String(localized: "In \(SaveLocation.displayPath(folder)) — click to show"),
                                 symbol: "checkmark.circle.fill", url: folder)
-                Notifier.shared.saved(folder, title: "Batch finished — \(files) saved",
-                                      body: "In \(SaveLocation.displayPath(folder)). Click to show in Finder.")
+                Notifier.shared.saved(folder, title: String(localized: "Batch finished — \(files) saved"),
+                                      body: String(localized: "In \(SaveLocation.displayPath(folder)). Click to show in Finder."))
             } else {
-                HUD.shared.info("Batch Mode is off", symbol: "square.stack.3d.down.right")
+                HUD.shared.info(String(localized: "Batch Mode is off"), symbol: "square.stack.3d.down.right")
             }
         }
     }
@@ -300,8 +300,8 @@ final class SaveCoordinator: ObservableObject {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = "Start Batch Mode"
-        panel.message = "Choose where this Batch Mode run saves what you copy."
+        panel.prompt = String(localized: "Start Batch Mode")
+        panel.message = String(localized: "Choose where this Batch Mode run saves what you copy.")
         panel.directoryURL = folder
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK else { return nil }
@@ -313,7 +313,7 @@ final class SaveCoordinator: ObservableObject {
         let format = SmartFormat.defaultFormat(for: content)
         guard let url = saveDirectly(content, format: format, quiet: true) else { return }
         batchCount += 1
-        HUD.shared.saved(url, title: "Batch Mode · \(batchCount) saved")
+        HUD.shared.saved(url, title: String(localized: "Batch Mode · \(batchCount) saved"))
         Sound.saved()
         restartBatchIdleTimer()
     }
@@ -367,15 +367,15 @@ final class SaveCoordinator: ObservableObject {
         if let saveError = error as? SaveError, saveError == .cancelled { return }
         let cocoa = error as NSError
         let message: String
-        var hint = "Choose a save folder in Settings → General."
+        var hint = String(localized: "Choose a save folder in Settings → General.")
         if cocoa.domain == NSCocoaErrorDomain,
            [NSFileWriteNoPermissionError, NSFileReadNoPermissionError, NSFileWriteVolumeReadOnlyError].contains(cocoa.code) {
-            message = "NeoPaste can’t write to that folder"
+            message = String(localized: "NeoPaste can’t write to that folder")
         } else if let saveError = error as? SaveError {
-            message = saveError.errorDescription ?? "Couldn’t save the clipboard"
+            message = saveError.errorDescription ?? String(localized: "Couldn’t save the clipboard")
             if saveError != .folderUnavailable { hint = "" }
         } else {
-            message = "Couldn’t save: \(error.localizedDescription)"
+            message = String(localized: "Couldn’t save: \(error.localizedDescription)")
             hint = ""
         }
         HUD.shared.error(message, hint: hint)
@@ -393,7 +393,7 @@ private final class FormatPicker: NSObject {
     private weak var panel: NSSavePanel?
     private(set) var selected: String
     /// True once the user has picked a format in the panel themselves.
-    private(set) var changed = false
+    private(set) var userPicked = false
 
     init(formats: [String], selected: String, content: ClipboardContent, panel: NSSavePanel) {
         self.formats = formats
@@ -418,7 +418,7 @@ private final class FormatPicker: NSObject {
         let index = popup.indexOfSelectedItem
         guard formats.indices.contains(index) else { return }
         selected = formats[index]
-        changed = true
+        userPicked = true
         apply()
     }
 
