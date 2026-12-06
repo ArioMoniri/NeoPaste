@@ -55,9 +55,10 @@ These cannot be done with an API key and have to be done once in the browser:
 2. **Bundle ID.** Register `com.Falcon.NeoPaste` under Certificates, Identifiers & Profiles if it does not exist yet (Xcode may already have done this).
 3. **App record.** App Store Connect > Apps > "+" > New App: platform macOS, name "NeoPaste", primary language English (U.S.), bundle ID `com.Falcon.NeoPaste`, any SKU (for example `neopaste-mac`).
 4. **App Privacy.** On the app's App Privacy page answer the questionnaire with **Data Not Collected** and publish it.
-5. **Age rating.** Fill in the age rating questionnaire (all "None").
-6. **Review contact.** Under App Review Information enter a contact name, phone number and email. (`fastlane/metadata/review_information/notes.txt` is uploaded automatically; contact details are deliberately not kept in the repository.)
-7. **Screenshots.** At least one macOS screenshot is required before a version can be submitted. Put PNGs of 1280x800, 1440x900, 2560x1600 or 2880x1800 into `fastlane/screenshots/en-US/`, or upload them in the browser. While the folder is empty the workflow leaves the screenshots on App Store Connect untouched.
+5. **Price.** Under Pricing and Availability choose **Free** and the countries. (The workflow does not set the price.)
+6. **Age rating.** Fill in the age rating questionnaire (all "None").
+7. **Review contact.** Under App Review Information enter a contact name, phone number and email. (`fastlane/metadata/review_information/notes.txt` is uploaded automatically; contact details are deliberately not kept in the repository.)
+8. **Screenshots.** At least one macOS screenshot is required before a version can be submitted. Put PNGs of 1280x800, 1440x900, 2560x1600 or 2880x1800 into `fastlane/screenshots/en-US/`, or upload them in the browser. While the folder is empty the workflow leaves the screenshots on App Store Connect untouched.
 
 ## Cutting a release
 
