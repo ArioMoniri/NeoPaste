@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Render the DMG window background used by scripts/make-dmg.sh.
 
-Writes packaging/dmg-background.png (660x420) and
-packaging/dmg-background@2x.png (1320x840).
+Writes packaging/dmg-background.png (660x480) and
+packaging/dmg-background@2x.png (1320x960).
 
 Requires Pillow:  python3 -m pip install Pillow
 Usage:            python3 scripts/render-dmg-background.py
 
 All coordinates are in points (1x). They must stay in sync with the icon
-positions in scripts/make-dmg.sh: app at (170, 218), Applications at (490, 218).
+positions in scripts/make-dmg.sh: app at (170, 198), Applications at (490, 198).
+
+Everything that matters sits in the top 360 points. The rest is breathing room
+and a footer line, so a Finder that shows its path bar and status bar (they
+take height from the window) crops only the footer.
 """
 
 import os
@@ -16,12 +20,12 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-WIDTH, HEIGHT = 660, 420
+WIDTH, HEIGHT = 660, 480
 S = 4  # supersample: draw large, then downscale for smooth edges
 
-APP_X, APPS_X, ICON_Y = 170, 490, 218
+APP_X, APPS_X, ICON_Y = 170, 490, 198
 TILE_W, TILE_H, TILE_R = 188, 196, 40
-TILE_TOP = 128
+TILE_TOP = 108
 
 INK = (28, 36, 48)
 MUTED = (96, 108, 122)
@@ -129,8 +133,8 @@ def render():
     canvas = chevrons(canvas)
 
     draw = ImageDraw.Draw(canvas)
-    centred(draw, "Install NeoPaste", 34, font(["InterDisplay-SemiBold.otf", "Inter-SemiBold.otf"], 27), INK)
-    centred(draw, "Drag the app onto the Applications folder", 74,
+    centred(draw, "Install NeoPaste", 28, font(["InterDisplay-SemiBold.otf", "Inter-SemiBold.otf"], 27), INK)
+    centred(draw, "Drag the app onto the Applications folder", 66,
             font(["Inter-Regular.otf"], 14), MUTED)
 
     # Footer: what to do next, with the default shortcut as key caps.
@@ -143,13 +147,17 @@ def render():
     cap_w = sum(max(26 * S, draw.textlength(c, font=f) + 14 * S) for c, f in caps) + gap * 2
     total = draw.textlength(lead, font=text_face) + gap * 1.5 + cap_w + gap * 1.5 + draw.textlength(tail, font=text_face)
     x = (WIDTH * S - total) / 2
-    y = 366 * S
+    y = 328 * S
     draw.text((x, y + 3 * S), lead, font=text_face, fill=MUTED)
     x += draw.textlength(lead, font=text_face) + gap * 1.5
     for label, face in caps:
         x += keycap(draw, x, y, label, face) + gap
     x += gap * 0.5
     draw.text((x, y + 3 * S), tail, font=text_face, fill=MUTED)
+
+    # Bottom line: cropped first when Finder's own bars take height from the window.
+    centred(draw, "Signed and notarized  ·  Updates itself  ·  macOS 13 or later", 438,
+            font(["Inter-Regular.otf"], 11), (138, 150, 164))
     return canvas.convert("RGB")
 
 

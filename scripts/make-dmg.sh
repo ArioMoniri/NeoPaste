@@ -37,15 +37,15 @@ TITLEBAR_HEIGHT="${DMG_TITLEBAR_HEIGHT:-28}"
 
 # Layout, in points. Keep in sync with scripts/render-dmg-background.py.
 WINDOW_WIDTH=660
-WINDOW_HEIGHT=420
+WINDOW_HEIGHT=480
 WINDOW_X=200
 WINDOW_Y=120
 ICON_SIZE=112
 TEXT_SIZE=13
 APP_ICON_X=170
-APP_ICON_Y=218
+APP_ICON_Y=198
 APPS_ICON_X=490
-APPS_ICON_Y=218
+APPS_ICON_Y=198
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -191,6 +191,9 @@ with timeout of 60 seconds
       set current view of theWindow to icon view
       set toolbar visible of theWindow to false
       set statusbar visible of theWindow to false
+      try
+        set pathbar visible of theWindow to false
+      end try
       try
         set sidebar width of theWindow to 0
       end try
