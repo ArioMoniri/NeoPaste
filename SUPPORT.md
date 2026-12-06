@@ -1,5 +1,20 @@
 # Support
 
-If you encounter any issues or have questions:
-- Open a [GitHub Issue](https://github.com/ArioMoniri/NeoPaste/issues).
-- Contact us at [ariorad.moniri@live.acibadem.edu.tr](mailto:ariorad.moniri@live.acibadem.edu.tr).
+NeoPaste is a free app maintained by one person, so support happens in the open on GitHub.
+
+## Where to ask
+
+- Something is broken: open a [GitHub issue](https://github.com/ArioMoniri/NeoPaste/issues) with the bug report form.
+- A question or an idea: use [GitHub Discussions](https://github.com/ArioMoniri/NeoPaste/discussions) if it is enabled on the repository, otherwise open an issue.
+- A security problem: do not open a public issue. Follow [SECURITY.md](SECURITY.md).
+
+Please search existing issues first; your problem may already have an answer.
+
+## What to include in a bug report
+
+- your macOS version (Apple menu → About This Mac)
+- your NeoPaste version (Settings → About)
+- which build you use: direct download, Mac App Store or Homebrew
+- the steps that lead to the problem, what you expected, and what happened instead
+- what kind of content was on the clipboard (text, image, files, a link), without sharing anything private
+- a screenshot if the problem is visual

@@ -1,45 +1,42 @@
-# Privacy Policy for NeoPaste
+# Privacy policy for NeoPaste
 
-**Effective Date:** 11-01-2025
+**Effective date:** 2026-12-06
 
-NeoPaste is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your data when you use our macOS app. By using NeoPaste, you agree to the terms outlined below.
+NeoPaste does not collect, store or share any personal information. There are no accounts, no analytics and no tracking.
 
----
+## Clipboard content
 
-## 1. Data Collection
-NeoPaste does not collect, store, or share any personal information or data from your clipboard. All clipboard content is processed locally on your device and is not transmitted to any servers.
+- Clipboard content is processed locally on your Mac. It is only written to the place where you save it.
+- Recent clipboard items are kept in memory only and are cleared when you quit NeoPaste.
+- Items that a password manager marks as concealed are never saved automatically and are never kept in the recent items.
 
----
+## Preferences
 
-## 2. Use of Data
-- Clipboard content is temporarily accessed locally for functionality purposes, such as formatting.  
-- NeoPaste does not store or transmit clipboard data beyond the duration of the app's operation.
+Your settings are stored locally in macOS defaults on your Mac. They are not sent anywhere.
 
----
+## Network
 
-## 3. Third-Party Services
-NeoPaste does not integrate or use any third-party services that collect user data.
+- **Direct-download build** (including Homebrew): asks GitHub's public API for the latest release, to check for updates. No information about you or your clipboard is included, but as with any web request GitHub sees your IP address; [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to that. You can turn the update check off in Settings → About.
+- **Mac App Store build**: makes no network requests. Updates come through the App Store.
 
----
+## Permissions
 
-## 4. Security
-Since NeoPaste processes data entirely on your local device, no data is exposed to external networks, ensuring the highest level of security for your clipboard content.
+NeoPaste asks for a permission only when a feature needs it.
 
----
+| Permission | Why | Required |
+| --- | --- | --- |
+| Notifications | To tell you when a file was saved | No, optional |
+| Folder access | To save files into the folder you pick | Only for the folder you pick |
+| Finder automation | To find the frontmost Finder window, only if you turn on "Save into the frontmost Finder window" | No, optional; direct-download build only |
 
-## 5. Children's Privacy
-NeoPaste is not intended for use by individuals under the age of 13. We do not knowingly collect any information from children.
+## Children
 
----
+NeoPaste is not directed at children and collects no information from them, as it collects none from anyone.
 
-## 6. Changes to This Policy
-We may update this Privacy Policy from time to time to reflect improvements or changes to the app. You will be notified of any significant changes through our app or website.
+## Changes to this policy
 
----
+If this policy changes, the new version will be published in this file with a new effective date, and the change will be mentioned in the release notes.
 
-## 7. Contact Us
-If you have questions or concerns about this Privacy Policy, please contact us at:
+## Contact
 
-**Email:** ariorad.moniri@live.acibadem.edu.tr
-**Website:** 
-http://NeoPaste.replit.app
+Questions about this policy can be asked in a [GitHub issue](https://github.com/ArioMoniri/NeoPaste/issues).
