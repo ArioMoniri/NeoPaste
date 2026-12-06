@@ -28,6 +28,8 @@ enum Keys {
     static let recentFiles = "RecentFiles"
     static let lastTextFile = "lastTextFile"
     static let batchSubfolder = "batchSubfolder"
+    static let batchAskFolder = "batchAskFolder"
+    static let menuBarIcon = "menuBarIcon"
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
@@ -40,6 +42,13 @@ enum SaveStyle: String, CaseIterable, Identifiable {
     case direct, dialog
     var id: String { rawValue }
     var title: String { self == .direct ? "Save straight away" : "Ask where to save" }
+}
+
+/// What the menu-bar icon shows.
+enum MenuBarIcon: String, CaseIterable, Identifiable {
+    case fixed, content
+    var id: String { rawValue }
+    var title: String { self == .fixed ? "Always the same" : "What’s on the clipboard" }
 }
 
 enum Theme: String, CaseIterable, Identifiable {
@@ -102,6 +111,8 @@ struct Prefs {
             Keys.postNotifications: false,
             Keys.playSound: false,
             Keys.batchSubfolder: true,
+            Keys.batchAskFolder: false,
+            Keys.menuBarIcon: MenuBarIcon.fixed.rawValue,
             Keys.autoCheckUpdates: true
         ])
     }
@@ -127,4 +138,6 @@ struct Prefs {
     static var postNotifications: Bool { d.bool(forKey: Keys.postNotifications) }
     static var playSound: Bool { d.bool(forKey: Keys.playSound) }
     static var batchSubfolder: Bool { d.bool(forKey: Keys.batchSubfolder) }
+    static var batchAskFolder: Bool { d.bool(forKey: Keys.batchAskFolder) }
+    static var menuBarIcon: MenuBarIcon { MenuBarIcon(rawValue: d.string(forKey: Keys.menuBarIcon) ?? "") ?? .fixed }
 }

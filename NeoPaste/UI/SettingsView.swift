@@ -10,6 +10,15 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
+    var subtitle: String {
+        switch self {
+        case .general: return "Save folder, confirmation, menu bar and startup"
+        case .saving: return "Formats, image size, file names and Batch Mode"
+        case .shortcuts: return "Keyboard shortcuts that work in every app"
+        case .privacy: return "Permissions and what happens to your data"
+        case .about: return "Version, updates and help"
+        }
+    }
     var symbol: String {
         switch self {
         case .general: return "gearshape"
@@ -31,28 +40,53 @@ struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        // The system split view gives the real sidebar: floating Liquid Glass on macOS 26,
-        // the classic translucent sidebar before that.
-        NavigationSplitView(columnVisibility: .constant(.all)) {
-            List(selection: tabBinding) {
-                ForEach(SettingsTab.allCases) { tab in
-                    Label(tab.title, systemImage: tab.symbol)
-                        .tag(tab)
-                }
+        // The sidebar is one rounded panel that runs to the top of the window, so the
+        // close, minimise and zoom buttons sit inside it. The pane's name is its header.
+        HStack(spacing: 0) {
+            sidebar
+                .frame(width: SettingsLayout.sidebarWidth)
+                .padding(.leading, 8)
+                .padding(.vertical, 8)
+            VStack(spacing: 0) {
+                header
+                Divider()
+                detail
             }
-            .listStyle(.sidebar)
-            .safeAreaInset(edge: .bottom, spacing: 0) { SidebarFooter() }
-            .navigationSplitViewColumnWidth(SettingsLayout.sidebarWidth)
-            .hidingSidebarToggle()
-        } detail: {
-            detail
         }
-        .navigationSplitViewStyle(.balanced)
         .frame(width: SettingsLayout.width, height: SettingsLayout.height)
+        .ignoresSafeArea(.container, edges: .top)
     }
 
-    private var tabBinding: Binding<SettingsTab?> {
-        Binding(get: { selection.tab }, set: { if let tab = $0 { selection.tab = tab } })
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            // Room for the window buttons.
+            Color.clear.frame(height: 38)
+            ForEach(SettingsTab.allCases) { tab in
+                SidebarRow(tab: tab, selected: selection.tab == tab) { selection.tab = tab }
+            }
+            Spacer(minLength: 0)
+            SidebarFooter()
+        }
+        .padding(.horizontal, 8)
+        .padding(.bottom, 4)
+        .frame(maxHeight: .infinity)
+        .glassSurface(cornerRadius: 16)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(selection.tab.title)
+                .font(.system(size: 14, weight: .semibold))
+            Text(selection.tab.subtitle)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 22)
+        .padding(.top, 14)
+        .padding(.bottom, 12)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 
     private var detail: some View {
@@ -65,8 +99,6 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
         .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: selection.tab)
-        // The title bar names the pane, as in System Settings.
-        .navigationTitle(selection.tab.title)
     }
 
     @ViewBuilder
@@ -88,10 +120,45 @@ struct SettingsView: View {
     }
 }
 
-private enum SettingsLayout {
-    static let width: CGFloat = 680
-    static let height: CGFloat = 470
-    static let sidebarWidth: CGFloat = 176
+enum SettingsLayout {
+    static let width: CGFloat = 760
+    static let height: CGFloat = 560
+    static let sidebarWidth: CGFloat = 200
+}
+
+/// One destination in the sidebar: filled when selected, tinted while the pointer is over it.
+private struct SidebarRow: View {
+    let tab: SettingsTab
+    let selected: Bool
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: tab.symbol)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(selected ? Color.white : Color.accentColor)
+                    .frame(width: 20)
+                Text(tab.title)
+                    .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                    .foregroundStyle(selected ? Color.white : Color.primary)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 8)
+            .frame(height: 30)
+            .background(
+                RoundedRectangle.squircle(8)
+                    .fill(selected ? Color.accentColor : Color.primary.opacity(hovering ? 0.08 : 0))
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { inside in
+            withAnimation(Motion.quick) { hovering = inside }
+        }
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
 }
 
 /// The app's identity, resting quietly at the foot of the sidebar.
@@ -105,21 +172,9 @@ private struct SidebarFooter: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
-    }
-}
-
-private extension View {
-    /// The sidebar is the only navigation, so it can never be collapsed.
-    @ViewBuilder
-    func hidingSidebarToggle() -> some View {
-        if #available(macOS 14.0, *) {
-            toolbar(removing: .sidebarToggle)
-        } else {
-            self
-        }
     }
 }
 
@@ -139,6 +194,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
     @AppStorage(Keys.shortcutSaveStyle) private var shortcutStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuSaveStyle) private var menuStyle = SaveStyle.direct.rawValue
+    @AppStorage(Keys.menuBarIcon) private var menuBarIcon = MenuBarIcon.fixed.rawValue
     @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
     @AppStorage(Keys.showHUD) private var showHUD = true
     @AppStorage(Keys.postNotifications) private var postNotifications = false
@@ -167,7 +223,7 @@ private struct GeneralSettings: View {
                 #if !APPSTORE
                 Toggle(isOn: $useFinderWindow) {
                     Text("Save into the frontmost Finder window")
-                    Text("Falls back to the save folder when no Finder window is open.")
+                    Text("Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.")
                 }
                 .onChangeCompat(of: useFinderWindow) { on in
                     guard on else { return }
@@ -187,7 +243,7 @@ private struct GeneralSettings: View {
                 }
                 Toggle(isOn: $reviewBeforeSave) {
                     Text("Review and edit first")
-                    Text("Opens a window to check, edit and name text or images before saving.")
+                    Text("Opens a window to edit text, crop or rotate images, trim a list of files, and name the result.")
                 }
             }
 
@@ -212,6 +268,12 @@ private struct GeneralSettings: View {
             }
 
             Section("App") {
+                Picker(selection: $menuBarIcon) {
+                    ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
+                } label: {
+                    Text("Menu bar icon shows")
+                    Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
+                }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
@@ -238,6 +300,7 @@ private struct SavingSettings: View {
     @AppStorage(Keys.nameTemplate) private var nameTemplate = AppInfo.defaultTemplate
     @AppStorage(Keys.folderOrganisation) private var organisation = FolderOrganisation.none.rawValue
     @AppStorage(Keys.batchSubfolder) private var batchSubfolder = true
+    @AppStorage(Keys.batchAskFolder) private var batchAskFolder = false
 
     private var lossy: Bool { imageFormat == "jpg" || imageFormat == "heic" }
 
@@ -304,6 +367,13 @@ private struct SavingSettings: View {
                 }
                 Picker("Organise into", selection: $organisation) {
                     ForEach(FolderOrganisation.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+            }
+
+            Section("Batch Mode") {
+                Toggle(isOn: $batchAskFolder) {
+                    Text("Ask where to save when Batch Mode starts")
+                    Text("Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.")
                 }
                 Toggle(isOn: $batchSubfolder) {
                     Text("Give each Batch Mode run its own folder")
@@ -436,22 +506,19 @@ private struct AboutSettings: View {
 
             #if !APPSTORE
             Section("Updates") {
-                LabeledContent {
+                UpdateBanner(title: updateTitle, detail: updateDetail, highlighted: updater.available != nil) {
                     switch updater.state {
                     case .available(let release):
                         Button("See What’s New in \(release.version)…") { Windows.showWhatsNew() }
                             .buttonStyle(.borderedProminent)
-                    case .checking:
-                        ProgressView().controlSize(.small)
-                    case .downloading:
-                        ProgressView().controlSize(.small)
+                            .tint(.white.opacity(0.28))
+                    case .checking, .downloading:
+                        ProgressView().controlSize(.small).tint(.white)
                     default:
                         Button("Check Now") { Task { await updater.check() } }
                     }
-                } label: {
-                    Text(updateTitle)
-                    Text(updateDetail)
                 }
+                .listRowInsets(EdgeInsets())
                 Toggle("Check for updates automatically", isOn: $autoCheck)
             }
             #else
@@ -523,3 +590,77 @@ private struct AboutSettings: View {
         HUD.shared.info("Settings were reset", symbol: "arrow.counterclockwise.circle.fill")
     }
 }
+
+#if !APPSTORE
+/// The update status as a small living banner: the logo's colours drift behind frosted glass,
+/// and it brightens and lifts while the pointer is over it.
+private struct UpdateBanner<Action: View>: View {
+    let title: String
+    let detail: String
+    let highlighted: Bool
+    @ViewBuilder var action: () -> Action
+
+    @State private var hovering = false
+    @State private var drift = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let colors: [Color] = [
+        Color(red: 0.10, green: 0.74, blue: 0.82),
+        Color(red: 0.20, green: 0.84, blue: 0.58),
+        Color(red: 0.36, green: 0.52, blue: 0.96),
+        Color(red: 0.64, green: 0.44, blue: 0.94),
+        Color(red: 0.10, green: 0.74, blue: 0.82),
+    ]
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: highlighted ? "arrow.down.circle.fill" : "checkmark.seal.fill")
+                .font(.system(size: 26))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(.white)
+                .scaleEffect(hovering && !reduceMotion ? 1.12 : 1)
+                .rotationEffect(.degrees(hovering && !reduceMotion && !highlighted ? 8 : 0))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline).foregroundStyle(.white)
+                Text(detail).font(.callout).foregroundStyle(.white.opacity(0.86))
+            }
+            .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            Spacer(minLength: 12)
+            action()
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background {
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.04, green: 0.36, blue: 0.48), Color(red: 0.12, green: 0.24, blue: 0.58)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                AngularGradient(colors: Self.colors, center: .center)
+                    .frame(width: 620, height: 620)
+                    .rotationEffect(.degrees(drift ? 360 : 0))
+                    .blur(radius: 46)
+                    .opacity(hovering ? 0.95 : (highlighted ? 0.8 : 0.5))
+                // A sheen along the top edge, like glass catching light.
+                LinearGradient(colors: [.white.opacity(hovering ? 0.26 : 0.16), .clear],
+                               startPoint: .top, endPoint: .center)
+            }
+        }
+        .clipShape(RoundedRectangle.squircle(10))
+        .overlay(
+            RoundedRectangle.squircle(10)
+                .strokeBorder(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.08)],
+                                             startPoint: .top, endPoint: .bottom), lineWidth: 1)
+        )
+        .shadow(color: Color(red: 0.1, green: 0.7, blue: 0.8).opacity(hovering ? 0.45 : 0), radius: 14, y: 3)
+        .scaleEffect(hovering && !reduceMotion ? 1.01 : 1)
+        .onHover { inside in
+            withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) { hovering = inside }
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 18).repeatForever(autoreverses: false)) { drift = true }
+        }
+        .accessibilityElement(children: .contain)
+    }
+}
+#endif

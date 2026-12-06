@@ -247,6 +247,92 @@ enum ImageCodec {
     }
 }
 
+/// One editing step in the Review window. Rectangles are in unit coordinates, origin top-left.
+enum ImageEdit: Equatable {
+    case rotateLeft, rotateRight, flipHorizontal, flipVertical
+    case crop(CGRect)
+    case scale(Double)
+}
+
+extension ImageCodec {
+    /// Applies `edit` to encoded image bytes and returns the result as PNG, or nil when it can't be done.
+    static func apply(_ edit: ImageEdit, to data: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
+        let width = image.width, height = image.height
+        guard width > 0, height > 0 else { return nil }
+
+        let result: CGImage?
+        switch edit {
+        case .crop(let unit):
+            let rect = CGRect(x: unit.minX * CGFloat(width), y: unit.minY * CGFloat(height),
+                              width: unit.width * CGFloat(width), height: unit.height * CGFloat(height))
+                .integral
+                .intersection(CGRect(x: 0, y: 0, width: width, height: height))
+            guard rect.width >= 1, rect.height >= 1 else { return nil }
+            result = image.cropping(to: rect)
+        case .scale(let factor):
+            guard factor > 0 else { return nil }
+            let newWidth = max(1, Int((Double(width) * factor).rounded()))
+            let newHeight = max(1, Int((Double(height) * factor).rounded()))
+            result = draw(width: newWidth, height: newHeight) { context in
+                context.interpolationQuality = .high
+                context.draw(image, in: CGRect(x: 0, y: 0, width: newWidth, height: newHeight))
+            }
+        case .rotateLeft, .rotateRight:
+            result = draw(width: height, height: width) { context in
+                if edit == .rotateRight {
+                    context.translateBy(x: 0, y: CGFloat(width))
+                    context.rotate(by: -.pi / 2)
+                } else {
+                    context.translateBy(x: CGFloat(height), y: 0)
+                    context.rotate(by: .pi / 2)
+                }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            }
+        case .flipHorizontal, .flipVertical:
+            result = draw(width: width, height: height) { context in
+                if edit == .flipHorizontal {
+                    context.translateBy(x: CGFloat(width), y: 0)
+                    context.scaleBy(x: -1, y: 1)
+                } else {
+                    context.translateBy(x: 0, y: CGFloat(height))
+                    context.scaleBy(x: 1, y: -1)
+                }
+                context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            }
+        }
+        guard let edited = result else { return nil }
+
+        let output = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(output, UTType.png.identifier as CFString, 1, nil) else {
+            return nil
+        }
+        var properties: [CFString: Any] = [:]
+        // Keep the resolution, so a Retina screenshot stays the same size in points.
+        var keepsResolution = true
+        if case .scale = edit { keepsResolution = false }
+        if keepsResolution,
+           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] {
+            if let dpi = props[kCGImagePropertyDPIWidth] { properties[kCGImagePropertyDPIWidth] = dpi }
+            if let dpi = props[kCGImagePropertyDPIHeight] { properties[kCGImagePropertyDPIHeight] = dpi }
+        }
+        CGImageDestinationAddImage(destination, edited, properties as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { return nil }
+        return output as Data
+    }
+
+    private static func draw(width: Int, height: Int, _ body: (CGContext) -> Void) -> CGImage? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            return nil
+        }
+        body(context)
+        return context.makeImage()
+    }
+}
+
 // MARK: - Text
 
 @MainActor

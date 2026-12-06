@@ -8,6 +8,16 @@ All notable changes to this project are documented here. The format is based on 
 
 - When an update is found, a banner names the new version and its first two changes; clicking it opens the full release notes.
 - On Macs with a notch, the save confirmation grows out of the notch instead of sitting under the menu bar.
+- Review and Edit can now really edit: rotate, flip, crop and resize images with undo; change rich text and keep its formatting (bold, italic, underline, size); clean up plain text (trim, sort, remove duplicate or empty lines); and remove items from a list of copied files.
+- The menu-bar icon can follow the clipboard: a photo for an image, lines for text, a link, a document for files. Settings → General → “Menu bar icon shows”.
+- Batch Mode can ask for a folder each time it starts. Settings → Saving → Batch Mode.
+- With “Save into the frontmost Finder window” on, a selected folder is saved into, and a selected file or app is saved next to.
+
+### Changed
+
+- Settings has a larger window with the window buttons inside the sidebar panel, and each pane has a header that says what it holds.
+- The update status in Settings → About is a colourful banner that reacts to the pointer.
+- The disk image window is taller, so the shortcut line is no longer cut off when Finder shows its path bar and status bar.
 
 ## [1.5.0] - 2026-12-06
 

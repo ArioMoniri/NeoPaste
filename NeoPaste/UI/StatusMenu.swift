@@ -40,6 +40,33 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             .sink { [weak self] _ in self?.refreshIcon() }
             .store(in: &cancellables)
         #endif
+        // The icon can follow the clipboard, and that choice can change in Settings.
+        monitor.$content
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
+    }
+
+    /// The symbol for what is on the clipboard, used when the icon follows the content.
+    static func symbol(for content: ClipboardContent) -> String {
+        switch content {
+        case .empty: return "doc.on.clipboard"
+        case .image: return "photo"
+        case .pdf: return "doc.richtext"
+        case .files(let urls): return urls.count == 1 ? "doc" : "doc.on.doc"
+        case .richText: return "textformat"
+        case .text(let text):
+            switch SmartFormat.detect(text)?.ext {
+            case "webloc": return "link"
+            case "csv": return "tablecells"
+            case nil, "md": return "text.alignleft"
+            default: return "chevron.left.forwardslash.chevron.right"
+            }
+        }
     }
 
     /// Briefly shows a checkmark in the menu bar after a successful save, then returns to the
@@ -67,6 +94,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let batch = saver.batchActive
         var symbol = batch ? "square.stack.3d.down.right.fill" : "doc.on.clipboard"
         var label = batch ? "NeoPaste, Batch Mode on" : "NeoPaste"
+        if !batch, Prefs.menuBarIcon == .content, !monitor.content.isEmpty {
+            symbol = Self.symbol(for: monitor.content)
+            label = "NeoPaste, \(monitor.content.kind.lowercased()) on the clipboard"
+        }
         #if !APPSTORE
         if !batch, Updater.shared.available != nil {
             symbol = "arrow.down.circle"
@@ -88,12 +119,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             fade.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             layer.add(fade, forKey: "neopaste.symbolSwap")
         }
+        let title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
+        if shownSymbol == symbol, button.title == title, button.image != nil { return }
         shownSymbol = symbol
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
         image?.isTemplate = true
         button.image = image
         button.imagePosition = .imageLeading
-        button.title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
+        button.title = title
         button.toolTip = batch ? "NeoPaste — Batch Mode is saving every copy" : "NeoPaste"
     }
 

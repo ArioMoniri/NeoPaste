@@ -107,6 +107,37 @@ struct CodecTests {
         #expect(String(decoding: pdf.prefix(4), as: UTF8.self) == "%PDF")
     }
 
+    @Test func editsImages() throws {
+        let png = samplePNG() // 40 × 20
+        let rotated = try #require(ImageCodec.apply(.rotateRight, to: png))
+        #expect(ImageCodec.pixelSize(of: rotated) == ImageCodec.PixelSize(width: 20, height: 40))
+        let back = try #require(ImageCodec.apply(.rotateLeft, to: rotated))
+        #expect(ImageCodec.pixelSize(of: back) == ImageCodec.PixelSize(width: 40, height: 20))
+        let flipped = try #require(ImageCodec.apply(.flipHorizontal, to: png))
+        #expect(ImageCodec.pixelSize(of: flipped) == ImageCodec.PixelSize(width: 40, height: 20))
+        let cropped = try #require(ImageCodec.apply(.crop(CGRect(x: 0.25, y: 0, width: 0.5, height: 0.5)), to: png))
+        #expect(ImageCodec.pixelSize(of: cropped) == ImageCodec.PixelSize(width: 20, height: 10))
+        let half = try #require(ImageCodec.apply(.scale(0.5), to: png))
+        #expect(ImageCodec.pixelSize(of: half) == ImageCodec.PixelSize(width: 20, height: 10))
+        #expect(ImageCodec.apply(.crop(.zero), to: png) == nil)
+        #expect(ImageCodec.apply(.rotateLeft, to: Data("not an image".utf8)) == nil)
+    }
+
+    @Test func cleansUpText() {
+        #expect(TextTools.trimLineEnds("a  \nb\t\n c") == "a\nb\n c")
+        #expect(TextTools.removeEmptyLines("a\n\n  \nb") == "a\nb")
+        #expect(TextTools.removeDuplicateLines("a\nb\na\nc\nb") == "a\nb\nc")
+        #expect(TextTools.sortLines("item 10\nitem 2\nitem 1") == "item 1\nitem 2\nitem 10")
+    }
+
+    @Test func picksMenuBarSymbol() {
+        #expect(StatusMenuController.symbol(for: .empty) == "doc.on.clipboard")
+        #expect(StatusMenuController.symbol(for: .image(Data())) == "photo")
+        #expect(StatusMenuController.symbol(for: .text("https://example.com")) == "link")
+        #expect(StatusMenuController.symbol(for: .text("just some words")) == "text.alignleft")
+        #expect(StatusMenuController.symbol(for: .files([URL(fileURLWithPath: "/a"), URL(fileURLWithPath: "/b")])) == "doc.on.doc")
+    }
+
     @Test func convertsText() throws {
         #expect(TextCodec.csv(from: "a\tb,c\n1\t2") == "a,\"b,c\"\n1,2")
         let webloc = try TextCodec.encode(plain: "https://example.com", rich: nil, as: "webloc")

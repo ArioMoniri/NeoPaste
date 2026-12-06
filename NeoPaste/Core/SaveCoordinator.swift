@@ -172,7 +172,12 @@ final class SaveCoordinator: ObservableObject {
     func setBatch(_ on: Bool) {
         guard on != batchActive else { return }
         if on {
-            let base = FileSaver.destinationFolder(for: .empty)
+            var base = FileSaver.destinationFolder(for: .empty)
+            if Prefs.batchAskFolder {
+                // Cancelling the panel means "not now": Batch Mode stays off.
+                guard let chosen = Self.askForBatchFolder(startingAt: base) else { return }
+                base = chosen
+            }
             if Prefs.batchSubfolder {
                 let formatter = DateFormatter()
                 formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -202,6 +207,20 @@ final class SaveCoordinator: ObservableObject {
                 HUD.shared.info("Batch Mode is off", symbol: "square.stack.3d.down.right")
             }
         }
+    }
+
+    private static func askForBatchFolder(startingAt folder: URL) -> URL? {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Start Batch Mode"
+        panel.message = "Choose where this Batch Mode run saves what you copy."
+        panel.directoryURL = folder
+        NSApp.activate(ignoringOtherApps: true)
+        guard panel.runModal() == .OK else { return nil }
+        return panel.url
     }
 
     private func handleNewCopy(_ content: ClipboardContent) {
