@@ -151,7 +151,8 @@ enum Windows {
     static func showSettings(tab: SettingsTab? = nil) {
         if let tab { settingsSelection.tab = tab }
         show("settings", title: "NeoPaste Settings",
-             style: [.titled, .closable, .miniaturizable, .fullSizeContentView]) {
+             style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
+             size: NSSize(width: 720, height: 500)) {
             SettingsView(selection: settingsSelection)
         } configure: { window in
             // The sidebar runs to the top edge, under the traffic lights, as in System Settings.
@@ -162,7 +163,8 @@ enum Windows {
     }
 
     static func showOnboarding() {
-        show("onboarding", title: "Welcome to NeoPaste", style: [.titled, .closable, .fullSizeContentView]) {
+        show("onboarding", title: "Welcome to NeoPaste", style: [.titled, .closable, .fullSizeContentView],
+             size: NSSize(width: 520, height: 440)) {
             OnboardingView { close("onboarding") }
         } configure: { window in
             window.titlebarAppearsTransparent = true
@@ -179,7 +181,7 @@ enum Windows {
     }
     #endif
 
-    static func show<Content: View>(_ id: String, title: String, style: NSWindow.StyleMask,
+    static func show<Content: View>(_ id: String, title: String, style: NSWindow.StyleMask, size: NSSize? = nil,
                                     @ViewBuilder content: () -> Content,
                                     configure: (NSWindow) -> Void = { _ in }) {
         if let window = windows[id] {
@@ -194,7 +196,8 @@ enum Windows {
         window.isReleasedWhenClosed = false
         configure(window)
         // The hosting view has no size until it is laid out; without this the window opens off-centre.
-        window.setContentSize(controller.view.fittingSize)
+        // With a full-size content view the title bar overlaps the content, so size to the content alone.
+        window.setContentSize(size ?? controller.view.fittingSize)
         window.center()
         windows[id] = window
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,

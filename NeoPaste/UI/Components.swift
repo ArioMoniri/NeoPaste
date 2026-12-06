@@ -83,7 +83,7 @@ struct ShortcutRecorder: View {
         case kVK_Escape:
             stop()
             return
-        case kVK_Delete, kVK_ForwardDelete where flags.isEmpty:
+        case kVK_Delete where flags.isEmpty, kVK_ForwardDelete where flags.isEmpty:
             stop()
             manager.set(nil, for: action)
             return

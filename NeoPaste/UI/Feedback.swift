@@ -9,14 +9,33 @@ import UserNotifications
 
 // MARK: - HUD
 
+/// What the HUD is saying right now.
+struct HUDContent: Equatable {
+    var symbol = "checkmark.circle.fill"
+    var tint = Color.green
+    var title = ""
+    var subtitle = ""
+    var fileURL: URL?
+}
+
 @MainActor
 final class HUDModel: ObservableObject {
-    @Published var symbol = "checkmark.circle.fill"
-    @Published var tint = Color.green
-    @Published var title = ""
-    @Published var subtitle = ""
-    @Published var fileURL: URL?
+    @Published var content = HUDContent()
+    /// Drives the entrance and exit.
     @Published var visible = false
+    /// The pointer is over the pill: auto-dismiss is paused.
+    @Published var hovering = false
+    /// Goes up whenever the symbol should bounce once.
+    @Published var pulse = 0
+}
+
+private enum HUDMetrics {
+    /// Transparent room around the pill, for its shadow and its entrance movement.
+    static let top: CGFloat = 10
+    static let side: CGFloat = 28
+    static let bottom: CGFloat = 32
+    static let maxPillWidth: CGFloat = 400
+    static let cornerRadius: CGFloat = Radius.panel
 }
 
 /// A small, non-activating confirmation that appears under the menu bar.
@@ -27,112 +46,299 @@ final class HUD {
 
     private let model = HUDModel()
     private var panel: NSPanel?
-    private var hideTask: Task<Void, Never>?
+    private var container: HUDContainerView?
+    private var entranceTask: Task<Void, Never>?
+    private var dismissTask: Task<Void, Never>?
+    private var orderOutTask: Task<Void, Never>?
 
     func saved(_ url: URL, title: String? = nil) {
-        show(symbol: "checkmark.circle.fill", tint: .green,
-             title: title ?? "Saved \(url.lastPathComponent)",
-             subtitle: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())) — click to show",
-             url: url, duration: 2.6)
+        StatusMenuController.shared.flashSaved()
+        show(HUDContent(symbol: "checkmark.circle.fill", tint: .green,
+                        title: title ?? "Saved \(url.lastPathComponent)",
+                        subtitle: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())) — click to show",
+                        fileURL: url),
+             duration: 2.6, celebrates: true)
     }
 
     func info(_ title: String, subtitle: String = "", symbol: String = "info.circle.fill", url: URL? = nil) {
-        show(symbol: symbol, tint: .accentColor, title: title, subtitle: subtitle, url: url, duration: 2.6)
+        show(HUDContent(symbol: symbol, tint: .accentColor, title: title, subtitle: subtitle, fileURL: url),
+             duration: 2.6)
     }
 
     func error(_ message: String, hint: String = "") {
-        show(symbol: "exclamationmark.triangle.fill", tint: .orange, title: message, subtitle: hint,
-             url: nil, duration: 5)
+        show(HUDContent(symbol: "exclamationmark.triangle.fill", tint: .orange, title: message, subtitle: hint,
+                        fileURL: nil),
+             duration: 5, always: true)
     }
 
-    private func show(symbol: String, tint: Color, title: String, subtitle: String, url: URL?, duration: Double) {
-        guard Prefs.showHUD || tint == .orange else { return }
-        model.symbol = symbol
-        model.tint = tint
-        model.title = title
-        model.subtitle = subtitle
-        model.fileURL = url
+    // MARK: Showing and hiding
 
+    private func show(_ content: HUDContent, duration: Double, always: Bool = false, celebrates: Bool = false) {
+        guard Prefs.showHUD || always else { return }
+        let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let panel = self.panel ?? makePanel()
         self.panel = panel
-        position(panel)
-        panel.orderFrontRegardless()
-        model.visible = true
 
-        hideTask?.cancel()
-        hideTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000))
+        // A message that replaces a visible one changes in place: no second entrance.
+        let replacing = model.visible && panel.isVisible
+        layout(panel, for: content, growOnly: replacing)
+
+        if replacing {
+            withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
+                model.content = content
+            }
+            if !reduceMotion { model.pulse += 1 }
+        } else {
+            entranceTask?.cancel()
+            orderOutTask?.cancel()
+            model.content = content
+            model.hovering = false
+            panel.ignoresMouseEvents = false
+            panel.orderFrontRegardless()
+            entranceTask = Task { [weak self] in
+                // One frame with the hidden state on screen, so the entrance has something to animate from.
+                try? await Task.sleep(nanoseconds: 20_000_000)
+                guard !Task.isCancelled, let self else { return }
+                self.model.visible = true
+                guard celebrates, !reduceMotion else { return }
+                // The success symbol draws attention once, as the pill settles.
+                try? await Task.sleep(nanoseconds: 260_000_000)
+                guard !Task.isCancelled else { return }
+                self.model.pulse += 1
+            }
+        }
+
+        if model.hovering {
+            dismissTask?.cancel()
+        } else {
+            scheduleDismiss(after: duration)
+        }
+    }
+
+    private func scheduleDismiss(after seconds: Double) {
+        dismissTask?.cancel()
+        dismissTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             guard !Task.isCancelled, let self else { return }
-            self.model.visible = false
-            try? await Task.sleep(nanoseconds: 250_000_000)
-            guard !Task.isCancelled else { return }
+            self.hide()
+        }
+    }
+
+    private func hide() {
+        entranceTask?.cancel()
+        dismissTask?.cancel()
+        orderOutTask?.cancel()
+        model.visible = false
+        model.hovering = false
+        panel?.ignoresMouseEvents = true
+        orderOutTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 320_000_000)
+            guard !Task.isCancelled, let self else { return }
             self.panel?.orderOut(nil)
         }
     }
 
+    private func hoverChanged(_ inside: Bool) {
+        guard model.visible else { return }
+        model.hovering = inside
+        if inside {
+            dismissTask?.cancel()
+        } else {
+            scheduleDismiss(after: 1.2)
+        }
+    }
+
+    private func clicked() {
+        guard model.visible else { return }
+        if let url = model.content.fileURL {
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        }
+        hide()
+    }
+
+    // MARK: Panel
+
     private func makePanel() -> NSPanel {
-        let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 340, height: 72),
+        let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 340, height: 90),
                             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
+        // The window shadow would trace the panel's rectangle; the pill draws its own.
         panel.hasShadow = false
         panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient, .ignoresCycle]
         panel.hidesOnDeactivate = false
         panel.isMovable = false
-        panel.contentView = NSHostingView(rootView: HUDView(model: model))
+        panel.isReleasedWhenClosed = false
+        panel.animationBehavior = .none
+        panel.ignoresMouseEvents = true
+
+        let container = HUDContainerView(frame: NSRect(x: 0, y: 0, width: 340, height: 90))
+        container.onHover = { [weak self] inside in self?.hoverChanged(inside) }
+        container.onClick = { [weak self] in self?.clicked() }
+        let hosting = NSHostingView(rootView: HUDView(model: model))
+        hosting.sizingOptions = []
+        hosting.frame = container.bounds
+        hosting.autoresizingMask = [.width, .height]
+        container.addSubview(hosting)
+        panel.contentView = container
+        self.container = container
         return panel
     }
 
-    private func position(_ panel: NSPanel) {
-        let screen = NSScreen.main ?? NSScreen.screens.first
-        guard let frame = screen?.visibleFrame else { return }
-        let size = panel.frame.size
-        panel.setFrameOrigin(NSPoint(x: frame.midX - size.width / 2, y: frame.maxY - size.height - 8))
+    /// Sizes the panel to the pill plus its transparent margin and pins it under the menu bar.
+    /// While a message is being replaced the panel only grows, so the pill never jumps.
+    private func layout(_ panel: NSPanel, for content: HUDContent, growOnly: Bool) {
+        let measured = NSHostingController(rootView: HUDPill(content: content))
+            .sizeThatFits(in: CGSize(width: HUDMetrics.maxPillWidth, height: 400))
+        let pill = CGSize(width: min(HUDMetrics.maxPillWidth, max(80, measured.width.rounded(.up))),
+                          height: max(40, measured.height.rounded(.up)))
+        var size = CGSize(width: pill.width + HUDMetrics.side * 2,
+                          height: pill.height + HUDMetrics.top + HUDMetrics.bottom)
+        if growOnly {
+            size.width = max(size.width, panel.frame.width)
+            size.height = max(size.height, panel.frame.height)
+        }
+        let screen = (growOnly ? panel.screen : nil) ?? NSScreen.main ?? NSScreen.screens.first
+        if let visible = screen?.visibleFrame {
+            let origin = NSPoint(x: (visible.midX - size.width / 2).rounded(), y: visible.maxY - size.height)
+            panel.setFrame(NSRect(origin: origin, size: size), display: true)
+        } else {
+            panel.setContentSize(size)
+        }
+        container?.pillSize = pill
     }
 }
 
+/// Hosts the SwiftUI pill and handles the pointer in AppKit, where hover and clicks are
+/// reliable in a panel that never becomes key. Only the pill itself reacts; the margin does not.
+private final class HUDContainerView: NSView {
+    var onHover: ((Bool) -> Void)?
+    var onClick: (() -> Void)?
+    var pillSize: CGSize = .zero {
+        didSet { if pillSize != oldValue { rebuildTrackingArea() } }
+    }
+    private var trackingArea: NSTrackingArea?
+
+    private var pillRect: NSRect {
+        NSRect(x: (bounds.width - pillSize.width) / 2,
+               y: bounds.height - HUDMetrics.top - pillSize.height,
+               width: pillSize.width, height: pillSize.height)
+    }
+
+    private func rebuildTrackingArea() {
+        if let trackingArea { removeTrackingArea(trackingArea) }
+        let area = NSTrackingArea(rect: pillRect, options: [.mouseEnteredAndExited, .activeAlways],
+                                  owner: self, userInfo: nil)
+        addTrackingArea(area)
+        trackingArea = area
+    }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        rebuildTrackingArea()
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        let local = convert(point, from: superview)
+        return pillRect.contains(local) ? self : nil
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func mouseEntered(with event: NSEvent) { onHover?(true) }
+    override func mouseExited(with event: NSEvent) { onHover?(false) }
+
+    override func mouseUp(with event: NSEvent) {
+        let local = convert(event.locationInWindow, from: nil)
+        if pillRect.contains(local) { onClick?() }
+    }
+}
+
+/// The pill in its transparent margin, with the entrance and exit.
 private struct HUDView: View {
     @ObservedObject var model: HUDModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: model.symbol)
-                .font(.system(size: 24, weight: .medium))
-                .foregroundStyle(model.tint)
+        let shown = model.visible
+        HUDPill(content: model.content, hovering: model.hovering, pulse: model.pulse, reduceMotion: reduceMotion)
+            .scaleEffect(shown || reduceMotion ? 1 : 0.96, anchor: .top)
+            .offset(y: shown || reduceMotion ? 0 : -8)
+            .opacity(shown ? 1 : 0)
+            .animation(Motion.resolve(shown ? Motion.gentle : .easeIn(duration: 0.2), reduceMotion: reduceMotion),
+                       value: shown)
+            .padding(.top, HUDMetrics.top)
+            .padding(.horizontal, HUDMetrics.side)
+            .padding(.bottom, HUDMetrics.bottom)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .accessibilityElement(children: .combine)
+    }
+}
+
+/// The glass pill itself. Also used off screen to measure a message before it is shown.
+private struct HUDPill: View {
+    let content: HUDContent
+    var hovering = false
+    var pulse = 0
+    var reduceMotion = false
+
+    /// Counters ("Batch Mode · 3 saved") roll their digits; other titles cross-fade.
+    private var titleTransition: ContentTransition {
+        if reduceMotion { return .opacity }
+        return content.title.contains(where: { $0.isNumber }) ? .numericText() : .opacity
+    }
+
+    var body: some View {
+        HStack(spacing: 11) {
+            Image(systemName: content.symbol)
+                .font(.system(size: 22, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(content.tint)
                 .symbolSwapTransition()
-            VStack(alignment: .leading, spacing: 2) {
-                Text(model.title)
+                .symbolBounce(on: pulse)
+                .frame(width: 28, height: 28)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(content.title)
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
                     .truncationMode(.middle)
-                if !model.subtitle.isEmpty {
-                    Text(model.subtitle)
+                    .contentTransition(titleTransition)
+                if !content.subtitle.isEmpty {
+                    Text(content.subtitle)
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
+                        .contentTransition(.opacity)
+                        .transition(.opacity)
                 }
             }
-            Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .frame(width: 320, height: 52)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.primary.opacity(0.08)))
-        .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
-        .padding(10)
-        .scaleEffect(model.visible || reduceMotion ? 1 : 0.96)
-        .opacity(model.visible ? 1 : 0)
-        .animation(reduceMotion ? .easeInOut(duration: 0.15)
-                   : (model.visible ? .spring(response: 0.3, dampingFraction: 0.85) : .easeIn(duration: 0.18)),
-                   value: model.visible)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if let url = model.fileURL { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+        .padding(.leading, 14)
+        .padding(.trailing, 20)
+        .padding(.vertical, 9)
+        .frame(minHeight: 46)
+        .background(
+            // A quiet lift under the pointer: the pill can be clicked.
+            RoundedRectangle.squircle(HUDMetrics.cornerRadius)
+                .fill(Color.primary.opacity(hovering ? 0.07 : 0))
+                .animation(Motion.quick, value: hovering)
+        )
+        .glassSurface(cornerRadius: HUDMetrics.cornerRadius)
+        .modifier(HUDFallbackShadow())
+    }
+}
+
+/// Liquid Glass brings its own depth; the material fallback needs a soft shadow.
+private struct HUDFallbackShadow: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content
+        } else {
+            content.shadow(color: .black.opacity(0.16), radius: 12, y: 5)
         }
-        .accessibilityElement(children: .combine)
     }
 }
 

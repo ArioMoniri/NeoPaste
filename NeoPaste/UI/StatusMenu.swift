@@ -5,6 +5,7 @@
 
 import AppKit
 import Combine
+import QuartzCore
 
 /// The menu-bar icon and its menu. The menu is rebuilt each time it opens.
 @MainActor
@@ -16,6 +17,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private let saver = SaveCoordinator.shared
     private let shortcuts = ShortcutManager.shared
     private var cancellables = Set<AnyCancellable>()
+    private var flashing = false
+    private var flashTask: Task<Void, Never>?
+    private var shownSymbol: String?
 
     func install() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -38,8 +42,28 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         #endif
     }
 
+    /// Briefly shows a checkmark in the menu bar after a successful save, then returns to the
+    /// usual icon. In Batch Mode the filled stack and its count already say it, so nothing changes.
+    func flashSaved() {
+        guard let item, !saver.batchActive else { return }
+        flashTask?.cancel()
+        // Hold the current width so neighbouring menu-bar items don't shift for a moment.
+        if !flashing, let width = item.button?.frame.width, width > 0 {
+            item.length = width
+        }
+        flashing = true
+        refreshIcon()
+        flashTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard !Task.isCancelled, let self else { return }
+            self.flashing = false
+            self.flashTask = nil
+            self.refreshIcon()
+        }
+    }
+
     private func refreshIcon() {
-        guard let button = item?.button else { return }
+        guard let item, let button = item.button else { return }
         let batch = saver.batchActive
         var symbol = batch ? "square.stack.3d.down.right.fill" : "doc.on.clipboard"
         var label = batch ? "NeoPaste, Batch Mode on" : "NeoPaste"
@@ -49,6 +73,22 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             label = "NeoPaste, update available"
         }
         #endif
+        let showsCheck = flashing && !batch
+        if showsCheck {
+            symbol = "checkmark.circle"
+            label = "NeoPaste, saved"
+        } else if item.length != NSStatusItem.variableLength {
+            item.length = NSStatusItem.variableLength
+        }
+        // Symbol changes cross-fade; the first icon and plain count updates appear directly.
+        if let shownSymbol, shownSymbol != symbol, let layer = button.layer {
+            let fade = CATransition()
+            fade.type = .fade
+            fade.duration = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0.12 : 0.22
+            fade.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            layer.add(fade, forKey: "neopaste.symbolSwap")
+        }
+        shownSymbol = symbol
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
         image?.isTemplate = true
         button.image = image
