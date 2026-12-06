@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="Copy anything, press Shift Command S, and it becomes a file">
+  <style>
+    .ink { fill: #1c2430; } .muted { fill: #607080; } .tile { fill: #ffffff; stroke: #d5dee6; }
+    .accent { stroke: #16a8a0; } .accentFill { fill: #16a8a0; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f2f5f7; } .muted { fill: #9aa7b3; } .tile { fill: #1b222b; stroke: #313b47; }
+      .accent { stroke: #3fd0c4; } .accentFill { fill: #3fd0c4; }
+    }
+    .chev { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .25; animation: flow 2.4s ease-in-out infinite; }
+    .c2 { animation-delay: .18s; } .c3 { animation-delay: .36s; }
+    @keyframes flow { 0%, 60%, 100% { opacity: .25; } 25% { opacity: 1; } }
+    .key { animation: press 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .k2 { animation-delay: .08s; } .k3 { animation-delay: .16s; }
+    @keyframes press { 0%, 34%, 46%, 100% { transform: translateY(0); } 40% { transform: translateY(3px); } }
+    .line { stroke-dasharray: 60; stroke-dashoffset: 60; animation: write 4.8s ease-out infinite; }
+    .l2 { animation-delay: .25s; } .l3 { animation-delay: .5s; }
+    @keyframes write { 0% { stroke-dashoffset: 60; } 18%, 100% { stroke-dashoffset: 0; } }
+    .file { animation: land 4.8s cubic-bezier(.2,.8,.2,1) infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes land { 0%, 44% { opacity: 0; transform: translateY(-10px) scale(.94); } 58%, 100% { opacity: 1; transform: none; } }
+    .tick { stroke-dasharray: 30; stroke-dashoffset: 30; animation: tick 4.8s ease-out infinite; }
+    @keyframes tick { 0%, 58% { stroke-dashoffset: 30; } 70%, 100% { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .line, .tick { stroke-dashoffset: 0; } .chev { opacity: .7; } }
+  </style>
+
+  <!-- 1. Copy -->
+  <rect class="tile" x="60" y="34" width="150" height="104" rx="22"/>
+  <g class="accent" fill="none" stroke-width="4" stroke-linecap="round">
+    <path class="line" d="M92 68h60"/><path class="line l2" d="M92 86h60"/><path class="line l3" d="M92 104h38"/>
+  </g>
+  <text class="ink" x="135" y="170" text-anchor="middle" font-size="17" font-weight="600">Copy anything</text>
+
+  <g class="accent"><path class="chev" d="M252 74l12 12-12 12"/><path class="chev c2" d="M272 74l12 12-12 12"/><path class="chev c3" d="M292 74l12 12-12 12"/></g>
+
+  <!-- 2. Shortcut -->
+  <g font-size="26" font-weight="600" text-anchor="middle">
+    <g class="key"><rect class="tile" x="346" y="58" width="56" height="56" rx="14"/><text class="ink" x="374" y="95">⇧</text></g>
+    <g class="key k2"><rect class="tile" x="412" y="58" width="56" height="56" rx="14"/><text class="ink" x="440" y="95">⌘</text></g>
+    <g class="key k3"><rect class="tile" x="478" y="58" width="56" height="56" rx="14"/><text class="ink" x="506" y="95">S</text></g>
+  </g>
+  <text class="ink" x="440" y="170" text-anchor="middle" font-size="17" font-weight="600">Press the shortcut</text>
+
+  <g class="accent"><path class="chev" d="M576 74l12 12-12 12"/><path class="chev c2" d="M596 74l12 12-12 12"/><path class="chev c3" d="M616 74l12 12-12 12"/></g>
+
+  <!-- 3. File -->
+  <g class="file">
+    <path class="tile" d="M706 36h52l30 30v60a12 12 0 0 1-12 12h-70a12 12 0 0 1-12-12V48a12 12 0 0 1 12-12z"/>
+    <path class="tile" d="M758 36v20a10 10 0 0 0 10 10h20" fill="none"/>
+    <circle class="accentFill" cx="741" cy="98" r="18"/>
+    <path class="tick" d="M732 98l7 7 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text class="ink" x="741" y="170" text-anchor="middle" font-size="17" font-weight="600">It’s a file</text>
+</svg>
