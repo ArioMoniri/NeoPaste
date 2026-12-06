@@ -53,7 +53,9 @@ struct SettingsView: View {
                 detail
             }
         }
-        .frame(width: SettingsLayout.width, height: SettingsLayout.height)
+        // Fills the window, title-bar strip included; a fixed height would leave a gap below.
+        .frame(minWidth: SettingsLayout.width, maxWidth: .infinity,
+               minHeight: SettingsLayout.height, maxHeight: .infinity)
         .ignoresSafeArea(.container, edges: .top)
     }
 
@@ -620,13 +622,16 @@ private struct UpdateBanner<Action: View>: View {
     @State private var drift = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// A wide band of the logo's colours and their neighbours; it slides behind the text.
     private var colors: [Color] {
         [
-            Color(red: 0.10, green: 0.74, blue: 0.82),
-            Color(red: 0.20, green: 0.84, blue: 0.58),
-            Color(red: 0.36, green: 0.52, blue: 0.96),
-            Color(red: 0.64, green: 0.44, blue: 0.94),
-            Color(red: 0.10, green: 0.74, blue: 0.82),
+            Color(red: 0.05, green: 0.70, blue: 0.78),
+            Color(red: 0.14, green: 0.76, blue: 0.50),
+            Color(red: 0.20, green: 0.50, blue: 0.96),
+            Color(red: 0.56, green: 0.36, blue: 0.94),
+            Color(red: 0.92, green: 0.34, blue: 0.62),
+            Color(red: 0.97, green: 0.56, blue: 0.28),
+            Color(red: 0.05, green: 0.70, blue: 0.78),
         ]
     }
 
@@ -651,13 +656,13 @@ private struct UpdateBanner<Action: View>: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack {
-                LinearGradient(colors: [Color(red: 0.04, green: 0.36, blue: 0.48), Color(red: 0.12, green: 0.24, blue: 0.58)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                AngularGradient(colors: colors, center: .center)
-                    .frame(width: 620, height: 620)
-                    .rotationEffect(.degrees(drift ? 360 : 0))
-                    .blur(radius: 46)
-                    .opacity(hovering ? 0.95 : (highlighted ? 0.8 : 0.5))
+                LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing)
+                    .frame(width: 1500)
+                    .offset(x: drift ? -420 : 420)
+                    .saturation(hovering ? 1.25 : 1)
+                    .brightness(hovering ? 0.05 : 0)
+                // Keeps white text readable over the lighter colours.
+                Color.black.opacity(0.14)
                 // A sheen along the top edge, like glass catching light.
                 LinearGradient(colors: [.white.opacity(hovering ? 0.26 : 0.16), .clear],
                                startPoint: .top, endPoint: .center)
@@ -676,7 +681,7 @@ private struct UpdateBanner<Action: View>: View {
         }
         .onAppear {
             guard !reduceMotion else { return }
-            withAnimation(.linear(duration: 18).repeatForever(autoreverses: false)) { drift = true }
+            withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) { drift = true }
         }
         .accessibilityElement(children: .contain)
     }
