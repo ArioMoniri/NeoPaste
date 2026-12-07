@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.2] - 2026-12-07
+
+### Changed
+
+- Reports sent from Settings → About are now filed in the NeoPaste project directly, with no email or GitHub account needed.
+
 ## [1.8.1] - 2026-12-07
 
 ### Changed

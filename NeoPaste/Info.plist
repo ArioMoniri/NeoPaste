@@ -32,7 +32,7 @@
 		</dict>
 	</array>
 	<key>NeoPasteFeedbackRelay</key>
-	<string></string>
+	<string>https://neopaste-relay.ariorad-moniri.workers.dev</string>
 	<key>NeoPasteFeedbackEmail</key>
 	<string>ariomoniri@icloud.com</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

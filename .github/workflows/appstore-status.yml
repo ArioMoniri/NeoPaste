@@ -1,10 +1,17 @@
 name: App Store status
 
-# Read-only: prints the app's price, the state of each App Store version and the agreements
-# needed for a paid app, from the App Store Connect API. Changes nothing.
+# Prints the app's price, the state of each App Store version and the latest builds, from the
+# App Store Connect API. Changes nothing unless cancel_review is ticked: then it first withdraws
+# the version waiting for review, so a newer one can be submitted with the Mac App Store workflow.
 
 on:
   workflow_dispatch:
+    inputs:
+      cancel_review:
+        description: 'Withdraw the version that is waiting for or in review'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +31,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           BUNDLE_ID: com.Falcon.NeoPaste
+          CANCEL_REVIEW: ${{ inputs.cancel_review }}
         shell: python
         run: |
           import json, os, sys, time, urllib.request, urllib.error
@@ -38,12 +46,15 @@ jobs:
               {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"},
               os.environ["ASC_PRIVATE_KEY"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
 
-          def get(path):
+          def get(path, method="GET", payload=None):
               url = path if path.startswith("https://") else "https://api.appstoreconnect.apple.com" + path
-              request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+              data = json.dumps(payload).encode() if payload is not None else None
+              request = urllib.request.Request(url, data=data, method=method, headers={
+                  "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
               try:
                   with urllib.request.urlopen(request, timeout=30) as response:
-                      return json.load(response)
+                      body = response.read()
+                      return json.loads(body) if body else {}
               except urllib.error.HTTPError as error:
                   print(f"{path}: HTTP {error.code} {error.read().decode()[:300]}")
                   return None
@@ -53,6 +64,20 @@ jobs:
               sys.exit("::error::No app with this bundle ID on App Store Connect")
           app = apps["data"][0]
           print(f"App: {app['attributes']['name']} ({app['id']})")
+
+          if os.environ.get("CANCEL_REVIEW") == "true":
+              print("\n== Withdrawing from review ==")
+              active = "WAITING_FOR_REVIEW,IN_REVIEW,READY_FOR_REVIEW,UNRESOLVED_ISSUES"
+              submissions = get(f"/v1/reviewSubmissions?filter[app]={app['id']}&filter[state]={active}") or {}
+              if not submissions.get("data"):
+                  print("  Nothing is waiting for review.")
+              for submission in submissions.get("data", []):
+                  result = get(f"/v1/reviewSubmissions/{submission['id']}", method="PATCH", payload={
+                      "data": {"type": "reviewSubmissions", "id": submission["id"], "attributes": {"canceled": True}}})
+                  state = (result or {}).get("data", {}).get("attributes", {}).get("state", "failed")
+                  print(f"  Review submission {submission['id']}: {state}")
+                  if result is None:
+                      sys.exit("::error::Couldn't withdraw the review submission")
 
           print("\n== Price ==")
           schedule = get(f"/v1/apps/{app['id']}/appPriceSchedule?include=baseTerritory,manualPrices")
