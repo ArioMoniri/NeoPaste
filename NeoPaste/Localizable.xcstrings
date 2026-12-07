@@ -1205,6 +1205,34 @@
         }
       }
     },
+    "Asking GitHub for the latest version…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub wird nach der neuesten Version gefragt …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultando a GitHub la última versión…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de la dernière version sur GitHub…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’dan en son sürüm soruluyor…"
+          }
+        }
+      }
+    },
     "At most 1280 px": {
       "localizations": {
         "de": {
@@ -1957,6 +1985,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayarlar’da kayıt klasörünü denetleyin."
+          }
+        }
+      }
+    },
+    "Checked just now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade eben geprüft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobado ahora mismo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifié à l’instant."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az önce denetlendi."
           }
         }
       }
