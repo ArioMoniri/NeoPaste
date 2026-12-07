@@ -23,9 +23,7 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Homebrew cask
 - Designed DMG
 
-## Coming in the next release
-
-Already on `main`:
+## Shipped in 1.6.0
 
 - Review and Edit that edits: rotate, flip, crop and resize images; style rich text; clean up plain text; trim a list of copied files
 - Menu-bar icon that can follow what is on the clipboard

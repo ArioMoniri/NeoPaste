@@ -4,8 +4,12 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-07
+
 ### Added
 
+- **Copy a File’s Contents**: the reverse of a save. Puts a file’s text, image or PDF on the clipboard, from the menu, from Finder ▸ Services ▸ “Copy Contents to Clipboard”, or with `neopaste://copy`.
+- HTML and rich text can be saved as Markdown, with headings, emphasis, links and lists kept. A copied table can be saved as JSON, one object per row.
 - When an update is found, a banner names the new version and its first two changes; clicking it opens the full release notes.
 - On Macs with a notch, the save confirmation grows out of the notch instead of sitting under the menu bar.
 - Review and Edit can now really edit: rotate, flip, crop and resize images with undo; change rich text and keep its formatting (bold, italic, underline, size); clean up plain text (trim, sort, remove duplicate or empty lines); and remove items from a list of copied files.
@@ -16,9 +20,7 @@ All notable changes to this project are documented here. The format is based on 
 - Save As → “Text in the Image” reads the text in a copied image and saves it as a `.txt` file. The image never leaves the Mac. Also available as `neopaste://save?format=ocr`.
 - `{text}` in the file-name template: the first words of the copied text.
 - Batch Mode can save only text, only images or only files.
-- **Copy a File’s Contents**: the reverse of a save. Puts a file’s text, image or PDF on the clipboard, from the menu, from Finder ▸ Services ▸ “Copy Contents to Clipboard”, or with `neopaste://copy`.
 - **Replace the last save**: writes the clipboard over the file you saved last, keeping its name and place.
-- HTML and rich text can be saved as Markdown, with headings, emphasis, links and lists kept. A copied table can be saved as JSON, one object per row.
 - New formats: web archive for HTML and rich text, Windows icon (`.ico`) for images, and calendar events (`.ics`) and contact cards (`.vcf`) are recognised.
 - **Pause** in the menu: while it is on, copies are not added to Recent Copies and Batch Mode saves nothing.
 - **Apps to ignore** in Settings → Privacy: copies made while one of these apps is in front are never kept or auto-saved.

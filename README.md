@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text and an image are each saved as a file with Shift-Command-S, then an image is rotated in Review and Edit and saved" width="860">
+  <img src="docs/media/demo.gif" alt="Formatted text is saved as a file with Shift-Command-S, a copied table is saved as JSON from the menu bar, then an image is rotated in Review and Edit and saved" width="860">
 </p>
 
 <p align="center">
