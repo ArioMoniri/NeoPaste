@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-07
+
+### Changed
+
+- **Update window**: release notes are grouped by kind, each change on its own row, with a clear header and an “Install and Relaunch” button.
+- **Updates are found sooner**: NeoPaste checks every time it opens, every few hours, and after the Mac wakes. A found update is announced again once a day until it is installed.
+- The update banner names the first change and how many more there are, instead of cutting two lines short.
+- **One choice for how a save is confirmed**: at the top of the screen, in Notification Center, both, or nowhere. Settings → General → Confirmation.
+
+### Fixed
+
+- After a restart, an update found earlier was forgotten for up to a day, so neither the banner nor the menu item appeared.
+- In Settings, the close, minimise and zoom buttons sat on the edge of the sidebar instead of inside it.
+- A focus ring was drawn around the selected sidebar item and the release-notes link.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added

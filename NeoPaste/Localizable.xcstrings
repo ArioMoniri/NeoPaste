@@ -1,6 +1,34 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ and %lld more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ und %2$lld weitere"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ y %2$lld más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ et %2$lld autres"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ve %2$lld değişiklik daha"
+          }
+        }
+      }
+    },
     "%@ is used by macOS. Try another.": {
       "localizations": {
         "de": {
@@ -673,34 +701,6 @@
         }
       }
     },
-    "Also post a notification": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zusätzlich eine Mitteilung senden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar también una notificación"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyer aussi une notification"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayrıca bildirim gönder"
-          }
-        }
-      }
-    },
     "Always the same": {
       "localizations": {
         "de": {
@@ -1037,6 +1037,34 @@
         }
       }
     },
+    "At the top of the screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben auf dem Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la parte superior de la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En haut de l’écran"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranın üstünde"
+          }
+        }
+      }
+    },
     "Automation": {
       "localizations": {
         "de": {
@@ -1285,6 +1313,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kalın"
+          }
+        }
+      }
+    },
+    "Both": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beides"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkisi de"
           }
         }
       }
@@ -3081,6 +3137,34 @@
         }
       }
     },
+    "Errors and updates always show at the top of the screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler und Updates erscheinen immer oben auf dem Bildschirm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los errores y las actualizaciones siempre aparecen en la parte superior de la pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les erreurs et les mises à jour s’affichent toujours en haut de l’écran."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatalar ve güncellemeler her zaman ekranın üstünde gösterilir."
+          }
+        }
+      }
+    },
     "Everything": {
       "localizations": {
         "de": {
@@ -3613,30 +3697,30 @@
         }
       }
     },
-    "Full changelog": {
+    "Full release notes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vollständiges Änderungsprotokoll"
+            "value": "Alle Versionshinweise"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro de cambios completo"
+            "value": "Notas de la versión completas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Journal complet des modifications"
+            "value": "Notes de version complètes"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm değişiklik günlüğü"
+            "value": "Tüm sürüm notları"
           }
         }
       }
@@ -4001,6 +4085,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ içinde. Finder’da göstermek için tıklayın."
+          }
+        }
+      }
+    },
+    "In Notification Center": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Mitteilungszentrale"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el centro de notificaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le centre de notifications"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim Merkezi’nde"
           }
         }
       }
@@ -4565,6 +4677,34 @@
         }
       }
     },
+    "NeoPaste %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@"
+          }
+        }
+      }
+    },
     "NeoPaste %@ is available": {
       "localizations": {
         "de": {
@@ -5097,6 +5237,34 @@
         }
       }
     },
+    "New version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni sürüm"
+          }
+        }
+      }
+    },
     "No subfolders": {
       "localizations": {
         "de": {
@@ -5429,6 +5597,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste bildirimleri Sistem Ayarları’nda kapalı."
+          }
+        }
+      }
+    },
+    "Nowhere": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nirgends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ningún sitio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nulle part"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir yerde"
           }
         }
       }
@@ -8009,30 +8205,30 @@
         }
       }
     },
-    "Show a confirmation at the top of the screen": {
+    "Show each save": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bestätigung oben auf dem Bildschirm anzeigen"
+            "value": "Jedes Sichern anzeigen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar una confirmación en la parte superior de la pantalla"
+            "value": "Mostrar cada guardado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher une confirmation en haut de l’écran"
+            "value": "Afficher chaque enregistrement"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekranın üstünde bir onay göster"
+            "value": "Her kaydı göster"
           }
         }
       }
@@ -9493,34 +9689,6 @@
         }
       }
     },
-    "What’s new in %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neuerungen in %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Novedades de %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés de %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ yenilikleri"
-          }
-        }
-      }
-    },
     "What’s on the clipboard": {
       "localizations": {
         "de": {
@@ -9717,30 +9885,30 @@
         }
       }
     },
-    "You have %@.": {
+    "You have %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installiert ist %@."
+            "value": "Installiert ist %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tienes la versión %@."
+            "value": "Tienes la versión %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous avez la version %@."
+            "value": "Vous avez la version %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sizde %@ var."
+            "value": "Sizde %@ var"
           }
         }
       }
