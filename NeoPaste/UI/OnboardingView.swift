@@ -138,12 +138,12 @@ struct OnboardingView: View {
         return VStack(spacing: 14) {
             stepIcon(saved ? "checkmark.circle.fill" : "sparkles", tint: saved ? .green : .accentColor)
                 .symbolBounce(on: celebrate)
-            Text(saved ? "That’s it" : "Try it")
+            Text(saved ? String(localized: "That’s it") : String(localized: "Try it"))
                 .font(.title2.bold())
                 .contentTransition(.opacity)
             HStack(spacing: 6) {
                 Text("Copy something, then press")
-                KeyCap(text: shortcuts.display(.save).isEmpty ? "your shortcut" : shortcuts.display(.save))
+                KeyCap(text: shortcuts.display(.save).isEmpty ? String(localized: "your shortcut") : shortcuts.display(.save))
             }
             .foregroundStyle(.secondary)
 
@@ -186,15 +186,15 @@ struct OnboardingView: View {
 
     private var notificationHint: String {
         permissions.notifications == .denied
-            ? "Notifications are off in System Settings. A small confirmation still appears under the menu bar."
-            : "Optional. A small confirmation appears under the menu bar either way."
+            ? String(localized: "Notifications are off in System Settings. A small confirmation still appears under the menu bar.")
+            : String(localized: "Optional. A small confirmation appears under the menu bar either way.")
     }
 
     #if !APPSTORE
     private var finderHint: String {
         permissions.finder == .denied
-            ? "Finder access was declined. Allow it in System Settings → Privacy & Security → Automation."
-            : "macOS will ask once to let NeoPaste see which folder is open."
+            ? String(localized: "Finder access was declined. Allow it in System Settings → Privacy & Security → Automation.")
+            : String(localized: "macOS will ask once to let NeoPaste see which folder is open.")
     }
     #endif
 
@@ -219,7 +219,7 @@ struct OnboardingView: View {
                 Button {
                     if step > 0 { go(to: step - 1) } else { complete() }
                 } label: {
-                    Text(step > 0 ? "Back" : "Skip")
+                    Text(step > 0 ? String(localized: "Back") : String(localized: "Skip"))
                         .frame(width: 72, alignment: .leading)
                         .contentShape(Rectangle())
                 }
@@ -229,7 +229,7 @@ struct OnboardingView: View {
                 Button {
                     if step == lastStep { complete() } else { go(to: step + 1) }
                 } label: {
-                    Text(step == lastStep ? "Done" : "Continue")
+                    Text(step == lastStep ? String(localized: "Done") : String(localized: "Continue"))
                         .frame(minWidth: 76)
                 }
                 .buttonStyle(.borderedProminent)

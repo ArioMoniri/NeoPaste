@@ -43,8 +43,8 @@ enum SaveLocation {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = "Use This Folder"
-        panel.message = "Choose where NeoPaste saves your clipboard."
+        panel.prompt = String(localized: "Use This Folder")
+        panel.message = String(localized: "Choose where NeoPaste saves your clipboard.")
         panel.directoryURL = folder()
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return nil }

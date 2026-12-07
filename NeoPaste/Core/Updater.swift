@@ -98,7 +98,7 @@ final class Updater: ObservableObject {
                 checksum: sum.flatMap { URL(string: $0.browser_download_url) }))
             announce()
         } catch {
-            state = .failed("Couldn’t check for updates. Check your connection and try again.")
+            state = .failed(String(localized: "Couldn’t check for updates. Check your connection and try again."))
         }
     }
 
@@ -156,7 +156,7 @@ final class Updater: ObservableObject {
             NSWorkspace.shared.open(release.page)
         } catch {
             state = .failed((error as? UpdateError)?.message
-                            ?? "The update couldn’t be downloaded. Try again, or get it from the release page.")
+                            ?? String(localized: "The update couldn’t be downloaded. Try again, or get it from the release page."))
         }
     }
 
@@ -178,9 +178,9 @@ final class Updater: ObservableObject {
 
         var message: String? {
             switch self {
-            case .checksumMismatch: return "The download didn’t match its checksum, so it was not installed."
-            case .badSignature: return "The download isn’t signed by NeoPaste’s developer, so it was not installed."
-            case .mountFailed: return "The update couldn’t be opened. Get it from the release page instead."
+            case .checksumMismatch: return String(localized: "The download didn’t match its checksum, so it was not installed.")
+            case .badSignature: return String(localized: "The download isn’t signed by NeoPaste’s developer, so it was not installed.")
+            case .mountFailed: return String(localized: "The update couldn’t be opened. Get it from the release page instead.")
             case .manualInstallNeeded: return nil
             }
         }

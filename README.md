@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text and an image are each saved as a file with Shift-Command-S, then an image is rotated in Review and Edit and saved" width="860">
+  <img src="docs/media/demo.gif" alt="Formatted text is saved as a file with Shift-Command-S, a copied table is saved as JSON from the menu bar, then an image is rotated in Review and Edit and saved" width="860">
 </p>
 
 <p align="center">
@@ -46,10 +46,12 @@ NeoPaste looks at what you copied and picks the file type:
 | You copy | You get |
 | --- | --- |
 | Text | `.txt` (or `.md`, `.rtf`, `.html`, `.pdf`) |
+| Rich text or a web page’s HTML | `.rtf` or `.html` (or Markdown, or a web archive) |
 | Code | `.swift`, `.py`, `.js`, `.sh`, `.sql`, `.css`, `.c` |
-| JSON, HTML, XML, SVG, a table | `.json`, `.html`, `.xml`, `.svg`, `.csv` |
-| A link | `.webloc` |
-| A screenshot or image | `.png` (or JPEG, HEIC, TIFF, GIF, BMP, PDF) |
+| JSON, HTML, XML, SVG | `.json`, `.html`, `.xml`, `.svg` |
+| A table | `.csv` (or JSON, one object per row) |
+| A link, a calendar event, a contact | `.webloc`, `.ics`, `.vcf` |
+| A screenshot or image | `.png` (or JPEG, HEIC, TIFF, GIF, BMP, PDF, ICO, or the text in it) |
 | Files in Finder | A copy, a `.zip`, or a folder |
 
 <details>
@@ -153,10 +155,14 @@ Everything else is in the menu-bar menu:
 
 | Menu item | What it does |
 | --- | --- |
+| Save Now | Save in the usual format. Hold **⌥** while choosing it to pick the place, **⇧** to review first. |
 | Save As | Choose the format for this one save. For an image this includes the text in it, as a `.txt` file. |
 | Review and Edit | Rotate, flip, crop or resize an image, edit text, then name the file and pick the format. |
 | Append to last text file | Add the copied text to the file you saved before. |
+| Replace last save | Write the clipboard over the file you saved last, keeping its name and place. |
+| Copy a File’s Contents | The reverse of a save: put a file’s text, image or PDF on the clipboard. |
 | Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
+| Pause | Stop adding copies to Recent Copies and stop Batch Mode saving, until you switch it back. |
 | Recent Saves | Reopen something you saved. |
 
 ## Settings
@@ -171,6 +177,9 @@ Everything else is in the menu-bar menu:
 | After saving | Leave the clipboard, put the saved file on it, or clear it. Optionally open the file. |
 | Batch Mode | Ask for a folder when it starts; save everything, or only text, images or files. |
 | Menu-bar icon | Always the same, or showing what is on the clipboard. |
+| Formats | Optionally remember the format you picked last for images and for text. |
+| Apps to ignore | Copies made in these apps are never kept or auto-saved (Settings → Privacy). |
+| Language | English, French, German, Spanish and Turkish, following the language of your Mac. |
 
 With the default template a save is named like this:
 
@@ -184,23 +193,30 @@ A save never overwrites an existing file.
 
 ## Automation
 
-NeoPaste answers `neopaste://` URLs, so Shortcuts, Raycast, Alfred or a shell script can drive it:
+There are four ways to drive NeoPaste without the menu:
+
+| Way | What you get |
+| --- | --- |
+| Shortcuts app | Three actions: **Save Clipboard as a File** (returns the file), **Copy a File’s Contents** and **Set Batch Mode** |
+| Command line | The `neopaste` tool: `neopaste save`, `neopaste copy notes.txt`, `neopaste batch on` |
+| URLs | `neopaste://save`, `neopaste://replace`, `neopaste://copy`, `neopaste://batch`, `neopaste://pause` |
+| Finder services | Right-click a folder → Services → **Save Clipboard Here**; a file → **Copy Contents to Clipboard** |
+
+The command-line tool ships inside the app. Homebrew links it for you; otherwise Settings → Shortcuts → **Copy Install Command** gives you the one line to run.
 
 ```bash
-open "neopaste://save"              # save the clipboard now
-open "neopaste://save?format=png"   # save it in a given format
-open "neopaste://batch?on=1"        # Batch Mode on
-open "neopaste://batch?on=0"        # Batch Mode off
-open "neopaste://settings"          # open Settings
+neopaste save --format md
 ```
-
-For example, save a screenshot of a region straight to a file:
 
 ```bash
-screencapture -c -i && open "neopaste://save?format=png"
+git diff | neopaste save - --to ~/Desktop
 ```
 
-In Finder, right-click a folder → Services → “Save Clipboard Here”. Full reference: [docs/URL-SCHEME.md](docs/URL-SCHEME.md).
+```bash
+screencapture -c -i && neopaste save --format png
+```
+
+Full reference: [docs/AUTOMATION.md](docs/AUTOMATION.md).
 
 ## Permissions and privacy
 

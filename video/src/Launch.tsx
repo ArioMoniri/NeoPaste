@@ -51,7 +51,7 @@ const Demo: React.FC = () => {
 };
 
 const CARDS = [
-  {image: 'menu.png', zoom: 2.6, origin: '100% 0%', title: 'Everything in the menu bar', text: 'Pick a format, reopen a recent file, append to the last one.'},
+  {image: 'menu.png', zoom: 2.6, origin: '100% 0%', title: 'Everything in the menu bar', text: 'Pick a format, replace the last save, pause, reopen a recent file.'},
   {image: 'review.png', zoom: 1, origin: '50% 0%', title: 'Review and Edit', text: 'Rotate, crop or resize an image; edit text; choose the format.'},
   {image: 'batch.png', zoom: 1.4, origin: '50% 0%', title: 'Batch Mode', text: 'Every copy is saved into one dated folder.'},
 ];

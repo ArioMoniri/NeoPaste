@@ -9,14 +9,22 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case general, saving, shortcuts, privacy, about
 
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .general: return String(localized: "General")
+        case .saving: return String(localized: "Saving")
+        case .shortcuts: return String(localized: "Shortcuts")
+        case .privacy: return String(localized: "Privacy")
+        case .about: return String(localized: "About")
+        }
+    }
     var subtitle: String {
         switch self {
-        case .general: return "Save folder, confirmation, menu bar and startup"
-        case .saving: return "Formats, image size, file names and Batch Mode"
-        case .shortcuts: return "Keyboard shortcuts that work in every app"
-        case .privacy: return "Permissions and what happens to your data"
-        case .about: return "Version, updates and help"
+        case .general: return String(localized: "Save folder, confirmation, menu bar and startup")
+        case .saving: return String(localized: "Formats, image size, file names and Batch Mode")
+        case .shortcuts: return String(localized: "Keyboard shortcuts that work in every app")
+        case .privacy: return String(localized: "Permissions, apps to ignore and what happens to your data")
+        case .about: return String(localized: "Version, updates and help")
         }
     }
     var symbol: String {
@@ -297,6 +305,7 @@ private struct SavingSettings: View {
     @AppStorage(Keys.imageFormat) private var imageFormat = "png"
     @AppStorage(Keys.textFormat) private var textFormat = "txt"
     @AppStorage(Keys.smartFormats) private var smartFormats = true
+    @AppStorage(Keys.rememberFormat) private var rememberFormat = false
     @AppStorage(Keys.imageQuality) private var imageQuality = 0.85
     @AppStorage(Keys.imageMaxDimension) private var imageMaxDimension = 0
     @AppStorage(Keys.nameTemplate) private var nameTemplate = AppInfo.defaultTemplate
@@ -322,6 +331,10 @@ private struct SavingSettings: View {
                     Text("Recognise what I copied")
                     Text("Links become .webloc, tables .csv, and JSON, SVG, HTML, XML and Markdown get their own extension.")
                 }
+                Toggle(isOn: $rememberFormat) {
+                    Text("Remember the format I chose last")
+                    Text("After you pick a format from Save As, the save panel or Review and Edit, the next image or text is saved the same way.")
+                }
             }
 
             Section("Image size") {
@@ -334,7 +347,7 @@ private struct SavingSettings: View {
                     }
                 }
                 .disabled(!lossy)
-                .help(lossy ? "Lower quality makes smaller files." : "Quality applies to JPEG and HEIC.")
+                .help(lossy ? String(localized: "Lower quality makes smaller files.") : String(localized: "Quality applies to JPEG and HEIC."))
                 Picker("Longest side", selection: $imageMaxDimension) {
                     Text("Original size").tag(0)
                     Text("At most 3840 px").tag(3840)
@@ -426,7 +439,20 @@ private struct ShortcutSettings: View {
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }
-                Text("Use it from Shortcuts, Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here.")
+                Text("Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.")
+                    .font(.callout).foregroundStyle(.secondary)
+                LabeledContent("Shortcuts app") {
+                    Button("Open Shortcuts") {
+                        if let url = URL(string: "shortcuts://") { NSWorkspace.shared.open(url) }
+                    }
+                }
+                Text("NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.")
+                    .font(.callout).foregroundStyle(.secondary)
+                LabeledContent("Command line") {
+                    Button("Copy Install Command") { CommandLineTool.copyInstallCommand() }
+                        .disabled(CommandLineTool.url == nil)
+                }
+                Text("Run the copied command in Terminal once, then use `neopaste save`, `neopaste copy notes.txt` or `neopaste batch on` in scripts.")
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
@@ -441,12 +467,18 @@ private struct PrivacySettings: View {
     @AppStorage(Keys.postNotifications) private var postNotifications = false
     @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
     @State private var folder = SaveLocation.folder()
+    @State private var excluded = Prefs.excludedApps
+
+    private func setExcluded(_ list: [String]) {
+        excluded = list
+        UserDefaults.standard.set(list, forKey: Keys.excludedApps)
+    }
 
     var body: some View {
         Form {
             Section {
-                PermissionRow(symbol: "bell", title: "Notifications",
-                              reason: "Show a banner when a file is saved. Optional.",
+                PermissionRow(symbol: "bell", title: String(localized: "Notifications"),
+                              reason: String(localized: "Show a banner when a file is saved. Optional."),
                               state: permissions.notifications,
                               allow: {
                                   Task {
@@ -454,12 +486,12 @@ private struct PrivacySettings: View {
                                   }
                               },
                               openSettings: permissions.openNotificationSettings)
-                PermissionRow(symbol: "folder", title: "Save folder",
-                              reason: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it.",
+                PermissionRow(symbol: "folder", title: String(localized: "Save folder"),
+                              reason: String(localized: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it."),
                               state: .granted, allow: {}, openSettings: {})
                 #if !APPSTORE
-                PermissionRow(symbol: "macwindow", title: "Finder",
-                              reason: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open.",
+                PermissionRow(symbol: "macwindow", title: String(localized: "Finder"),
+                              reason: String(localized: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open."),
                               state: permissions.finder, needed: useFinderWindow || permissions.finder != .notAsked,
                               allow: { Task { await permissions.requestFinder() } },
                               openSettings: permissions.openAutomationSettings)
@@ -468,6 +500,32 @@ private struct PrivacySettings: View {
                 Text("Permissions")
             } footer: {
                 Text("NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            Section {
+                ForEach(excluded, id: \.self) { bundleID in
+                    LabeledContent {
+                        Button("Remove") { setExcluded(excluded.filter { $0 != bundleID }) }
+                            .controlSize(.small)
+                    } label: {
+                        Label {
+                            Text(ExcludedApps.name(for: bundleID))
+                        } icon: {
+                            Image(nsImage: ExcludedApps.icon(for: bundleID))
+                                .resizable().frame(width: 18, height: 18)
+                        }
+                    }
+                }
+                Button("Add an App…") {
+                    if let bundleID = ExcludedApps.choose(), !excluded.contains(bundleID) {
+                        setExcluded(excluded + [bundleID])
+                    }
+                }
+            } header: {
+                Text("Apps to ignore")
+            } footer: {
+                Text("Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
@@ -506,8 +564,8 @@ private struct AboutSettings: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? " · Mac App Store" : ""))
-                LabeledContent("License", value: "Free for personal, non-commercial use")
+                LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? String(localized: " · Mac App Store") : ""))
+                LabeledContent("License", value: String(localized: "Free for personal, non-commercial use"))
             } header: {
                 VStack(spacing: 4) {
                     LogoView(size: 76)
@@ -577,19 +635,19 @@ private struct AboutSettings: View {
     #if !APPSTORE
     private var updateTitle: String {
         switch updater.state {
-        case .available(let release): return "Version \(release.version) is available"
-        case .downloading(let release): return "Installing \(release.version)…"
-        case .checking: return "Checking…"
-        case .failed: return "Couldn’t check for updates"
-        case .upToDate: return "NeoPaste is up to date"
-        case .idle: return "Version \(AppInfo.version)"
+        case .available(let release): return String(localized: "Version \(release.version) is available")
+        case .downloading(let release): return String(localized: "Installing \(release.version)…")
+        case .checking: return String(localized: "Checking…")
+        case .failed: return String(localized: "Couldn’t check for updates")
+        case .upToDate: return String(localized: "NeoPaste is up to date")
+        case .idle: return String(localized: "Version \(AppInfo.version)")
         }
     }
 
     private var updateDetail: String {
         if case .failed(let message) = updater.state { return message }
-        if case .downloading = updater.state { return "NeoPaste will reopen when it’s done." }
-        guard let date = updater.lastChecked else { return "Not checked yet." }
+        if case .downloading = updater.state { return String(localized: "NeoPaste will reopen when it’s done.") }
+        guard let date = updater.lastChecked else { return String(localized: "Not checked yet.") }
         return "Last checked \(date.formatted(.relative(presentation: .named)))."
     }
     #endif
@@ -605,7 +663,7 @@ private struct AboutSettings: View {
         SaveCoordinator.shared.clearRecents()
         ShortcutManager.shared.resetToDefaults()
         Appearance.apply()
-        HUD.shared.info("Settings were reset", symbol: "arrow.counterclockwise.circle.fill")
+        HUD.shared.info(String(localized: "Settings were reset"), symbol: "arrow.counterclockwise.circle.fill")
     }
 }
 

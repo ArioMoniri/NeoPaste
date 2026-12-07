@@ -16,16 +16,14 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Smart formats: links as `.webloc`, JSON, CSV, SVG, HTML, XML and Markdown
 - BMP, image to PDF and text to PDF
 - Append to the last text file
-- `neopaste://` URL scheme (see [docs/URL-SCHEME.md](docs/URL-SCHEME.md))
+- `neopaste://` URL scheme (see [docs/AUTOMATION.md](docs/AUTOMATION.md))
 - Finder Services entry "Save Clipboard Here"
 - Safer updater in the direct build, with checksum and signature verification
 - Mac App Store build
 - Homebrew cask
 - Designed DMG
 
-## Coming in the next release
-
-Already on `main`:
+## Shipped in 1.6.0
 
 - Review and Edit that edits: rotate, flip, crop and resize images; style rich text; clean up plain text; trim a list of copied files
 - Menu-bar icon that can follow what is on the clipboard
@@ -35,25 +33,28 @@ Already on `main`:
 - Batch Mode: ask for a folder when it starts, and save only text, only images or only files
 - Finder saves that follow the selection
 - New Settings layout and a taller DMG window
+- Copy a file's contents back to the clipboard (the reverse of a save)
+- Replace the last saved file instead of making a new one
+- HTML and rich text to Markdown, and tables to JSON
+- More formats: web archive, calendar events, contact cards, Windows icons
+- Pause, and a list of apps whose copies are never kept
+- Hold a modifier key to change one save (ask where, review first)
+- Remember the last format used for each kind of content
+- Actions for the Shortcuts app
+- Command-line tool
+- French, German, Spanish and Turkish
 
 ## Next
 
-Roughly in this order. The list comes from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents").
+Nothing is queued. The list that was here came from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents"), and all but one item on it is now built. New ideas go through [feature requests](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).
 
-- Copy a file's contents back to the clipboard (the reverse of a save)
-- Replace the last saved file instead of making a new one
-- HTML to Markdown, and CSV to JSON
-- More formats: web archive, ICS calendar events, ICO
-- Pause, and a list of apps whose copies are never kept
-- Hold a modifier key to change one save (ask where, pick a format)
-- Remember the last format used for each kind of content
-- App Intents for Shortcuts
-- Command-line tool
-- Finder Sync extension, for right-clicking on a folder's background
-- Localisation of the app
+Open for help:
+
+- **More languages, and corrections to the four translations.** They live in `packaging/translations.txt`, one block per sentence. A fluent speaker's review is welcome.
 
 ## Not planned for now
 
+- **Finder Sync extension** (a menu item when right-clicking a folder's background): it is a second, sandboxed program inside the app that needs its own signing in both the direct and the App Store build, and it cannot write outside the folders the user has granted. "Save into the frontmost Finder window" and the Finder service on a folder already cover the same job without it.
 - **Cross-device sync, Google Drive and Dropbox APIs**: these need accounts and servers, which NeoPaste deliberately does not have. Save into an iCloud Drive folder or another synced folder instead.
 - **AI features**: they would mean sending clipboard content off the Mac or shipping a large model, and neither fits a small local utility.
 - **Windows and Linux**: NeoPaste is built on macOS frameworks, and a port would be a separate app.

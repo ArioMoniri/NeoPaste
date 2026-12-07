@@ -7,16 +7,17 @@ export const FONT = 'Inter, "Helvetica Neue", "DejaVu Sans", sans-serif';
 
 /** Length of the screen recording. It was recorded and exported with Recordly (frame, shadow,
  *  cursor zooms); the key caps in it are KeyViz. */
-export const SCREEN_SECONDS = 29.6;
+export const SCREEN_SECONDS = 26.7;
 
 /** What is happening in the screen recording, in seconds from its start. */
 export const STEPS: {from: number; to: number; step: string; label: string}[] = [
-  {from: 0.3, to: 3.9, step: '1', label: 'Copy anything. Here: formatted text'},
-  {from: 3.9, to: 8.3, step: '⇧⌘S', label: 'It is a file: .rtf, formatting kept'},
-  {from: 8.3, to: 13.3, step: '2', label: 'Copy an image'},
-  {from: 13.3, to: 17.8, step: '⇧⌘S', label: 'Saved as a .png, next to the first file'},
-  {from: 17.8, to: 26.8, step: '3', label: 'Menu bar → Review and Edit: rotate, crop, resize'},
-  {from: 26.8, to: 29.5, step: '✓', label: 'The edited image is saved too'},
+  {from: 0.3, to: 2.8, step: '1', label: 'Copy anything. Here: formatted text'},
+  {from: 2.8, to: 5.9, step: '⇧⌘S', label: 'It is a file: .rtf, formatting kept'},
+  {from: 5.9, to: 9.0, step: '2', label: 'Copy a table'},
+  {from: 9.0, to: 14.9, step: '☰', label: 'Menu bar → Save As → JSON'},
+  {from: 14.9, to: 18.0, step: '3', label: 'Copy an image'},
+  {from: 18.0, to: 23.6, step: '✎', label: 'Review and Edit: rotate, crop, resize, then save'},
+  {from: 23.6, to: 26.6, step: '✓', label: 'Three copies, three files'},
 ];
 
 export const Backdrop: React.FC<{video?: boolean; dim?: number}> = ({video = false, dim = 0}) => (

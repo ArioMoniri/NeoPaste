@@ -9,6 +9,7 @@ import HotKey
 
 enum ShortcutAction: String, CaseIterable, Identifiable {
     case save
+    case saveAsking
     case toggleBatch
 
     var id: String { rawValue }
@@ -16,21 +17,23 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     var defaultsKey: String {
         switch self {
         case .save: return Keys.shortcutSave
+        case .saveAsking: return Keys.shortcutSaveAsking
         case .toggleBatch: return Keys.shortcutBatch
         }
     }
 
     var title: String {
         switch self {
-        case .save: return "Save clipboard"
-        case .toggleBatch: return "Turn Batch Mode on or off"
+        case .save: return String(localized: "Save clipboard")
+        case .saveAsking: return String(localized: "Save and ask where")
+        case .toggleBatch: return String(localized: "Turn Batch Mode on or off")
         }
     }
 
     var defaultCombo: KeyCombo? {
         switch self {
         case .save: return KeyCombo(key: .s, modifiers: [.command, .shift])
-        case .toggleBatch: return nil
+        case .saveAsking, .toggleBatch: return nil
         }
     }
 }

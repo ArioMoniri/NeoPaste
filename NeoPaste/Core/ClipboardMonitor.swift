@@ -20,12 +20,12 @@ enum ClipboardContent: Equatable {
 
     var kind: String {
         switch self {
-        case .image: return "Image"
-        case .text: return "Text"
-        case .richText: return "Rich Text"
+        case .image: return String(localized: "Image")
+        case .text: return String(localized: "Text")
+        case .richText: return String(localized: "Rich Text")
         case .pdf: return "PDF"
-        case .files(let urls): return urls.count == 1 ? "File" : "\(urls.count) Files"
-        case .empty: return "Empty"
+        case .files(let urls): return urls.count == 1 ? String(localized: "File") : String(localized: "\(urls.count) Files")
+        case .empty: return String(localized: "Empty")
         }
     }
 
@@ -45,19 +45,19 @@ enum ClipboardContent: Equatable {
         switch self {
         case .image(let data):
             if let size = ImageCodec.pixelSize(of: data) {
-                return "Image · \(size.width) × \(size.height)"
+                return String(localized: "Image · \(size.width) × \(size.height)")
             }
-            return "Image"
+            return String(localized: "Image")
         case .text(let text):
             let detected = SmartFormat.detect(text)
             let lines = text.split(whereSeparator: \.isNewline).count
-            let label = detected?.label ?? "Text"
-            return lines > 1 ? "\(label) · \(lines) lines" : "\(label) · \(text.count) characters"
-        case .richText: return "Rich text"
-        case .pdf: return "PDF document"
+            let label = detected?.label ?? String(localized: "Text")
+            return lines > 1 ? String(localized: "\(label) · \(lines) lines") : String(localized: "\(label) · \(text.count) characters")
+        case .richText: return String(localized: "Rich text")
+        case .pdf: return String(localized: "PDF document")
         case .files(let urls):
-            return urls.count == 1 ? urls[0].lastPathComponent : "\(urls.count) files"
-        case .empty: return "Clipboard is empty"
+            return urls.count == 1 ? urls[0].lastPathComponent : String(localized: "\(urls.count) files")
+        case .empty: return String(localized: "Clipboard is empty")
         }
     }
 
@@ -85,6 +85,9 @@ final class ClipboardMonitor: ObservableObject {
     @Published private(set) var content: ClipboardContent = .empty
     /// The most recent copies, kept in memory only and never written to disk.
     @Published private(set) var history: [HistoryItem] = []
+
+    /// While paused, new copies are neither kept in the recent list nor saved by Batch Mode.
+    @Published var paused = false
 
     /// Called for every new copy the user makes while the app runs.
     var onNewCopy: ((ClipboardContent) -> Void)?
@@ -134,6 +137,44 @@ final class ClipboardMonitor: ObservableObject {
         adoptCurrentChange()
     }
 
+    /// Puts content on the clipboard, as if it had been copied. Not counted as a new copy.
+    func place(_ content: ClipboardContent) {
+        pasteboard.clearContents()
+        switch content {
+        case .image(let data):
+            if let image = NSImage(data: data) {
+                pasteboard.writeObjects([image])
+            } else {
+                pasteboard.setData(data, forType: .png)
+            }
+        case .text(let text):
+            pasteboard.setString(text, forType: .string)
+        case .richText(let rtf):
+            pasteboard.setData(rtf, forType: .rtf)
+            if let plain = NSAttributedString(rtf: rtf, documentAttributes: nil)?.string {
+                pasteboard.setString(plain, forType: .string)
+            }
+        case .pdf(let data):
+            pasteboard.setData(data, forType: .pdf)
+        case .files(let urls):
+            pasteboard.writeObjects(urls.map { $0 as NSURL })
+        case .empty:
+            break
+        }
+        adoptCurrentChange()
+    }
+
+    /// Whether a new copy goes into the recent list and to Batch Mode.
+    /// Secrets, copies made while paused and copies from excluded apps do not.
+    static func keeps(types: [NSPasteboard.PasteboardType], frontApp: String?, excluded: [String],
+                      paused: Bool) -> Bool {
+        if paused { return false }
+        // Password managers mark secrets as concealed: show them, never keep or auto-save them.
+        if concealedTypes.contains(where: types.contains) { return false }
+        if let frontApp, excluded.contains(frontApp) { return false }
+        return true
+    }
+
     private func adoptCurrentChange() {
         changeCount = pasteboard.changeCount
         content = Self.read(pasteboard)
@@ -146,9 +187,10 @@ final class ClipboardMonitor: ObservableObject {
         let new = Self.read(pasteboard)
         content = new
         guard !new.isEmpty else { return }
-        // Password managers mark secrets as concealed: show them, never keep or auto-save them.
-        let types = pasteboard.types ?? []
-        if Self.concealedTypes.contains(where: types.contains) { return }
+        // The app in front when the clipboard changed is, in practice, the one that copied.
+        guard Self.keeps(types: pasteboard.types ?? [],
+                         frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
+                         excluded: Prefs.excludedApps, paused: paused) else { return }
         history.insert(HistoryItem(content: new, date: Date()), at: 0)
         if history.count > historyLimit { history.removeLast(history.count - historyLimit) }
         onNewCopy?(new)

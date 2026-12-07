@@ -45,6 +45,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.refreshIcon() }
             .store(in: &cancellables)
+        monitor.$paused
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refreshIcon() }
+            .store(in: &cancellables)
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.refreshIcon() }
@@ -93,21 +97,23 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         guard let item, let button = item.button else { return }
         let batch = saver.batchActive
         var symbol = batch ? "square.stack.3d.down.right.fill" : "doc.on.clipboard"
-        var label = batch ? "NeoPaste, Batch Mode on" : "NeoPaste"
+        var label = batch ? String(localized: "NeoPaste, Batch Mode on") : "NeoPaste"
+        // Paused: the icon is dimmed, as menu-bar apps do when they are standing by.
+        button.appearsDisabled = monitor.paused
         if !batch, Prefs.menuBarIcon == .content, !monitor.content.isEmpty {
             symbol = Self.symbol(for: monitor.content)
-            label = "NeoPaste, \(monitor.content.kind.lowercased()) on the clipboard"
+            label = String(localized: "NeoPaste, \(monitor.content.kind.lowercased()) on the clipboard")
         }
         #if !APPSTORE
         if !batch, Updater.shared.available != nil {
             symbol = "arrow.down.circle"
-            label = "NeoPaste, update available"
+            label = String(localized: "NeoPaste, update available")
         }
         #endif
         let showsCheck = flashing && !batch
         if showsCheck {
             symbol = "checkmark.circle"
-            label = "NeoPaste, saved"
+            label = String(localized: "NeoPaste, saved")
         } else if item.length != NSStatusItem.variableLength {
             item.length = NSStatusItem.variableLength
         }
@@ -120,6 +126,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             layer.add(fade, forKey: "neopaste.symbolSwap")
         }
         let title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
+        button.toolTip = monitor.paused ? String(localized: "NeoPaste — paused")
+            : (batch ? String(localized: "NeoPaste — Batch Mode is saving every copy") : "NeoPaste")
         if shownSymbol == symbol, button.title == title, button.image != nil { return }
         shownSymbol = symbol
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
@@ -127,7 +135,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         button.image = image
         button.imagePosition = .imageLeading
         button.title = title
-        button.toolTip = batch ? "NeoPaste — Batch Mode is saving every copy" : "NeoPaste"
     }
 
     // MARK: Menu
@@ -136,21 +143,23 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.removeAllItems()
         let content = monitor.content
 
-        let header = NSMenuItem(title: content.isEmpty ? "Clipboard is empty — copy something first"
-                                : "Clipboard: \(content.summary)", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: content.isEmpty ? String(localized: "Clipboard is empty — copy something first")
+                                : String(localized: "Clipboard: \(content.summary)"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         header.image = NSImage(systemSymbolName: content.symbol, accessibilityDescription: nil)
         menu.addItem(header)
         menu.addItem(.separator())
 
-        let save = add(menu, "Save Now", #selector(saveNow), enabled: !content.isEmpty, symbol: "square.and.arrow.down")
+        let save = add(menu, String(localized: "Save Now"), #selector(saveNow), enabled: !content.isEmpty, symbol: "square.and.arrow.down")
         if let combo = shortcuts.combos[.save], let key = combo.key?.description, key.count == 1 {
             save.keyEquivalent = key.lowercased()
             save.keyEquivalentModifierMask = combo.modifiers
         }
 
+        save.toolTip = String(localized: "Hold ⌥ to choose where, ⇧ to review and edit first")
+
         let formats = SmartFormat.formats(for: content)
-        let saveAs = NSMenuItem(title: "Save As", action: nil, keyEquivalent: "")
+        let saveAs = NSMenuItem(title: String(localized: "Save As"), action: nil, keyEquivalent: "")
         saveAs.image = NSImage(systemSymbolName: "doc.badge.gearshape", accessibilityDescription: nil)
         saveAs.isEnabled = !formats.isEmpty
         if !formats.isEmpty {
@@ -160,21 +169,27 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             for format in formats {
                 let entry = add(sub, SmartFormat.title(for: format), #selector(saveAs(_:)))
                 entry.representedObject = format
+                entry.toolTip = String(localized: "Hold ⌥ to choose where, ⇧ to review and edit first")
                 if format == preferred { entry.state = .on }
             }
             saveAs.submenu = sub
         }
         menu.addItem(saveAs)
 
-        add(menu, "Review and Edit…", #selector(review), enabled: ReviewWindowController.canReview(content),
+        add(menu, String(localized: "Review and Edit…"), #selector(review), enabled: ReviewWindowController.canReview(content),
             symbol: "eye")
 
         if content.plainText != nil, let last = saver.lastTextFile {
-            add(menu, "Append to “\(last.lastPathComponent)”", #selector(append), symbol: "text.append")
+            add(menu, String(localized: "Append to “\(last.lastPathComponent)”"), #selector(append), symbol: "text.append")
         }
+        if let last = saver.lastSave, SaveCoordinator.replacementFormat(for: last, content: content) != nil {
+            add(menu, String(localized: "Replace “\(last.lastPathComponent)”"), #selector(replaceLast),
+                symbol: "arrow.triangle.2.circlepath")
+        }
+        add(menu, String(localized: "Copy a File’s Contents…"), #selector(copyContents), symbol: "doc.on.clipboard")
         menu.addItem(.separator())
 
-        let batch = add(menu, "Batch Mode — Save Every Copy", #selector(toggleBatch),
+        let batch = add(menu, String(localized: "Batch Mode — Save Every Copy"), #selector(toggleBatch),
                         symbol: "square.stack.3d.down.right")
         batch.state = saver.batchActive ? .on : .off
         if let combo = shortcuts.combos[.toggleBatch], let key = combo.key?.description, key.count == 1 {
@@ -182,9 +197,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             batch.keyEquivalentModifierMask = combo.modifiers
         }
 
+        let pause = add(menu, String(localized: "Pause — Keep and Save Nothing"), #selector(togglePause), symbol: "pause.circle")
+        pause.state = monitor.paused ? .on : .off
+        pause.toolTip = String(localized: "While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
+
         let history = monitor.history
         if !history.isEmpty {
-            let recentCopies = NSMenuItem(title: "Recent Copies", action: nil, keyEquivalent: "")
+            let recentCopies = NSMenuItem(title: String(localized: "Recent Copies"), action: nil, keyEquivalent: "")
             recentCopies.image = NSImage(systemSymbolName: "clock.arrow.circlepath", accessibilityDescription: nil)
             let sub = NSMenu()
             sub.autoenablesItems = false
@@ -192,47 +211,47 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 let row = add(sub, Self.clip(entry.content.summary), #selector(saveHistoryItem(_:)))
                 row.tag = index
                 row.image = NSImage(systemSymbolName: entry.content.symbol, accessibilityDescription: nil)
-                row.toolTip = "Save this copy as a file"
+                row.toolTip = String(localized: "Save this copy as a file")
             }
             sub.addItem(.separator())
-            add(sub, "Save All \(history.count) as Files", #selector(saveAll))
-            add(sub, "Forget These Copies", #selector(clearHistory))
+            add(sub, String(localized: "Save All \(history.count) as Files"), #selector(saveAll))
+            add(sub, String(localized: "Forget These Copies"), #selector(clearHistory))
             recentCopies.submenu = sub
             menu.addItem(recentCopies)
         }
 
         let recents = saver.recents
         if !recents.isEmpty {
-            let recentSaves = NSMenuItem(title: "Recent Saves", action: nil, keyEquivalent: "")
+            let recentSaves = NSMenuItem(title: String(localized: "Recent Saves"), action: nil, keyEquivalent: "")
             recentSaves.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: nil)
             let sub = NSMenu()
             sub.autoenablesItems = false
             for url in recents {
                 let reveal = add(sub, url.lastPathComponent, #selector(reveal(_:)))
                 reveal.representedObject = url
-                reveal.toolTip = "Show in Finder (hold ⌥ to open)"
-                let open = add(sub, "Open \(url.lastPathComponent)", #selector(open(_:)))
+                reveal.toolTip = String(localized: "Show in Finder (hold ⌥ to open)")
+                let open = add(sub, String(localized: "Open \(url.lastPathComponent)"), #selector(open(_:)))
                 open.representedObject = url
                 open.isAlternate = true
                 open.keyEquivalentModifierMask = .option
             }
             sub.addItem(.separator())
-            add(sub, "Clear List", #selector(clearRecents))
+            add(sub, String(localized: "Clear List"), #selector(clearRecents))
             recentSaves.submenu = sub
             menu.addItem(recentSaves)
         }
 
-        add(menu, "Open Save Folder", #selector(openFolder), symbol: "folder")
+        add(menu, String(localized: "Open Save Folder"), #selector(openFolder), symbol: "folder")
         menu.addItem(.separator())
 
         #if !APPSTORE
         if let release = Updater.shared.available {
-            add(menu, "Update to \(release.version)…", #selector(showUpdate), symbol: "arrow.down.circle")
+            add(menu, String(localized: "Update to \(release.version)…"), #selector(showUpdate), symbol: "arrow.down.circle")
         }
         #endif
-        let settings = add(menu, "Settings…", #selector(showSettings), symbol: "gearshape")
+        let settings = add(menu, String(localized: "Settings…"), #selector(showSettings), symbol: "gearshape")
         settings.keyEquivalent = ","
-        let quit = NSMenuItem(title: "Quit NeoPaste", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = NSMenuItem(title: String(localized: "Quit NeoPaste"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quit)
     }
@@ -254,12 +273,25 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     // MARK: Actions
 
-    @objc private func saveNow() { saver.saveNow(source: .menu) }
+    /// A modifier held while choosing a menu item changes that one save, whatever Settings say.
+    static func override(for flags: NSEvent.ModifierFlags) -> SaveCoordinator.Override {
+        if flags.contains(.option) { return .askWhere }
+        if flags.contains(.shift) { return .review }
+        return .none
+    }
+
+    @objc private func saveNow() {
+        saver.saveNow(source: .menu, override: Self.override(for: NSEvent.modifierFlags))
+    }
 
     @objc private func saveAs(_ sender: NSMenuItem) {
         guard let format = sender.representedObject as? String else { return }
-        saver.saveNow(source: .menu, format: format)
+        saver.saveNow(source: .menu, format: format, override: Self.override(for: NSEvent.modifierFlags))
     }
+
+    @objc private func replaceLast() { saver.replaceLastSave() }
+    @objc private func copyContents() { saver.chooseFileToCopy() }
+    @objc private func togglePause() { monitor.paused.toggle() }
 
     @objc private func review() { saver.review() }
     @objc private func append() { saver.appendToLastTextFile() }

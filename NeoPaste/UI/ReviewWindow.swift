@@ -27,7 +27,7 @@ final class ReviewWindowController {
         let view = ReviewView(content: content, format: format) { [weak self] in self?.window?.close() }
         let window = NSWindow(contentViewController: NSHostingController(rootView: view))
         window.styleMask = [.titled, .closable, .resizable]
-        window.title = "Review and Edit"
+        window.title = String(localized: "Review and Edit")
         window.isReleasedWhenClosed = false
         window.setContentSize(NSSize(width: 700, height: 540))
         window.contentMinSize = NSSize(width: 600, height: 420)
@@ -43,25 +43,25 @@ final class ReviewWindowController {
 @MainActor
 enum EditMenu {
     static func install() {
-        guard NSApp.mainMenu?.item(withTitle: "Edit") == nil else { return }
+        guard NSApp.mainMenu?.item(withTitle: String(localized: "Edit")) == nil else { return }
         let main = NSApp.mainMenu ?? NSMenu()
         if main.items.isEmpty {
             let app = NSMenuItem()
             app.submenu = NSMenu()
             main.addItem(app)
         }
-        let edit = NSMenu(title: "Edit")
-        edit.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
-        let redo = edit.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        let edit = NSMenu(title: String(localized: "Edit"))
+        edit.addItem(withTitle: String(localized: "Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = edit.addItem(withTitle: String(localized: "Redo"), action: Selector(("redo:")), keyEquivalent: "z")
         redo.keyEquivalentModifierMask = [.command, .shift]
         edit.addItem(.separator())
-        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.addItem(withTitle: String(localized: "Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: String(localized: "Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: String(localized: "Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: String(localized: "Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         edit.addItem(.separator())
-        edit.addItem(withTitle: "Find…", action: #selector(NSTextView.performFindPanelAction(_:)), keyEquivalent: "f").tag = 1
-        let item = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+        edit.addItem(withTitle: String(localized: "Find…"), action: #selector(NSTextView.performFindPanelAction(_:)), keyEquivalent: "f").tag = 1
+        let item = NSMenuItem(title: String(localized: "Edit"), action: nil, keyEquivalent: "")
         item.submenu = edit
         main.addItem(item)
         NSApp.mainMenu = main
@@ -212,7 +212,7 @@ private struct ReviewView: View {
                 Text("Formatting is kept for RTF, HTML and PDF.")
                     .font(.callout).foregroundStyle(.secondary)
             case .files:
-                Text(files.count == 1 ? "1 item" : "\(files.count) items")
+                Text(files.count == 1 ? String(localized: "1 item") : String(localized: "\(files.count) items"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text("Remove what you don’t want to save.")
@@ -238,7 +238,7 @@ private struct ReviewView: View {
         .controlSize(.regular)
     }
 
-    private func toolButton(_ title: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+    private func toolButton(_ title: LocalizedStringKey, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) { Image(systemName: symbol).frame(width: 18, height: 16) }
             .help(title)
             .accessibilityLabel(title)
@@ -362,11 +362,11 @@ private struct ReviewView: View {
                 parts.append("\(size.width) × \(size.height)")
             }
         case .files:
-            parts.append(files.count == 1 ? "1 item" : "\(files.count) items")
+            parts.append(files.count == 1 ? String(localized: "1 item") : String(localized: "\(files.count) items"))
         case .rich, .plain:
             let body = kind == .rich ? rich.string : text
             let lines = body.split(whereSeparator: \.isNewline).count
-            parts.append("\(lines) \(lines == 1 ? "line" : "lines")")
+            parts.append(lines == 1 ? String(localized: "1 line") : String(localized: "\(lines) lines"))
         }
         if let encodedSize {
             parts.append(ByteCountFormatter.string(fromByteCount: Int64(encodedSize), countStyle: .file))
@@ -427,6 +427,7 @@ private struct ReviewView: View {
 
     private func save() {
         let content = current
+        if format != SmartFormat.defaultFormat(for: original) { SmartFormat.noteChosen(format, for: content) }
         close()
         if lossy {
             do {
@@ -439,7 +440,7 @@ private struct ReviewView: View {
                 }
                 SaveCoordinator.shared.didSave(url)
             } catch {
-                HUD.shared.error("Couldn’t save the image", hint: "Check the save folder in Settings.")
+                HUD.shared.error(String(localized: "Couldn’t save the image"), hint: String(localized: "Check the save folder in Settings."))
             }
         } else {
             SaveCoordinator.shared.saveDirectly(content, format: format, name: name)
@@ -667,7 +668,7 @@ struct WhatsNewView: View {
                     Link("Full changelog", destination: release.page)
                     Spacer()
                     Button("Later", action: close).keyboardShortcut(.cancelAction)
-                    Button(release.dmg == nil ? "Open Download Page" : "Install and Relaunch") {
+                    Button(release.dmg == nil ? String(localized: "Open Download Page") : String(localized: "Install and Relaunch")) {
                         Task { await updater.install(release) }
                     }
                     .buttonStyle(.borderedProminent)
@@ -679,7 +680,7 @@ struct WhatsNewView: View {
                 VStack(spacing: 8) {
                     Image(systemName: failed == nil ? "checkmark.circle" : "exclamationmark.triangle")
                         .font(.system(size: 40)).foregroundStyle(.secondary)
-                    Text(failed ?? "NeoPaste is up to date.")
+                    Text(failed ?? String(localized: "NeoPaste is up to date."))
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)

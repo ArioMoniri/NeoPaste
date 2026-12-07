@@ -16,6 +16,7 @@ cask "neopaste" do
   depends_on macos: ">= :ventura"
 
   app "NeoPaste.app"
+  binary "#{appdir}/NeoPaste.app/Contents/Resources/neopaste"
 
   zap trash: [
     "~/Library/Application Support/com.Falcon.NeoPaste",

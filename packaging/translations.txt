@@ -1,0 +1,1780 @@
+= %@ is used by macOS. Try another.
+%@ wird von macOS verwendet. Bitte einen anderen wählen.
+%@ est utilisé par macOS. Essayez-en un autre.
+macOS ya usa %@. Prueba con otro.
+%@ macOS tarafından kullanılıyor. Başka bir tane deneyin.
+= %@ shortcut
+Kurzbefehl für „%@“
+Raccourci pour « %@ »
+Atajo de «%@»
+“%@” kısayolu
+= %@ · %lld characters
+%1$@ · %2$lld Zeichen
+%1$@ · %2$lld caractères
+%1$@ · %2$lld caracteres
+%1$@ · %2$lld karakter
+= %@ · %lld lines
+%1$@ · %2$lld Zeilen
+%1$@ · %2$lld lignes
+%1$@ · %2$lld líneas
+%1$@ · %2$lld satır
+= %@ — click for details
+%@ — für Details klicken
+%@ — cliquez pour les détails
+%@ — haz clic para ver los detalles
+%@ — ayrıntılar için tıklayın
+= %lld Files
+%lld Dateien
+%lld fichiers
+%lld archivos
+%lld Dosya
+= %lld files
+%lld Dateien
+%lld fichiers
+%lld archivos
+%lld dosya
+= %lld items
+%lld Objekte
+%lld éléments
+%lld elementos
+%lld öğe
+= %lld lines
+%lld Zeilen
+%lld lignes
+%lld líneas
+%lld satır
+= %lld percent
+%lld Prozent
+%lld pour cent
+%lld por ciento
+yüzde %lld
+= 1 file
+1 Datei
+1 fichier
+1 archivo
+1 dosya
+= 1 item
+1 Objekt
+1 élément
+1 elemento
+1 öğe
+= 1 line
+1 Zeile
+1 ligne
+1 línea
+1 satır
+= A folder per day
+Ein Ordner pro Tag
+Un dossier par jour
+Una carpeta por día
+Her gün için bir klasör
+= A folder per type
+Ein Ordner pro Typ
+Un dossier par type
+Una carpeta por tipo
+Her tür için bir klasör
+= About
+Info
+À propos
+Acerca de
+Hakkında
+= Add an App…
+App hinzufügen …
+Ajouter une app…
+Añadir una app…
+Uygulama Ekle…
+= Added to %@
+Zu %@ hinzugefügt
+Ajouté à %@
+Añadido a %@
+%@ dosyasına eklendi
+= After Saving
+Nach dem Sichern
+Après l’enregistrement
+Después de guardar
+Kaydettikten Sonra
+= After you pick a format from Save As, the save panel or Review and Edit, the next image or text is saved the same way.
+Nach der Wahl eines Formats unter „Sichern als“, im Sichern-Dialog oder unter „Prüfen und Bearbeiten“ wird das nächste Bild oder der nächste Text genauso gesichert.
+Après avoir choisi un format dans Enregistrer sous, la zone d’enregistrement ou Vérifier et modifier, l’image ou le texte suivant est enregistré de la même façon.
+Tras elegir un formato en Guardar como, en el panel de guardado o en Revisar y editar, la siguiente imagen o el siguiente texto se guardan igual.
+Farklı Kaydet, kaydetme paneli veya Gözden Geçir ve Düzenle’den bir biçim seçtikten sonra, sonraki resim veya metin aynı şekilde kaydedilir.
+= Allowed
+Erlaubt
+Autorisé
+Permitido
+İzin verildi
+= Allow…
+Erlauben …
+Autoriser…
+Permitir…
+İzin Ver…
+= Already used for “%@”.
+Wird bereits für „%@“ verwendet.
+Déjà utilisé pour « %@ ».
+Ya se usa para «%@».
+Zaten “%@” için kullanılıyor.
+= Also notify me when a file is saved
+Auch benachrichtigen, wenn eine Datei gesichert wurde
+M’avertir aussi lorsqu’un fichier est enregistré
+Avisarme también cuando se guarde un archivo
+Bir dosya kaydedildiğinde ayrıca bildir
+= Also post a notification
+Zusätzlich eine Mitteilung senden
+Envoyer aussi une notification
+Enviar también una notificación
+Ayrıca bildirim gönder
+= Always the same
+Immer dasselbe
+Toujours la même
+Siempre el mismo
+Her zaman aynı
+= App
+App
+App
+App
+Uygulama
+= Appearance
+Erscheinungsbild
+Apparence
+Aspecto
+Görünüm
+= Append to “%@”
+An „%@“ anhängen
+Ajouter à « %@ »
+Añadir a «%@»
+“%@” dosyasına ekle
+= Apply Crop
+Zuschneiden anwenden
+Appliquer le rognage
+Aplicar recorte
+Kırpmayı Uygula
+= Apps to ignore
+Zu ignorierende Apps
+Apps à ignorer
+Apps que ignorar
+Yok sayılacak uygulamalar
+= Ask where to save
+Speicherort erfragen
+Demander où enregistrer
+Preguntar dónde guardar
+Nereye kaydedileceğini sor
+= Ask where to save when Batch Mode starts
+Beim Start des Stapelmodus nach dem Speicherort fragen
+Demander où enregistrer au démarrage du mode Lot
+Preguntar dónde guardar al iniciar el modo Lote
+Toplu Mod başlarken nereye kaydedileceğini sor
+= At most 1280 px
+Höchstens 1280 px
+1280 px au plus
+1280 px como máximo
+En fazla 1280 px
+= At most 1920 px
+Höchstens 1920 px
+1920 px au plus
+1920 px como máximo
+En fazla 1920 px
+= At most 2560 px
+Höchstens 2560 px
+2560 px au plus
+2560 px como máximo
+En fazla 2560 px
+= At most 3840 px
+Höchstens 3840 px
+3840 px au plus
+3840 px como máximo
+En fazla 3840 px
+= Automation
+Automatisierung
+Automatisation
+Automatización
+Otomasyon
+= Back
+Zurück
+Retour
+Atrás
+Geri
+= Batch Mode
+Stapelmodus
+Mode Lot
+Modo Lote
+Toplu Mod
+= Batch Mode is off
+Stapelmodus ist aus
+Le mode Lot est désactivé
+El modo Lote está desactivado
+Toplu Mod kapalı
+= Batch Mode is on
+Stapelmodus ist an
+Le mode Lot est activé
+El modo Lote está activado
+Toplu Mod açık
+= Batch Mode · %lld saved
+Stapelmodus · %lld gesichert
+Mode Lot · %lld enregistrés
+Modo Lote · %lld guardados
+Toplu Mod · %lld kaydedildi
+= Batch Mode — Save Every Copy
+Stapelmodus — jede Kopie sichern
+Mode Lot — enregistrer chaque copie
+Modo Lote — guardar cada copia
+Toplu Mod — Her Kopyayı Kaydet
+= Batch finished — %@ saved
+Stapel beendet — %@ gesichert
+Lot terminé — %@ enregistrés
+Lote terminado — %@ guardados
+Toplu işlem bitti — %@ kaydedildi
+= Bold
+Fett
+Gras
+Negrita
+Kalın
+= Calendar Event (.ics)
+Kalenderereignis (.ics)
+Événement de calendrier (.ics)
+Evento de calendario (.ics)
+Takvim Etkinliği (.ics)
+= Cancel
+Abbrechen
+Annuler
+Cancelar
+Vazgeç
+= Can’t copy %@
+%@ kann nicht kopiert werden
+Impossible de copier %@
+No se puede copiar %@
+%@ kopyalanamıyor
+= Can’t read %@
+%@ kann nicht gelesen werden
+Impossible de lire %@
+No se puede leer %@
+%@ okunamıyor
+= Can’t replace %@
+%@ kann nicht ersetzt werden
+Impossible de remplacer %@
+No se puede reemplazar %@
+%@ değiştirilemiyor
+= Can’t save this as %@
+Sichern als %@ nicht möglich
+Impossible d’enregistrer au format %@
+No se puede guardar como %@
+Bu, %@ olarak kaydedilemiyor
+= Check Now
+Jetzt suchen
+Rechercher maintenant
+Buscar ahora
+Şimdi Denetle
+= Check for updates automatically
+Automatisch nach Updates suchen
+Rechercher automatiquement les mises à jour
+Buscar actualizaciones automáticamente
+Güncellemeleri otomatik olarak denetle
+= Check the save folder in Settings.
+Bitte den Speicherordner in den Einstellungen prüfen.
+Vérifiez le dossier d’enregistrement dans les réglages.
+Comprueba la carpeta de guardado en Ajustes.
+Ayarlar’da kayıt klasörünü denetleyin.
+= Checking…
+Suche läuft …
+Recherche…
+Buscando…
+Denetleniyor…
+= Choose a save folder in Settings → General.
+Bitte einen Speicherordner unter Einstellungen → Allgemein wählen.
+Choisissez un dossier d’enregistrement dans Réglages → Général.
+Elige una carpeta de guardado en Ajustes → General.
+Ayarlar → Genel’den bir kayıt klasörü seçin.
+= Choose a text file, an image or a PDF. Its contents go on the clipboard.
+Eine Textdatei, ein Bild oder ein PDF wählen. Der Inhalt kommt in die Zwischenablage.
+Choisissez un fichier texte, une image ou un PDF. Son contenu est placé dans le presse-papiers.
+Elige un archivo de texto, una imagen o un PDF. Su contenido se copia al portapapeles.
+Bir metin dosyası, resim veya PDF seçin. İçeriği panoya konur.
+= Choose an app, for example a password manager. NeoPaste will not keep what you copy there.
+Eine App wählen, zum Beispiel einen Passwortmanager. NeoPaste behält nicht, was dort kopiert wird.
+Choisissez une app, par exemple un gestionnaire de mots de passe. NeoPaste ne gardera pas ce que vous y copiez.
+Elige una app, por ejemplo un gestor de contraseñas. NeoPaste no conservará lo que copies en ella.
+Bir uygulama seçin, örneğin bir parola yöneticisi. NeoPaste orada kopyaladıklarınızı saklamaz.
+= Choose where NeoPaste saves your clipboard.
+Wählen, wo NeoPaste die Zwischenablage sichert.
+Choisissez où NeoPaste enregistre votre presse-papiers.
+Elige dónde guarda NeoPaste el portapapeles.
+NeoPaste’in panonuzu nereye kaydedeceğini seçin.
+= Choose where this Batch Mode run saves what you copy.
+Wählen, wo dieser Stapeldurchlauf die Kopien sichert.
+Choisissez où ce lot enregistre ce que vous copiez.
+Elige dónde guarda este lote lo que copies.
+Bu Toplu Mod oturumunun kopyaladıklarınızı nereye kaydedeceğini seçin.
+= Choose…
+Wählen …
+Choisir…
+Elegir…
+Seç…
+= Clean Up
+Aufräumen
+Nettoyer
+Limpiar
+Temizle
+= Clear List
+Liste löschen
+Effacer la liste
+Vaciar lista
+Listeyi Temizle
+= Clear the clipboard
+Zwischenablage leeren
+Vider le presse-papiers
+Vaciar el portapapeles
+Panoyu temizle
+= Click a shortcut, then press the new keys. Esc cancels, Delete removes it. Shortcuts work in every app.
+Auf einen Kurzbefehl klicken und dann die neuen Tasten drücken. Esc bricht ab, die Löschtaste entfernt ihn. Kurzbefehle funktionieren in jeder App.
+Cliquez sur un raccourci, puis appuyez sur les nouvelles touches. Échap annule, Suppr le retire. Les raccourcis fonctionnent dans toutes les apps.
+Haz clic en un atajo y pulsa las nuevas teclas. Esc cancela y Suprimir lo elimina. Los atajos funcionan en todas las apps.
+Bir kısayola tıklayın, sonra yeni tuşlara basın. Esc vazgeçer, Sil kaldırır. Kısayollar her uygulamada çalışır.
+= Click it to record a different one. NeoPaste lives in the menu bar, not the Dock.
+Zum Aufzeichnen eines anderen darauf klicken. NeoPaste befindet sich in der Menüleiste, nicht im Dock.
+Cliquez dessus pour en enregistrer un autre. NeoPaste se trouve dans la barre des menus, pas dans le Dock.
+Haz clic para grabar otro. NeoPaste está en la barra de menús, no en el Dock.
+Farklı bir tane kaydetmek için tıklayın. NeoPaste Dock’ta değil, menü çubuğunda durur.
+= Click to see what’s new
+Klicken, um die Neuerungen zu sehen
+Cliquez pour voir les nouveautés
+Haz clic para ver las novedades
+Yenilikleri görmek için tıklayın
+= Clipboard
+Zwischenablage
+Presse-papiers
+Portapapeles
+Pano
+= Clipboard content stays on this Mac. There is no account and no analytics.
+Der Inhalt der Zwischenablage bleibt auf diesem Mac. Es gibt kein Konto und keine Analyse.
+Le contenu du presse-papiers reste sur ce Mac. Il n’y a ni compte ni statistiques.
+El contenido del portapapeles se queda en este Mac. No hay cuenta ni analíticas.
+Pano içeriği bu Mac’te kalır. Hesap ve analiz yoktur.
+= Clipboard is empty
+Die Zwischenablage ist leer
+Le presse-papiers est vide
+El portapapeles está vacío
+Pano boş
+= Clipboard is empty — copy something first
+Zwischenablage ist leer — zuerst etwas kopieren
+Presse-papiers vide — copiez d’abord quelque chose
+Portapapeles vacío — copia algo primero
+Pano boş — önce bir şey kopyalayın
+= Clipboard: %@
+Zwischenablage: %@
+Presse-papiers : %@
+Portapapeles: %@
+Pano: %@
+= Close
+Schließen
+Fermer
+Cerrar
+Kapat
+= Command line
+Befehlszeile
+Ligne de commande
+Línea de comandos
+Komut satırı
+= Confirmation
+Bestätigung
+Confirmation
+Confirmación
+Onay
+= Contact Card (.vcf)
+Kontaktkarte (.vcf)
+Fiche de contact (.vcf)
+Tarjeta de contacto (.vcf)
+Kişi Kartı (.vcf)
+= Continue
+Fortfahren
+Continuer
+Continuar
+Sürdür
+= Copied the contents of %@
+Inhalt von %@ kopiert
+Contenu de %@ copié
+Contenido de %@ copiado
+%@ içeriği kopyalandı
+= Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.
+Kopien, die entstehen, während eine dieser Apps im Vordergrund ist, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Manuelles Sichern bleibt möglich.
+Les copies faites lorsqu’une de ces apps est au premier plan ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Vous pouvez toujours les enregistrer vous-même.
+Las copias hechas mientras una de estas apps está en primer plano no se añaden a Copias recientes y el modo Lote no las guarda. Puedes guardarlas tú igualmente.
+Bu uygulamalardan biri öndeyken yapılan kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Yine de kendiniz kaydedebilirsiniz.
+= Copies marked as secret by password managers are never kept or auto-saved.
+Kopien, die Passwortmanager als geheim kennzeichnen, werden nie behalten oder automatisch gesichert.
+Les copies marquées comme secrètes par les gestionnaires de mots de passe ne sont jamais gardées ni enregistrées automatiquement.
+Las copias que los gestores de contraseñas marcan como secretas nunca se conservan ni se guardan automáticamente.
+Parola yöneticilerinin gizli olarak işaretlediği kopyalar asla saklanmaz veya otomatik kaydedilmez.
+= Copy
+Kopieren
+Copier
+Copiar
+Kopyala
+= Copy Contents
+Inhalt kopieren
+Copier le contenu
+Copiar contenido
+İçeriği Kopyala
+= Copy Install Command
+Installationsbefehl kopieren
+Copier la commande d’installation
+Copiar comando de instalación
+Kurulum Komutunu Kopyala
+= Copy a File’s Contents
+Inhalt einer Datei kopieren
+Copier le contenu d’un fichier
+Copiar el contenido de un archivo
+Bir Dosyanın İçeriğini Kopyala
+= Copy a File’s Contents…
+Inhalt einer Datei kopieren …
+Copier le contenu d’un fichier…
+Copiar el contenido de un archivo…
+Bir Dosyanın İçeriğini Kopyala…
+= Copy anything — text, code, a screenshot, files. Press your shortcut and it’s a file.
+Beliebiges kopieren — Text, Code, ein Bildschirmfoto, Dateien. Kurzbefehl drücken, und es ist eine Datei.
+Copiez n’importe quoi — texte, code, capture d’écran, fichiers. Appuyez sur votre raccourci et c’est un fichier.
+Copia lo que sea — texto, código, una captura, archivos. Pulsa tu atajo y ya es un archivo.
+Herhangi bir şeyi kopyalayın — metin, kod, ekran görüntüsü, dosyalar. Kısayolunuza basın, dosya olsun.
+= Copy of the File
+Kopie der Datei
+Copie du fichier
+Copia del archivo
+Dosyanın Kopyası
+= Copy some text first.
+Zuerst Text kopieren.
+Copiez d’abord du texte.
+Copia algo de texto primero.
+Önce biraz metin kopyalayın.
+= Copy something first, then save.
+Zuerst etwas kopieren, dann sichern.
+Copiez d’abord quelque chose, puis enregistrez.
+Copia algo primero y luego guarda.
+Önce bir şey kopyalayın, sonra kaydedin.
+= Copy something, then press
+Etwas kopieren, dann drücken:
+Copiez quelque chose, puis appuyez sur
+Copia algo y luego pulsa
+Bir şey kopyalayın, sonra basın:
+= Copy text or an image first.
+Zuerst Text oder ein Bild kopieren.
+Copiez d’abord du texte ou une image.
+Copia primero texto o una imagen.
+Önce metin veya resim kopyalayın.
+= Couldn’t check for updates
+Suche nach Updates fehlgeschlagen
+Impossible de rechercher les mises à jour
+No se pudieron buscar actualizaciones
+Güncellemeler denetlenemedi
+= Couldn’t check for updates. Check your connection and try again.
+Suche nach Updates fehlgeschlagen. Bitte die Verbindung prüfen und erneut versuchen.
+Impossible de rechercher les mises à jour. Vérifiez votre connexion et réessayez.
+No se pudieron buscar actualizaciones. Comprueba la conexión e inténtalo de nuevo.
+Güncellemeler denetlenemedi. Bağlantınızı denetleyip yeniden deneyin.
+= Couldn’t save into %@
+Sichern in %@ fehlgeschlagen
+Impossible d’enregistrer dans %@
+No se pudo guardar en %@
+%@ içine kaydedilemedi
+= Couldn’t save the clipboard
+Zwischenablage konnte nicht gesichert werden
+Impossible d’enregistrer le presse-papiers
+No se pudo guardar el portapapeles
+Pano kaydedilemedi
+= Couldn’t save the image
+Bild konnte nicht gesichert werden
+Impossible d’enregistrer l’image
+No se pudo guardar la imagen
+Resim kaydedilemedi
+= Couldn’t save the recent copies
+Letzte Kopien konnten nicht gesichert werden
+Impossible d’enregistrer les copies récentes
+No se pudieron guardar las copias recientes
+Son kopyalar kaydedilemedi
+= Couldn’t save: %@
+Sichern fehlgeschlagen: %@
+Échec de l’enregistrement : %@
+No se pudo guardar: %@
+Kaydedilemedi: %@
+= Crop
+Zuschneiden
+Rogner
+Recortar
+Kırp
+= Cut
+Ausschneiden
+Couper
+Cortar
+Kes
+= Dark
+Dunkel
+Sombre
+Oscuro
+Koyu
+= Done
+Fertig
+Terminé
+Listo
+Bitti
+= Don’t save this item
+Dieses Objekt nicht sichern
+Ne pas enregistrer cet élément
+No guardar este elemento
+Bu öğeyi kaydetme
+= Downloading and verifying… NeoPaste will reopen by itself.
+Laden und Prüfen … NeoPaste öffnet sich von selbst wieder.
+Téléchargement et vérification… NeoPaste se rouvrira tout seul.
+Descargando y verificando… NeoPaste se volverá a abrir solo.
+İndiriliyor ve doğrulanıyor… NeoPaste kendiliğinden yeniden açılacak.
+= Downloads works out of the box. Pick another folder any time — iCloud Drive keeps saves in sync across your Macs.
+„Downloads“ funktioniert sofort. Ein anderer Ordner lässt sich jederzeit wählen — iCloud Drive hält Gesichertes auf allen Macs synchron.
+Téléchargements fonctionne d’emblée. Choisissez un autre dossier à tout moment — iCloud Drive synchronise vos fichiers entre vos Mac.
+Descargas funciona sin configurar nada. Elige otra carpeta cuando quieras — iCloud Drive sincroniza lo guardado entre tus Mac.
+İndirilenler hemen çalışır. İstediğiniz zaman başka bir klasör seçin — iCloud Drive kayıtları Mac’leriniz arasında eşzamanlar.
+= Drag on the image to choose the part to keep
+Auf dem Bild ziehen, um den Teil zu wählen, der bleiben soll
+Faites glisser sur l’image pour choisir la partie à garder
+Arrastra sobre la imagen para elegir la parte que conservar
+Tutulacak kısmı seçmek için resmin üzerinde sürükleyin
+= Drag to choose the part to keep
+Ziehen, um den Teil zu wählen, der bleiben soll
+Faites glisser pour choisir la partie à garder
+Arrastra para elegir la parte que conservar
+Tutulacak kısmı seçmek için sürükleyin
+= Edit
+Bearbeiten
+Édition
+Edición
+Düzen
+= Empty
+Leer
+Vide
+Vacío
+Boş
+= Everything
+Alles
+Tout
+Todo
+Her şey
+= Everything you copy is saved automatically.
+Alles Kopierte wird automatisch gesichert.
+Tout ce que vous copiez est enregistré automatiquement.
+Todo lo que copies se guarda automáticamente.
+Kopyaladığınız her şey otomatik olarak kaydedilir.
+= Example: %@
+Beispiel: %@
+Exemple : %@
+Ejemplo: %@
+Örnek: %@
+= File
+Datei
+Fichier
+Archivo
+Dosya
+= File name
+Dateiname
+Nom du fichier
+Nombre del archivo
+Dosya adı
+= Files only
+Nur Dateien
+Fichiers uniquement
+Solo archivos
+Yalnızca dosyalar
+= Finder access was declined. Allow it in System Settings → Privacy & Security → Automation.
+Der Finder-Zugriff wurde abgelehnt. Er lässt sich in Systemeinstellungen → Datenschutz & Sicherheit → Automation erlauben.
+L’accès au Finder a été refusé. Autorisez-le dans Réglages Système → Confidentialité et sécurité → Automatisation.
+Se denegó el acceso al Finder. Permítelo en Ajustes del Sistema → Privacidad y seguridad → Automatización.
+Finder erişimi reddedildi. Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon’dan izin verin.
+= Find…
+Suchen …
+Rechercher…
+Buscar…
+Bul…
+= Flip Horizontally
+Horizontal spiegeln
+Retourner horizontalement
+Voltear horizontalmente
+Yatay Çevir
+= Flip Vertically
+Vertikal spiegeln
+Retourner verticalement
+Voltear verticalmente
+Dikey Çevir
+= Folder of Copies
+Ordner mit Kopien
+Dossier de copies
+Carpeta de copias
+Kopyalar Klasörü
+= For example png, jpg, pdf, txt or md. Leave empty for the usual format.
+Zum Beispiel png, jpg, pdf, txt oder md. Leer lassen für das übliche Format.
+Par exemple png, jpg, pdf, txt ou md. Laissez vide pour le format habituel.
+Por ejemplo png, jpg, pdf, txt o md. Déjalo vacío para el formato habitual.
+Örneğin png, jpg, pdf, txt veya md. Olağan biçim için boş bırakın.
+= Forget These Copies
+Diese Kopien vergessen
+Oublier ces copies
+Olvidar estas copias
+Bu Kopyaları Unut
+= Format
+Format
+Format
+Formato
+Biçim
+= Formats
+Formate
+Formats
+Formatos
+Biçimler
+= Formats, image size, file names and Batch Mode
+Formate, Bildgröße, Dateinamen und Stapelmodus
+Formats, taille des images, noms de fichiers et mode Lot
+Formatos, tamaño de imagen, nombres de archivo y modo Lote
+Biçimler, resim boyutu, dosya adları ve Toplu Mod
+= Formatting is kept for RTF, HTML and PDF.
+Die Formatierung bleibt bei RTF, HTML und PDF erhalten.
+La mise en forme est conservée pour RTF, HTML et PDF.
+El formato se conserva en RTF, HTML y PDF.
+Biçimlendirme RTF, HTML ve PDF için korunur.
+= Free for personal, non-commercial use
+Kostenlos für private, nicht kommerzielle Nutzung
+Gratuit pour un usage personnel et non commercial
+Gratis para uso personal y no comercial
+Kişisel, ticari olmayan kullanım için ücretsiz
+= From the menu bar
+Aus der Menüleiste
+Depuis la barre des menus
+Desde la barra de menús
+Menü çubuğundan
+= Full changelog
+Vollständiges Änderungsprotokoll
+Journal complet des modifications
+Registro de cambios completo
+Tüm değişiklik günlüğü
+= General
+Allgemein
+Général
+General
+Genel
+= Give each Batch Mode run its own folder
+Jedem Stapeldurchlauf einen eigenen Ordner geben
+Donner à chaque lot son propre dossier
+Dar a cada lote su propia carpeta
+Her Toplu Mod oturumuna kendi klasörünü ver
+= Help
+Hilfe
+Aide
+Ayuda
+Yardım
+= Hold ⌥ to choose where, ⇧ to review and edit first
+⌥ halten, um den Ort zu wählen, ⇧, um zuerst zu prüfen und zu bearbeiten
+Maintenez ⌥ pour choisir l’emplacement, ⇧ pour vérifier et modifier d’abord
+Mantén ⌥ para elegir dónde, ⇧ para revisar y editar antes
+Yeri seçmek için ⌥, önce gözden geçirip düzenlemek için ⇧ tuşunu basılı tutun
+= Ignore This App
+Diese App ignorieren
+Ignorer cette app
+Ignorar esta app
+Bu Uygulamayı Yok Say
+= Image
+Bild
+Image
+Imagen
+Resim
+= Image from the clipboard
+Bild aus der Zwischenablage
+Image du presse-papiers
+Imagen del portapapeles
+Panodaki resim
+= Image size
+Bildgröße
+Taille de l’image
+Tamaño de imagen
+Resim boyutu
+= Image · %lld × %lld
+Bild · %1$lld × %2$lld
+Image · %1$lld × %2$lld
+Imagen · %1$lld × %2$lld
+Resim · %1$lld × %2$lld
+= Images
+Bilder
+Images
+Imágenes
+Resimler
+= Images only
+Nur Bilder
+Images uniquement
+Solo imágenes
+Yalnızca resimler
+= In %@ — click to show
+In %@ — zum Anzeigen klicken
+Dans %@ — cliquez pour afficher
+En %@ — haz clic para mostrar
+%@ içinde — göstermek için tıklayın
+= In %@. Click to show in Finder.
+In %@. Klicken, um im Finder anzuzeigen.
+Dans %@. Cliquez pour afficher dans le Finder.
+En %@. Haz clic para mostrar en el Finder.
+%@ içinde. Finder’da göstermek için tıklayın.
+= Include ⌘, ⌥ or ⌃ so it doesn’t clash with typing.
+⌘, ⌥ oder ⌃ einbeziehen, damit er beim Tippen nicht stört.
+Incluez ⌘, ⌥ ou ⌃ pour ne pas gêner la saisie.
+Incluye ⌘, ⌥ o ⌃ para que no interfiera al escribir.
+Yazmayla çakışmaması için ⌘, ⌥ veya ⌃ ekleyin.
+= Insert
+Einfügen
+Insérer
+Insertar
+Ekle
+= Install and Relaunch
+Installieren und neu starten
+Installer et relancer
+Instalar y reiniciar
+Yükle ve Yeniden Başlat
+= Install command copied
+Installationsbefehl kopiert
+Commande d’installation copiée
+Comando de instalación copiado
+Kurulum komutu kopyalandı
+= Installing %@…
+%@ wird installiert …
+Installation de %@…
+Instalando %@…
+%@ yükleniyor…
+= Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.
+In den ausgewählten Ordner oder neben die ausgewählte Datei. Ist kein Finder-Fenster offen, wird der Speicherordner verwendet.
+Dans le dossier sélectionné, ou à côté du fichier sélectionné. Utilise le dossier d’enregistrement si aucune fenêtre du Finder n’est ouverte.
+En la carpeta seleccionada o junto al archivo seleccionado. Usa la carpeta de guardado si no hay ninguna ventana del Finder abierta.
+Seçili klasörün içine veya seçili dosyanın yanına. Açık Finder penceresi yoksa kayıt klasörünü kullanır.
+= It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.
+Es kann sich mit der Zwischenablage ändern: ein Foto für ein Bild, Zeilen für Text, ein Link, ein Dokument für Dateien.
+Elle peut changer selon le presse-papiers : une photo pour une image, des lignes pour du texte, un lien, un document pour des fichiers.
+Puede cambiar según el portapapeles: una foto para una imagen, líneas para texto, un enlace, un documento para archivos.
+Panoya göre değişebilir: resim için fotoğraf, metin için satırlar, bağlantı, dosyalar için belge.
+= Italic
+Kursiv
+Italique
+Cursiva
+İtalik
+= Keyboard shortcuts that work in every app
+Kurzbefehle, die in jeder App funktionieren
+Des raccourcis clavier qui fonctionnent dans toutes les apps
+Atajos de teclado que funcionan en todas las apps
+Her uygulamada çalışan klavye kısayolları
+= Larger
+Größer
+Plus grand
+Más grande
+Daha büyük
+= Later
+Später
+Plus tard
+Más tarde
+Daha Sonra
+= Leave the clipboard as it is
+Zwischenablage unverändert lassen
+Laisser le presse-papiers tel quel
+Dejar el portapapeles como está
+Panoyu olduğu gibi bırak
+= License
+Lizenz
+Licence
+Licencia
+Lisans
+= Light
+Hell
+Clair
+Claro
+Açık
+= Links become .webloc, tables .csv, and JSON, SVG, HTML, XML and Markdown get their own extension.
+Links werden zu .webloc, Tabellen zu .csv, und JSON, SVG, HTML, XML und Markdown erhalten ihre eigene Endung.
+Les liens deviennent des .webloc, les tableaux des .csv, et JSON, SVG, HTML, XML et Markdown reçoivent leur propre extension.
+Los enlaces se guardan como .webloc, las tablas como .csv, y JSON, SVG, HTML, XML y Markdown reciben su propia extensión.
+Bağlantılar .webloc, tablolar .csv olur; JSON, SVG, HTML, XML ve Markdown kendi uzantısını alır.
+= Longest side
+Längste Seite
+Côté le plus long
+Lado más largo
+En uzun kenar
+= Lower quality makes smaller files.
+Geringere Qualität ergibt kleinere Dateien.
+Une qualité plus basse donne des fichiers plus petits.
+Una calidad menor produce archivos más pequeños.
+Düşük kalite daha küçük dosyalar üretir.
+= Menu bar icon shows
+Symbol in der Menüleiste zeigt
+L’icône de la barre des menus affiche
+El icono de la barra de menús muestra
+Menü çubuğu simgesi şunu gösterir
+= Named “NeoPaste Batch” with the date and time it started.
+Benannt „NeoPaste Batch“ mit Datum und Uhrzeit des Starts.
+Nommé « NeoPaste Batch » avec la date et l’heure de début.
+Se llama «NeoPaste Batch» con la fecha y la hora de inicio.
+“NeoPaste Batch” adıyla, başladığı tarih ve saatle adlandırılır.
+= Names and folders
+Namen und Ordner
+Noms et dossiers
+Nombres y carpetas
+Adlar ve klasörler
+= NeoPaste %@ is available
+NeoPaste %@ ist verfügbar
+NeoPaste %@ est disponible
+NeoPaste %@ está disponible
+NeoPaste %@ kullanılabilir
+= NeoPaste Settings
+NeoPaste-Einstellungen
+Réglages de NeoPaste
+Ajustes de NeoPaste
+NeoPaste Ayarları
+= NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.
+NeoPaste ergänzt die Kurzbefehle-App um eigene Aktionen: Zwischenablage als Datei sichern, Inhalt einer Datei kopieren und Stapelmodus umschalten.
+NeoPaste ajoute ses propres actions à l’app Raccourcis : enregistrer le presse-papiers dans un fichier, copier le contenu d’un fichier et basculer le mode Lot.
+NeoPaste añade sus propias acciones a la app Atajos: guardar el portapapeles como archivo, copiar el contenido de un archivo y cambiar el modo Lote.
+NeoPaste, Kestirmeler uygulamasına kendi eylemlerini ekler: panoyu dosya olarak kaydetme, bir dosyanın içeriğini kopyalama ve Toplu Mod’u değiştirme.
+= NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.
+NeoPaste fragt nur dann nach einer Berechtigung, wenn die Funktion eingeschaltet wird, die sie braucht. Bedienungshilfen oder Festplattenvollzugriff sind nie nötig.
+NeoPaste ne demande une autorisation que lorsque vous activez la fonction qui en a besoin. Il n’a jamais besoin de l’accessibilité ni de l’accès complet au disque.
+NeoPaste solo pide un permiso cuando activas la función que lo necesita. Nunca necesita Accesibilidad ni Acceso total al disco.
+NeoPaste yalnızca gerektiren özelliği açtığınızda izin ister. Erişilebilirlik veya Tam Disk Erişimi’ne asla gerek duymaz.
+= NeoPaste cannot write to the save folder. Choose it again in Settings.
+NeoPaste kann nicht in den Speicherordner schreiben. Bitte in den Einstellungen erneut wählen.
+NeoPaste ne peut pas écrire dans le dossier d’enregistrement. Choisissez-le à nouveau dans les réglages.
+NeoPaste no puede escribir en la carpeta de guardado. Vuelve a elegirla en Ajustes.
+NeoPaste kayıt klasörüne yazamıyor. Ayarlar’da yeniden seçin.
+= NeoPaste can’t write to that folder
+NeoPaste kann nicht in diesen Ordner schreiben
+NeoPaste ne peut pas écrire dans ce dossier
+NeoPaste no puede escribir en esa carpeta
+NeoPaste bu klasöre yazamıyor
+= NeoPaste couldn’t save the clipboard. Check the save folder in Settings.
+NeoPaste konnte die Zwischenablage nicht sichern. Bitte den Speicherordner in den Einstellungen prüfen.
+NeoPaste n’a pas pu enregistrer le presse-papiers. Vérifiez le dossier d’enregistrement dans les réglages.
+NeoPaste no pudo guardar el portapapeles. Comprueba la carpeta de guardado en Ajustes.
+NeoPaste panoyu kaydedemedi. Ayarlar’da kayıt klasörünü denetleyin.
+= NeoPaste is up to date
+NeoPaste ist auf dem neuesten Stand
+NeoPaste est à jour
+NeoPaste está actualizado
+NeoPaste güncel
+= NeoPaste is up to date.
+NeoPaste ist auf dem neuesten Stand.
+NeoPaste est à jour.
+NeoPaste está actualizado.
+NeoPaste güncel.
+= NeoPaste may not have access to that folder.
+NeoPaste hat möglicherweise keinen Zugriff auf diesen Ordner.
+NeoPaste n’a peut-être pas accès à ce dossier.
+Puede que NeoPaste no tenga acceso a esa carpeta.
+NeoPaste’in bu klasöre erişimi olmayabilir.
+= NeoPaste updated to %@
+NeoPaste wurde auf %@ aktualisiert
+NeoPaste a été mis à jour vers %@
+NeoPaste se actualizó a %@
+NeoPaste %@ sürümüne güncellendi
+= NeoPaste will reopen when it’s done.
+NeoPaste öffnet sich danach wieder.
+NeoPaste se rouvrira une fois terminé.
+NeoPaste se volverá a abrir al terminar.
+NeoPaste bittiğinde yeniden açılacak.
+= NeoPaste writes to %@. Choosing a folder is what grants access to it.
+NeoPaste schreibt in %@. Die Wahl eines Ordners gewährt den Zugriff darauf.
+NeoPaste écrit dans %@. C’est le choix d’un dossier qui en donne l’accès.
+NeoPaste escribe en %@. Elegir una carpeta es lo que le da acceso a ella.
+NeoPaste %@ konumuna yazar. Bir klasör seçmek ona erişim verir.
+= NeoPaste — Batch Mode is saving every copy
+NeoPaste — der Stapelmodus sichert jede Kopie
+NeoPaste — le mode Lot enregistre chaque copie
+NeoPaste — el modo Lote guarda cada copia
+NeoPaste — Toplu Mod her kopyayı kaydediyor
+= NeoPaste — paused
+NeoPaste — pausiert
+NeoPaste — en pause
+NeoPaste — en pausa
+NeoPaste — duraklatıldı
+= NeoPaste, %@ on the clipboard
+NeoPaste, %@ in der Zwischenablage
+NeoPaste, %@ dans le presse-papiers
+NeoPaste, %@ en el portapapeles
+NeoPaste, panoda %@
+= NeoPaste, Batch Mode on
+NeoPaste, Stapelmodus an
+NeoPaste, mode Lot activé
+NeoPaste, modo Lote activado
+NeoPaste, Toplu Mod açık
+= NeoPaste, saved
+NeoPaste, gesichert
+NeoPaste, enregistré
+NeoPaste, guardado
+NeoPaste, kaydedildi
+= NeoPaste, update available
+NeoPaste, Update verfügbar
+NeoPaste, mise à jour disponible
+NeoPaste, actualización disponible
+NeoPaste, güncelleme var
+= No subfolders
+Keine Unterordner
+Aucun sous-dossier
+Sin subcarpetas
+Alt klasör yok
+= No text file yet
+Noch keine Textdatei
+Pas encore de fichier texte
+Aún no hay archivo de texto
+Henüz metin dosyası yok
+= No text was found in the image.
+Im Bild wurde kein Text gefunden.
+Aucun texte n’a été trouvé dans l’image.
+No se encontró texto en la imagen.
+Resimde metin bulunamadı.
+= None
+Keiner
+Aucun
+Ninguno
+Yok
+= Not checked yet.
+Noch nicht gesucht.
+Pas encore vérifié.
+Aún no se ha buscado.
+Henüz denetlenmedi.
+= Not needed yet
+Noch nicht nötig
+Pas encore nécessaire
+Aún no hace falta
+Henüz gerekmiyor
+= Nothing to append
+Nichts zum Anhängen
+Rien à ajouter
+Nada que añadir
+Eklenecek bir şey yok
+= Nothing to replace yet
+Noch nichts zu ersetzen
+Rien à remplacer pour l’instant
+Aún no hay nada que reemplazar
+Henüz değiştirilecek bir şey yok
+= Nothing to review
+Nichts zu prüfen
+Rien à vérifier
+Nada que revisar
+Gözden geçirilecek bir şey yok
+= Notifications
+Mitteilungen
+Notifications
+Notificaciones
+Bildirimler
+= Notifications are off in System Settings. A small confirmation still appears under the menu bar.
+Mitteilungen sind in den Systemeinstellungen aus. Eine kleine Bestätigung erscheint weiterhin unter der Menüleiste.
+Les notifications sont désactivées dans Réglages Système. Une petite confirmation apparaît toujours sous la barre des menus.
+Las notificaciones están desactivadas en Ajustes del Sistema. Sigue apareciendo una pequeña confirmación bajo la barra de menús.
+Bildirimler Sistem Ayarları’nda kapalı. Menü çubuğunun altında küçük bir onay yine de görünür.
+= Notifications are turned off for NeoPaste in System Settings.
+Mitteilungen sind für NeoPaste in den Systemeinstellungen ausgeschaltet.
+Les notifications sont désactivées pour NeoPaste dans Réglages Système.
+Las notificaciones de NeoPaste están desactivadas en Ajustes del Sistema.
+NeoPaste bildirimleri Sistem Ayarları’nda kapalı.
+= On
+Ein
+Activé
+Activado
+Açık
+= Only for “Save into the frontmost Finder window”: asks Finder which folder is open.
+Nur für „Im vordersten Finder-Fenster sichern“: fragt den Finder, welcher Ordner geöffnet ist.
+Uniquement pour « Enregistrer dans la fenêtre du Finder au premier plan » : demande au Finder quel dossier est ouvert.
+Solo para «Guardar en la ventana del Finder en primer plano»: pregunta al Finder qué carpeta está abierta.
+Yalnızca “En öndeki Finder penceresine kaydet” için: Finder’a hangi klasörün açık olduğunu sorar.
+= Open %@
+%@ öffnen
+Ouvrir %@
+Abrir %@
+%@ dosyasını aç
+= Open Download Page
+Download-Seite öffnen
+Ouvrir la page de téléchargement
+Abrir la página de descarga
+İndirme Sayfasını Aç
+= Open NeoPaste when I log in
+NeoPaste bei der Anmeldung öffnen
+Ouvrir NeoPaste à l’ouverture de session
+Abrir NeoPaste al iniciar sesión
+Oturum açtığımda NeoPaste’i aç
+= Open Save Folder
+Speicherordner öffnen
+Ouvrir le dossier d’enregistrement
+Abrir la carpeta de guardado
+Kayıt Klasörünü Aç
+= Open Shortcuts
+Kurzbefehle öffnen
+Ouvrir Raccourcis
+Abrir Atajos
+Kestirmeler’i Aç
+= Open System Settings
+Systemeinstellungen öffnen
+Ouvrir Réglages Système
+Abrir Ajustes del Sistema
+Sistem Ayarları’nı Aç
+= Open the file
+Datei öffnen
+Ouvrir le fichier
+Abrir el archivo
+Dosyayı aç
+= Opens a window to edit text, crop or rotate images, trim a list of files, and name the result.
+Öffnet ein Fenster, um Text zu bearbeiten, Bilder zuzuschneiden oder zu drehen, eine Dateiliste zu kürzen und das Ergebnis zu benennen.
+Ouvre une fenêtre pour modifier le texte, rogner ou faire pivoter les images, réduire une liste de fichiers et nommer le résultat.
+Abre una ventana para editar texto, recortar o girar imágenes, reducir una lista de archivos y dar nombre al resultado.
+Metni düzenlemek, resimleri kırpmak veya döndürmek, dosya listesini kısaltmak ve sonucu adlandırmak için bir pencere açar.
+= Optional. A small confirmation appears under the menu bar either way.
+Optional. Eine kleine Bestätigung erscheint in jedem Fall unter der Menüleiste.
+Facultatif. Une petite confirmation apparaît de toute façon sous la barre des menus.
+Opcional. De todos modos aparece una pequeña confirmación bajo la barra de menús.
+İsteğe bağlı. Her durumda menü çubuğunun altında küçük bir onay görünür.
+= Organise into
+Ordnen in
+Organiser en
+Organizar en
+Şuna göre düzenle
+= Original size
+Originalgröße
+Taille d’origine
+Tamaño original
+Özgün boyut
+= Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.
+Andernfalls wird der Speicherordner verwendet oder, falls eingeschaltet, das vorderste Finder-Fenster.
+Sinon, il utilise le dossier d’enregistrement, ou la fenêtre du Finder au premier plan si cette option est activée.
+Si no, usa la carpeta de guardado, o la ventana del Finder en primer plano si esa opción está activada.
+Aksi halde kayıt klasörünü veya açıksa en öndeki Finder penceresini kullanır.
+= PDF document
+PDF-Dokument
+Document PDF
+Documento PDF
+PDF belgesi
+= Paste
+Einsetzen
+Coller
+Pegar
+Yapıştır
+= Paste it into Terminal and press Return.
+Im Terminal einsetzen und den Zeilenschalter drücken.
+Collez-la dans Terminal et appuyez sur Retour.
+Pégalo en Terminal y pulsa Retorno.
+Terminal’e yapıştırıp Return’e basın.
+= Pause — Keep and Save Nothing
+Pause — nichts behalten oder sichern
+Pause — ne rien garder ni enregistrer
+Pausa — no conservar ni guardar nada
+Duraklat — Hiçbir Şeyi Saklama ve Kaydetme
+= Permissions
+Berechtigungen
+Autorisations
+Permisos
+İzinler
+= Permissions, apps to ignore and what happens to your data
+Berechtigungen, zu ignorierende Apps und was mit den Daten geschieht
+Autorisations, apps à ignorer et ce qu’il advient de vos données
+Permisos, apps que ignorar y qué ocurre con tus datos
+İzinler, yok sayılacak uygulamalar ve verilerinize ne olduğu
+= Plain Text
+Reiner Text
+Texte brut
+Texto sin formato
+Düz Metin
+= Play a sound
+Ton abspielen
+Émettre un son
+Reproducir un sonido
+Ses çal
+= Press keys…
+Tasten drücken …
+Appuyez sur les touches…
+Pulsa las teclas…
+Tuşlara basın…
+= Privacy
+Datenschutz
+Confidentialité
+Privacidad
+Gizlilik
+= Privacy policy
+Datenschutzrichtlinie
+Politique de confidentialité
+Política de privacidad
+Gizlilik politikası
+= Put the saved file on the clipboard
+Gesicherte Datei in die Zwischenablage legen
+Placer le fichier enregistré dans le presse-papiers
+Poner el archivo guardado en el portapapeles
+Kaydedilen dosyayı panoya koy
+= Puts the text, image or PDF inside a file on the clipboard, as if you had copied it.
+Legt den Text, das Bild oder das PDF aus einer Datei in die Zwischenablage, als wäre es kopiert worden.
+Place le texte, l’image ou le PDF d’un fichier dans le presse-papiers, comme si vous l’aviez copié.
+Pone en el portapapeles el texto, la imagen o el PDF de un archivo, como si lo hubieras copiado.
+Bir dosyanın içindeki metni, resmi veya PDF’i, kopyalamışsınız gibi panoya koyar.
+= Quality
+Qualität
+Qualité
+Calidad
+Kalite
+= Quality applies to JPEG and HEIC.
+Die Qualität gilt für JPEG und HEIC.
+La qualité s’applique à JPEG et HEIC.
+La calidad se aplica a JPEG y HEIC.
+Kalite JPEG ve HEIC için geçerlidir.
+= Quality applies to JPEG and HEIC. Choose one of them above for the smallest files.
+Die Qualität gilt für JPEG und HEIC. Für die kleinsten Dateien oben eines davon wählen.
+La qualité s’applique à JPEG et HEIC. Choisissez l’un d’eux ci-dessus pour les fichiers les plus petits.
+La calidad se aplica a JPEG y HEIC. Elige uno de ellos arriba para obtener los archivos más pequeños.
+Kalite JPEG ve HEIC için geçerlidir. En küçük dosyalar için yukarıdan birini seçin.
+= Quit NeoPaste
+NeoPaste beenden
+Quitter NeoPaste
+Salir de NeoPaste
+NeoPaste’ten Çık
+= Recent Copies
+Letzte Kopien
+Copies récentes
+Copias recientes
+Son Kopyalar
+= Recent Saves
+Zuletzt gesichert
+Enregistrements récents
+Guardados recientes
+Son Kayıtlar
+= Recent copies are kept in memory only and are forgotten when you quit.
+Letzte Kopien bleiben nur im Arbeitsspeicher und werden beim Beenden vergessen.
+Les copies récentes ne sont gardées qu’en mémoire et sont oubliées lorsque vous quittez.
+Las copias recientes solo se conservan en memoria y se olvidan al salir.
+Son kopyalar yalnızca bellekte tutulur ve çıktığınızda unutulur.
+= Recognise what I copied
+Erkennen, was kopiert wurde
+Reconnaître ce que j’ai copié
+Reconocer lo que he copiado
+Kopyaladığımı tanı
+= Record Shortcut
+Kurzbefehl aufzeichnen
+Enregistrer un raccourci
+Grabar atajo
+Kısayol Kaydet
+= Redo
+Wiederholen
+Rétablir
+Rehacer
+Yinele
+= Remember the format I chose last
+Zuletzt gewähltes Format merken
+Mémoriser le dernier format choisi
+Recordar el último formato elegido
+Son seçtiğim biçimi anımsa
+= Remove
+Entfernen
+Supprimer
+Eliminar
+Kaldır
+= Remove %@
+%@ entfernen
+Supprimer %@
+Eliminar %@
+%@ öğesini kaldır
+= Remove Duplicate Lines
+Doppelte Zeilen entfernen
+Supprimer les lignes en double
+Eliminar líneas duplicadas
+Yinelenen Satırları Kaldır
+= Remove Empty Lines
+Leere Zeilen entfernen
+Supprimer les lignes vides
+Eliminar líneas vacías
+Boş Satırları Kaldır
+= Remove shortcut
+Kurzbefehl entfernen
+Supprimer le raccourci
+Eliminar atajo
+Kısayolu kaldır
+= Remove this shortcut
+Diesen Kurzbefehl entfernen
+Supprimer ce raccourci
+Eliminar este atajo
+Bu kısayolu kaldır
+= Remove what you don’t want to save.
+Entfernen, was nicht gesichert werden soll.
+Supprimez ce que vous ne voulez pas enregistrer.
+Elimina lo que no quieras guardar.
+Kaydetmek istemediklerinizi kaldırın.
+= Replace “%@”
+„%@“ ersetzen
+Remplacer « %@ »
+Reemplazar «%@»
+“%@” dosyasını değiştir
+= Replaced %@
+%@ ersetzt
+%@ remplacé
+%@ reemplazado
+%@ değiştirildi
+= Report a problem or suggest a feature
+Problem melden oder Funktion vorschlagen
+Signaler un problème ou suggérer une fonction
+Informar de un problema o sugerir una función
+Sorun bildir veya özellik öner
+= Reset
+Zurücksetzen
+Réinitialiser
+Restablecer
+Sıfırla
+= Reset All Settings…
+Alle Einstellungen zurücksetzen …
+Réinitialiser tous les réglages…
+Restablecer todos los ajustes…
+Tüm Ayarları Sıfırla…
+= Reset all NeoPaste settings?
+Alle NeoPaste-Einstellungen zurücksetzen?
+Réinitialiser tous les réglages de NeoPaste ?
+¿Restablecer todos los ajustes de NeoPaste?
+Tüm NeoPaste ayarları sıfırlansın mı?
+= Resize
+Größe ändern
+Redimensionner
+Redimensionar
+Yeniden Boyutlandır
+= Revert
+Zurücksetzen
+Revenir
+Revertir
+Geri Al
+= Review and Edit
+Prüfen und Bearbeiten
+Vérifier et modifier
+Revisar y editar
+Gözden Geçir ve Düzenle
+= Review and Edit…
+Prüfen und Bearbeiten …
+Vérifier et modifier…
+Revisar y editar…
+Gözden Geçir ve Düzenle…
+= Review and edit first
+Zuerst prüfen und bearbeiten
+Vérifier et modifier d’abord
+Revisar y editar antes
+Önce gözden geçir ve düzenle
+= Rich Text
+Formatierter Text
+Texte enrichi
+Texto enriquecido
+Zengin Metin
+= Rich text
+Formatierter Text
+Texte enrichi
+Texto enriquecido
+Zengin metin
+= Rotate Left
+Nach links drehen
+Faire pivoter à gauche
+Girar a la izquierda
+Sola Döndür
+= Rotate Right
+Nach rechts drehen
+Faire pivoter à droite
+Girar a la derecha
+Sağa Döndür
+= Run the copied command in Terminal once, then use `neopaste save`, `neopaste copy notes.txt` or `neopaste batch on` in scripts.
+Den kopierten Befehl einmal im Terminal ausführen, dann `neopaste save`, `neopaste copy notes.txt` oder `neopaste batch on` in Skripten verwenden.
+Exécutez une fois la commande copiée dans Terminal, puis utilisez `neopaste save`, `neopaste copy notes.txt` ou `neopaste batch on` dans vos scripts.
+Ejecuta una vez el comando copiado en Terminal y luego usa `neopaste save`, `neopaste copy notes.txt` o `neopaste batch on` en tus scripts.
+Kopyalanan komutu Terminal’de bir kez çalıştırın, sonra betiklerde `neopaste save`, `neopaste copy notes.txt` veya `neopaste batch on` kullanın.
+= Save
+Sichern
+Enregistrer
+Guardar
+Kaydet
+= Save All %lld as Files
+Alle %lld als Dateien sichern
+Enregistrer les %lld comme fichiers
+Guardar los %lld como archivos
+%lld Kopyanın Tümünü Dosya Olarak Kaydet
+= Save As
+Sichern als
+Enregistrer sous
+Guardar como
+Farklı Kaydet
+= Save As…
+Sichern unter …
+Enregistrer sous…
+Guardar como…
+Farklı Kaydet…
+= Save Clipboard as a File
+Zwischenablage als Datei sichern
+Enregistrer le presse-papiers dans un fichier
+Guardar el portapapeles como archivo
+Panoyu Dosya Olarak Kaydet
+= Save Now
+Jetzt sichern
+Enregistrer maintenant
+Guardar ahora
+Şimdi Kaydet
+= Save and ask where
+Sichern und Ort erfragen
+Enregistrer en demandant où
+Guardar preguntando dónde
+Kaydet ve nereye olduğunu sor
+= Save clipboard
+Zwischenablage sichern
+Enregistrer le presse-papiers
+Guardar el portapapeles
+Panoyu kaydet
+= Save folder
+Speicherordner
+Dossier d’enregistrement
+Carpeta de guardado
+Kayıt klasörü
+= Save folder, confirmation, menu bar and startup
+Speicherordner, Bestätigung, Menüleiste und Start
+Dossier d’enregistrement, confirmation, barre des menus et démarrage
+Carpeta de guardado, confirmación, barra de menús e inicio
+Kayıt klasörü, onay, menü çubuğu ve başlangıç
+= Save into the frontmost Finder window
+Im vordersten Finder-Fenster sichern
+Enregistrer dans la fenêtre du Finder au premier plan
+Guardar en la ventana del Finder en primer plano
+En öndeki Finder penceresine kaydet
+= Save some text first, then append to it.
+Zuerst Text sichern, dann daran anhängen.
+Enregistrez d’abord du texte, puis ajoutez-y la suite.
+Guarda primero algo de texto y luego añade más.
+Önce biraz metin kaydedin, sonra ona ekleyin.
+= Save something first.
+Zuerst etwas sichern.
+Enregistrez d’abord quelque chose.
+Guarda algo primero.
+Önce bir şey kaydedin.
+= Save straight away
+Sofort sichern
+Enregistrer directement
+Guardar directamente
+Hemen kaydet
+= Save this copy as a file
+Diese Kopie als Datei sichern
+Enregistrer cette copie dans un fichier
+Guardar esta copia como archivo
+Bu kopyayı dosya olarak kaydet
+= Save your clipboard as a file
+Die Zwischenablage als Datei sichern
+Enregistrez votre presse-papiers dans un fichier
+Guarda tu portapapeles como archivo
+Panonuzu dosya olarak kaydedin
+= Save your clipboard as a file. Made by Ario Moniri.
+Die Zwischenablage als Datei sichern. Von Ario Moniri.
+Enregistrez votre presse-papiers dans un fichier. Créé par Ario Moniri.
+Guarda tu portapapeles como archivo. Creado por Ario Moniri.
+Panonuzu dosya olarak kaydedin. Ario Moniri tarafından yapıldı.
+= Saved %@
+%@ gesichert
+%@ enregistré
+%@ guardado
+%@ kaydedildi
+= Saved %lld recent copies
+%lld letzte Kopien gesichert
+%lld copies récentes enregistrées
+%lld copias recientes guardadas
+%lld son kopya kaydedildi
+= Saves what is on the clipboard as a file in NeoPaste’s save folder and returns the file.
+Sichert den Inhalt der Zwischenablage als Datei im Speicherordner von NeoPaste und gibt die Datei zurück.
+Enregistre le contenu du presse-papiers dans un fichier du dossier d’enregistrement de NeoPaste et renvoie ce fichier.
+Guarda lo que hay en el portapapeles como archivo en la carpeta de guardado de NeoPaste y devuelve el archivo.
+Panodakini NeoPaste’in kayıt klasörüne dosya olarak kaydeder ve dosyayı döndürür.
+= Saving
+Sichern
+Enregistrement
+Guardado
+Kaydetme
+= See What’s New in %@…
+Neuerungen in %@ ansehen …
+Voir les nouveautés de %@…
+Ver las novedades de %@…
+%@ Yeniliklerini Gör…
+= See what’s new in Settings → About.
+Neuerungen unter Einstellungen → Info ansehen.
+Voyez les nouveautés dans Réglages → À propos.
+Consulta las novedades en Ajustes → Acerca de.
+Yenilikleri Ayarlar → Hakkında’da görün.
+= Select All
+Alles auswählen
+Tout sélectionner
+Seleccionar todo
+Tümünü Seç
+= Set Batch Mode
+Stapelmodus einstellen
+Régler le mode Lot
+Ajustar el modo Lote
+Toplu Mod’u Ayarla
+= Settings were reset
+Einstellungen wurden zurückgesetzt
+Les réglages ont été réinitialisés
+Se han restablecido los ajustes
+Ayarlar sıfırlandı
+= Settings…
+Einstellungen …
+Réglages…
+Ajustes…
+Ayarlar…
+= Shell Script
+Shell-Skript
+Script shell
+Script de shell
+Kabuk Betiği
+= Shortcuts
+Kurzbefehle
+Raccourcis
+Atajos
+Kısayollar
+= Shortcuts app
+Kurzbefehle-App
+App Raccourcis
+App Atajos
+Kestirmeler uygulaması
+= Show a banner when a file is saved. Optional.
+Banner anzeigen, wenn eine Datei gesichert wurde. Optional.
+Afficher une bannière lorsqu’un fichier est enregistré. Facultatif.
+Mostrar un aviso cuando se guarde un archivo. Opcional.
+Bir dosya kaydedildiğinde başlık göster. İsteğe bağlı.
+= Show a confirmation at the top of the screen
+Bestätigung oben auf dem Bildschirm anzeigen
+Afficher une confirmation en haut de l’écran
+Mostrar una confirmación en la parte superior de la pantalla
+Ekranın üstünde bir onay göster
+= Show in Finder (hold ⌥ to open)
+Im Finder zeigen (⌥ halten zum Öffnen)
+Afficher dans le Finder (maintenez ⌥ pour ouvrir)
+Mostrar en el Finder (mantén ⌥ para abrir)
+Finder’da göster (açmak için ⌥ tuşunu basılı tutun)
+= Show the welcome guide again
+Einführung erneut anzeigen
+Afficher à nouveau le guide de bienvenue
+Mostrar de nuevo la guía de bienvenida
+Karşılama kılavuzunu yeniden göster
+= Skip
+Überspringen
+Passer
+Omitir
+Atla
+= Smaller
+Kleiner
+Plus petit
+Más pequeño
+Daha küçük
+= Software Update
+Softwareupdate
+Mise à jour de logiciels
+Actualización de software
+Yazılım Güncelleme
+= Sort Lines
+Zeilen sortieren
+Trier les lignes
+Ordenar líneas
+Satırları Sırala
+= Source code on GitHub
+Quellcode auf GitHub
+Code source sur GitHub
+Código fuente en GitHub
+GitHub’da kaynak kodu
+= Start Batch Mode
+Stapelmodus starten
+Démarrer le mode Lot
+Iniciar el modo Lote
+Toplu Mod’u Başlat
+= Step %lld of %lld
+Schritt %1$lld von %2$lld
+Étape %1$lld sur %2$lld
+Paso %1$lld de %2$lld
+Adım %1$lld / %2$lld
+= System
+System
+Système
+Sistema
+Sistem
+= Text
+Text
+Texte
+Texto
+Metin
+= Text in the Image (.txt)
+Text im Bild (.txt)
+Texte de l’image (.txt)
+Texto de la imagen (.txt)
+Resimdeki Metin (.txt)
+= Text only
+Nur Text
+Texte uniquement
+Solo texto
+Yalnızca metin
+= Text to save
+Zu sichernder Text
+Texte à enregistrer
+Texto que guardar
+Kaydedilecek metin
+= That file is not text, an image or a PDF, so it can’t be put on the clipboard.
+Diese Datei ist weder Text noch ein Bild oder PDF und kann daher nicht in die Zwischenablage gelegt werden.
+Ce fichier n’est ni du texte, ni une image, ni un PDF ; il ne peut donc pas être placé dans le presse-papiers.
+Ese archivo no es texto, una imagen ni un PDF, así que no se puede poner en el portapapeles.
+Bu dosya metin, resim veya PDF değil; bu yüzden panoya konamaz.
+= That key can’t be used in a shortcut.
+Diese Taste kann nicht in einem Kurzbefehl verwendet werden.
+Cette touche ne peut pas être utilisée dans un raccourci.
+Esa tecla no se puede usar en un atajo.
+Bu tuş bir kısayolda kullanılamaz.
+= That’s it
+Das war’s
+C’est tout
+Eso es todo
+Hepsi bu
+= The clipboard content can’t be saved as %@.
+Der Inhalt der Zwischenablage kann nicht als %@ gesichert werden.
+Le contenu du presse-papiers ne peut pas être enregistré au format %@.
+El contenido del portapapeles no se puede guardar como %@.
+Pano içeriği %@ olarak kaydedilemez.
+= The clipboard content could not be converted to that format.
+Der Inhalt der Zwischenablage konnte nicht in dieses Format umgewandelt werden.
+Le contenu du presse-papiers n’a pas pu être converti dans ce format.
+El contenido del portapapeles no se pudo convertir a ese formato.
+Pano içeriği bu biçime dönüştürülemedi.
+= The clipboard holds %@, which doesn’t fit that file.
+Die Zwischenablage enthält %@, das passt nicht zu dieser Datei.
+Le presse-papiers contient : %@, ce qui ne convient pas à ce fichier.
+El portapapeles contiene: %@, que no encaja con ese archivo.
+Panoda %@ var; bu, o dosyaya uymuyor.
+= The clipboard holds %@.
+Die Zwischenablage enthält: %@.
+Le presse-papiers contient : %@.
+El portapapeles contiene: %@.
+Panoda %@ var.
+= The clipboard is empty. Copy something first.
+Die Zwischenablage ist leer. Zuerst etwas kopieren.
+Le presse-papiers est vide. Copiez d’abord quelque chose.
+El portapapeles está vacío. Copia algo primero.
+Pano boş. Önce bir şey kopyalayın.
+= The download didn’t match its checksum, so it was not installed.
+Der Download stimmte nicht mit seiner Prüfsumme überein und wurde daher nicht installiert.
+Le téléchargement ne correspondait pas à sa somme de contrôle ; il n’a donc pas été installé.
+La descarga no coincidía con su suma de comprobación, así que no se instaló.
+İndirilen dosya sağlama toplamıyla eşleşmedi, bu yüzden yüklenmedi.
+= The download isn’t signed by NeoPaste’s developer, so it was not installed.
+Der Download ist nicht vom Entwickler von NeoPaste signiert und wurde daher nicht installiert.
+Le téléchargement n’est pas signé par le développeur de NeoPaste ; il n’a donc pas été installé.
+La descarga no está firmada por el desarrollador de NeoPaste, así que no se instaló.
+İndirilen dosya NeoPaste geliştiricisi tarafından imzalanmamış, bu yüzden yüklenmedi.
+= The only network request is the update check to GitHub. Turn it off in About.
+Die einzige Netzwerkanfrage ist die Update-Suche bei GitHub. Sie lässt sich unter „Info“ ausschalten.
+La seule requête réseau est la recherche de mises à jour auprès de GitHub. Désactivez-la dans À propos.
+La única petición de red es la búsqueda de actualizaciones en GitHub. Desactívala en Acerca de.
+Tek ağ isteği GitHub’a yapılan güncelleme denetimidir. Hakkında’dan kapatabilirsiniz.
+= The update couldn’t be downloaded. Try again, or get it from the release page.
+Das Update konnte nicht geladen werden. Erneut versuchen oder von der Release-Seite laden.
+La mise à jour n’a pas pu être téléchargée. Réessayez ou récupérez-la sur la page de la version.
+No se pudo descargar la actualización. Inténtalo de nuevo o consíguela en la página de la versión.
+Güncelleme indirilemedi. Yeniden deneyin veya sürüm sayfasından alın.
+= The update couldn’t be opened. Get it from the release page instead.
+Das Update konnte nicht geöffnet werden. Bitte stattdessen von der Release-Seite laden.
+La mise à jour n’a pas pu être ouverte. Récupérez-la plutôt sur la page de la version.
+No se pudo abrir la actualización. Consíguela en la página de la versión.
+Güncelleme açılamadı. Bunun yerine sürüm sayfasından alın.
+= There is nothing on the clipboard to save.
+In der Zwischenablage ist nichts zum Sichern.
+Il n’y a rien à enregistrer dans le presse-papiers.
+No hay nada en el portapapeles que guardar.
+Panoda kaydedilecek bir şey yok.
+= This was turned off in System Settings. Turn it back on there.
+Dies wurde in den Systemeinstellungen ausgeschaltet. Dort wieder einschalten.
+Cette option a été désactivée dans Réglages Système. Réactivez-la à cet endroit.
+Esto se desactivó en Ajustes del Sistema. Vuelve a activarlo allí.
+Bu, Sistem Ayarları’nda kapatılmış. Oradan yeniden açın.
+= Trim Spaces at Line Ends
+Leerzeichen an Zeilenenden entfernen
+Supprimer les espaces en fin de ligne
+Quitar espacios al final de las líneas
+Satır Sonlarındaki Boşlukları Kırp
+= Try it
+Ausprobieren
+Essayez
+Pruébalo
+Deneyin
+= Turn Batch Mode on or off
+Stapelmodus ein- oder ausschalten
+Activer ou désactiver le mode Lot
+Activar o desactivar el modo Lote
+Toplu Mod’u aç veya kapat
+= Turns Batch Mode on or off. While it is on, NeoPaste saves everything you copy.
+Schaltet den Stapelmodus ein oder aus. Solange er an ist, sichert NeoPaste alles Kopierte.
+Active ou désactive le mode Lot. Tant qu’il est activé, NeoPaste enregistre tout ce que vous copiez.
+Activa o desactiva el modo Lote. Mientras está activado, NeoPaste guarda todo lo que copies.
+Toplu Mod’u açar veya kapatır. Açıkken NeoPaste kopyaladığınız her şeyi kaydeder.
+= UPPERCASE
+GROSSBUCHSTABEN
+MAJUSCULES
+MAYÚSCULAS
+BÜYÜK HARF
+= URL scheme
+URL-Schema
+Schéma d’URL
+Esquema de URL
+URL şeması
+= Underline
+Unterstrichen
+Souligné
+Subrayado
+Altı Çizili
+= Undo
+Widerrufen
+Annuler
+Deshacer
+Geri Al
+= Update to %@…
+Auf %@ aktualisieren …
+Mettre à jour vers %@…
+Actualizar a %@…
+%@ Sürümüne Güncelle…
+= Updates
+Updates
+Mises à jour
+Actualizaciones
+Güncellemeler
+= Use Downloads
+„Downloads“ verwenden
+Utiliser Téléchargements
+Usar Descargas
+İndirilenler’i Kullan
+= Use This Folder
+Diesen Ordner verwenden
+Utiliser ce dossier
+Usar esta carpeta
+Bu Klasörü Kullan
+= Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.
+Im Terminal (`open neopaste://save`) oder mit einem Launcher verwenden. `neopaste://batch` schaltet den Stapelmodus um. Im Finder per Rechtsklick auf einen Ordner Dienste → Save Clipboard Here wählen, oder auf eine Datei Copy Contents to Clipboard.
+Utilisez-le depuis Terminal (`open neopaste://save`) ou un lanceur. `neopaste://batch` bascule le mode Lot. Dans le Finder, cliquez avec le bouton droit sur un dossier et choisissez Services → Save Clipboard Here, ou sur un fichier, Copy Contents to Clipboard.
+Úsalo desde Terminal (`open neopaste://save`) o un lanzador. `neopaste://batch` cambia el modo Lote. En el Finder, haz clic derecho en una carpeta y elige Servicios → Save Clipboard Here, o en un archivo, Copy Contents to Clipboard.
+Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir klasöre sağ tıklayıp Servisler → Save Clipboard Here’ı, bir dosyada ise Copy Contents to Clipboard’ı seçin.
+= Version
+Version
+Version
+Versión
+Sürüm
+= Version %@
+Version %@
+Version %@
+Versión %@
+Sürüm %@
+= Version %@ is available
+Version %@ ist verfügbar
+La version %@ est disponible
+La versión %@ está disponible
+Sürüm %@ kullanılabilir
+= Version, updates and help
+Version, Updates und Hilfe
+Version, mises à jour et aide
+Versión, actualizaciones y ayuda
+Sürüm, güncellemeler ve yardım
+= Web Archive
+Webarchiv
+Archive web
+Archivo web
+Web Arşivi
+= Web Link (.webloc)
+Weblink (.webloc)
+Lien web (.webloc)
+Enlace web (.webloc)
+Web Bağlantısı (.webloc)
+= Welcome to NeoPaste
+Willkommen bei NeoPaste
+Bienvenue dans NeoPaste
+Te damos la bienvenida a NeoPaste
+NeoPaste’e Hoş Geldiniz
+= What’s new
+Neuerungen
+Nouveautés
+Novedades
+Yenilikler
+= What’s new in %@
+Neuerungen in %@
+Nouveautés de %@
+Novedades de %@
+%@ yenilikleri
+= What’s on the clipboard
+Inhalt der Zwischenablage
+Le contenu du presse-papiers
+Lo que hay en el portapapeles
+Panoda ne olduğunu
+= When I save
+Beim Sichern
+Lorsque j’enregistre
+Al guardar
+Kaydederken
+= Where should files go?
+Wohin sollen die Dateien?
+Où placer les fichiers ?
+¿Dónde se guardan los archivos?
+Dosyalar nereye gitsin?
+= While paused, copies are not added to Recent Copies and Batch Mode saves nothing.
+Während der Pause werden Kopien nicht zu „Letzte Kopien“ hinzugefügt und der Stapelmodus sichert nichts.
+Pendant la pause, les copies ne sont pas ajoutées aux copies récentes et le mode Lot n’enregistre rien.
+En pausa, las copias no se añaden a Copias recientes y el modo Lote no guarda nada.
+Duraklatılmışken kopyalar Son Kopyalar’a eklenmez ve Toplu Mod hiçbir şey kaydetmez.
+= Windows Icon (.ico)
+Windows-Symbol (.ico)
+Icône Windows (.ico)
+Icono de Windows (.ico)
+Windows Simgesi (.ico)
+= With a file on the clipboard, ⌘V in Finder, Mail or a chat pastes the file itself.
+Mit einer Datei in der Zwischenablage setzt ⌘V im Finder, in Mail oder in einem Chat die Datei selbst ein.
+Avec un fichier dans le presse-papiers, ⌘V dans le Finder, Mail ou une conversation colle le fichier lui-même.
+Con un archivo en el portapapeles, ⌘V en el Finder, Mail o un chat pega el propio archivo.
+Panoda bir dosya varken Finder, Mail veya sohbette ⌘V dosyanın kendisini yapıştırır.
+= With the shortcut
+Mit dem Kurzbefehl
+Avec le raccourci
+Con el atajo
+Kısayolla
+= You have %@.
+Installiert ist %@.
+Vous avez la version %@.
+Tienes la versión %@.
+Sizde %@ var.
+= Your data
+Deine Daten
+Vos données
+Tus datos
+Verileriniz
+= Your shortcut
+Dein Kurzbefehl
+Votre raccourci
+Tu atajo
+Kısayolunuz
+= Your shortcuts, save folder and preferences go back to their defaults. Saved files are not touched.
+Kurzbefehle, Speicherordner und Einstellungen werden auf die Standardwerte zurückgesetzt. Gesicherte Dateien bleiben unberührt.
+Vos raccourcis, votre dossier d’enregistrement et vos préférences reviennent aux valeurs par défaut. Les fichiers enregistrés ne sont pas modifiés.
+Tus atajos, la carpeta de guardado y las preferencias vuelven a sus valores por omisión. Los archivos guardados no se tocan.
+Kısayollarınız, kayıt klasörünüz ve tercihleriniz varsayılanlara döner. Kaydedilen dosyalara dokunulmaz.
+= ZIP Archive
+ZIP-Archiv
+Archive ZIP
+Archivo ZIP
+ZIP Arşivi
+= lowercase
+kleinbuchstaben
+minuscules
+minúsculas
+küçük harf
+= macOS will ask once to let NeoPaste see which folder is open.
+macOS fragt einmal, ob NeoPaste sehen darf, welcher Ordner geöffnet ist.
+macOS demandera une fois si NeoPaste peut voir quel dossier est ouvert.
+macOS preguntará una vez si NeoPaste puede ver qué carpeta está abierta.
+macOS, NeoPaste’in hangi klasörün açık olduğunu görmesi için bir kez soracak.
+= your shortcut
+dein Kurzbefehl
+votre raccourci
+tu atajo
+kısayolunuz
+= “%@” is not a format NeoPaste can write.
+„%@“ ist kein Format, das NeoPaste schreiben kann.
+« %@ » n’est pas un format que NeoPaste sait écrire.
+«%@» no es un formato que NeoPaste pueda escribir.
+“%@”, NeoPaste’in yazabildiği bir biçim değil.
+= This version makes no network requests.
+Diese Version stellt keine Netzwerkanfragen.
+Cette version n’effectue aucune requête réseau.
+Esta versión no hace ninguna petición de red.
+Bu sürüm hiçbir ağ isteği yapmaz.
+= Updates arrive through the Mac App Store.
+Updates kommen über den Mac App Store.
+Les mises à jour arrivent par le Mac App Store.
+Las actualizaciones llegan a través del Mac App Store.
+Güncellemeler Mac App Store üzerinden gelir.

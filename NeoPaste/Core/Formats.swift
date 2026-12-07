@@ -29,6 +29,8 @@ enum SmartFormat {
            ["http", "https"].contains(scheme), url.host != nil {
             return Detected(ext: "webloc", label: "Link")
         }
+        if lower.hasPrefix("begin:vcalendar") { return Detected(ext: "ics", label: "Calendar") }
+        if lower.hasPrefix("begin:vcard") { return Detected(ext: "vcf", label: "Contact") }
         if lower.hasPrefix("<svg") || (lower.hasPrefix("<?xml") && text.contains("<svg")) {
             return Detected(ext: "svg", label: "SVG")
         }
@@ -122,13 +124,15 @@ enum SmartFormat {
     /// Formats offered in the "Save As" menu for the given content, best guess first.
     static func formats(for content: ClipboardContent) -> [String] {
         switch content {
-        case .image: return imageFormats + ["ocr"]
+        case .image: return imageFormats + ["ico", "ocr"]
         case .text(let text):
-            if let detected = detect(text), !textFormats.contains(detected.ext) {
-                return [detected.ext] + textFormats
+            guard let detected = detect(text) else { return textFormats }
+            switch detected.ext {
+            case "html": return textFormats + ["webarchive"]
+            case "csv": return ["csv", "json"] + textFormats
+            default: return textFormats.contains(detected.ext) ? textFormats : [detected.ext] + textFormats
             }
-            return textFormats
-        case .richText: return ["rtf", "txt", "md", "html", "pdf"]
+        case .richText: return ["rtf", "txt", "md", "html", "pdf", "webarchive"]
         case .pdf: return ["pdf"]
         case .files(let urls): return urls.count == 1 ? ["copy", "zip"] : ["zip", "folder"]
         case .empty: return []
@@ -137,32 +141,59 @@ enum SmartFormat {
 
     /// The format used when the user just presses the shortcut.
     static func defaultFormat(for content: ClipboardContent) -> String {
+        // A format picked by hand last time wins, when that is turned on and it still fits.
+        func remembered() -> String? {
+            guard let kind = formatKind(for: content), let last = Prefs.lastFormat(for: kind),
+                  formats(for: content).contains(last) else { return nil }
+            return last
+        }
         switch content {
-        case .image: return Prefs.imageFormat
+        case .image: return remembered() ?? Prefs.imageFormat
         case .text(let text):
             if Prefs.smartFormats, let detected = detect(text) { return detected.ext }
-            return Prefs.textFormat
-        case .richText: return Prefs.textFormat == "txt" ? "rtf" : Prefs.textFormat
+            return remembered() ?? Prefs.textFormat
+        case .richText: return remembered() ?? (Prefs.textFormat == "txt" ? "rtf" : Prefs.textFormat)
         case .pdf: return "pdf"
         case .files(let urls): return urls.count == 1 ? "copy" : "zip"
         case .empty: return ""
         }
     }
 
+    /// The name under which the last hand-picked format is remembered, or nil when it never is.
+    static func formatKind(for content: ClipboardContent) -> String? {
+        switch content {
+        case .image: return "image"
+        case .text: return "text"
+        case .richText: return "richText"
+        default: return nil
+        }
+    }
+
+    /// Records a format the user picked by hand, for "Remember the format I chose last".
+    static func noteChosen(_ format: String, for content: ClipboardContent) {
+        // Reading the text out of one image is a one-off, not a new habit.
+        guard format != "ocr", let kind = formatKind(for: content) else { return }
+        Prefs.setLastFormat(format, for: kind)
+    }
+
     static func title(for format: String) -> String {
         switch format {
-        case "copy": return "Copy of the File"
-        case "folder": return "Folder of Copies"
-        case "zip": return "ZIP Archive"
-        case "ocr": return "Text in the Image (.txt)"
-        case "webloc": return "Web Link (.webloc)"
-        case "md": return "Markdown"
-        case "txt": return "Plain Text"
+        case "webarchive": return String(localized: "Web Archive")
+        case "ico": return String(localized: "Windows Icon (.ico)")
+        case "ics": return String(localized: "Calendar Event (.ics)")
+        case "vcf": return String(localized: "Contact Card (.vcf)")
+        case "copy": return String(localized: "Copy of the File")
+        case "folder": return String(localized: "Folder of Copies")
+        case "zip": return String(localized: "ZIP Archive")
+        case "ocr": return String(localized: "Text in the Image (.txt)")
+        case "webloc": return String(localized: "Web Link (.webloc)")
+        case "md": return String(localized: "Markdown")
+        case "txt": return String(localized: "Plain Text")
         case "jpg": return "JPEG"
-        case "py": return "Python"
+        case "py": return String(localized: "Python")
         case "js": return "JavaScript"
-        case "swift": return "Swift"
-        case "sh": return "Shell Script"
+        case "swift": return String(localized: "Swift")
+        case "sh": return String(localized: "Shell Script")
         default: return format.uppercased()
         }
     }
@@ -199,6 +230,7 @@ enum ImageCodec {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
             throw SaveError.conversionFailed
         }
+        if format == "ico" { return try ico(from: data) }
         if format == "pdf" {
             guard let image = NSImage(data: data), let page = PDFPage(image: image) else {
                 throw SaveError.conversionFailed
@@ -372,6 +404,18 @@ enum TextCodec {
             return try PropertyListSerialization.data(fromPropertyList: ["URL": link], format: .xml, options: 0)
         case "csv":
             return Data(csv(from: text).utf8)
+        case "md":
+            if let rich, let attributed = NSAttributedString(rtf: rich, documentAttributes: nil) {
+                return Data(Markdown.from(attributed: attributed).utf8)
+            }
+            if SmartFormat.detect(text)?.ext == "html" { return Data(Markdown.from(html: text).utf8) }
+            return Data(text.utf8)
+        case "json":
+            if SmartFormat.detect(text)?.ext == "csv" { return try TableCodec.json(from: text) }
+            return Data(text.utf8)
+        case "webarchive":
+            let html = try encode(plain: text, rich: rich, as: "html")
+            return try WebArchive.data(html: String(decoding: html, as: UTF8.self))
         default:
             return Data(text.utf8)
         }
@@ -544,15 +588,17 @@ enum SaveError: LocalizedError, Equatable {
     case folderUnavailable
     case cancelled
     case noTextFound
+    case unreadableFile
 
     var errorDescription: String? {
         switch self {
-        case .nothingToSave: return "There is nothing on the clipboard to save."
-        case .conversionFailed: return "The clipboard content could not be converted to that format."
-        case .unsupportedFormat(let format): return "“\(format)” is not a format NeoPaste can write."
-        case .folderUnavailable: return "NeoPaste cannot write to the save folder. Choose it again in Settings."
+        case .nothingToSave: return String(localized: "There is nothing on the clipboard to save.")
+        case .conversionFailed: return String(localized: "The clipboard content could not be converted to that format.")
+        case .unsupportedFormat(let format): return String(localized: "“\(format)” is not a format NeoPaste can write.")
+        case .folderUnavailable: return String(localized: "NeoPaste cannot write to the save folder. Choose it again in Settings.")
         case .cancelled: return "Cancelled."
-        case .noTextFound: return "No text was found in the image."
+        case .noTextFound: return String(localized: "No text was found in the image.")
+        case .unreadableFile: return String(localized: "That file is not text, an image or a PDF, so it can’t be put on the clipboard.")
         }
     }
 }

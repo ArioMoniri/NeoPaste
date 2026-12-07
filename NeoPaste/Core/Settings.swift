@@ -33,25 +33,29 @@ enum Keys {
     static let afterSave = "afterSave"
     static let openAfterSave = "openAfterSave"
     static let batchFilter = "batchFilter"
+    static let rememberFormat = "rememberLastFormat"
+    static let lastFormats = "lastFormats"
+    static let excludedApps = "excludedApps"
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
     static let announcedUpdate = "announcedUpdateVersion"
     static let shortcutSave = "SaveClipboardShortcut"
     static let shortcutBatch = "ToggleBatchShortcut"
+    static let shortcutSaveAsking = "SaveAskingShortcut"
 }
 
 enum SaveStyle: String, CaseIterable, Identifiable {
     case direct, dialog
     var id: String { rawValue }
-    var title: String { self == .direct ? "Save straight away" : "Ask where to save" }
+    var title: String { self == .direct ? String(localized: "Save straight away") : String(localized: "Ask where to save") }
 }
 
 /// What the menu-bar icon shows.
 enum MenuBarIcon: String, CaseIterable, Identifiable {
     case fixed, content
     var id: String { rawValue }
-    var title: String { self == .fixed ? "Always the same" : "What’s on the clipboard" }
+    var title: String { self == .fixed ? String(localized: "Always the same") : String(localized: "What’s on the clipboard") }
 }
 
 /// What happens to the clipboard once a file has been saved.
@@ -60,9 +64,9 @@ enum AfterSave: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .nothing: return "Leave the clipboard as it is"
-        case .copyFile: return "Put the saved file on the clipboard"
-        case .clear: return "Clear the clipboard"
+        case .nothing: return String(localized: "Leave the clipboard as it is")
+        case .copyFile: return String(localized: "Put the saved file on the clipboard")
+        case .clear: return String(localized: "Clear the clipboard")
         }
     }
 }
@@ -73,10 +77,10 @@ enum BatchFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .everything: return "Everything"
-        case .text: return "Text only"
-        case .images: return "Images only"
-        case .files: return "Files only"
+        case .everything: return String(localized: "Everything")
+        case .text: return String(localized: "Text only")
+        case .images: return String(localized: "Images only")
+        case .files: return String(localized: "Files only")
         }
     }
 
@@ -95,7 +99,13 @@ enum BatchFilter: String, CaseIterable, Identifiable {
 enum Theme: String, CaseIterable, Identifiable {
     case system, light, dark
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .system: return String(localized: "System")
+        case .light: return String(localized: "Light")
+        case .dark: return String(localized: "Dark")
+        }
+    }
 }
 
 enum FolderOrganisation: String, CaseIterable, Identifiable {
@@ -103,9 +113,9 @@ enum FolderOrganisation: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .none: return "No subfolders"
-        case .byDate: return "A folder per day"
-        case .byType: return "A folder per type"
+        case .none: return String(localized: "No subfolders")
+        case .byDate: return String(localized: "A folder per day")
+        case .byType: return String(localized: "A folder per type")
         }
     }
 }
@@ -157,6 +167,7 @@ struct Prefs {
             Keys.afterSave: AfterSave.nothing.rawValue,
             Keys.openAfterSave: false,
             Keys.batchFilter: BatchFilter.everything.rawValue,
+            Keys.rememberFormat: false,
             Keys.autoCheckUpdates: true
         ])
     }
@@ -187,4 +198,19 @@ struct Prefs {
     static var afterSave: AfterSave { AfterSave(rawValue: d.string(forKey: Keys.afterSave) ?? "") ?? .nothing }
     static var openAfterSave: Bool { d.bool(forKey: Keys.openAfterSave) }
     static var batchFilter: BatchFilter { BatchFilter(rawValue: d.string(forKey: Keys.batchFilter) ?? "") ?? .everything }
+    static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
+    /// Bundle identifiers of apps whose copies are never kept or auto-saved.
+    static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }
+
+    /// The format last chosen by hand for a kind of content ("image", "text"…), if it is being remembered.
+    static func lastFormat(for kind: String) -> String? {
+        guard rememberFormat else { return nil }
+        return (d.dictionary(forKey: Keys.lastFormats) as? [String: String])?[kind]
+    }
+
+    static func setLastFormat(_ format: String, for kind: String) {
+        var all = (d.dictionary(forKey: Keys.lastFormats) as? [String: String]) ?? [:]
+        all[kind] = format
+        d.set(all, forKey: Keys.lastFormats)
+    }
 }
