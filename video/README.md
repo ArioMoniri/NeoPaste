@@ -12,7 +12,7 @@
 The README GIF is the `AppPreview` render, scaled down:
 
 ```bash
-ffmpeg -i out/neopaste-app-preview.mp4 -vf "fps=6,scale=760:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=80:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" ../docs/media/demo.gif
+ffmpeg -i out/neopaste-app-preview.mp4 -vf "fps=15,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" ../docs/media/demo.gif
 ```
 
 ```bash
