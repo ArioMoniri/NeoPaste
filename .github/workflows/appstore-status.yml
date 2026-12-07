@@ -1,0 +1,86 @@
+name: App Store status
+
+# Read-only: prints the app's price, the state of each App Store version and the agreements
+# needed for a paid app, from the App Store Connect API. Changes nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    name: Read App Store Connect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install the JWT library
+        run: pip install --quiet "pyjwt[crypto]==2.10.1"
+
+      - name: Read the price and versions
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.Falcon.NeoPaste
+        shell: python
+        run: |
+          import json, os, sys, time, urllib.request, urllib.error
+          import jwt
+
+          for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"):
+              if not os.environ.get(name):
+                  sys.exit(f"::error::Missing repository secret {name}")
+
+          now = int(time.time())
+          token = jwt.encode(
+              {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"},
+              os.environ["ASC_PRIVATE_KEY"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+
+          def get(path):
+              url = path if path.startswith("https://") else "https://api.appstoreconnect.apple.com" + path
+              request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  print(f"{path}: HTTP {error.code} {error.read().decode()[:300]}")
+                  return None
+
+          apps = get(f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")
+          if not apps or not apps["data"]:
+              sys.exit("::error::No app with this bundle ID on App Store Connect")
+          app = apps["data"][0]
+          print(f"App: {app['attributes']['name']} ({app['id']})")
+
+          print("\n== Price ==")
+          schedule = get(f"/v1/apps/{app['id']}/appPriceSchedule?include=baseTerritory,manualPrices")
+          if schedule:
+              base = next((i for i in schedule.get("included", []) if i["type"] == "territories"), None)
+              if base:
+                  print(f"Base territory: {base['id']} ({base['attributes'].get('currency', '')})")
+              prices = get(f"/v1/appPriceSchedules/{app['id']}/manualPrices?include=appPricePoint,territory&limit=50")
+              if prices and prices["data"]:
+                  points = {i["id"]: i for i in prices.get("included", []) if i["type"] == "appPricePoints"}
+                  for price in prices["data"]:
+                      point_id = price["relationships"]["appPricePoint"]["data"]["id"]
+                      point = points.get(point_id, {}).get("attributes", {})
+                      start = price["attributes"].get("startDate") or "now"
+                      print(f"  customer price {point.get('customerPrice', '?')}, proceeds {point.get('proceeds', '?')}, from {start}")
+              else:
+                  print("  No price set yet.")
+          else:
+              print("  No price schedule yet (Pricing and Availability was never saved).")
+
+          print("\n== Versions ==")
+          versions = get(f"/v1/apps/{app['id']}/appStoreVersions?limit=10")
+          for version in (versions or {}).get("data", []):
+              attributes = version["attributes"]
+              print(f"  {attributes['versionString']}: {attributes.get('appVersionState') or attributes.get('appStoreState')}")
+
+          print("\n== Builds ==")
+          builds = get(f"/v1/builds?filter[app]={app['id']}&sort=-uploadedDate&limit=5")
+          for build in (builds or {}).get("data", []):
+              attributes = build["attributes"]
+              print(f"  build {attributes['version']}: {attributes.get('processingState')}, uploaded {attributes.get('uploadedDate')}")

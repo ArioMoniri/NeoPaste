@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.1] - 2026-12-07
+
+### Changed
+
+- **Updates open by themselves.** When a new version is found, the Software Update window opens with its release notes and an Install and Relaunch button, instead of only a brief banner. It opens again at most once a day until you update. **Skip This Version** stops the reminders for that version.
+- Reports that can't be filed directly open as an email to the developer.
+
 ## [1.8.0] - 2026-12-07
 
 ### Added

@@ -3,7 +3,7 @@
 // Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
 //
 
-import Foundation
+import AppKit
 
 /// Compares dotted version strings such as "1.4" and "v1.10.2".
 enum Version {
@@ -110,19 +110,30 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// Shows the update banner with the first lines of its release notes: when a version is first
-    /// found, then at most once a day until it is installed.
+    /// Opens the Software Update window by itself: NeoPaste lives in the menu bar, so a banner or a
+    /// menu item is easy to miss. It happens when a version is first found, then at most once a day
+    /// until it is installed or skipped. While a panel or alert is open, only the banner is shown.
     private func announce() {
         guard let release = available else { return }
         let defaults = UserDefaults.standard
+        if defaults.string(forKey: Keys.skippedUpdate) == release.version { return }
         if defaults.string(forKey: Keys.announcedUpdate) == release.version,
            let last = defaults.object(forKey: Keys.announcedUpdateAt) as? Date,
            Date().timeIntervalSince(last) < 22 * 3600 { return }
         defaults.set(release.version, forKey: Keys.announcedUpdate)
         defaults.set(Date(), forKey: Keys.announcedUpdateAt)
-        HUD.shared.update(version: release.version, highlights: Self.highlights(of: release.notes)) {
+        if NSApp.modalWindow != nil {
+            HUD.shared.update(version: release.version, highlights: Self.highlights(of: release.notes)) {
+                Windows.showWhatsNew()
+            }
+        } else {
             Windows.showWhatsNew()
         }
+    }
+
+    /// No more reminders for this version. The menu still offers it, and a newer one is announced again.
+    func skip(_ release: ReleaseInfo) {
+        UserDefaults.standard.set(release.version, forKey: Keys.skippedUpdate)
     }
 
     /// The first change in the release notes, short enough for the banner, and how many more there are.

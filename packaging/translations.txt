@@ -2173,3 +2173,8 @@ Alle Versionshinweise
 Toutes les notes de version
 Todas las notas de la versión
 Tüm sürüm notları
+= Skip This Version
+Diese Version überspringen
+Ignorer cette version
+Omitir esta versión
+Bu Sürümü Atla
