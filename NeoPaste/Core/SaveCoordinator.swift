@@ -296,6 +296,8 @@ final class SaveCoordinator: ObservableObject {
             batchIdleTask?.cancel()
             batchActive = false
             let destination = batchDestination
+            // Added to Recent Saves only now: mid-run, Append or Replace would be overwritten by the next copy.
+            if let document = batchDocumentURL { remember(document) }
             batchFolder = nil
             batchDocument = nil
             batchDocumentURL = nil
@@ -379,7 +381,6 @@ final class SaveCoordinator: ObservableObject {
                 // The app in front when the clipboard changed is, in practice, the one that copied.
                 try document.add(content, app: NSWorkspace.shared.frontmostApplication?.localizedName, date: Date())
                 batchDocumentURL = document.url
-                if document.count == 1 { remember(document.url) }
                 return document.url
             }
         } catch {
