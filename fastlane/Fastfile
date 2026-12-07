@@ -64,7 +64,8 @@ platform :mac do
     }
 
     # The price is not set here: App Store Connect no longer accepts the request fastlane
-    # sends for it. Set "Free" once under Pricing and Availability in the browser.
+    # sends for it. Set it under Pricing and Availability in the browser. The "App Store status"
+    # workflow shows the current price.
 
     build_number = ENV["APP_BUILD_NUMBER"].to_s.strip
     options[:build_number] = build_number if submit && !build_number.empty?

@@ -703,6 +703,11 @@ struct WhatsNewView: View {
                     .noFocusRing()
             }
             Spacer()
+            Button("Skip This Version") {
+                updater.skip(release)
+                close()
+            }
+            .disabled(isDownloading)
             Button("Later", action: close).keyboardShortcut(.cancelAction)
             Button(release.dmg == nil ? String(localized: "Open Download Page") : String(localized: "Install and Relaunch")) {
                 Task { await updater.install(release) }

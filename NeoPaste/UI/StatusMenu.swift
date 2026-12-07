@@ -21,18 +21,34 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private var flashTask: Task<Void, Never>?
     private var shownSymbol: String?
 
-    func install() {
+    private func makeItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         // A stable name lets macOS remember where the icon sits; forcing it visible brings back an
         // icon that an earlier crash or a drag left hidden.
-        item.autosaveName = "NeoPasteStatusItem"
+        item.autosaveName = Self.autosaveName
         item.isVisible = true
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
         item.menu = menu
         self.item = item
+        shownSymbol = nil
         refreshIcon()
+    }
+
+    /// Forgets where the icon was and puts it back at the left end of the menu-bar icons.
+    func resetIcon() {
+        if let item { NSStatusBar.system.removeStatusItem(item) }
+        let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: "NSStatusItem Preferred Position \(Self.autosaveName)")
+        defaults.removeObject(forKey: "NSStatusItem Visible \(Self.autosaveName)")
+        makeItem()
+    }
+
+    private static let autosaveName = "NeoPasteStatusItem"
+
+    func install() {
+        makeItem()
 
         saver.$batchActive.combineLatest(saver.$batchCount)
             .receive(on: RunLoop.main)

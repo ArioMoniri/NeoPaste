@@ -327,6 +327,12 @@ private struct GeneralSettings: View {
                     Text("Menu bar icon shows")
                     Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
                 }
+                LabeledContent {
+                    Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
+                } label: {
+                    Text("Can’t see the menu bar icon?")
+                    Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
+                }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
@@ -664,6 +670,11 @@ private struct AboutSettings: View {
     #if !APPSTORE
     @ObservedObject private var updater = Updater.shared
     @AppStorage(Keys.autoCheckUpdates) private var autoCheck = true
+    /// A check started from the button: shown for at least a moment, so it reads as a check.
+    @State private var manualCheck = false
+    /// Counts finished manual checks; each one makes the banner acknowledge the result.
+    @State private var finishedChecks = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #endif
 
     var body: some View {
@@ -690,16 +701,15 @@ private struct AboutSettings: View {
 
             #if !APPSTORE
             Section("Updates") {
-                UpdateBanner(title: updateTitle, detail: updateDetail, highlighted: updater.available != nil) {
-                    switch updater.state {
-                    case .available(let release):
+                UpdateBanner(title: updateTitle, detail: updateDetail, highlighted: updater.available != nil,
+                             busy: isChecking, acknowledged: finishedChecks) {
+                    if case .available(let release) = updater.state, !isChecking {
                         Button("See What’s New in \(release.version)…") { Windows.showWhatsNew() }
                             .buttonStyle(.borderedProminent)
                             .tint(.white.opacity(0.28))
-                    case .checking, .downloading:
-                        ProgressView().controlSize(.small).tint(.white)
-                    default:
-                        Button("Check Now") { Task { await updater.check() } }
+                    } else {
+                        Button("Check Now", action: checkNow)
+                            .disabled(isChecking || isDownloading)
                     }
                 }
                 .listRowInsets(EdgeInsets())
@@ -750,7 +760,30 @@ private struct AboutSettings: View {
     }
 
     #if !APPSTORE
+    private var isChecking: Bool { manualCheck || updater.state == .checking }
+
+    private var isDownloading: Bool {
+        if case .downloading = updater.state { return true }
+        return false
+    }
+
+    /// GitHub answers in a fraction of a second; without a minimum the banner would flicker and land
+    /// on the same text, as if nothing happened.
+    private func checkNow() {
+        withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) { manualCheck = true }
+        Task {
+            async let minimum: Void? = try? Task.sleep(nanoseconds: 900_000_000)
+            await updater.check()
+            _ = await minimum
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) {
+                manualCheck = false
+                finishedChecks += 1
+            }
+        }
+    }
+
     private var updateTitle: String {
+        if manualCheck { return String(localized: "Checking…") }
         switch updater.state {
         case .available(let release): return String(localized: "Version \(release.version) is available")
         case .downloading(let release): return String(localized: "Installing \(release.version)…")
@@ -764,7 +797,9 @@ private struct AboutSettings: View {
     private var updateDetail: String {
         if case .failed(let message) = updater.state { return message }
         if case .downloading = updater.state { return String(localized: "NeoPaste will reopen when it’s done.") }
+        if isChecking { return String(localized: "Asking GitHub for the latest version…") }
         guard let date = updater.lastChecked else { return String(localized: "Not checked yet.") }
+        if Date().timeIntervalSince(date) < 60 { return String(localized: "Checked just now.") }
         return "Last checked \(date.formatted(.relative(presentation: .named)))."
     }
     #endif
@@ -791,9 +826,16 @@ private struct UpdateBanner<Action: View>: View {
     let title: String
     let detail: String
     let highlighted: Bool
+    /// A check is running: the icon turns.
+    var busy = false
+    /// Goes up by one when a check the user asked for ends: the icon pops and a light sweeps across.
+    var acknowledged = 0
     @ViewBuilder var action: () -> Action
 
     @State private var hovering = false
+    @State private var spin = false
+    @State private var pop = false
+    @State private var sweep = false
     @State private var drift = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -810,18 +852,36 @@ private struct UpdateBanner<Action: View>: View {
         ]
     }
 
+    private var textChange: AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity),
+                                              removal: .move(edge: .top).combined(with: .opacity))
+    }
+
+    @ViewBuilder private var icon: some View {
+        let symbol = busy ? "arrow.triangle.2.circlepath" : highlighted ? "arrow.down.circle.fill" : "checkmark.seal.fill"
+        Image(systemName: symbol)
+            .font(.system(size: busy ? 22 : 26, weight: busy ? .semibold : .regular))
+            .symbolRenderingMode(.hierarchical)
+            .foregroundStyle(.white)
+            .rotationEffect(.degrees(busy ? (spin ? 360 : 0) : (hovering && !reduceMotion && !highlighted ? 8 : 0)))
+            .scaleEffect(pop ? 1.4 : (hovering && !reduceMotion ? 1.12 : 1))
+            .id(symbol)
+            .transition(.scale(scale: 0.6).combined(with: .opacity))
+    }
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: highlighted ? "arrow.down.circle.fill" : "checkmark.seal.fill")
-                .font(.system(size: 26))
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.white)
-                .scaleEffect(hovering && !reduceMotion ? 1.12 : 1)
-                .rotationEffect(.degrees(hovering && !reduceMotion && !highlighted ? 8 : 0))
+            icon
+                .frame(width: 30, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).foregroundStyle(.white)
+                    .id(title)
+                    .transition(textChange)
                 Text(detail).font(.callout).foregroundStyle(.white.opacity(0.86))
+                    .id(detail)
+                    .transition(textChange)
             }
+            .clipped()
             .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
             Spacer(minLength: 12)
             action()
@@ -841,6 +901,16 @@ private struct UpdateBanner<Action: View>: View {
                 // A sheen along the top edge, like glass catching light.
                 LinearGradient(colors: [.white.opacity(hovering ? 0.26 : 0.16), .clear],
                                startPoint: .top, endPoint: .center)
+                // The light that sweeps across once a check is done.
+                GeometryReader { proxy in
+                    LinearGradient(colors: [.clear, .white.opacity(0.38), .clear],
+                                   startPoint: .leading, endPoint: .trailing)
+                        .frame(width: proxy.size.width * 0.35)
+                        .rotationEffect(.degrees(18))
+                        .offset(x: sweep ? proxy.size.width * 1.2 : -proxy.size.width * 0.5)
+                        .opacity(sweep ? 1 : 0)
+                }
+                .allowsHitTesting(false)
             }
         }
         .clipShape(RoundedRectangle.squircle(10))
@@ -857,6 +927,23 @@ private struct UpdateBanner<Action: View>: View {
         .onAppear {
             guard !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) { drift = true }
+        }
+        .onChangeCompat(of: busy) { running in
+            guard !reduceMotion else { return }
+            if running {
+                spin = false
+                withAnimation(.linear(duration: 0.9).repeatForever(autoreverses: false)) { spin = true }
+            } else {
+                withAnimation(.easeOut(duration: 0.2)) { spin = false }
+            }
+        }
+        .onChangeCompat(of: acknowledged) { _ in
+            guard !reduceMotion else { return }
+            pop = true
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.45)) { pop = false }
+            sweep = false
+            withAnimation(.easeInOut(duration: 0.8)) { sweep = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { sweep = false }
         }
         .accessibilityElement(children: .contain)
     }
