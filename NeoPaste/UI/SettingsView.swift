@@ -130,6 +130,32 @@ struct SettingsView: View {
     }
 }
 
+/// Where a successful save is confirmed.
+enum ConfirmStyle: String, CaseIterable, Identifiable {
+    case banner, notification, both, none
+
+    init(banner: Bool, notification: Bool) {
+        switch (banner, notification) {
+        case (true, true): self = .both
+        case (false, true): self = .notification
+        case (true, false): self = .banner
+        case (false, false): self = .none
+        }
+    }
+
+    var id: String { rawValue }
+    var banner: Bool { self == .banner || self == .both }
+    var notification: Bool { self == .notification || self == .both }
+    var title: String {
+        switch self {
+        case .banner: return String(localized: "At the top of the screen")
+        case .notification: return String(localized: "In Notification Center")
+        case .both: return String(localized: "Both")
+        case .none: return String(localized: "Nowhere")
+        }
+    }
+}
+
 enum SettingsLayout {
     static let width: CGFloat = 760
     static let height: CGFloat = 560
@@ -164,6 +190,7 @@ private struct SidebarRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .noFocusRing()
         .onHover { inside in
             withAnimation(Motion.quick) { hovering = inside }
         }
@@ -212,6 +239,28 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
     @ObservedObject private var permissions = PermissionCenter.shared
 
+    /// One choice for where a save is confirmed, stored as the two switches the rest of the app reads.
+    private var confirmation: Binding<ConfirmStyle> {
+        Binding {
+            ConfirmStyle(banner: showHUD, notification: postNotifications)
+        } set: { style in
+            showHUD = style.banner
+            guard style.notification else {
+                postNotifications = false
+                return
+            }
+            Task {
+                if await permissions.requestNotifications() == .granted {
+                    postNotifications = true
+                } else {
+                    postNotifications = false
+                    if !showHUD { showHUD = true }
+                    if permissions.notifications == .denied { permissions.openNotificationSettings() }
+                }
+            }
+        }
+    }
+
     var body: some View {
         Form {
             Section("Save folder") {
@@ -258,20 +307,14 @@ private struct GeneralSettings: View {
             }
 
             Section("Confirmation") {
-                Toggle("Show a confirmation at the top of the screen", isOn: $showHUD)
-                Toggle(isOn: $postNotifications) {
-                    Text("Also post a notification")
-                    if permissions.notifications == .denied {
+                Picker(selection: confirmation) {
+                    ForEach(ConfirmStyle.allCases) { Text($0.title).tag($0) }
+                } label: {
+                    Text("Show each save")
+                    if postNotifications, permissions.notifications == .denied {
                         Text("Notifications are turned off for NeoPaste in System Settings.")
-                    }
-                }
-                .onChangeCompat(of: postNotifications) { on in
-                    guard on else { return }
-                    Task {
-                        if await permissions.requestNotifications() != .granted {
-                            postNotifications = false
-                            if permissions.notifications == .denied { permissions.openNotificationSettings() }
-                        }
+                    } else {
+                        Text("Errors and updates always show at the top of the screen.")
                     }
                 }
                 Toggle("Play a sound", isOn: $playSound)

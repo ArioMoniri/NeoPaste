@@ -40,11 +40,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         #if !APPSTORE
         Updater.shared.checkIfDue()
-        let timer = Timer(timeInterval: 6 * 3600, repeats: true) { _ in
+        let timer = Timer(timeInterval: 3600, repeats: true) { _ in
             Task { @MainActor in Updater.shared.checkIfDue() }
         }
         RunLoop.main.add(timer, forMode: .common)
         updateTimer = timer
+        // A laptop that is mostly asleep may never reach the timer; check after waking too.
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil,
+                                                          queue: .main) { _ in
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 20_000_000_000)
+                Updater.shared.checkIfDue()
+            }
+        }
         #endif
 
         let defaults = UserDefaults.standard
@@ -211,8 +219,13 @@ enum Windows {
 
     #if !APPSTORE
     static func showWhatsNew() {
-        show("whatsnew", title: String(localized: "Software Update"), style: [.titled, .closable]) {
+        show("whatsnew", title: String(localized: "Software Update"), style: [.titled, .closable, .fullSizeContentView],
+             size: NSSize(width: 540, height: 600)) {
             WhatsNewView { close("whatsnew") }
+        } configure: { window in
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.isMovableByWindowBackground = true
         }
     }
     #endif

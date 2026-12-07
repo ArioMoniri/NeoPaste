@@ -63,12 +63,19 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// Checks at most once a day, and only if the user left automatic checks on.
+    /// Checks at most every few hours, and only if the user left automatic checks on.
+    /// Called at launch, on a timer and when the Mac wakes.
     func checkIfDue() {
         guard UserDefaults.standard.bool(forKey: Keys.autoCheckUpdates) else { return }
-        if let last = lastChecked, Date().timeIntervalSince(last) < 20 * 3600 { return }
+        if let last = lastChecked, Date().timeIntervalSince(last) < Self.checkInterval {
+            // Already known: remind once a day until it is installed.
+            if available != nil { announce() }
+            return
+        }
         Task { await check() }
     }
+
+    static let checkInterval: TimeInterval = 4 * 3600
 
     func check() async {
         if case .downloading = state { return }
@@ -102,11 +109,16 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// Shows the update banner once per version, with the first lines of its release notes.
+    /// Shows the update banner with the first lines of its release notes: when a version is first
+    /// found, then at most once a day until it is installed.
     private func announce() {
-        guard let release = available,
-              UserDefaults.standard.string(forKey: Keys.announcedUpdate) != release.version else { return }
-        UserDefaults.standard.set(release.version, forKey: Keys.announcedUpdate)
+        guard let release = available else { return }
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: Keys.announcedUpdate) == release.version,
+           let last = defaults.object(forKey: Keys.announcedUpdateAt) as? Date,
+           Date().timeIntervalSince(last) < 22 * 3600 { return }
+        defaults.set(release.version, forKey: Keys.announcedUpdate)
+        defaults.set(Date(), forKey: Keys.announcedUpdateAt)
         HUD.shared.update(version: release.version, highlights: Self.highlights(of: release.notes)) {
             Windows.showWhatsNew()
         }
