@@ -32,6 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
             case .saveAsking: SaveCoordinator.shared.saveNow(source: .shortcut, override: .askWhere)
             case .toggleBatch: SaveCoordinator.shared.toggleBatch()
+            case .batchDocument:
+                let saver = SaveCoordinator.shared
+                saver.setBatch(!saver.batchActive, into: .document)
             }
         }
         ShortcutManager.shared.start()
@@ -115,8 +118,11 @@ enum URLCommands {
             default: ClipboardMonitor.shared.paused.toggle()
             }
         case "batch":
+            // `format` picks a document type and implies one document; `into` says files or document.
+            let kind = value("format").flatMap { BatchDocument.Kind(rawValue: $0.lowercased() == "markdown" ? "md" : $0.lowercased()) }
+            let into = value("into").flatMap { BatchInto(rawValue: $0.lowercased()) }
             switch value("on") {
-            case "1", "true", "yes": SaveCoordinator.shared.setBatch(true)
+            case "1", "true", "yes": SaveCoordinator.shared.setBatch(true, into: into, document: kind)
             case "0", "false", "no": SaveCoordinator.shared.setBatch(false)
             default: SaveCoordinator.shared.toggleBatch()
             }

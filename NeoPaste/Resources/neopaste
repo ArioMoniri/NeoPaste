@@ -16,7 +16,10 @@ Usage: neopaste <command> [options]
                         input onto the clipboard first.
   replace               Write the clipboard over the last saved file.
   copy FILE             Put a file's text, image or PDF on the clipboard.
-  batch [on|off]        Turn Batch Mode on or off, or switch it.
+  batch [on|off] [--files | --document [FORMAT]]
+                        Turn Batch Mode on or off, or switch it. --document
+                        collects the run in one file: rtfd (default in
+                        Settings), html, md or txt. --files saves each copy.
   pause [on|off]        Stop or resume keeping copies, or switch.
   review                Open Review and Edit for the clipboard.
   settings              Open Settings.
@@ -29,6 +32,7 @@ Examples:
   neopaste save --format md
   git diff | neopaste save - --to ~/Desktop
   neopaste copy notes.txt
+  neopaste batch on --document html
 USAGE
 }
 
@@ -91,7 +95,26 @@ case "$command" in
     [ -f "$file" ] || { echo "neopaste: no such file: $1" >&2; exit 66; }
     send "neopaste://copy?path=$(encode "$file")"
     ;;
-  batch)    send "neopaste://batch$(switch "${1:-}")" ;;
+  batch)
+    query=""
+    case "${1:-}" in -*|"") ;; *) query="$(switch "$1")"; shift ;; esac
+    # Options only make sense when starting a run, so they imply "on".
+    if [ "$#" -gt 0 ] && [ -z "$query" ]; then query="?on=1"; fi
+    while [ "$#" -gt 0 ]; do
+      case "$1" in
+        --files)    query="$query&into=files"; shift ;;
+        --document) query="$query&into=document"; shift
+                    case "${1:-}" in
+                      rtfd|html|md|markdown|txt) query="$query&format=$1"; shift ;;
+                      "") ;;
+                      -*) ;;
+                      *) echo "neopaste: document format must be rtfd, html, md or txt" >&2; exit 64 ;;
+                    esac ;;
+        *) echo "neopaste: unknown option '$1'" >&2; exit 64 ;;
+      esac
+    done
+    send "neopaste://batch$query"
+    ;;
   pause)    send "neopaste://pause$(switch "${1:-}")" ;;
   review)   send "neopaste://review" ;;
   settings) send "neopaste://settings" ;;

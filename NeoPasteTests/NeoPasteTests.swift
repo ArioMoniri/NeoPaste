@@ -369,3 +369,78 @@ struct CodecTests {
         #expect(try FileManager.default.contentsOfDirectory(atPath: copies.path).count == 2)
     }
 }
+
+@MainActor
+struct BatchDocumentTests {
+    private func png() -> Data {
+        let image = NSImage(size: NSSize(width: 4, height: 3), flipped: false) { rect in
+            NSColor.red.setFill(); rect.fill(); return true
+        }
+        let rep = NSBitmapImageRep(data: image.tiffRepresentation!)!
+        return rep.representation(using: .png, properties: [:])!
+    }
+
+    @Test func skipsRepeatsAndFilteredCopies() {
+        #expect(SaveCoordinator.batchTakes(.text("a"), filter: .everything, skipRepeats: true, last: nil))
+        #expect(!SaveCoordinator.batchTakes(.text("a"), filter: .everything, skipRepeats: true, last: .text("a")))
+        #expect(SaveCoordinator.batchTakes(.text("a"), filter: .everything, skipRepeats: false, last: .text("a")))
+        #expect(!SaveCoordinator.batchTakes(.text("a"), filter: .images, skipRepeats: true, last: nil))
+    }
+
+    @Test func rendersRichTextAsSimpleHTML() {
+        let text = NSMutableAttributedString(string: "Hi <you> ", attributes: [.font: NSFont.systemFont(ofSize: 13)])
+        text.append(NSAttributedString(string: "bold", attributes: [.font: NSFont.boldSystemFont(ofSize: 13)]))
+        text.append(NSAttributedString(string: " link", attributes: [.link: URL(string: "https://example.com")!]))
+        let html = BatchRender.html(from: text)
+        #expect(html.contains("Hi &lt;you&gt; "))
+        #expect(html.contains("<strong>bold</strong>"))
+        #expect(html.contains("<a href=\"https://example.com\"> link</a>"))
+    }
+
+    @Test func writesOneHTMLPageWithEverything() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-batch-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let document = BatchDocument(kind: .html, url: folder.appendingPathComponent("Run.html"), labels: true)
+        try document.add(.text("first <copy>"), app: "Safari", date: Date())
+        try document.add(.image(png()), app: nil, date: Date())
+        try document.add(.files([URL(fileURLWithPath: "/tmp/a b.txt")]), app: "Finder", date: Date())
+        #expect(document.count == 3)
+        let html = try String(contentsOf: document.url, encoding: .utf8)
+        #expect(html.contains("<pre>first &lt;copy&gt;</pre>"))
+        #expect(html.contains("· Safari"))
+        #expect(html.contains("data:image/png;base64,"))
+        #expect(html.contains("width=\"4\" height=\"3\""))
+        #expect(html.contains("file:///tmp/a%20b.txt"))
+        #expect(html.contains("3 items"))
+    }
+
+    @Test func writesMarkdownWithImagesBeside() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-batch-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let document = BatchDocument(kind: .md, url: folder.appendingPathComponent("Run.md"), labels: false)
+        try document.add(.text("note"), app: nil, date: Date())
+        try document.add(.image(png()), app: nil, date: Date())
+        let markdown = try String(contentsOf: document.url, encoding: .utf8)
+        #expect(markdown == "# Run\n\nnote\n\n---\n\n![Image 002.png](Run%20files/Image%20002.png)\n")
+        #expect(FileManager.default.fileExists(atPath: document.assetsFolder.appendingPathComponent("Image 002.png").path))
+    }
+
+    @Test func writesPlainTextAndRTFD() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-batch-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let text = BatchDocument(kind: .txt, url: folder.appendingPathComponent("Run.txt"), labels: false)
+        try text.add(.text("one"), app: nil, date: Date())
+        try text.add(.image(png()), app: nil, date: Date())
+        #expect(try String(contentsOf: text.url, encoding: .utf8) == "one\n\n[Image 4×3]\n")
+
+        let rich = BatchDocument(kind: .rtfd, url: folder.appendingPathComponent("Run.rtfd"), labels: true)
+        try rich.add(.text("hello"), app: "Notes", date: Date())
+        try rich.add(.image(png()), app: nil, date: Date())
+        let contents = try FileManager.default.contentsOfDirectory(atPath: rich.url.path)
+        #expect(contents.contains("TXT.rtf"))
+        #expect(contents.contains("Image 002.png"))
+    }
+}

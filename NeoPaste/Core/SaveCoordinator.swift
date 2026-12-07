@@ -18,11 +18,17 @@ final class SaveCoordinator: ObservableObject {
     @Published private(set) var recents: [URL] = []
     @Published private(set) var batchActive = false
     @Published private(set) var batchCount = 0
+    /// The document this Batch Mode run writes into, once its first copy has arrived.
+    @Published private(set) var batchDocumentURL: URL?
 
     private let monitor = ClipboardMonitor.shared
     private var batchFolder: URL?
     private var batchIdleTask: Task<Void, Never>?
-    private let batchIdleMinutes = 10
+    private var batchStarted = Date()
+    private var batchInto = BatchInto.files
+    private var batchKind = BatchDocument.Kind.rtfd
+    private var batchDocument: BatchDocument?
+    private var lastBatchContent: ClipboardContent?
     private static let appendable: Set<String> = ["txt", "md", "csv", "json", "html", "xml", "svg", "py", "js", "swift", "sh", "sql", "css", "c"]
 
     private init() {
@@ -254,7 +260,11 @@ final class SaveCoordinator: ObservableObject {
 
     func toggleBatch() { setBatch(!batchActive) }
 
-    func setBatch(_ on: Bool) {
+    /// Where the running batch is saving: its document, or else its folder.
+    var batchDestination: URL? { batchDocumentURL ?? batchFolder }
+
+    /// Turns Batch Mode on or off. `into` and `document` override Settings for this run only.
+    func setBatch(_ on: Bool, into: BatchInto? = nil, document: BatchDocument.Kind? = nil) {
         guard on != batchActive else { return }
         if on {
             var base = FileSaver.destinationFolder(for: .empty)
@@ -263,35 +273,58 @@ final class SaveCoordinator: ObservableObject {
                 guard let chosen = Self.askForBatchFolder(startingAt: base) else { return }
                 base = chosen
             }
-            if Prefs.batchSubfolder {
-                let formatter = DateFormatter()
-                formatter.locale = Locale(identifier: "en_US_POSIX")
-                formatter.dateFormat = "yyyy-MM-dd HH.mm"
-                batchFolder = base.appendingPathComponent("NeoPaste Batch \(formatter.string(from: Date()))", isDirectory: true)
+            batchStarted = Date()
+            batchInto = into ?? (document != nil ? .document : Prefs.batchInto)
+            batchKind = document ?? Prefs.batchDocument
+            // A document already holds the whole run, so it needs no folder of its own.
+            if Prefs.batchSubfolder, batchInto == .files {
+                batchFolder = base.appendingPathComponent(batchRunName, isDirectory: true)
             } else {
                 batchFolder = base
             }
+            batchDocument = nil
+            batchDocumentURL = nil
+            lastBatchContent = nil
             batchCount = 0
             batchActive = true
-            HUD.shared.info(String(localized: "Batch Mode is on"), subtitle: String(localized: "Everything you copy is saved automatically."),
-                            symbol: "square.stack.3d.down.right.fill")
+            let subtitle = batchInto == .document
+                ? String(localized: "Everything you copy goes into one document.")
+                : String(localized: "Everything you copy is saved automatically.")
+            HUD.shared.info(String(localized: "Batch Mode is on"), subtitle: subtitle, symbol: "square.stack.3d.down.right.fill")
             restartBatchIdleTimer()
         } else {
             batchIdleTask?.cancel()
             batchActive = false
-            let folder = batchFolder
+            let destination = batchDestination
+            // Added to Recent Saves only now: mid-run, Append or Replace would be overwritten by the next copy.
+            if let document = batchDocumentURL { remember(document) }
             batchFolder = nil
-            if batchCount > 0, let folder {
+            batchDocument = nil
+            batchDocumentURL = nil
+            lastBatchContent = nil
+            if batchCount > 0, let destination {
+                let items = batchCount == 1 ? String(localized: "1 item") : String(localized: "\(batchCount) items")
                 let files = batchCount == 1 ? String(localized: "1 file") : String(localized: "\(batchCount) files")
-                HUD.shared.info(String(localized: "Batch finished — \(files) saved"),
-                                subtitle: String(localized: "In \(SaveLocation.displayPath(folder)) — click to show"),
-                                symbol: "checkmark.circle.fill", url: folder)
-                Notifier.shared.saved(folder, title: String(localized: "Batch finished — \(files) saved"),
-                                      body: String(localized: "In \(SaveLocation.displayPath(folder)). Click to show in Finder."))
+                let title = batchInto == .document
+                    ? String(localized: "Batch finished — \(items) in \(destination.lastPathComponent)")
+                    : String(localized: "Batch finished — \(files) saved")
+                let place = SaveLocation.displayPath(batchInto == .document ? destination.deletingLastPathComponent() : destination)
+                HUD.shared.info(title, subtitle: String(localized: "In \(place) — click to show"),
+                                symbol: "checkmark.circle.fill", url: destination)
+                Notifier.shared.saved(destination, title: title,
+                                      body: String(localized: "In \(place). Click to show in Finder."))
             } else {
                 HUD.shared.info(String(localized: "Batch Mode is off"), symbol: "square.stack.3d.down.right")
             }
         }
+    }
+
+    /// "NeoPaste Batch 2026-12-07 14.03": the name of a run's folder or document.
+    private var batchRunName: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH.mm"
+        return "NeoPaste Batch \(formatter.string(from: batchStarted))"
     }
 
     private static func askForBatchFolder(startingAt folder: URL) -> URL? {
@@ -308,19 +341,58 @@ final class SaveCoordinator: ObservableObject {
         return panel.url
     }
 
+    /// Whether Batch Mode should take `content`, given what it took last.
+    static func batchTakes(_ content: ClipboardContent, filter: BatchFilter, skipRepeats: Bool,
+                           last: ClipboardContent?) -> Bool {
+        guard filter.accepts(content) else { return false }
+        return !(skipRepeats && content == last)
+    }
+
     private func handleNewCopy(_ content: ClipboardContent) {
-        guard batchActive, Prefs.batchFilter.accepts(content) else { return }
-        let format = SmartFormat.defaultFormat(for: content)
-        guard let url = saveDirectly(content, format: format, quiet: true) else { return }
+        guard batchActive, Self.batchTakes(content, filter: Prefs.batchFilter, skipRepeats: Prefs.batchSkipRepeats,
+                                           last: lastBatchContent) else { return }
+        let saved: URL?
+        if batchInto == .document {
+            saved = addToBatchDocument(content)
+        } else {
+            saved = saveDirectly(content, format: SmartFormat.defaultFormat(for: content), quiet: true)
+        }
+        guard let url = saved else { return }
+        lastBatchContent = content
         batchCount += 1
         HUD.shared.saved(url, title: String(localized: "Batch Mode · \(batchCount) saved"))
         Sound.saved()
         restartBatchIdleTimer()
     }
 
+    private func addToBatchDocument(_ content: ClipboardContent) -> URL? {
+        do {
+            return try SaveLocation.withAccess(to: SaveLocation.folder()) {
+                let document: BatchDocument
+                if let current = batchDocument {
+                    document = current
+                } else {
+                    guard let folder = batchFolder else { throw SaveError.folderUnavailable }
+                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                    let target = folder.appendingPathComponent(batchRunName).appendingPathExtension(batchKind.rawValue)
+                    document = BatchDocument(kind: batchKind, url: FileNamer.unique(target), labels: Prefs.batchLabels)
+                    batchDocument = document
+                }
+                // The app in front when the clipboard changed is, in practice, the one that copied.
+                try document.add(content, app: NSWorkspace.shared.frontmostApplication?.localizedName, date: Date())
+                batchDocumentURL = document.url
+                return document.url
+            }
+        } catch {
+            report(error)
+            return nil
+        }
+    }
+
     private func restartBatchIdleTimer() {
         batchIdleTask?.cancel()
-        let minutes = batchIdleMinutes
+        let minutes = Prefs.batchIdle.rawValue
+        guard minutes > 0 else { return }
         batchIdleTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(minutes) * 60 * 1_000_000_000)
             guard !Task.isCancelled else { return }

@@ -230,7 +230,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Objekte"
+            "value": "%lld Einträge"
           }
         },
         "es": {
@@ -342,7 +342,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 Objekt"
+            "value": "1 Eintrag"
           }
         },
         "es": {
@@ -389,6 +389,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 satır"
+          }
+        }
+      }
+    },
+    "A File for Each Copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Datei pro Kopie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo por copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier par copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kopya için bir dosya"
+          }
+        }
+      }
+    },
+    "A file for each copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Datei pro Kopie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo por cada copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier par copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kopya için bir dosya"
           }
         }
       }
@@ -445,6 +501,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her tür için bir klasör"
+          }
+        }
+      }
+    },
+    "A small heading such as “14:03:22 · Safari” above every copy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine kleine Überschrift wie „14:03:22 · Safari“ über jeder Kopie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pequeño encabezado como «14:03:22 · Safari» sobre cada copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un petit titre comme « 14:03:22 · Safari » au-dessus de chaque copie."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kopyanın üstünde “14:03:22 · Safari” gibi küçük bir başlık."
           }
         }
       }
@@ -533,6 +617,62 @@
         }
       }
     },
+    "After 10 minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 10 Minuten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras 10 minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après 10 minutes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 dakika sonra"
+          }
+        }
+      }
+    },
+    "After 30 minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 30 Minuten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras 30 minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après 30 minutes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dakika sonra"
+          }
+        }
+      }
+    },
     "After Saving": {
       "localizations": {
         "de": {
@@ -557,6 +697,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydettikten Sonra"
+          }
+        }
+      }
+    },
+    "After an hour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach einer Stunde"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras una hora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après une heure"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir saat sonra"
           }
         }
       }
@@ -1149,6 +1317,34 @@
         }
       }
     },
+    "Batch Mode into one document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus in ein Dokument"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Lote en un solo documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Lot dans un seul document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod tek belgeye"
+          }
+        }
+      }
+    },
     "Batch Mode is off": {
       "localizations": {
         "de": {
@@ -1233,6 +1429,34 @@
         }
       }
     },
+    "Batch Mode — Collect in One Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus — in einem Dokument sammeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Lote — reunir en un documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Lot — tout réunir dans un document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod — tek belgede topla"
+          }
+        }
+      }
+    },
     "Batch Mode — Save Every Copy": {
       "localizations": {
         "de": {
@@ -1257,6 +1481,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod — Her Kopyayı Kaydet"
+          }
+        }
+      }
+    },
+    "Batch finished — %@ in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapel beendet — %1$@ in %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lote terminado — %1$@ en %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lot terminé — %1$@ dans %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu işlem bitti — %2$@ içinde %1$@"
           }
         }
       }
@@ -2129,6 +2381,34 @@
         }
       }
     },
+    "Collect the run in one document instead of a file for each copy. Leave empty to follow Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Durchgang in einem Dokument sammeln statt einer Datei pro Kopie. Leer lassen, um den Einstellungen zu folgen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reunir la sesión en un documento en vez de un archivo por copia. Déjalo vacío para seguir los ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réunir la session dans un document plutôt qu’un fichier par copie. Laisser vide pour suivre les réglages."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturumu her kopya için bir dosya yerine tek belgede topla. Ayarları izlemek için boş bırakın."
+          }
+        }
+      }
+    },
     "Command line": {
       "localizations": {
         "de": {
@@ -2633,6 +2913,34 @@
         }
       }
     },
+    "Copying the same thing twice in a row saves it once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird dasselbe zweimal hintereinander kopiert, wird es nur einmal gesichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar lo mismo dos veces seguidas lo guarda una sola vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier deux fois de suite la même chose ne l’enregistre qu’une fois."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı şeyi art arda iki kez kopyalamak onu bir kez kaydeder."
+          }
+        }
+      }
+    },
     "Couldn’t check for updates": {
       "localizations": {
         "de": {
@@ -2913,6 +3221,34 @@
         }
       }
     },
+    "Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokument"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "de": {
@@ -3189,6 +3525,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her şey"
+          }
+        }
+      }
+    },
+    "Everything you copy goes into one document.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was du kopierst, landet in einem Dokument."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que copias va a un solo documento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce que vous copiez va dans un seul document."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyaladığınız her şey tek bir belgeye girer."
           }
         }
       }
@@ -4257,6 +4621,34 @@
         }
       }
     },
+    "Into One Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ein Dokument"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un solo documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans un seul document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek belgeye"
+          }
+        }
+      }
+    },
     "Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.": {
       "localizations": {
         "de": {
@@ -4365,6 +4757,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her uygulamada çalışan klavye kısayolları"
+          }
+        }
+      }
+    },
+    "Label each copy with the time and app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Kopie mit Uhrzeit und App beschriften"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiquetar cada copia con la hora y la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquer l’heure et l’app pour chaque copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kopyayı saat ve uygulamayla etiketle"
           }
         }
       }
@@ -4589,6 +5009,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düşük kalite daha küçük dosyalar üretir."
+          }
+        }
+      }
+    },
+    "Markdown": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
           }
         }
       }
@@ -5237,6 +5685,34 @@
         }
       }
     },
+    "Never": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asla"
+          }
+        }
+      }
+    },
     "New version": {
       "localizations": {
         "de": {
@@ -5657,6 +6133,62 @@
         }
       }
     },
+    "One document for the whole run": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Dokument für den ganzen Durchgang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo documento para toda la sesión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul document pour toute la session"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm oturum için tek belge"
+          }
+        }
+      }
+    },
+    "One self-contained page with pictures and PDFs inside. Opens in any browser.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine eigenständige Seite mit Bildern und PDFs darin. Öffnet sich in jedem Browser."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una página independiente con imágenes y PDF dentro. Se abre en cualquier navegador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une page autonome contenant images et PDF. S’ouvre dans n’importe quel navigateur."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görselleri ve PDF’leri içinde barındıran tek sayfa. Her tarayıcıda açılır."
+          }
+        }
+      }
+    },
     "Only for “Save into the frontmost Finder window”: asks Finder which folder is open.": {
       "localizations": {
         "de": {
@@ -5709,6 +6241,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ dosyasını aç"
+          }
+        }
+      }
+    },
+    "Open Batch Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapeldokument öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el documento del lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le document du lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu belgeyi aç"
           }
         }
       }
@@ -6189,6 +6749,34 @@
         }
       }
     },
+    "Pictures and PDFs go in a folder next to the document and are linked from it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder und PDFs kommen in einen Ordner neben dem Dokument und werden darin verlinkt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las imágenes y PDF van a una carpeta junto al documento, que los enlaza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les images et PDF vont dans un dossier à côté du document, qui les relie."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görseller ve PDF’ler belgenin yanındaki bir klasöre konur ve belgeden bağlanır."
+          }
+        }
+      }
+    },
     "Plain Text": {
       "localizations": {
         "de": {
@@ -6213,6 +6801,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düz Metin"
+          }
+        }
+      }
+    },
+    "Plain text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiner Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto sin formato"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte brut"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz metin"
           }
         }
       }
@@ -6325,6 +6941,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik politikası"
+          }
+        }
+      }
+    },
+    "Put copies in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopien ablegen in"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar las copias en"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer les copies dans"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyaları şuraya koy"
           }
         }
       }
@@ -7253,6 +7897,34 @@
         }
       }
     },
+    "Rich text with images (RTFD)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formatierter Text mit Bildern (RTFD)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto enriquecido con imágenes (RTFD)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte enrichi avec images (RTFD)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görselli zengin metin (RTFD)"
+          }
+        }
+      }
+    },
     "Rotate Left": {
       "localizations": {
         "de": {
@@ -8177,6 +8849,34 @@
         }
       }
     },
+    "Show Batch Folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelordner zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar la carpeta del lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le dossier du lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu klasörü göster"
+          }
+        }
+      }
+    },
     "Show a banner when a file is saved. Optional.": {
       "localizations": {
         "de": {
@@ -8313,6 +9013,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atla"
+          }
+        }
+      }
+    },
+    "Skip repeated copies": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholte Kopien überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir copias repetidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les copies répétées"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrarlanan kopyaları atla"
           }
         }
       }
@@ -8457,6 +9185,34 @@
         }
       }
     },
+    "Start Batch Mode Into": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus starten in"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar el modo Lote en"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer le mode Lot dans"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Modu şuraya başlat"
+          }
+        }
+      }
+    },
     "Step %lld of %lld": {
       "localizations": {
         "de": {
@@ -8569,6 +9325,34 @@
         }
       }
     },
+    "Text keeps its styling and pictures sit in line. Opens in TextEdit, Pages and Word.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text behält seine Formatierung, Bilder stehen im Text. Öffnet sich in TextEdit, Pages und Word."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto conserva su formato y las imágenes van en línea. Se abre en TextEdit, Pages y Word."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le texte garde sa mise en forme et les images sont dans le texte. S’ouvre dans TextEdit, Pages et Word."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin biçimini korur, görseller metnin içinde yer alır. TextEdit, Pages ve Word ile açılır."
+          }
+        }
+      }
+    },
     "Text only": {
       "localizations": {
         "de": {
@@ -8593,6 +9377,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca metin"
+          }
+        }
+      }
+    },
+    "Text only. Pictures and PDFs are noted by size, not kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Text. Bilder und PDFs werden nur vermerkt, nicht gesichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo texto. Las imágenes y PDF se mencionan, no se guardan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte seul. Les images et PDF sont signalés, pas conservés."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca metin. Görseller ve PDF’ler kaydedilmez, yalnızca belirtilir."
           }
         }
       }
@@ -9157,6 +9969,34 @@
         }
       }
     },
+    "Turn off when idle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Inaktivität ausschalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar tras inactividad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver après inactivité"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boştayken kapat"
+          }
+        }
+      }
+    },
     "Turns Batch Mode on or off. While it is on, NeoPaste saves everything you copy.": {
       "localizations": {
         "de": {
@@ -9629,6 +10469,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Web Bağlantısı (.webloc)"
+          }
+        }
+      }
+    },
+    "Web page (HTML)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webseite (HTML)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página web (HTML)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page web (HTML)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web sayfası (HTML)"
           }
         }
       }

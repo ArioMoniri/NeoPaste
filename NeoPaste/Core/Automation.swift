@@ -87,9 +87,13 @@ struct SetBatchModeIntent: AppIntent {
     @Parameter(title: "On", default: true)
     var on: Bool
 
+    @Parameter(title: "Into One Document",
+               description: "Collect the run in one document instead of a file for each copy. Leave empty to follow Settings.")
+    var oneDocument: Bool?
+
     @MainActor
     func perform() async throws -> some IntentResult {
-        SaveCoordinator.shared.setBatch(on)
+        SaveCoordinator.shared.setBatch(on, into: oneDocument.map { $0 ? .document : .files })
         return .result()
     }
 }
