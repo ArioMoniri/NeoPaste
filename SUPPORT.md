@@ -1,6 +1,6 @@
 # Support
 
-NeoPaste is a free app maintained by one person, so support happens in the open on GitHub.
+NeoPaste is maintained by one person. You can ask for help, report a problem or suggest a feature from inside the app (Settings → About → Report a Problem or Suggest a Feature), or on GitHub.
 
 ## Where to ask
 

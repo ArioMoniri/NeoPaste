@@ -228,6 +228,34 @@ enum Windows {
         }
     }
 
+    static func showReleaseHistory() {
+        show("releases", title: String(localized: "What’s New in NeoPaste"), style: [.titled, .closable, .resizable, .fullSizeContentView],
+             size: NSSize(width: 580, height: 660), resizable: true) {
+            ReleaseHistoryView()
+        } configure: { transparentTitleBar($0) }
+    }
+
+    static func showPage(_ page: OnlineContent.Page) {
+        show("page-\(page.rawValue)", title: page.title, style: [.titled, .closable, .resizable, .fullSizeContentView],
+             size: NSSize(width: 600, height: 640), resizable: true) {
+            OnlinePageView(page: page)
+        } configure: { transparentTitleBar($0) }
+    }
+
+    static func showFeedback() {
+        show("feedback", title: String(localized: "Report a Problem or Suggest a Feature"),
+             style: [.titled, .closable, .resizable, .fullSizeContentView],
+             size: NSSize(width: 580, height: 700), resizable: true) {
+            FeedbackView { close("feedback") }
+        } configure: { transparentTitleBar($0) }
+    }
+
+    private static func transparentTitleBar(_ window: NSWindow) {
+        window.titlebarAppearsTransparent = true
+        window.titleVisibility = .hidden
+        window.isMovableByWindowBackground = true
+    }
+
     #if !APPSTORE
     static func showWhatsNew() {
         show("whatsnew", title: String(localized: "Software Update"), style: [.titled, .closable, .fullSizeContentView],
@@ -242,6 +270,7 @@ enum Windows {
     #endif
 
     static func show<Content: View>(_ id: String, title: String, style: NSWindow.StyleMask, size: NSSize? = nil,
+                                    resizable: Bool = false,
                                     @ViewBuilder content: () -> Content,
                                     configure: (NSWindow) -> Void = { _ in }) {
         if let window = windows[id] {
@@ -262,7 +291,7 @@ enum Windows {
             controller.sizingOptions = []
             window.setContentSize(size)
             window.contentMinSize = size
-            window.contentMaxSize = size
+            if !resizable { window.contentMaxSize = size }
         } else {
             window.setContentSize(controller.view.fittingSize)
         }
