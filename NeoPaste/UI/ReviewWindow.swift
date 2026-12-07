@@ -656,7 +656,8 @@ struct WhatsNewView: View {
                 status
             }
         }
-        .frame(width: 540, height: 600)
+        // Fills the window, title-bar strip included; a fixed height would leave a gap below.
+        .frame(minWidth: 540, maxWidth: .infinity, minHeight: 600, maxHeight: .infinity)
         .ignoresSafeArea(.container, edges: .top)
         .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: isDownloading)
     }
