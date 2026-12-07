@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var updateTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        CrashReporter.install()
         Prefs.registerDefaults()
         Appearance.apply()
         Notifier.shared.install()
@@ -66,6 +67,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             subtitle: String(localized: "See what’s new in Settings → About."), symbol: "sparkles")
         }
         defaults.set(AppInfo.version, forKey: Keys.lastSeenVersion)
+
+        // After a crash, offer to send what was recorded, once the menu-bar icon is in place.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            Task { @MainActor in CrashReporter.offerToSend() }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -242,7 +248,14 @@ enum Windows {
         } configure: { transparentTitleBar($0) }
     }
 
-    static func showFeedback() {
+    /// Answers to fill in when the report form next opens, such as a crash log.
+    static var feedbackDraft: FeedbackDraft?
+
+    static func showFeedback(draft: FeedbackDraft? = nil) {
+        if let draft {
+            feedbackDraft = draft
+            close("feedback")
+        }
         show("feedback", title: String(localized: "Report a Problem or Suggest a Feature"),
              style: [.titled, .closable, .resizable, .fullSizeContentView],
              size: NSSize(width: 580, height: 700), resizable: true) {

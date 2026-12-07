@@ -368,6 +368,13 @@ private struct MarkdownBlocksView: View {
 
 // MARK: - Report a problem or suggest a feature
 
+/// Answers to put in the report form before it opens, keyed by the form's field ids.
+struct FeedbackDraft {
+    let form: String
+    let title: String
+    let values: [String: String]
+}
+
 /// The repository's issue forms, filled in here and sent without leaving NeoPaste.
 struct FeedbackView: View {
     let close: () -> Void
@@ -550,6 +557,17 @@ struct FeedbackView: View {
         forms = loaded.isEmpty ? [IssueForm.fallback] : loaded
         selected = forms.first?.id ?? ""
         prefill()
+        if let draft = Windows.feedbackDraft {
+            Windows.feedbackDraft = nil
+            if forms.contains(where: { $0.id == draft.form }) { selected = draft.form }
+            title = draft.title
+            for (key, value) in draft.values {
+                // A field the form doesn't have goes into the first long text field instead.
+                let target = form?.fields.contains { $0.id == key } == true ? key
+                    : form?.fields.first { $0.kind == .textarea }?.id
+                if let target { values[target] = [values[target], value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n") }
+            }
+        }
         loading = false
     }
 
