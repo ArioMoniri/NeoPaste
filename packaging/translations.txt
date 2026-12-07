@@ -118,11 +118,6 @@ Auch benachrichtigen, wenn eine Datei gesichert wurde
 M’avertir aussi lorsqu’un fichier est enregistré
 Avisarme también cuando se guarde un archivo
 Bir dosya kaydedildiğinde ayrıca bildir
-= Also post a notification
-Zusätzlich eine Mitteilung senden
-Envoyer aussi une notification
-Enviar también una notificación
-Ayrıca bildirim gönder
 = Always the same
 Immer dasselbe
 Toujours la même
@@ -643,11 +638,6 @@ Aus der Menüleiste
 Depuis la barre des menus
 Desde la barra de menús
 Menü çubuğundan
-= Full changelog
-Vollständiges Änderungsprotokoll
-Journal complet des modifications
-Registro de cambios completo
-Tüm değişiklik günlüğü
 = General
 Allgemein
 Général
@@ -1428,11 +1418,6 @@ Banner anzeigen, wenn eine Datei gesichert wurde. Optional.
 Afficher une bannière lorsqu’un fichier est enregistré. Facultatif.
 Mostrar un aviso cuando se guarde un archivo. Opcional.
 Bir dosya kaydedildiğinde başlık göster. İsteğe bağlı.
-= Show a confirmation at the top of the screen
-Bestätigung oben auf dem Bildschirm anzeigen
-Afficher une confirmation en haut de l’écran
-Mostrar una confirmación en la parte superior de la pantalla
-Ekranın üstünde bir onay göster
 = Show in Finder (hold ⌥ to open)
 Im Finder zeigen (⌥ halten zum Öffnen)
 Afficher dans le Finder (maintenez ⌥ pour ouvrir)
@@ -1683,11 +1668,6 @@ Neuerungen
 Nouveautés
 Novedades
 Yenilikler
-= What’s new in %@
-Neuerungen in %@
-Nouveautés de %@
-Novedades de %@
-%@ yenilikleri
 = What’s on the clipboard
 Inhalt der Zwischenablage
 Le contenu du presse-papiers
@@ -1723,11 +1703,6 @@ Mit dem Kurzbefehl
 Avec le raccourci
 Con el atajo
 Kısayolla
-= You have %@.
-Installiert ist %@.
-Vous avez la version %@.
-Tienes la versión %@.
-Sizde %@ var.
 = Your data
 Deine Daten
 Vos données
@@ -1778,3 +1753,58 @@ Updates kommen über den Mac App Store.
 Les mises à jour arrivent par le Mac App Store.
 Las actualizaciones llegan a través del Mac App Store.
 Güncellemeler Mac App Store üzerinden gelir.
+= %@ and %lld more
+%1$@ und %2$lld weitere
+%1$@ et %2$lld autres
+%1$@ y %2$lld más
+%1$@ ve %2$lld değişiklik daha
+= Show each save
+Jedes Sichern anzeigen
+Afficher chaque enregistrement
+Mostrar cada guardado
+Her kaydı göster
+= Errors and updates always show at the top of the screen.
+Fehler und Updates erscheinen immer oben auf dem Bildschirm.
+Les erreurs et les mises à jour s’affichent toujours en haut de l’écran.
+Los errores y las actualizaciones siempre aparecen en la parte superior de la pantalla.
+Hatalar ve güncellemeler her zaman ekranın üstünde gösterilir.
+= At the top of the screen
+Oben auf dem Bildschirm
+En haut de l’écran
+En la parte superior de la pantalla
+Ekranın üstünde
+= In Notification Center
+In der Mitteilungszentrale
+Dans le centre de notifications
+En el centro de notificaciones
+Bildirim Merkezi’nde
+= Both
+Beides
+Les deux
+Ambos
+İkisi de
+= Nowhere
+Nirgends
+Nulle part
+En ningún sitio
+Hiçbir yerde
+= NeoPaste %@
+NeoPaste %@
+NeoPaste %@
+NeoPaste %@
+NeoPaste %@
+= New version
+Neue Version
+Nouvelle version
+Nueva versión
+Yeni sürüm
+= You have %@
+Installiert ist %@
+Vous avez la version %@
+Tienes la versión %@
+Sizde %@ var
+= Full release notes
+Alle Versionshinweise
+Notes de version complètes
+Notas de la versión completas
+Tüm sürüm notları

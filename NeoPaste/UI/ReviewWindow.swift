@@ -631,69 +631,105 @@ enum TextTools {
 }
 
 #if !APPSTORE
-/// Shown when an update is available: what changed, and one button to install it.
+/// Shown when an update is available: what changed, grouped and readable, and one button to install it.
 struct WhatsNewView: View {
     let close: () -> Void
     @ObservedObject private var updater = Updater.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(spacing: 0) {
             if let release = updater.available {
-                HStack(spacing: 12) {
-                    LogoView(size: 48)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("What’s new in \(release.version)").font(.title3.bold())
-                        Text("You have \(AppInfo.version).").foregroundStyle(.secondary)
-                    }
-                }
+                header(release)
                 ScrollView {
-                    Text(Self.render(release.notes))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .textSelection(.enabled)
-                        .padding(12)
-                }
-                .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
-                .clipShape(RoundedRectangle.squircle(Radius.card))
-
-                if isDownloading {
-                    HStack(spacing: 8) {
-                        ProgressView().controlSize(.small)
-                        Text("Downloading and verifying… NeoPaste will reopen by itself.")
-                            .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 18) {
+                        ForEach(ReleaseNotes.sections(of: release.notes)) { section in
+                            SectionView(section: section)
+                        }
                     }
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+                    .padding(.horizontal, 22)
+                    .padding(.vertical, 16)
                 }
-                HStack {
-                    Link("Full changelog", destination: release.page)
-                    Spacer()
-                    Button("Later", action: close).keyboardShortcut(.cancelAction)
-                    Button(release.dmg == nil ? String(localized: "Open Download Page") : String(localized: "Install and Relaunch")) {
-                        Task { await updater.install(release) }
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(updater.state == .downloading(release))
-                }
+                Divider()
+                footer(release)
             } else {
-                Spacer()
-                VStack(spacing: 8) {
-                    Image(systemName: failed == nil ? "checkmark.circle" : "exclamationmark.triangle")
-                        .font(.system(size: 40)).foregroundStyle(.secondary)
-                    Text(failed ?? String(localized: "NeoPaste is up to date."))
-                        .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity)
-                Spacer()
-                HStack {
-                    Spacer()
-                    Button("Close", action: close).keyboardShortcut(.defaultAction)
-                }
+                status
             }
         }
-        .padding(20)
-        .frame(width: 460, height: 480)
+        // Fills the window, title-bar strip included; a fixed height would leave a gap below.
+        .frame(minWidth: 540, maxWidth: .infinity, minHeight: 600, maxHeight: .infinity)
+        .ignoresSafeArea(.container, edges: .top)
         .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: isDownloading)
+    }
+
+    private func header(_ release: ReleaseInfo) -> some View {
+        HStack(spacing: 14) {
+            LogoView(size: 58)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("NeoPaste \(release.version)").font(.system(size: 22, weight: .bold))
+                HStack(spacing: 6) {
+                    Text("New version")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7).padding(.vertical, 2)
+                        .background(Color.accentColor, in: Capsule())
+                    Text("You have \(AppInfo.version)").foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 22)
+        .padding(.top, 44)
+        .padding(.bottom, 16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(colors: [Color.accentColor.opacity(0.16), Color.accentColor.opacity(0.02)],
+                           startPoint: .top, endPoint: .bottom)
+        )
+        .overlay(alignment: .bottom) { Divider() }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func footer(_ release: ReleaseInfo) -> some View {
+        HStack(spacing: 10) {
+            if isDownloading {
+                ProgressView().controlSize(.small)
+                Text("Downloading and verifying… NeoPaste will reopen by itself.")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .transition(.opacity)
+            } else {
+                Button("Full release notes") { NSWorkspace.shared.open(release.page) }
+                    .buttonStyle(.link)
+                    .noFocusRing()
+            }
+            Spacer()
+            Button("Later", action: close).keyboardShortcut(.cancelAction)
+            Button(release.dmg == nil ? String(localized: "Open Download Page") : String(localized: "Install and Relaunch")) {
+                Task { await updater.install(release) }
+            }
+            .buttonStyle(.borderedProminent)
+            .keyboardShortcut(.defaultAction)
+            .disabled(isDownloading)
+        }
+        .padding(.horizontal, 22)
+        .padding(.vertical, 14)
+    }
+
+    private var status: some View {
+        VStack(spacing: 10) {
+            Spacer()
+            Image(systemName: failed == nil ? "checkmark.circle" : "exclamationmark.triangle")
+                .font(.system(size: 40)).foregroundStyle(.secondary)
+            Text(failed ?? String(localized: "NeoPaste is up to date."))
+                .multilineTextAlignment(.center)
+            Spacer()
+            HStack {
+                Spacer()
+                Button("Close", action: close).keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(22)
+        .padding(.top, 20)
     }
 
     private var isDownloading: Bool {
@@ -706,23 +742,121 @@ struct WhatsNewView: View {
         return nil
     }
 
-    /// Release notes are Markdown; show them with basic formatting, line by line.
-    static func render(_ notes: String) -> AttributedString {
-        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        let cleaned = notes
-            .components(separatedBy: .newlines)
-            .map { line -> String in
-                let trimmed = line.trimmingCharacters(in: .whitespaces)
-                if trimmed.hasPrefix("#") {
-                    return "**" + trimmed.drop { $0 == "#" || $0 == " " } + "**"
+    private struct SectionView: View {
+        let section: ReleaseNotes.Section
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                if let title = section.title {
+                    Label(title, systemImage: section.symbol)
+                        .font(.system(size: 12, weight: .semibold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(section.tint)
                 }
-                if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") {
-                    return "•  " + trimmed.dropFirst(2)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(section.items.enumerated()), id: \.offset) { index, item in
+                        if index > 0 { Divider().padding(.leading, 34) }
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Image(systemName: "circle.fill")
+                                .font(.system(size: 6))
+                                .foregroundStyle(section.tint)
+                                .frame(width: 14)
+                            VStack(alignment: .leading, spacing: 2) {
+                                if let title = item.title {
+                                    Text(title).font(.system(size: 13, weight: .semibold))
+                                }
+                                Text(ReleaseNotes.inline(item.text))
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(item.title == nil ? .primary : .secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 9)
+                    }
                 }
-                return line
+                .background(.quaternary.opacity(0.45), in: .squircle(Radius.card))
             }
-            .joined(separator: "\n")
-        return (try? AttributedString(markdown: cleaned, options: options)) ?? AttributedString(notes)
+            .textSelection(.enabled)
+        }
+    }
+}
+
+/// Splits release notes (Markdown from CHANGELOG.md) into titled groups of short items.
+enum ReleaseNotes {
+    struct Item: Equatable {
+        var title: String?
+        var text: String
+    }
+
+    struct Section: Identifiable, Equatable {
+        var title: String?
+        var items: [Item]
+        var id: String { (title ?? "") + "\(items.count)" }
+
+        var symbol: String {
+            switch title?.lowercased() {
+            case "added": return "sparkles"
+            case "changed": return "arrow.triangle.2.circlepath"
+            case "fixed": return "wrench.and.screwdriver"
+            case "removed": return "minus.circle"
+            case "security": return "lock.shield"
+            default: return "list.bullet"
+            }
+        }
+
+        var tint: Color {
+            switch title?.lowercased() {
+            case "added": return .green
+            case "fixed": return .orange
+            case "removed": return .red
+            case "security": return .purple
+            default: return .accentColor
+            }
+        }
+    }
+
+    static func sections(of notes: String) -> [Section] {
+        var sections: [Section] = []
+        var current = Section(title: nil, items: [])
+        func flush() {
+            if !current.items.isEmpty { sections.append(current) }
+        }
+        for raw in notes.components(separatedBy: .newlines) {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            // The checksum and install notes the release adds come after a rule.
+            if line == "---" { break }
+            if line.isEmpty || line.hasPrefix(">") { continue }
+            if line.hasPrefix("#") {
+                flush()
+                current = Section(title: String(line.drop { $0 == "#" || $0 == " " }), items: [])
+            } else if line.hasPrefix("- ") || line.hasPrefix("* ") {
+                current.items.append(item(from: String(line.dropFirst(2))))
+            } else if !current.items.isEmpty {
+                current.items[current.items.count - 1].text += " " + line
+            } else {
+                current.items.append(Item(title: nil, text: line))
+            }
+        }
+        flush()
+        return sections
+    }
+
+    /// "**Name**: what it does" becomes a title and a description.
+    static func item(from text: String) -> Item {
+        guard text.hasPrefix("**"), let end = text.range(of: "**", range: text.index(text.startIndex, offsetBy: 2)..<text.endIndex) else {
+            return Item(title: nil, text: text)
+        }
+        let title = String(text[text.index(text.startIndex, offsetBy: 2)..<end.lowerBound])
+        var rest = text[end.upperBound...].drop { $0 == ":" || $0 == " " || $0 == "—" || $0 == "-" }
+        if let first = rest.first { rest = Substring(String(first).uppercased()) + rest.dropFirst() }
+        return rest.isEmpty ? Item(title: nil, text: title) : Item(title: title, text: String(rest))
+    }
+
+    static func inline(_ markdown: String) -> AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: markdown, options: options)) ?? AttributedString(markdown)
     }
 }
 #endif
