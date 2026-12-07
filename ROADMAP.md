@@ -44,6 +44,12 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Command-line tool
 - French, German, Spanish and Turkish
 
+## Shipped in 1.7.0
+
+- Batch Mode into one document: rich text with images, a self-contained web page, Markdown or plain text, updated after every copy
+- Labels with the time and source app, skipping repeated copies, and a choice of idle timeout
+- Batch options from the command line, URLs and Shortcuts
+
 ## Next
 
 Nothing is queued. The list that was here came from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents"), and all but one item on it is now built. New ideas go through [feature requests](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).

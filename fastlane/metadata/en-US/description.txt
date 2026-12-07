@@ -23,7 +23,7 @@ ORGANISING
 • Recent saves in the menu
 
 BATCH MODE
-Turn on Batch Mode and everything you copy is saved into a dated folder until you turn it off. Useful when collecting quotes, screenshots or references.
+Turn on Batch Mode and everything you copy is saved until you turn it off: each copy as its own file in a dated folder, or all of them in one document that grows as you copy. The document can be rich text with pictures in line, a single web page, Markdown or plain text, with each copy labelled by time and app. Useful when collecting quotes, screenshots or research.
 
 OTHER
 • Light, dark or system appearance

@@ -17,7 +17,7 @@ Open the Shortcuts app, add an action and search for NeoPaste.
 | --- | --- | --- |
 | Save Clipboard as a File | Saves the clipboard in the save folder. An optional Format, for example `png` or `md`. | The saved file, for the next action to use |
 | Copy a File’s Contents | Puts the text, image or PDF inside a file on the clipboard | Nothing |
-| Set Batch Mode | Turns Batch Mode on or off | Nothing |
+| Set Batch Mode | Turns Batch Mode on or off. **Into One Document** collects the run in one file; leave it empty to follow Settings | Nothing |
 
 ## Command line
 
@@ -36,6 +36,8 @@ The `neopaste` tool is inside the app at `NeoPaste.app/Contents/Resources/neopas
 | `neopaste replace` | Writes the clipboard over the last saved file |
 | `neopaste copy FILE` | Puts the file's text, image or PDF on the clipboard |
 | `neopaste batch on` / `off` | Turns Batch Mode on or off. Without a word, switches it |
+| `neopaste batch on --document [FORMAT]` | Starts a run that collects every copy in one document: `rtfd`, `html`, `md` or `txt`. Without a format, the one chosen in Settings |
+| `neopaste batch on --files` | Starts a run that saves each copy as its own file, whatever Settings say |
 | `neopaste pause on` / `off` | Stops or resumes keeping copies. Without a word, switches |
 | `neopaste review` | Opens Review and Edit |
 | `neopaste settings` | Opens Settings |
@@ -59,6 +61,7 @@ screencapture -c -i && neopaste save --format png
 | `neopaste://replace` | Writes the clipboard over the last saved file |
 | `neopaste://copy?path=/Users/me/notes.txt` | Puts the file's contents on the clipboard. Without `path`, asks for a file |
 | `neopaste://batch?on=1` | Turns Batch Mode on (`on=0` turns it off; without `on`, switches it) |
+| `neopaste://batch?on=1&into=document&format=html` | Starts a run into one document. `into` is `files` or `document`; `format` is `rtfd`, `html`, `md` or `txt` and implies `into=document` |
 | `neopaste://pause?on=1` | Stops keeping copies (`on=0` resumes; without `on`, switches) |
 | `neopaste://review` | Opens Review and Edit |
 | `neopaste://settings` | Opens Settings |

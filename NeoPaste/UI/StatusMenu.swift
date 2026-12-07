@@ -196,6 +196,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             batch.keyEquivalent = key.lowercased()
             batch.keyEquivalentModifierMask = combo.modifiers
         }
+        if saver.batchActive, let destination = saver.batchDestination {
+            if saver.batchDocumentURL != nil {
+                let open = add(menu, String(localized: "Open Batch Document"), #selector(openBatchDestination), symbol: "doc.richtext")
+                open.toolTip = destination.lastPathComponent
+            } else if saver.batchCount > 0 {
+                add(menu, String(localized: "Show Batch Folder"), #selector(openBatchDestination), symbol: "folder")
+            }
+        }
 
         let pause = add(menu, String(localized: "Pause — Keep and Save Nothing"), #selector(togglePause), symbol: "pause.circle")
         pause.state = monitor.paused ? .on : .off
@@ -296,6 +304,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func review() { saver.review() }
     @objc private func append() { saver.appendToLastTextFile() }
     @objc private func toggleBatch() { saver.toggleBatch() }
+    @objc private func openBatchDestination() {
+        guard let destination = saver.batchDestination else { return }
+        if saver.batchDocumentURL != nil {
+            NSWorkspace.shared.open(destination)
+        } else {
+            NSWorkspace.shared.activateFileViewerSelecting([destination])
+        }
+    }
     @objc private func saveAll() { saver.saveAllHistory() }
     @objc private func clearHistory() { monitor.clearHistory() }
     @objc private func clearRecents() { saver.clearRecents() }

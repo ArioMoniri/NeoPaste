@@ -358,6 +358,11 @@ private struct SavingSettings: View {
     @AppStorage(Keys.folderOrganisation) private var organisation = FolderOrganisation.none.rawValue
     @AppStorage(Keys.batchSubfolder) private var batchSubfolder = true
     @AppStorage(Keys.batchAskFolder) private var batchAskFolder = false
+    @AppStorage(Keys.batchInto) private var batchInto = BatchInto.files.rawValue
+    @AppStorage(Keys.batchDocument) private var batchDocument = BatchDocument.Kind.rtfd.rawValue
+    @AppStorage(Keys.batchLabels) private var batchLabels = true
+    @AppStorage(Keys.batchSkipRepeats) private var batchSkipRepeats = true
+    @AppStorage(Keys.batchIdle) private var batchIdle = BatchIdle.tenMinutes.rawValue
 
     private var lossy: Bool { imageFormat == "jpg" || imageFormat == "heic" }
 
@@ -445,17 +450,48 @@ private struct SavingSettings: View {
                 Picker("Save", selection: $batchFilter) {
                     ForEach(BatchFilter.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                Picker("Put copies in", selection: $batchInto) {
+                    ForEach(BatchInto.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                if batchInto == BatchInto.document.rawValue {
+                    Picker("Document", selection: $batchDocument) {
+                        ForEach(BatchDocument.Kind.allCases) { Text($0.title).tag($0.rawValue) }
+                    }
+                    Text(documentHint).font(.callout).foregroundStyle(.secondary)
+                    Toggle(isOn: $batchLabels) {
+                        Text("Label each copy with the time and app")
+                        Text("A small heading such as “14:03:22 · Safari” above every copy.")
+                    }
+                }
+                Toggle(isOn: $batchSkipRepeats) {
+                    Text("Skip repeated copies")
+                    Text("Copying the same thing twice in a row saves it once.")
+                }
+                Picker("Turn off when idle", selection: $batchIdle) {
+                    ForEach(BatchIdle.allCases) { Text($0.title).tag($0.rawValue) }
+                }
                 Toggle(isOn: $batchAskFolder) {
                     Text("Ask where to save when Batch Mode starts")
                     Text("Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.")
                 }
-                Toggle(isOn: $batchSubfolder) {
-                    Text("Give each Batch Mode run its own folder")
-                    Text("Named “NeoPaste Batch” with the date and time it started.")
+                if batchInto == BatchInto.files.rawValue {
+                    Toggle(isOn: $batchSubfolder) {
+                        Text("Give each Batch Mode run its own folder")
+                        Text("Named “NeoPaste Batch” with the date and time it started.")
+                    }
                 }
             }
         }
         .settingsPane()
+    }
+
+    private var documentHint: String {
+        switch BatchDocument.Kind(rawValue: batchDocument) ?? .rtfd {
+        case .rtfd: return String(localized: "Text keeps its styling and pictures sit in line. Opens in TextEdit, Pages and Word.")
+        case .html: return String(localized: "One self-contained page with pictures and PDFs inside. Opens in any browser.")
+        case .md: return String(localized: "Pictures and PDFs go in a folder next to the document and are linked from it.")
+        case .txt: return String(localized: "Text only. Pictures and PDFs are noted by size, not kept.")
+        }
     }
 
     private var example: String {

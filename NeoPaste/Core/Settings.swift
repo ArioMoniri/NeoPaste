@@ -33,6 +33,11 @@ enum Keys {
     static let afterSave = "afterSave"
     static let openAfterSave = "openAfterSave"
     static let batchFilter = "batchFilter"
+    static let batchInto = "batchInto"
+    static let batchDocument = "batchDocumentFormat"
+    static let batchLabels = "batchLabels"
+    static let batchSkipRepeats = "batchSkipRepeats"
+    static let batchIdle = "batchIdleMinutes"
     static let rememberFormat = "rememberLastFormat"
     static let lastFormats = "lastFormats"
     static let excludedApps = "excludedApps"
@@ -93,6 +98,32 @@ enum BatchFilter: String, CaseIterable, Identifiable {
         case (.images, .image): return true
         case (.files, .files), (.files, .pdf): return true
         default: return false
+        }
+    }
+}
+
+/// Where Batch Mode puts what it saves.
+enum BatchInto: String, CaseIterable, Identifiable {
+    case files, document
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .files: return String(localized: "A file for each copy")
+        case .document: return String(localized: "One document for the whole run")
+        }
+    }
+}
+
+/// How long Batch Mode waits for a copy before it turns itself off.
+enum BatchIdle: Int, CaseIterable, Identifiable {
+    case tenMinutes = 10, halfHour = 30, hour = 60, never = 0
+    var id: Int { rawValue }
+    var title: String {
+        switch self {
+        case .tenMinutes: return String(localized: "After 10 minutes")
+        case .halfHour: return String(localized: "After 30 minutes")
+        case .hour: return String(localized: "After an hour")
+        case .never: return String(localized: "Never")
         }
     }
 }
@@ -168,6 +199,11 @@ struct Prefs {
             Keys.afterSave: AfterSave.nothing.rawValue,
             Keys.openAfterSave: false,
             Keys.batchFilter: BatchFilter.everything.rawValue,
+            Keys.batchInto: BatchInto.files.rawValue,
+            Keys.batchDocument: BatchDocument.Kind.rtfd.rawValue,
+            Keys.batchLabels: true,
+            Keys.batchSkipRepeats: true,
+            Keys.batchIdle: BatchIdle.tenMinutes.rawValue,
             Keys.rememberFormat: false,
             Keys.autoCheckUpdates: true
         ])
@@ -199,6 +235,13 @@ struct Prefs {
     static var afterSave: AfterSave { AfterSave(rawValue: d.string(forKey: Keys.afterSave) ?? "") ?? .nothing }
     static var openAfterSave: Bool { d.bool(forKey: Keys.openAfterSave) }
     static var batchFilter: BatchFilter { BatchFilter(rawValue: d.string(forKey: Keys.batchFilter) ?? "") ?? .everything }
+    static var batchInto: BatchInto { BatchInto(rawValue: d.string(forKey: Keys.batchInto) ?? "") ?? .files }
+    static var batchDocument: BatchDocument.Kind {
+        BatchDocument.Kind(rawValue: d.string(forKey: Keys.batchDocument) ?? "") ?? .rtfd
+    }
+    static var batchLabels: Bool { d.bool(forKey: Keys.batchLabels) }
+    static var batchSkipRepeats: Bool { d.bool(forKey: Keys.batchSkipRepeats) }
+    static var batchIdle: BatchIdle { BatchIdle(rawValue: d.integer(forKey: Keys.batchIdle)) ?? .tenMinutes }
     static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
     /// Bundle identifiers of apps whose copies are never kept or auto-saved.
     static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }

@@ -1808,3 +1808,148 @@ Alle Versionshinweise
 Notes de version complètes
 Notas de la versión completas
 Tüm sürüm notları
+= Rich text with images (RTFD)
+Formatierter Text mit Bildern (RTFD)
+Texte enrichi avec images (RTFD)
+Texto enriquecido con imágenes (RTFD)
+Görselli zengin metin (RTFD)
+= Web page (HTML)
+Webseite (HTML)
+Page web (HTML)
+Página web (HTML)
+Web sayfası (HTML)
+= Markdown
+Markdown
+Markdown
+Markdown
+Markdown
+= Plain text
+Reiner Text
+Texte brut
+Texto sin formato
+Düz metin
+= A file for each copy
+Eine Datei pro Kopie
+Un fichier par copie
+Un archivo por cada copia
+Her kopya için bir dosya
+= One document for the whole run
+Ein Dokument für den ganzen Durchgang
+Un seul document pour toute la session
+Un solo documento para toda la sesión
+Tüm oturum için tek belge
+= After 10 minutes
+Nach 10 Minuten
+Après 10 minutes
+Tras 10 minutos
+10 dakika sonra
+= After 30 minutes
+Nach 30 Minuten
+Après 30 minutes
+Tras 30 minutos
+30 dakika sonra
+= After an hour
+Nach einer Stunde
+Après une heure
+Tras una hora
+Bir saat sonra
+= Never
+Nie
+Jamais
+Nunca
+Asla
+= Everything you copy goes into one document.
+Alles, was du kopierst, landet in einem Dokument.
+Tout ce que vous copiez va dans un seul document.
+Todo lo que copias va a un solo documento.
+Kopyaladığınız her şey tek bir belgeye girer.
+= 1 item
+1 Eintrag
+1 élément
+1 elemento
+1 öğe
+= %lld items
+%lld Einträge
+%lld éléments
+%lld elementos
+%lld öğe
+= Batch finished — %@ in %@
+Stapel beendet — %1$@ in %2$@
+Lot terminé — %1$@ dans %2$@
+Lote terminado — %1$@ en %2$@
+Toplu işlem bitti — %2$@ içinde %1$@
+= Put copies in
+Kopien ablegen in
+Placer les copies dans
+Guardar las copias en
+Kopyaları şuraya koy
+= Document
+Dokument
+Document
+Documento
+Belge
+= Label each copy with the time and app
+Jede Kopie mit Uhrzeit und App beschriften
+Indiquer l’heure et l’app pour chaque copie
+Etiquetar cada copia con la hora y la app
+Her kopyayı saat ve uygulamayla etiketle
+= A small heading such as “14:03:22 · Safari” above every copy.
+Eine kleine Überschrift wie „14:03:22 · Safari“ über jeder Kopie.
+Un petit titre comme « 14:03:22 · Safari » au-dessus de chaque copie.
+Un pequeño encabezado como «14:03:22 · Safari» sobre cada copia.
+Her kopyanın üstünde “14:03:22 · Safari” gibi küçük bir başlık.
+= Skip repeated copies
+Wiederholte Kopien überspringen
+Ignorer les copies répétées
+Omitir copias repetidas
+Tekrarlanan kopyaları atla
+= Copying the same thing twice in a row saves it once.
+Wird dasselbe zweimal hintereinander kopiert, wird es nur einmal gesichert.
+Copier deux fois de suite la même chose ne l’enregistre qu’une fois.
+Copiar lo mismo dos veces seguidas lo guarda una sola vez.
+Aynı şeyi art arda iki kez kopyalamak onu bir kez kaydeder.
+= Turn off when idle
+Bei Inaktivität ausschalten
+Désactiver après inactivité
+Desactivar tras inactividad
+Boştayken kapat
+= Text keeps its styling and pictures sit in line. Opens in TextEdit, Pages and Word.
+Text behält seine Formatierung, Bilder stehen im Text. Öffnet sich in TextEdit, Pages und Word.
+Le texte garde sa mise en forme et les images sont dans le texte. S’ouvre dans TextEdit, Pages et Word.
+El texto conserva su formato y las imágenes van en línea. Se abre en TextEdit, Pages y Word.
+Metin biçimini korur, görseller metnin içinde yer alır. TextEdit, Pages ve Word ile açılır.
+= One self-contained page with pictures and PDFs inside. Opens in any browser.
+Eine eigenständige Seite mit Bildern und PDFs darin. Öffnet sich in jedem Browser.
+Une page autonome contenant images et PDF. S’ouvre dans n’importe quel navigateur.
+Una página independiente con imágenes y PDF dentro. Se abre en cualquier navegador.
+Görselleri ve PDF’leri içinde barındıran tek sayfa. Her tarayıcıda açılır.
+= Pictures and PDFs go in a folder next to the document and are linked from it.
+Bilder und PDFs kommen in einen Ordner neben dem Dokument und werden darin verlinkt.
+Les images et PDF vont dans un dossier à côté du document, qui les relie.
+Las imágenes y PDF van a una carpeta junto al documento, que los enlaza.
+Görseller ve PDF’ler belgenin yanındaki bir klasöre konur ve belgeden bağlanır.
+= Text only. Pictures and PDFs are noted by size, not kept.
+Nur Text. Bilder und PDFs werden nur vermerkt, nicht gesichert.
+Texte seul. Les images et PDF sont signalés, pas conservés.
+Solo texto. Las imágenes y PDF se mencionan, no se guardan.
+Yalnızca metin. Görseller ve PDF’ler kaydedilmez, yalnızca belirtilir.
+= Open Batch Document
+Stapeldokument öffnen
+Ouvrir le document du lot
+Abrir el documento del lote
+Toplu belgeyi aç
+= Show Batch Folder
+Stapelordner zeigen
+Afficher le dossier du lot
+Mostrar la carpeta del lote
+Toplu klasörü göster
+= Into One Document
+In ein Dokument
+Dans un seul document
+En un solo documento
+Tek belgeye
+= Collect the run in one document instead of a file for each copy. Leave empty to follow Settings.
+Den Durchgang in einem Dokument sammeln statt einer Datei pro Kopie. Leer lassen, um den Einstellungen zu folgen.
+Réunir la session dans un document plutôt qu’un fichier par copie. Laisser vide pour suivre les réglages.
+Reunir la sesión en un documento en vez de un archivo por copia. Déjalo vacío para seguir los ajustes.
+Oturumu her kopya için bir dosya yerine tek belgede topla. Ayarları izlemek için boş bırakın.

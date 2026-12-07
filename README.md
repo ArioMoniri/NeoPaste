@@ -161,7 +161,7 @@ Everything else is in the menu-bar menu:
 | Append to last text file | Add the copied text to the file you saved before. |
 | Replace last save | Write the clipboard over the file you saved last, keeping its name and place. |
 | Copy a File’s Contents | The reverse of a save: put a file’s text, image or PDF on the clipboard. |
-| Batch Mode | Save every copy automatically into one dated folder. Turns itself off after ten idle minutes. |
+| Batch Mode | Save every copy automatically, each as its own file in a dated folder, or all of them into one document that grows as you copy. |
 | Pause | Stop adding copies to Recent Copies and stop Batch Mode saving, until you switch it back. |
 | Recent Saves | Reopen something you saved. |
 
@@ -175,7 +175,7 @@ Everything else is in the menu-bar menu:
 | Images | Format, quality for JPEG and HEIC, and a maximum size. |
 | Text | Plain text, Markdown, RTF, HTML or PDF; smart formats can be switched off. |
 | After saving | Leave the clipboard, put the saved file on it, or clear it. Optionally open the file. |
-| Batch Mode | Ask for a folder when it starts; save everything, or only text, images or files. |
+| Batch Mode | A file per copy or one document (rich text with images, web page, Markdown or plain text); label copies with time and app; skip repeats; save everything or only text, images or files; ask for a folder; stop after 10 min, 30 min, an hour or never. |
 | Menu-bar icon | Always the same, or showing what is on the clipboard. |
 | Formats | Optionally remember the format you picked last for images and for text. |
 | Apps to ignore | Copies made in these apps are never kept or auto-saved (Settings → Privacy). |
@@ -198,7 +198,7 @@ There are four ways to drive NeoPaste without the menu:
 | Way | What you get |
 | --- | --- |
 | Shortcuts app | Three actions: **Save Clipboard as a File** (returns the file), **Copy a File’s Contents** and **Set Batch Mode** |
-| Command line | The `neopaste` tool: `neopaste save`, `neopaste copy notes.txt`, `neopaste batch on` |
+| Command line | The `neopaste` tool: `neopaste save`, `neopaste copy notes.txt`, `neopaste batch on --document html` |
 | URLs | `neopaste://save`, `neopaste://replace`, `neopaste://copy`, `neopaste://batch`, `neopaste://pause` |
 | Finder services | Right-click a folder → Services → **Save Clipboard Here**; a file → **Copy Contents to Clipboard** |
 
