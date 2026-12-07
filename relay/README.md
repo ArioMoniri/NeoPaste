@@ -29,7 +29,7 @@ npx wrangler deploy
 npx wrangler secret put GITHUB_TOKEN
 ```
 
-Paste the token when asked. `deploy` prints the address. Optional rate limit: see the comment in `wrangler.toml`.
+Paste the token when asked. `deploy` prints the address. The rate limit uses the KV namespace bound as `RATE_LIMIT` in `wrangler.toml`.
 
 ## Email fallback
 

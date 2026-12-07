@@ -2,9 +2,8 @@ name = "neopaste-relay"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
-# Optional: limits each address to a few reports an hour. Create it with
-#   npx wrangler kv namespace create RATE_LIMIT
-# and paste the id it prints below, then remove the comment marks.
-# [[kv_namespaces]]
-# binding = "RATE_LIMIT"
-# id = "paste-the-id-here"
+# Limits each address to a few reports an hour (see worker.js). The namespace was made in the
+# Cloudflare dashboard; keep this in step with it so a deploy from Terminal keeps the binding.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "cb028191ce1648b89d0122362d73c611"
