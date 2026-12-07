@@ -3,12 +3,20 @@ name: App Store status
 # Prints the app's price, the state of each App Store version and the latest builds, from the
 # App Store Connect API. Changes nothing unless cancel_review is ticked: then it first withdraws
 # the version waiting for review, so a newer one can be submitted with the Mac App Store workflow.
+# It also lists each version's screenshots and preview videos. With upload_previews ticked, it
+# uploads fastlane/app-previews/en-US/*.mp4 to the version that can still be edited (fastlane's
+# deliver uploads screenshots only, not preview videos).
 
 on:
   workflow_dispatch:
     inputs:
       cancel_review:
         description: 'Withdraw the version that is waiting for or in review'
+        required: false
+        type: boolean
+        default: false
+      upload_previews:
+        description: 'Upload the preview videos in fastlane/app-previews to the editable version'
         required: false
         type: boolean
         default: false
@@ -22,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
       - name: Install the JWT library
         run: pip install --quiet "pyjwt[crypto]==2.10.1"
 
@@ -32,9 +42,10 @@ jobs:
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           BUNDLE_ID: com.Falcon.NeoPaste
           CANCEL_REVIEW: ${{ inputs.cancel_review }}
+          UPLOAD_PREVIEWS: ${{ inputs.upload_previews }}
         shell: python
         run: |
-          import json, os, sys, time, urllib.request, urllib.error
+          import glob, hashlib, json, os, sys, time, urllib.request, urllib.error
           import jwt
 
           for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"):
@@ -46,7 +57,7 @@ jobs:
               {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"},
               os.environ["ASC_PRIVATE_KEY"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
 
-          def get(path, method="GET", payload=None):
+          def get(path, method="GET", payload=None, quiet=False):
               url = path if path.startswith("https://") else "https://api.appstoreconnect.apple.com" + path
               data = json.dumps(payload).encode() if payload is not None else None
               request = urllib.request.Request(url, data=data, method=method, headers={
@@ -56,7 +67,8 @@ jobs:
                       body = response.read()
                       return json.loads(body) if body else {}
               except urllib.error.HTTPError as error:
-                  print(f"{path}: HTTP {error.code} {error.read().decode()[:300]}")
+                  if not quiet:
+                      print(f"{path}: HTTP {error.code} {error.read().decode()[:300]}")
                   return None
 
           apps = get(f"/v1/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")
@@ -109,3 +121,84 @@ jobs:
           for build in (builds or {}).get("data", []):
               attributes = build["attributes"]
               print(f"  build {attributes['version']}: {attributes.get('processingState')}, uploaded {attributes.get('uploadedDate')}")
+
+          def media(version):
+              """Prints and returns the en-US screenshot and preview sets of a version."""
+              localizations = get(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations") or {}
+              for localization in localizations.get("data", []):
+                  if localization["attributes"]["locale"] != "en-US":
+                      continue
+                  for kind, items in (("appScreenshotSets", "appScreenshots"), ("appPreviewSets", "appPreviews")):
+                      sets = get(f"/v1/appStoreVersionLocalizations/{localization['id']}/{kind}") or {}
+                      if not sets.get("data"):
+                          print(f"    {items}: none")
+                      for media_set in sets.get("data", []):
+                          files = get(f"/v1/{kind}/{media_set['id']}/{items}") or {}
+                          states = [(f["attributes"].get("fileName"), (f["attributes"].get("assetDeliveryState") or {}).get("state"))
+                                    for f in files.get("data", [])]
+                          label = media_set["attributes"].get("screenshotDisplayType") or media_set["attributes"].get("previewType")
+                          print(f"    {items} ({label}): {len(states)} {states}")
+                  return localization
+              print("    no en-US localization")
+              return None
+
+          print("\n== Screenshots and preview videos ==")
+          editable = None
+          for version in (versions or {}).get("data", [])[:3]:
+              attributes = version["attributes"]
+              state = attributes.get("appVersionState") or attributes.get("appStoreState")
+              print(f"  {attributes['versionString']} ({state}):")
+              localization = media(version)
+              if editable is None and state in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"):
+                  editable = (version, localization)
+
+          if os.environ.get("UPLOAD_PREVIEWS") == "true":
+              print("\n== Uploading preview videos ==")
+              files = sorted(glob.glob("fastlane/app-previews/en-US/*.mp4"))
+              if not files:
+                  sys.exit("::error::No videos in fastlane/app-previews/en-US")
+              if editable is None or editable[1] is None:
+                  sys.exit("::error::No version can be edited now. A version waiting for or in review is locked: "
+                           "withdraw it (cancel_review) or wait for a new version, then run this again.")
+              version, localization = editable
+              sets = get(f"/v1/appStoreVersionLocalizations/{localization['id']}/appPreviewSets") or {}
+              preview_set = next((s for s in sets.get("data", []) if s["attributes"]["previewType"] == "DESKTOP"), None)
+              if preview_set is None:
+                  preview_set = get("/v1/appPreviewSets", "POST", {"data": {
+                      "type": "appPreviewSets", "attributes": {"previewType": "DESKTOP"},
+                      "relationships": {"appStoreVersionLocalization": {"data": {
+                          "type": "appStoreVersionLocalizations", "id": localization["id"]}}}}})["data"]
+              for old in (get(f"/v1/appPreviewSets/{preview_set['id']}/appPreviews") or {}).get("data", []):
+                  get(f"/v1/appPreviews/{old['id']}", "DELETE")
+                  print(f"  removed the old {old['attributes'].get('fileName')}")
+              for path in files:
+                  data = open(path, "rb").read()
+                  name = os.path.basename(path)
+                  preview = get("/v1/appPreviews", "POST", {"data": {
+                      "type": "appPreviews",
+                      "attributes": {"fileName": name, "fileSize": len(data), "mimeType": "video/mp4"},
+                      "relationships": {"appPreviewSet": {"data": {"type": "appPreviewSets", "id": preview_set["id"]}}}}})
+                  if preview is None:
+                      sys.exit(f"::error::Apple refused {name}")
+                  preview = preview["data"]
+                  for operation in preview["attributes"]["uploadOperations"]:
+                      chunk = data[operation["offset"]:operation["offset"] + operation["length"]]
+                      headers = {h["name"]: h["value"] for h in operation.get("requestHeaders", [])}
+                      request = urllib.request.Request(operation["url"], data=chunk, method=operation["method"], headers=headers)
+                      urllib.request.urlopen(request, timeout=120).read()
+                  done = get(f"/v1/appPreviews/{preview['id']}", "PATCH", {"data": {
+                      "type": "appPreviews", "id": preview["id"],
+                      "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+                  if done is None:
+                      sys.exit(f"::error::Couldn't finish uploading {name}")
+                  print(f"  uploaded {name} ({len(data)} bytes)")
+              for _ in range(20):
+                  time.sleep(30)
+                  previews = (get(f"/v1/appPreviewSets/{preview_set['id']}/appPreviews") or {}).get("data", [])
+                  states = [(p["attributes"]["assetDeliveryState"] or {}).get("state") for p in previews]
+                  print(f"  processing: {states}")
+                  if all(state in ("COMPLETE", "FAILED") for state in states):
+                      break
+              if any(state == "FAILED" for state in states):
+                  errors = [(p["attributes"]["assetDeliveryState"] or {}).get("errors") for p in previews]
+                  sys.exit(f"::error::Apple couldn't process a video: {errors}")
