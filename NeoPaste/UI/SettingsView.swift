@@ -643,7 +643,12 @@ private struct AboutRow: View {
     var body: some View {
         Button(action: action) {
             HStack {
-                Label(title, systemImage: symbol)
+                Label {
+                    Text(title)
+                } icon: {
+                    // A fixed width keeps the titles lined up whatever the symbol's shape.
+                    Image(systemName: symbol).frame(width: 18)
+                }
                 Spacer()
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
@@ -718,7 +723,11 @@ private struct AboutSettings: View {
                 AboutRow(title: String(localized: "Show the Welcome Guide Again"), symbol: "hand.wave") { Windows.showOnboarding() }
                 #if !APPSTORE
                 Link(destination: AppInfo.repoURL) {
-                    Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                    Label {
+                        Text("Source code on GitHub")
+                    } icon: {
+                        Image(systemName: "chevron.left.forwardslash.chevron.right").frame(width: 18)
+                    }
                 }
                 #endif
             } header: {
