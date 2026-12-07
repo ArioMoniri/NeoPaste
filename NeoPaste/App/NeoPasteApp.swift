@@ -203,6 +203,11 @@ enum Windows {
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
             window.isMovableByWindowBackground = true
+            // An empty toolbar makes the title bar taller, which moves the window buttons
+            // down and in, so they sit inside the sidebar panel instead of on its edge.
+            window.toolbar = NSToolbar(identifier: "NeoPasteSettings")
+            window.toolbarStyle = .unified
+            window.titlebarSeparatorStyle = .none
         }
     }
 

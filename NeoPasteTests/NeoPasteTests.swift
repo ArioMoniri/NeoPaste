@@ -93,8 +93,37 @@ struct CodecTests {
     #if !APPSTORE
     @Test func summarisesReleaseNotes() {
         let notes = "## What’s new\n\n- **Batch Mode.** Saves every copy.\n- Smart formats for code\n- A third thing"
-        #expect(Updater.highlights(of: notes) == "Batch Mode · Smart formats for code")
+        #expect(Updater.highlights(of: notes) == "Batch Mode and 2 more")
+        #expect(Updater.highlights(of: "- HTML and rich text can be saved as Markdown, with headings") == "HTML and rich text can be saved as…")
         #expect(Updater.highlights(of: "No bullets here") == "")
+    }
+
+    @Test func groupsReleaseNotes() {
+        let notes = """
+        > **Unsigned preview build.**
+
+        ### Added
+
+        - **Copy a File’s Contents**: the reverse of a save.
+        - New formats: web archive
+          and Windows icon.
+
+        ### Fixed
+
+        - A crash.
+
+        ---
+
+        SHA-256:
+        - not an item
+        """
+        let sections = ReleaseNotes.sections(of: notes)
+        #expect(sections.map(\.title) == ["Added", "Fixed"])
+        #expect(sections[0].items == [
+            ReleaseNotes.Item(title: "Copy a File’s Contents", text: "The reverse of a save."),
+            ReleaseNotes.Item(title: nil, text: "New formats: web archive and Windows icon."),
+        ])
+        #expect(sections[1].items.count == 1)
     }
     #endif
 

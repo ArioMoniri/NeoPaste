@@ -67,7 +67,8 @@ final class Updater: ObservableObject {
     /// Called at launch, on a timer and when the Mac wakes.
     func checkIfDue() {
         guard UserDefaults.standard.bool(forKey: Keys.autoCheckUpdates) else { return }
-        if let last = lastChecked, Date().timeIntervalSince(last) < Self.checkInterval {
+        // A fresh launch knows nothing yet, so it always asks once, however recent the last check was.
+        if state != .idle, let last = lastChecked, Date().timeIntervalSince(last) < Self.checkInterval {
             // Already known: remind once a day until it is installed.
             if available != nil { announce() }
             return
@@ -124,18 +125,19 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// The first two bullet points of the release notes, as one short line.
-    static func highlights(of notes: String, limit: Int = 2) -> String {
-        notes.components(separatedBy: .newlines)
+    /// The first change in the release notes, short enough for the banner, and how many more there are.
+    static func highlights(of notes: String) -> String {
+        let items = notes.components(separatedBy: .newlines)
+            .prefix { $0.trimmingCharacters(in: .whitespaces) != "---" }
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { $0.hasPrefix("- ") || $0.hasPrefix("* ") }
-            .prefix(limit)
-            .map { line -> String in
-                var text = String(line.dropFirst(2)).replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "`", with: "")
-                if let stop = text.firstIndex(where: { $0 == "." || $0 == ":" }) { text = String(text[..<stop]) }
-                return text.count > 48 ? String(text.prefix(47)) + "…" : text
-            }
-            .joined(separator: " · ")
+        guard let first = items.first else { return "" }
+        var text = String(first.dropFirst(2)).replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "`", with: "")
+        if let stop = text.firstIndex(where: { ".:,;(".contains($0) }) { text = String(text[..<stop]) }
+        text = text.trimmingCharacters(in: .whitespaces)
+        if text.count > 36 { text = String(text.prefix(35)).trimmingCharacters(in: .whitespaces) + "…" }
+        let more = items.count - 1
+        return more > 0 ? String(localized: "\(text) and \(more) more") : text
     }
 
     /// Downloads the update, verifies it, swaps the app and relaunches.
