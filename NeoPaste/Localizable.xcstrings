@@ -421,6 +421,34 @@
         }
       }
     },
+    "A crash report was saved. Sending it helps fix the problem. It holds technical details only, never what was on your clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Absturzbericht wurde gespeichert. Wenn du ihn sendest, hilft das, das Problem zu beheben. Er enthält nur technische Details, nie den Inhalt deiner Zwischenablage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó un informe de fallo. Enviarlo ayuda a corregir el problema. Solo contiene detalles técnicos, nunca lo que había en tu portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un rapport de plantage a été enregistré. L’envoyer aide à corriger le problème. Il ne contient que des détails techniques, jamais le contenu de votre presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir çökme raporu kaydedildi. Göndermek sorunun çözülmesine yardımcı olur. Yalnızca teknik ayrıntılar içerir, panondakileri asla içermez."
+          }
+        }
+      }
+    },
     "A file for each copy": {
       "localizations": {
         "de": {
@@ -501,6 +529,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her tür için bir klasör"
+          }
+        }
+      }
+    },
+    "A problem, an idea or a question.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Problem, eine Idee oder eine Frage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un problema, una idea o una pregunta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un problème, une idée ou une question."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sorun, bir fikir ya da bir soru."
+          }
+        }
+      }
+    },
+    "A short summary": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine kurze Zusammenfassung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un resumen breve"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un bref résumé"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa bir özet"
           }
         }
       }
@@ -753,6 +837,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farklı Kaydet, kaydetme paneli veya Gözden Geçir ve Düzenle’den bir biçim seçtikten sonra, sonraki resim veya metin aynı şekilde kaydedilir."
+          }
+        }
+      }
+    },
+    "All release notes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Versionshinweise"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las notas de la versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les notes de version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm sürüm notları"
           }
         }
       }
@@ -3277,6 +3389,34 @@
         }
       }
     },
+    "Don’t Send": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No enviar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas envoyer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderme"
+          }
+        }
+      }
+    },
     "Don’t save this item": {
       "localizations": {
         "de": {
@@ -3609,6 +3749,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnek: %@"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comentarios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commentaires"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Bildirim"
           }
         }
       }
@@ -4033,6 +4201,34 @@
         }
       }
     },
+    "From the NeoPaste project": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem NeoPaste-Projekt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del proyecto NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du projet NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste projesinden"
+          }
+        }
+      }
+    },
     "From the menu bar": {
       "localizations": {
         "de": {
@@ -4169,6 +4365,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yardım"
+          }
+        }
+      }
+    },
+    "Help and Support": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe und Support"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda y soporte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide et assistance"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardım ve Destek"
           }
         }
       }
@@ -4593,6 +4817,34 @@
         }
       }
     },
+    "Installed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installée"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklü"
+          }
+        }
+      }
+    },
     "Installing %@…": {
       "localizations": {
         "de": {
@@ -4705,6 +4957,34 @@
         }
       }
     },
+    "It goes straight to the developer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es geht direkt an den Entwickler."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega directamente al desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il est envoyé directement au développeur."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan geliştiriciye gider."
+          }
+        }
+      }
+    },
     "Italic": {
       "localizations": {
         "de": {
@@ -4757,6 +5037,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her uygulamada çalışan klavye kısayolları"
+          }
+        }
+      }
+    },
+    "Kind": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
           }
         }
       }
@@ -4957,6 +5265,34 @@
         }
       }
     },
+    "Loading…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleniyor…"
+          }
+        }
+      }
+    },
     "Longest side": {
       "localizations": {
         "de": {
@@ -5065,6 +5401,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menü çubuğu simgesi şunu gösterir"
+          }
+        }
+      }
+    },
+    "Message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachricht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj"
           }
         }
       }
@@ -5321,6 +5685,34 @@
         }
       }
     },
+    "NeoPaste couldn’t reach GitHub. Check your connection and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste konnte GitHub nicht erreichen. Prüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste no pudo conectar con GitHub. Comprueba tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste n’a pas pu joindre GitHub. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste GitHub’a ulaşamadı. Bağlantını kontrol edip yeniden dene."
+          }
+        }
+      }
+    },
     "NeoPaste couldn’t save the clipboard. Check the save folder in Settings.": {
       "localizations": {
         "de": {
@@ -5345,6 +5737,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste panoyu kaydedemedi. Ayarlar’da kayıt klasörünü denetleyin."
+          }
+        }
+      }
+    },
+    "NeoPaste couldn’t send it, so the report is on the clipboard. Paste it into an email to the developer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste konnte ihn nicht senden, daher liegt der Bericht in der Zwischenablage. Füge ihn in eine E-Mail an den Entwickler ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste no pudo enviarlo, así que el informe está en el portapapeles. Pégalo en un correo al desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste n’a pas pu l’envoyer : le rapport est dans le presse-papiers. Collez-le dans un e-mail au développeur."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste gönderemedi, bu yüzden rapor panoda. Geliştiriciye bir e-postaya yapıştır."
+          }
+        }
+      }
+    },
+    "NeoPaste crashed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste ist abgestürzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste falló"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste a planté"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste çöktü"
+          }
+        }
+      }
+    },
+    "NeoPaste goes online only when you open release notes or a help page, or send a report.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste geht nur online, wenn du Versionshinweise oder eine Hilfeseite öffnest oder einen Bericht sendest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste solo se conecta cuando abres las notas de la versión o una página de ayuda, o envías un informe."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste ne se connecte que quand vous ouvrez les notes de version ou une page d’aide, ou envoyez un rapport."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste yalnızca sürüm notlarını veya bir yardım sayfasını açtığında ya da rapor gönderdiğinde çevrimiçi olur."
+          }
+        }
+      }
+    },
+    "NeoPaste goes online to check for updates (you can turn this off in About), and when you open release notes, a help page or send a report.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste geht online, um nach Updates zu suchen (abschaltbar unter „Über“), und wenn du Versionshinweise oder eine Hilfeseite öffnest oder einen Bericht sendest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste se conecta para buscar actualizaciones (puedes desactivarlo en Acerca de) y cuando abres las notas de la versión, una página de ayuda o envías un informe."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste se connecte pour rechercher des mises à jour (désactivable dans À propos), et quand vous ouvrez les notes de version, une page d’aide ou envoyez un rapport."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste güncellemeleri denetlemek için (Hakkında’dan kapatılabilir) ve sürüm notlarını, bir yardım sayfasını açtığında ya da rapor gönderdiğinde çevrimiçi olur."
           }
         }
       }
@@ -5429,6 +5933,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste’in bu klasöre erişimi olmayabilir."
+          }
+        }
+      }
+    },
+    "NeoPaste quit unexpectedly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste wurde unerwartet beendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste se cerró de forma inesperada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste a quitté de manière inattendue"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste beklenmedik şekilde kapandı"
+          }
+        }
+      }
+    },
+    "NeoPaste quit unexpectedly.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste wurde unerwartet beendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste se cerró de forma inesperada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste a quitté de manière inattendue."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste beklenmedik şekilde kapandı."
           }
         }
       }
@@ -5709,6 +6269,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asla"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni"
           }
         }
       }
@@ -6917,6 +7505,34 @@
         }
       }
     },
+    "Privacy Policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik Politikası"
+          }
+        }
+      }
+    },
     "Privacy policy": {
       "localizations": {
         "de": {
@@ -7309,6 +7925,34 @@
         }
       }
     },
+    "Release notes and help pages come from the NeoPaste project and are read when you open them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versionshinweise und Hilfeseiten stammen aus dem NeoPaste-Projekt und werden beim Öffnen geladen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notas de la versión y las páginas de ayuda proceden del proyecto NeoPaste y se leen al abrirlas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notes de version et les pages d’aide viennent du projet NeoPaste et sont lues à l’ouverture."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm notları ve yardım sayfaları NeoPaste projesinden gelir ve açtığında okunur."
+          }
+        }
+      }
+    },
     "Remember the format I chose last": {
       "localizations": {
         "de": {
@@ -7589,6 +8233,34 @@
         }
       }
     },
+    "Report a Problem or Suggest a Feature": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem melden oder Funktion vorschlagen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informar de un problema o sugerir una función"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler un problème ou suggérer une fonction"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun Bildir veya Özellik Öner"
+          }
+        }
+      }
+    },
     "Report a problem or suggest a feature": {
       "localizations": {
         "de": {
@@ -7613,6 +8285,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sorun bildir veya özellik öner"
+          }
+        }
+      }
+    },
+    "Reports are public on GitHub. Don’t include private clipboard content.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichte sind auf GitHub öffentlich. Füge keine privaten Inhalte aus der Zwischenablage ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los informes son públicos en GitHub. No incluyas contenido privado del portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les rapports sont publics sur GitHub. N’y mettez pas de contenu privé du presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raporlar GitHub’da herkese açıktır. Özel pano içeriği ekleme."
+          }
+        }
+      }
+    },
+    "Required": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erforderlich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obligatorio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obligatoire"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zorunlu"
           }
         }
       }
@@ -7921,6 +8649,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görselli zengin metin (RTFD)"
+          }
+        }
+      }
+    },
+    "Roadmap": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadmap"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoja de ruta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feuille de route"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol Haritası"
           }
         }
       }
@@ -8597,6 +9353,34 @@
         }
       }
     },
+    "Security": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguridad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sécurité"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik"
+          }
+        }
+      }
+    },
     "See What’s New in %@…": {
       "localizations": {
         "de": {
@@ -8677,6 +9461,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tümünü Seç"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        }
+      }
+    },
+    "Send Report…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht senden …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar informe…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le rapport…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raporu Gönder…"
+          }
+        }
+      }
+    },
+    "Sending…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gesendet …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor…"
+          }
+        }
+      }
+    },
+    "Sent with: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet mit: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviado con: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyé avec : %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilen bilgi: %@"
           }
         }
       }
@@ -8957,6 +9853,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finder’da göster (açmak için ⌥ tuşunu basılı tutun)"
+          }
+        }
+      }
+    },
+    "Show the Welcome Guide Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommensanleitung erneut zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar de nuevo la guía de bienvenida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher à nouveau le guide de bienvenue"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılama Rehberini Yeniden Göster"
           }
         }
       }
@@ -9437,6 +10361,62 @@
         }
       }
     },
+    "Thank you. Mail has your report ready: press Send there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke. Dein Bericht liegt in Mail bereit: Klicke dort auf „Senden“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias. Tu informe está listo en Mail: pulsa Enviar allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci. Votre rapport est prêt dans Mail : cliquez sur Envoyer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler. Raporun Mail’de hazır: orada Gönder’e bas."
+          }
+        }
+      }
+    },
+    "Thank you. Your report was filed as number %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke. Dein Bericht wurde als Nummer %lld erfasst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias. Tu informe se registró con el número %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci. Votre rapport a été enregistré sous le numéro %lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler. Raporun %lld numarasıyla kaydedildi."
+          }
+        }
+      }
+    },
     "That file is not text, an image or a PDF, so it can’t be put on the clipboard.": {
       "localizations": {
         "de": {
@@ -9885,6 +10865,34 @@
         }
       }
     },
+    "Title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
+          }
+        }
+      }
+    },
     "Trim Spaces at Line Ends": {
       "localizations": {
         "de": {
@@ -9909,6 +10917,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Satır Sonlarındaki Boşlukları Kırp"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Dene"
           }
         }
       }
@@ -10529,6 +11565,62 @@
         }
       }
     },
+    "What’s New": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuigkeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilikler"
+          }
+        }
+      }
+    },
+    "What’s New in NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in NeoPaste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades de NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés de NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’teki Yenilikler"
+          }
+        }
+      }
+    },
     "What’s new": {
       "localizations": {
         "de": {
@@ -10777,6 +11869,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sizde %@ var"
+          }
+        }
+      }
+    },
+    "You have version %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast Version %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienes la versión %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la version %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm %@ yüklü."
           }
         }
       }

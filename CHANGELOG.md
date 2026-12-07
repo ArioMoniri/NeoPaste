@@ -2,7 +2,22 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.8.0] - 2026-12-07
+
+### Added
+
+- **Release notes, help and reports inside the app.** Settings → About shows every release's notes, the help pages (Help and Support, Privacy Policy, Security, Roadmap) and a form to report a problem or suggest a feature. All of it is read live from the NeoPaste project on GitHub and shown in NeoPaste's own windows, and the last copy is kept for when you're offline. Links between these pages stay in the app.
+- **Report a problem without leaving NeoPaste.** The form asks the same questions as the project's issue forms and fills in the NeoPaste and macOS versions. A report is filed for you; when that isn't possible, it opens as an email ready to send, or is copied to the clipboard.
+- **Crash reports.** If NeoPaste quits unexpectedly, the next launch offers to send a short report: the version, the kind of crash and where in the code it happened, never what was on your clipboard. Reports stay on your Mac unless you choose to send them.
+
+### Changed
+
+- The Mac App Store version can now go online, only when you open release notes, a help page or the report form.
+
+### Fixed
+
+- NeoPaste could quit after you cancelled the open or save panel of **Copy a File's Contents**, **Save As** or a Batch Mode choice and then clicked the menu-bar icon.
+- The menu-bar icon could stay hidden after a crash. It is now always shown at launch and keeps its place in the menu bar.
 
 ## [1.7.0] - 2026-12-07
 

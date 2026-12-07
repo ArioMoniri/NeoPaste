@@ -329,7 +329,13 @@ enum MiniYAML {
     }
 
     private static func stripComment(_ value: String) -> String {
-        guard !value.hasPrefix("\""), !value.hasPrefix("'"), let hash = value.range(of: " #") else { return value }
+        // In a quoted value, a comment can only start after the closing quote.
+        var start = value.startIndex
+        if let quote = value.first, quote == "\"" || quote == "'" {
+            guard let close = value.dropFirst().firstIndex(of: quote) else { return value }
+            start = close
+        }
+        guard let hash = value[start...].range(of: " #") else { return value }
         return value[..<hash.lowerBound].trimmingCharacters(in: .whitespaces)
     }
 

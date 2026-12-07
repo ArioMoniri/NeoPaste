@@ -1,8 +1,8 @@
 # Privacy policy for NeoPaste
 
-**Effective date:** 2026-12-06
+**Effective date:** 2026-12-07
 
-NeoPaste does not collect, store or share any personal information. There are no accounts, no analytics and no tracking.
+NeoPaste does not collect, store or share any personal information. There are no accounts, no analytics and no tracking. The only things that ever leave your Mac are a report or crash report you choose to send, described below.
 
 ## Clipboard content
 
@@ -17,8 +17,17 @@ Your settings are stored locally in macOS defaults on your Mac. They are not sen
 
 ## Network
 
-- **Direct-download build** (including Homebrew): asks GitHub's public API for the latest release, to check for updates. No information about you or your clipboard is included, but as with any web request GitHub sees your IP address; [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to that. You can turn the update check off in Settings → About.
-- **Mac App Store build**: makes no network requests. Updates come through the App Store.
+NeoPaste sends no information about you or your clipboard over the network. As with any web request, the server it talks to sees your IP address.
+
+- **Update check** (direct-download build only, including Homebrew): asks GitHub's public API for the latest release. Updates of the Mac App Store build come through the App Store. You can turn the update check off in Settings → About.
+- **Release notes and help pages** (both builds): when you open What's New, the release notes or a help page in Settings → About, NeoPaste reads them from the NeoPaste project on GitHub. A copy is kept on your Mac for when you're offline.
+- **Reports** (both builds): when you send a report from Settings → About, its title, your answers and the NeoPaste and macOS versions go to NeoPaste's relay service, which files them as a public issue in the NeoPaste project on GitHub. The relay keeps nothing. If it can't be reached, the report opens in Mail for you to send, or is copied to the clipboard. Nothing is sent until you press Send.
+
+[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to requests made to GitHub.
+
+## Crash reports
+
+If NeoPaste quits unexpectedly, it writes a short report on your Mac: the NeoPaste and macOS versions, the kind of crash and where in NeoPaste's code it happened. It never holds clipboard content. On the next launch NeoPaste asks whether to send it; if you agree, it opens in the report form for you to read before sending. If you don't, it is deleted.
 
 ## Permissions
 
@@ -40,4 +49,4 @@ If this policy changes, the new version will be published in this file with a ne
 
 ## Contact
 
-Questions about this policy can be asked in a [GitHub issue](https://github.com/ArioMoniri/NeoPaste/issues).
+Questions about this policy can be asked through Settings → About → Report a Problem or Suggest a Feature, or in a [GitHub issue](https://github.com/ArioMoniri/NeoPaste/issues).

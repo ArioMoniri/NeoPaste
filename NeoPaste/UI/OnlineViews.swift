@@ -329,13 +329,13 @@ private struct MarkdownBlocksView: View {
             Text(ReleaseNotes.inline(text)).fixedSize(horizontal: false, vertical: true)
         case .bullet(let text):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("•").foregroundStyle(.secondary)
+                Text(verbatim: "•").foregroundStyle(.secondary)
                 Text(ReleaseNotes.inline(text)).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.leading, 4)
         case .numbered(let number, let text):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("\(number).").foregroundStyle(.secondary).monospacedDigit()
+                Text(verbatim: "\(number).").foregroundStyle(.secondary).monospacedDigit()
                 Text(ReleaseNotes.inline(text)).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.leading, 4)
