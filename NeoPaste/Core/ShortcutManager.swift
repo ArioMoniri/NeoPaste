@@ -11,6 +11,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     case save
     case saveAsking
     case toggleBatch
+    case batchDocument
 
     var id: String { rawValue }
 
@@ -19,6 +20,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .save: return Keys.shortcutSave
         case .saveAsking: return Keys.shortcutSaveAsking
         case .toggleBatch: return Keys.shortcutBatch
+        case .batchDocument: return Keys.shortcutBatchDocument
         }
     }
 
@@ -27,13 +29,14 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .save: return String(localized: "Save clipboard")
         case .saveAsking: return String(localized: "Save and ask where")
         case .toggleBatch: return String(localized: "Turn Batch Mode on or off")
+        case .batchDocument: return String(localized: "Batch Mode into one document")
         }
     }
 
     var defaultCombo: KeyCombo? {
         switch self {
         case .save: return KeyCombo(key: .s, modifiers: [.command, .shift])
-        case .saveAsking, .toggleBatch: return nil
+        case .saveAsking, .toggleBatch, .batchDocument: return nil
         }
     }
 }

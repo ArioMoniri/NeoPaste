@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format is based on 
 - Each copy in a batch document can be labelled with the time and the app it came from, for example “14:03:22 · Safari”.
 - **Skip repeated copies**: copying the same thing twice in a row saves it once.
 - **Turn off when idle**: Batch Mode stops after 10 minutes, 30 minutes, an hour, or never.
+- **Start a run any way you like, on the spot**: the menu's **Start Batch Mode Into** lists a file for each copy and every document type, without changing Settings. A second global shortcut, **Batch Mode into one document**, starts and stops a one-document run (Settings → Shortcuts).
 - While Batch Mode runs, the menu offers **Open Batch Document** or **Show Batch Folder**.
 - Automation can choose for one run: `neopaste batch on --document html`, `neopaste://batch?on=1&into=document&format=md`, and an “Into One Document” option on the Set Batch Mode action in Shortcuts.
 

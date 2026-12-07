@@ -1953,3 +1953,23 @@ Den Durchgang in einem Dokument sammeln statt einer Datei pro Kopie. Leer lassen
 Réunir la session dans un document plutôt qu’un fichier par copie. Laisser vide pour suivre les réglages.
 Reunir la sesión en un documento en vez de un archivo por copia. Déjalo vacío para seguir los ajustes.
 Oturumu her kopya için bir dosya yerine tek belgede topla. Ayarları izlemek için boş bırakın.
+= Batch Mode into one document
+Stapelmodus in ein Dokument
+Mode Lot dans un seul document
+Modo Lote en un solo documento
+Toplu Mod tek belgeye
+= Batch Mode — Collect in One Document
+Stapelmodus — in einem Dokument sammeln
+Mode Lot — tout réunir dans un document
+Modo Lote — reunir en un documento
+Toplu Mod — tek belgede topla
+= Start Batch Mode Into
+Stapelmodus starten in
+Démarrer le mode Lot dans
+Iniciar el modo Lote en
+Toplu Modu şuraya başlat
+= A File for Each Copy
+Eine Datei pro Kopie
+Un fichier par copie
+Un archivo por copia
+Her kopya için bir dosya

@@ -196,6 +196,26 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             batch.keyEquivalent = key.lowercased()
             batch.keyEquivalentModifierMask = combo.modifiers
         }
+        if let combo = shortcuts.combos[.batchDocument], let key = combo.key?.description, key.count == 1, !saver.batchActive {
+            let item = add(menu, String(localized: "Batch Mode — Collect in One Document"), #selector(startBatchDocument),
+                           symbol: "doc.richtext")
+            item.keyEquivalent = key.lowercased()
+            item.keyEquivalentModifierMask = combo.modifiers
+        }
+        if !saver.batchActive {
+            // Start a run in a chosen way without changing Settings.
+            let startAs = NSMenuItem(title: String(localized: "Start Batch Mode Into"), action: nil, keyEquivalent: "")
+            startAs.image = NSImage(systemSymbolName: "square.stack.3d.down.right", accessibilityDescription: nil)
+            let sub = NSMenu()
+            add(sub, String(localized: "A File for Each Copy"), #selector(startBatchFiles), symbol: "folder")
+            sub.addItem(.separator())
+            for kind in BatchDocument.Kind.allCases {
+                let row = add(sub, kind.title, #selector(startBatchInto(_:)), symbol: kind.symbol)
+                row.representedObject = kind.rawValue
+            }
+            startAs.submenu = sub
+            menu.addItem(startAs)
+        }
         if saver.batchActive, let destination = saver.batchDestination {
             if saver.batchDocumentURL != nil {
                 let open = add(menu, String(localized: "Open Batch Document"), #selector(openBatchDestination), symbol: "doc.richtext")
@@ -304,6 +324,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func review() { saver.review() }
     @objc private func append() { saver.appendToLastTextFile() }
     @objc private func toggleBatch() { saver.toggleBatch() }
+    @objc private func startBatchDocument() { saver.setBatch(true, into: .document) }
+    @objc private func startBatchFiles() { saver.setBatch(true, into: .files) }
+    @objc private func startBatchInto(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String, let kind = BatchDocument.Kind(rawValue: raw) else { return }
+        saver.setBatch(true, into: .document, document: kind)
+    }
     @objc private func openBatchDestination() {
         guard let destination = saver.batchDestination else { return }
         if saver.batchDocumentURL != nil {

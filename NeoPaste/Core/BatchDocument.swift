@@ -20,8 +20,14 @@ final class BatchDocument {
             case .txt: return String(localized: "Plain text")
             }
         }
-        /// Whether pictures and PDFs end up in the document itself rather than as a note.
-        var keepsImages: Bool { self != .txt }
+        var symbol: String {
+            switch self {
+            case .rtfd: return "doc.richtext"
+            case .html: return "globe"
+            case .md: return "text.badge.checkmark"
+            case .txt: return "doc.plaintext"
+            }
+        }
     }
 
     let kind: Kind

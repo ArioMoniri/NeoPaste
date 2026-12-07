@@ -393,6 +393,34 @@
         }
       }
     },
+    "A File for Each Copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Datei pro Kopie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo por copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fichier par copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kopya için bir dosya"
+          }
+        }
+      }
+    },
     "A file for each copy": {
       "localizations": {
         "de": {
@@ -1289,6 +1317,34 @@
         }
       }
     },
+    "Batch Mode into one document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus in ein Dokument"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Lote en un solo documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Lot dans un seul document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod tek belgeye"
+          }
+        }
+      }
+    },
     "Batch Mode is off": {
       "localizations": {
         "de": {
@@ -1369,6 +1425,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod · %lld kaydedildi"
+          }
+        }
+      }
+    },
+    "Batch Mode — Collect in One Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus — in einem Dokument sammeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Lote — reunir en un documento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Lot — tout réunir dans un document"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod — tek belgede topla"
           }
         }
       }
@@ -9097,6 +9181,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod’u Başlat"
+          }
+        }
+      }
+    },
+    "Start Batch Mode Into": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus starten in"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar el modo Lote en"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer le mode Lot dans"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Modu şuraya başlat"
           }
         }
       }

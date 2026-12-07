@@ -161,7 +161,7 @@ Everything else is in the menu-bar menu:
 | Append to last text file | Add the copied text to the file you saved before. |
 | Replace last save | Write the clipboard over the file you saved last, keeping its name and place. |
 | Copy a File’s Contents | The reverse of a save: put a file’s text, image or PDF on the clipboard. |
-| Batch Mode | Save every copy automatically, each as its own file in a dated folder, or all of them into one document that grows as you copy. |
+| Batch Mode | Save every copy automatically, each as its own file in a dated folder, or all of them into one document that grows as you copy. **Start Batch Mode Into** picks the way for one run. Two shortcuts can be set: one that follows Settings and one that always collects into a document. |
 | Pause | Stop adding copies to Recent Copies and stop Batch Mode saving, until you switch it back. |
 | Recent Saves | Reopen something you saved. |
 

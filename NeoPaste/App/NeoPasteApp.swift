@@ -32,6 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
             case .saveAsking: SaveCoordinator.shared.saveNow(source: .shortcut, override: .askWhere)
             case .toggleBatch: SaveCoordinator.shared.toggleBatch()
+            case .batchDocument:
+                let saver = SaveCoordinator.shared
+                saver.setBatch(!saver.batchActive, into: .document)
             }
         }
         ShortcutManager.shared.start()
