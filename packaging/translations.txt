@@ -2188,3 +2188,18 @@ Gerade eben geprüft.
 Vérifié à l’instant.
 Comprobado ahora mismo.
 Az önce denetlendi.
+= Bring It Back
+Zurückholen
+Le faire réapparaître
+Recuperarlo
+Geri Getir
+= Can’t see the menu bar icon?
+Menüleistensymbol nicht sichtbar?
+Vous ne voyez pas l’icône de la barre des menus ?
+¿No ves el icono de la barra de menús?
+Menü çubuğu simgesini göremiyor musun?
+= Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.
+Setzt es wieder links neben die Menüleistensymbole. Wenn eine App wie Thaw, Ice oder Bartender deine Menüleiste verwaltet, blende NeoPaste auch dort ein. Die Einstellungen erreichst du immer, indem du NeoPaste erneut öffnest.
+Le remet à gauche des icônes de la barre des menus. Si une app comme Thaw, Ice ou Bartender gère votre barre des menus, affichez-y aussi NeoPaste. Vous pouvez toujours ouvrir les Réglages en rouvrant NeoPaste.
+Lo vuelve a poner a la izquierda de los iconos de la barra de menús. Si una app como Thaw, Ice o Bartender gestiona tu barra de menús, muestra NeoPaste también allí. Siempre puedes abrir los Ajustes abriendo NeoPaste de nuevo.
+Menü çubuğu simgelerinin soluna geri koyar. Menü çubuğunu Thaw, Ice veya Bartender gibi bir uygulama yönetiyorsa NeoPaste’i orada da göster. Ayarlar’ı her zaman NeoPaste’i yeniden açarak açabilirsin.

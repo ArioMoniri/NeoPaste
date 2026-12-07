@@ -327,6 +327,12 @@ private struct GeneralSettings: View {
                     Text("Menu bar icon shows")
                     Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
                 }
+                LabeledContent {
+                    Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
+                } label: {
+                    Text("Can’t see the menu bar icon?")
+                    Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
+                }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
@@ -922,7 +928,7 @@ private struct UpdateBanner<Action: View>: View {
             guard !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) { drift = true }
         }
-        .onChange(of: busy) { running in
+        .onChangeCompat(of: busy) { running in
             guard !reduceMotion else { return }
             if running {
                 spin = false
@@ -931,7 +937,7 @@ private struct UpdateBanner<Action: View>: View {
                 withAnimation(.easeOut(duration: 0.2)) { spin = false }
             }
         }
-        .onChange(of: acknowledged) { _ in
+        .onChangeCompat(of: acknowledged) { _ in
             guard !reduceMotion else { return }
             pop = true
             withAnimation(.spring(response: 0.35, dampingFraction: 0.45)) { pop = false }

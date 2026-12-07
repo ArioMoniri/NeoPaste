@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format is based on 
 
 - **Updates open by themselves.** When a new version is found, the Software Update window opens with its release notes and an Install and Relaunch button, instead of only a brief banner. It opens again at most once a day until you update. **Skip This Version** stops the reminders for that version.
 - Reports that can't be filed directly open as an email to the developer.
+- **Check Now** shows the check happening: the icon turns while NeoPaste asks for the latest version, then the result slides in and the seal pops. "Last checked now" reads "Checked just now".
+
+### Added
+
+- **Can't see the menu bar icon? Bring It Back** in Settings → General puts the icon back at the left of the menu-bar icons. Settings opens whenever you open NeoPaste again from Spotlight or Finder, even with the icon hidden.
 
 ## [1.8.0] - 2026-12-07
 

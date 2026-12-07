@@ -1737,6 +1737,34 @@
         }
       }
     },
+    "Bring It Back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurückholen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperarlo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le faire réapparaître"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Getir"
+          }
+        }
+      }
+    },
     "Calendar Event (.ics)": {
       "localizations": {
         "de": {
@@ -1901,6 +1929,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu, %@ olarak kaydedilemiyor"
+          }
+        }
+      }
+    },
+    "Can’t see the menu bar icon?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleistensymbol nicht sichtbar?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No ves el icono de la barra de menús?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous ne voyez pas l’icône de la barre des menus ?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu simgesini göremiyor musun?"
           }
         }
       }
@@ -7669,6 +7725,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydedilen dosyayı panoya koy"
+          }
+        }
+      }
+    },
+    "Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setzt es wieder links neben die Menüleistensymbole. Wenn eine App wie Thaw, Ice oder Bartender deine Menüleiste verwaltet, blende NeoPaste auch dort ein. Die Einstellungen erreichst du immer, indem du NeoPaste erneut öffnest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo vuelve a poner a la izquierda de los iconos de la barra de menús. Si una app como Thaw, Ice o Bartender gestiona tu barra de menús, muestra NeoPaste también allí. Siempre puedes abrir los Ajustes abriendo NeoPaste de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le remet à gauche des icônes de la barre des menus. Si une app comme Thaw, Ice ou Bartender gère votre barre des menus, affichez-y aussi NeoPaste. Vous pouvez toujours ouvrir les Réglages en rouvrant NeoPaste."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu simgelerinin soluna geri koyar. Menü çubuğunu Thaw, Ice veya Bartender gibi bir uygulama yönetiyorsa NeoPaste’i orada da göster. Ayarlar’ı her zaman NeoPaste’i yeniden açarak açabilirsin."
           }
         }
       }
