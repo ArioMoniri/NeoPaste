@@ -31,6 +31,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>NeoPasteFeedbackRelay</key>
+	<string></string>
+	<key>NeoPasteFeedbackEmail</key>
+	<string></string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationCategoryType</key>

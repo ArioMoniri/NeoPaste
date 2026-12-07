@@ -1,0 +1,10 @@
+name = "neopaste-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Optional: limits each address to a few reports an hour. Create it with
+#   npx wrangler kv namespace create RATE_LIMIT
+# and paste the id it prints below, then remove the comment marks.
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "paste-the-id-here"

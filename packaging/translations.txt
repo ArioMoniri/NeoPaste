@@ -1973,3 +1973,203 @@ Eine Datei pro Kopie
 Un fichier par copie
 Un archivo por copia
 Her kopya için bir dosya
+= Privacy Policy
+Datenschutzerklärung
+Politique de confidentialité
+Política de privacidad
+Gizlilik Politikası
+= Help and Support
+Hilfe und Support
+Aide et assistance
+Ayuda y soporte
+Yardım ve Destek
+= Security
+Sicherheit
+Sécurité
+Seguridad
+Güvenlik
+= Roadmap
+Roadmap
+Feuille de route
+Hoja de ruta
+Yol Haritası
+= NeoPaste couldn’t reach GitHub. Check your connection and try again.
+NeoPaste konnte GitHub nicht erreichen. Prüfe deine Verbindung und versuche es erneut.
+NeoPaste n’a pas pu joindre GitHub. Vérifiez votre connexion et réessayez.
+NeoPaste no pudo conectar con GitHub. Comprueba tu conexión e inténtalo de nuevo.
+NeoPaste GitHub’a ulaşamadı. Bağlantını kontrol edip yeniden dene.
+= Feedback
+Feedback
+Commentaires
+Comentarios
+Geri Bildirim
+= A problem, an idea or a question.
+Ein Problem, eine Idee oder eine Frage.
+Un problème, une idée ou une question.
+Un problema, una idea o una pregunta.
+Bir sorun, bir fikir ya da bir soru.
+= Message
+Nachricht
+Message
+Mensaje
+Mesaj
+= Try Again
+Erneut versuchen
+Réessayer
+Reintentar
+Yeniden Dene
+= Loading…
+Wird geladen …
+Chargement…
+Cargando…
+Yükleniyor…
+= What’s New in NeoPaste
+Neu in NeoPaste
+Nouveautés de NeoPaste
+Novedades de NeoPaste
+NeoPaste’teki Yenilikler
+= You have version %@.
+Du hast Version %@.
+Vous avez la version %@.
+Tienes la versión %@.
+Sürüm %@ yüklü.
+= Installed
+Installiert
+Installée
+Instalada
+Yüklü
+= New
+Neu
+Nouveau
+Nuevo
+Yeni
+= From the NeoPaste project
+Aus dem NeoPaste-Projekt
+Du projet NeoPaste
+Del proyecto NeoPaste
+NeoPaste projesinden
+= Report a Problem or Suggest a Feature
+Problem melden oder Funktion vorschlagen
+Signaler un problème ou suggérer une fonction
+Informar de un problema o sugerir una función
+Sorun Bildir veya Özellik Öner
+= It goes straight to the developer.
+Es geht direkt an den Entwickler.
+Il est envoyé directement au développeur.
+Llega directamente al desarrollador.
+Doğrudan geliştiriciye gider.
+= Kind
+Art
+Type
+Tipo
+Tür
+= Title
+Titel
+Titre
+Título
+Başlık
+= A short summary
+Eine kurze Zusammenfassung
+Un bref résumé
+Un resumen breve
+Kısa bir özet
+= Sent with: %@
+Gesendet mit: %@
+Envoyé avec : %@
+Enviado con: %@
+Gönderilen bilgi: %@
+= Reports are public on GitHub. Don’t include private clipboard content.
+Berichte sind auf GitHub öffentlich. Füge keine privaten Inhalte aus der Zwischenablage ein.
+Les rapports sont publics sur GitHub. N’y mettez pas de contenu privé du presse-papiers.
+Los informes son públicos en GitHub. No incluyas contenido privado del portapapeles.
+Raporlar GitHub’da herkese açıktır. Özel pano içeriği ekleme.
+= Required
+Erforderlich
+Obligatoire
+Obligatorio
+Zorunlu
+= Sending…
+Wird gesendet …
+Envoi…
+Enviando…
+Gönderiliyor…
+= Send
+Senden
+Envoyer
+Enviar
+Gönder
+= Thank you. Your report was filed as number %lld.
+Danke. Dein Bericht wurde als Nummer %lld erfasst.
+Merci. Votre rapport a été enregistré sous le numéro %lld.
+Gracias. Tu informe se registró con el número %lld.
+Teşekkürler. Raporun %lld numarasıyla kaydedildi.
+= Thank you. Mail has your report ready: press Send there.
+Danke. Dein Bericht liegt in Mail bereit: Klicke dort auf „Senden“.
+Merci. Votre rapport est prêt dans Mail : cliquez sur Envoyer.
+Gracias. Tu informe está listo en Mail: pulsa Enviar allí.
+Teşekkürler. Raporun Mail’de hazır: orada Gönder’e bas.
+= NeoPaste couldn’t send it, so the report is on the clipboard. Paste it into an email to the developer.
+NeoPaste konnte ihn nicht senden, daher liegt der Bericht in der Zwischenablage. Füge ihn in eine E-Mail an den Entwickler ein.
+NeoPaste n’a pas pu l’envoyer : le rapport est dans le presse-papiers. Collez-le dans un e-mail au développeur.
+NeoPaste no pudo enviarlo, así que el informe está en el portapapeles. Pégalo en un correo al desarrollador.
+NeoPaste gönderemedi, bu yüzden rapor panoda. Geliştiriciye bir e-postaya yapıştır.
+= NeoPaste quit unexpectedly
+NeoPaste wurde unerwartet beendet
+NeoPaste a quitté de manière inattendue
+NeoPaste se cerró de forma inesperada
+NeoPaste beklenmedik şekilde kapandı
+= A crash report was saved. Sending it helps fix the problem. It holds technical details only, never what was on your clipboard.
+Ein Absturzbericht wurde gespeichert. Wenn du ihn sendest, hilft das, das Problem zu beheben. Er enthält nur technische Details, nie den Inhalt deiner Zwischenablage.
+Un rapport de plantage a été enregistré. L’envoyer aide à corriger le problème. Il ne contient que des détails techniques, jamais le contenu de votre presse-papiers.
+Se guardó un informe de fallo. Enviarlo ayuda a corregir el problema. Solo contiene detalles técnicos, nunca lo que había en tu portapapeles.
+Bir çökme raporu kaydedildi. Göndermek sorunun çözülmesine yardımcı olur. Yalnızca teknik ayrıntılar içerir, panondakileri asla içermez.
+= Send Report…
+Bericht senden …
+Envoyer le rapport…
+Enviar informe…
+Raporu Gönder…
+= Don’t Send
+Nicht senden
+Ne pas envoyer
+No enviar
+Gönderme
+= NeoPaste crashed
+NeoPaste ist abgestürzt
+NeoPaste a planté
+NeoPaste falló
+NeoPaste çöktü
+= NeoPaste quit unexpectedly.
+NeoPaste wurde unerwartet beendet.
+NeoPaste a quitté de manière inattendue.
+NeoPaste se cerró de forma inesperada.
+NeoPaste beklenmedik şekilde kapandı.
+= NeoPaste goes online to check for updates (you can turn this off in About), and when you open release notes, a help page or send a report.
+NeoPaste geht online, um nach Updates zu suchen (abschaltbar unter „Über“), und wenn du Versionshinweise oder eine Hilfeseite öffnest oder einen Bericht sendest.
+NeoPaste se connecte pour rechercher des mises à jour (désactivable dans À propos), et quand vous ouvrez les notes de version, une page d’aide ou envoyez un rapport.
+NeoPaste se conecta para buscar actualizaciones (puedes desactivarlo en Acerca de) y cuando abres las notas de la versión, una página de ayuda o envías un informe.
+NeoPaste güncellemeleri denetlemek için (Hakkında’dan kapatılabilir) ve sürüm notlarını, bir yardım sayfasını açtığında ya da rapor gönderdiğinde çevrimiçi olur.
+= NeoPaste goes online only when you open release notes or a help page, or send a report.
+NeoPaste geht nur online, wenn du Versionshinweise oder eine Hilfeseite öffnest oder einen Bericht sendest.
+NeoPaste ne se connecte que quand vous ouvrez les notes de version ou une page d’aide, ou envoyez un rapport.
+NeoPaste solo se conecta cuando abres las notas de la versión o una página de ayuda, o envías un informe.
+NeoPaste yalnızca sürüm notlarını veya bir yardım sayfasını açtığında ya da rapor gönderdiğinde çevrimiçi olur.
+= What’s New
+Neuigkeiten
+Nouveautés
+Novedades
+Yenilikler
+= Show the Welcome Guide Again
+Willkommensanleitung erneut zeigen
+Afficher à nouveau le guide de bienvenue
+Mostrar de nuevo la guía de bienvenida
+Karşılama Rehberini Yeniden Göster
+= Release notes and help pages come from the NeoPaste project and are read when you open them.
+Versionshinweise und Hilfeseiten stammen aus dem NeoPaste-Projekt und werden beim Öffnen geladen.
+Les notes de version et les pages d’aide viennent du projet NeoPaste et sont lues à l’ouverture.
+Las notas de la versión y las páginas de ayuda proceden del proyecto NeoPaste y se leen al abrirlas.
+Sürüm notları ve yardım sayfaları NeoPaste projesinden gelir ve açtığında okunur.
+= All release notes
+Alle Versionshinweise
+Toutes les notes de version
+Todas las notas de la versión
+Tüm sürüm notları

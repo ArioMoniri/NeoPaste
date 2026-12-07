@@ -50,6 +50,11 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Labels with the time and source app, skipping repeated copies, and a choice of idle timeout
 - Batch options from the command line, URLs and Shortcuts
 
+## Shipped in 1.8.0
+
+- Release notes, help pages and a report form inside the app, read live from this repository
+- Crash reports, written on the Mac and sent only if you agree
+
 ## Next
 
 Nothing is queued. The list that was here came from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents"), and all but one item on it is now built. New ideas go through [feature requests](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).

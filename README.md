@@ -235,7 +235,12 @@ What happens to your data:
 - Clipboard content stays on your Mac. There is no account and no analytics.
 - Recent copies are held in memory only and are gone when you quit.
 - Copies that password managers mark as secret are never kept or auto-saved.
-- The DMG version makes one kind of network request: the update check to GitHub. You can turn it off in Settings → About. The App Store version makes none.
+- NeoPaste goes online only to read release notes and help pages when you open them, to send a report you write, and (DMG version only) to check for updates, which you can turn off in Settings → About. None of these include clipboard content.
+- If NeoPaste crashes, a short technical report is saved on your Mac, and the next launch asks whether to send it.
+
+## Help, release notes and reports
+
+Settings → About has everything in one place, inside the app: the notes for every release, the help pages (Help and Support, Privacy Policy, Security, Roadmap) and a form to report a problem or suggest a feature. They are read live from this repository, so they are always current, and the last copy is kept for when you're offline. A report from the app is filed here as an issue through a small relay service ([relay/](relay/)); if that can't be reached, it opens as an email instead.
 
 Details: [PRIVACY.md](PRIVACY.md).
 

@@ -23,6 +23,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     func install() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        // A stable name lets macOS remember where the icon sits; forcing it visible brings back an
+        // icon that an earlier crash or a drag left hidden.
+        item.autosaveName = "NeoPasteStatusItem"
+        item.isVisible = true
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -140,6 +144,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     // MARK: Menu
 
     func menuNeedsUpdate(_ menu: NSMenu) {
+        // While a panel opened from this menu is up, the item that opened it is still running:
+        // rebuilding now would free it under its own feet. Keep the menu as it is until then.
+        if NSApp.modalWindow != nil, menu.numberOfItems > 0 { return }
         menu.removeAllItems()
         let content = monitor.content
 
@@ -309,26 +316,39 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     @objc private func saveNow() {
-        saver.saveNow(source: .menu, override: Self.override(for: NSEvent.modifierFlags))
+        let override = Self.override(for: NSEvent.modifierFlags)
+        afterMenuCloses { $0.saver.saveNow(source: .menu, override: override) }
     }
 
     @objc private func saveAs(_ sender: NSMenuItem) {
         guard let format = sender.representedObject as? String else { return }
-        saver.saveNow(source: .menu, format: format, override: Self.override(for: NSEvent.modifierFlags))
+        let override = Self.override(for: NSEvent.modifierFlags)
+        afterMenuCloses { $0.saver.saveNow(source: .menu, format: format, override: override) }
     }
 
     @objc private func replaceLast() { saver.replaceLastSave() }
-    @objc private func copyContents() { saver.chooseFileToCopy() }
+    @objc private func copyContents() { afterMenuCloses { $0.saver.chooseFileToCopy() } }
     @objc private func togglePause() { monitor.paused.toggle() }
 
-    @objc private func review() { saver.review() }
+    @objc private func review() { afterMenuCloses { $0.saver.review() } }
     @objc private func append() { saver.appendToLastTextFile() }
-    @objc private func toggleBatch() { saver.toggleBatch() }
-    @objc private func startBatchDocument() { saver.setBatch(true, into: .document) }
-    @objc private func startBatchFiles() { saver.setBatch(true, into: .files) }
+    @objc private func toggleBatch() { afterMenuCloses { $0.saver.toggleBatch() } }
+    @objc private func startBatchDocument() { afterMenuCloses { $0.saver.setBatch(true, into: .document) } }
+    @objc private func startBatchFiles() { afterMenuCloses { $0.saver.setBatch(true, into: .files) } }
     @objc private func startBatchInto(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String, let kind = BatchDocument.Kind(rawValue: raw) else { return }
-        saver.setBatch(true, into: .document, document: kind)
+        afterMenuCloses { $0.saver.setBatch(true, into: .document, document: kind) }
+    }
+
+    /// Runs `work` once the menu has finished closing. Anything that can open a panel goes through
+    /// here, so the panel's modal loop never runs inside the menu's own action call.
+    private func afterMenuCloses(_ work: @escaping @MainActor (StatusMenuController) -> Void) {
+        DispatchQueue.main.async { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                work(self)
+            }
+        }
     }
     @objc private func openBatchDestination() {
         guard let destination = saver.batchDestination else { return }

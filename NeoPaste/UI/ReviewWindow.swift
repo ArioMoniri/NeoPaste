@@ -644,7 +644,7 @@ struct WhatsNewView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         ForEach(ReleaseNotes.sections(of: release.notes)) { section in
-                            SectionView(section: section)
+                            ReleaseSectionView(section: section)
                         }
                     }
                     .padding(.horizontal, 22)
@@ -698,7 +698,7 @@ struct WhatsNewView: View {
                     .font(.callout).foregroundStyle(.secondary)
                     .transition(.opacity)
             } else {
-                Button("Full release notes") { NSWorkspace.shared.open(release.page) }
+                Button("All release notes") { Windows.showReleaseHistory() }
                     .buttonStyle(.link)
                     .noFocusRing()
             }
@@ -741,45 +741,47 @@ struct WhatsNewView: View {
         if case .failed(let message) = updater.state { return message }
         return nil
     }
+}
+#endif
 
-    private struct SectionView: View {
-        let section: ReleaseNotes.Section
+/// One group of release notes ("Added", "Fixed"…) as a card of short rows.
+struct ReleaseSectionView: View {
+    let section: ReleaseNotes.Section
 
-        var body: some View {
-            VStack(alignment: .leading, spacing: 8) {
-                if let title = section.title {
-                    Label(title, systemImage: section.symbol)
-                        .font(.system(size: 12, weight: .semibold))
-                        .textCase(.uppercase)
-                        .foregroundStyle(section.tint)
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(section.items.enumerated()), id: \.offset) { index, item in
-                        if index > 0 { Divider().padding(.leading, 34) }
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Image(systemName: "circle.fill")
-                                .font(.system(size: 6))
-                                .foregroundStyle(section.tint)
-                                .frame(width: 14)
-                            VStack(alignment: .leading, spacing: 2) {
-                                if let title = item.title {
-                                    Text(title).font(.system(size: 13, weight: .semibold))
-                                }
-                                Text(ReleaseNotes.inline(item.text))
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(item.title == nil ? .primary : .secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 9)
-                    }
-                }
-                .background(.quaternary.opacity(0.45), in: .squircle(Radius.card))
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let title = section.title {
+                Label(title, systemImage: section.symbol)
+                    .font(.system(size: 12, weight: .semibold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(section.tint)
             }
-            .textSelection(.enabled)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(section.items.enumerated()), id: \.offset) { index, item in
+                    if index > 0 { Divider().padding(.leading, 34) }
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Image(systemName: "circle.fill")
+                            .font(.system(size: 6))
+                            .foregroundStyle(section.tint)
+                            .frame(width: 14)
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let title = item.title {
+                                Text(title).font(.system(size: 13, weight: .semibold))
+                            }
+                            Text(ReleaseNotes.inline(item.text))
+                                .font(.system(size: 13))
+                                .foregroundStyle(item.title == nil ? .primary : .secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 9)
+                }
+            }
+            .background(.quaternary.opacity(0.45), in: .squircle(Radius.card))
         }
+        .textSelection(.enabled)
     }
 }
 
@@ -859,4 +861,3 @@ enum ReleaseNotes {
         return (try? AttributedString(markdown: markdown, options: options)) ?? AttributedString(markdown)
     }
 }
-#endif

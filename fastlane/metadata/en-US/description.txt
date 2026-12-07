@@ -30,6 +30,6 @@ OTHER
 • neopaste:// URL scheme for automation
 
 PRIVACY
-Everything stays on your Mac. There is no account, no analytics and no network use.
+Clipboard content stays on your Mac. There is no account and no analytics. NeoPaste only goes online when you open its release notes or help pages, or send a report.
 
-NeoPaste is free, with no in-app purchases. It is open source: https://github.com/ArioMoniri/NeoPaste
+No in-app purchases. The source code is public: https://github.com/ArioMoniri/NeoPaste

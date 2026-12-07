@@ -444,3 +444,102 @@ struct BatchDocumentTests {
         #expect(contents.contains("Image 002.png"))
     }
 }
+
+struct OnlineContentTests {
+    private func repoFile(_ path: String) throws -> String {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+    }
+
+    @Test func readsTheRepositoryIssueForms() throws {
+        let bug = try #require(IssueForm(id: "bug_report", yaml: try repoFile(".github/ISSUE_TEMPLATE/bug_report.yml")))
+        #expect(bug.name == "Bug report")
+        #expect(bug.labels == ["bug"])
+        #expect(bug.fields.first?.kind == .markdown)
+        #expect(bug.fields.first?.value.contains("Thanks for taking the time") == true)
+        let steps = try #require(bug.fields.first { $0.id == "steps" })
+        #expect(steps.kind == .textarea && steps.required)
+        #expect(steps.placeholder.hasPrefix("1. Copy"))
+        let build = try #require(bug.fields.first { $0.id == "build" })
+        #expect(build.options == ["Direct download", "Mac App Store", "Homebrew"])
+        let logs = try #require(bug.fields.first { $0.id == "logs" })
+        #expect(!logs.required)
+
+        let feature = try #require(IssueForm(id: "feature_request", yaml: try repoFile(".github/ISSUE_TEMPLATE/feature_request.yml")))
+        #expect(feature.labels == ["enhancement"])
+        #expect(feature.fields.filter(\.required).count == 2)
+    }
+
+    @Test func writesTheIssueLikeGitHub() {
+        let form = IssueForm(id: "x", name: "X", about: "", labels: [], fields: [
+            .init(id: "a", kind: .textarea, label: "What happened", description: "", placeholder: "", options: [], required: true, value: ""),
+            .init(id: "b", kind: .input, label: "Version", description: "", placeholder: "", options: [], required: false, value: "")
+        ])
+        #expect(form.missing(values: [:]) == ["What happened"])
+        #expect(form.missing(values: ["a": " text "]).isEmpty)
+        #expect(form.body(values: ["a": "It broke"]) == "### What happened\n\nIt broke\n\n### Version\n\n_No response_")
+    }
+
+    @Test func parsesYAMLShapes() throws {
+        let yaml = """
+        name: "Quoted"   # comment
+        labels: [one, "two"]
+        flag: true
+        list:
+        - a
+        - b
+        nested:
+          text: >
+            folded
+            lines
+          deeper:
+            - key: value
+              other: 2
+        """
+        let root = try #require(MiniYAML.parse(yaml) as? [String: Any])
+        #expect(root["name"] as? String == "Quoted")
+        #expect((root["labels"] as? [Any])?.compactMap { $0 as? String } == ["one", "two"])
+        #expect(root["flag"] as? Bool == true)
+        #expect((root["list"] as? [Any])?.count == 2)
+        let nested = try #require(root["nested"] as? [String: Any])
+        #expect(nested["text"] as? String == "folded lines")
+        let first = try #require((nested["deeper"] as? [Any])?.first as? [String: Any])
+        #expect(first["key"] as? String == "value")
+        #expect(first["other"] as? String == "2")
+    }
+
+    @Test func readsReleasesAndSkipsDrafts() throws {
+        let json = """
+        [{"tag_name": "v1.7.0", "body": "### Added\\n\\n- Thing", "published_at": "2026-12-07T07:10:00Z"},
+         {"tag_name": "v1.8.0-beta", "body": "", "published_at": null, "prerelease": true},
+         {"tag_name": "v1.6.1", "body": null, "published_at": "2026-12-07T01:00:00Z", "draft": false}]
+        """
+        let releases = try OnlineContent.parseReleases(Data(json.utf8))
+        #expect(releases.map(\.version) == ["1.7.0", "1.6.1"])
+        #expect(releases[0].date != nil)
+        #expect(ReleaseNotes.sections(of: releases[0].notes).first?.title == "Added")
+    }
+
+    @Test func splitsHelpPagesIntoBlocks() {
+        let blocks = MarkdownBlocks.parse("""
+        # Title
+
+        Intro line one
+        line two.
+
+        ## Part
+        - first
+        1. step
+        | A | B |
+        | --- | --- |
+        | 1 | 2 |
+        ```
+        code
+        ```
+        """, dropTitle: true)
+        #expect(blocks == [
+            .paragraph("Intro line one line two."), .heading(2, "Part"), .bullet("first"), .numbered("1", "step"),
+            .table([["A", "B"], ["1", "2"]]), .code("code")
+        ])
+    }
+}

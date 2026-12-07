@@ -616,10 +616,11 @@ private struct PrivacySettings: View {
                 Label("Copies marked as secret by password managers are never kept or auto-saved.",
                       systemImage: "key")
                 #if !APPSTORE
-                Label("The only network request is the update check to GitHub. Turn it off in About.",
+                Label("NeoPaste goes online to check for updates (you can turn this off in About), and when you open release notes, a help page or send a report.",
                       systemImage: "network")
                 #else
-                Label("This version makes no network requests.", systemImage: "network.slash")
+                Label("NeoPaste goes online only when you open release notes or a help page, or send a report.",
+                      systemImage: "network")
                 #endif
             }
         }
@@ -633,6 +634,31 @@ private struct PrivacySettings: View {
 
 // MARK: - About
 
+/// A row in About that opens one of NeoPaste's own windows.
+private struct AboutRow: View {
+    let title: String
+    let symbol: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Label {
+                    Text(title)
+                } icon: {
+                    // A fixed width keeps the titles lined up whatever the symbol's shape.
+                    Image(systemName: symbol).frame(width: 18)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .noFocusRing()
+    }
+}
+
 private struct AboutSettings: View {
     @State private var confirmReset = false
     #if !APPSTORE
@@ -644,7 +670,10 @@ private struct AboutSettings: View {
         Form {
             Section {
                 LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? String(localized: " · Mac App Store") : ""))
+                #if !APPSTORE
+                // The App Store build is sold under Apple's licence, so it doesn't state these terms.
                 LabeledContent("License", value: String(localized: "Free for personal, non-commercial use"))
+                #endif
             } header: {
                 VStack(spacing: 4) {
                     LogoView(size: 76)
@@ -683,20 +712,29 @@ private struct AboutSettings: View {
             }
             #endif
 
-            Section("Help") {
-                Link(destination: AppInfo.repoURL.appendingPathComponent("blob/main/CHANGELOG.md")) {
-                    Label("What’s new", systemImage: "sparkles")
+            Section {
+                AboutRow(title: String(localized: "What’s New"), symbol: "sparkles") { Windows.showReleaseHistory() }
+                AboutRow(title: String(localized: "Report a Problem or Suggest a Feature"), symbol: "bubble.left.and.bubble.right") {
+                    Windows.showFeedback()
                 }
-                Link(destination: AppInfo.repoURL.appendingPathComponent("issues/new/choose")) {
-                    Label("Report a problem or suggest a feature", systemImage: "ladybug")
+                ForEach(OnlineContent.Page.allCases) { page in
+                    AboutRow(title: page.title, symbol: page.symbol) { Windows.showPage(page) }
                 }
+                AboutRow(title: String(localized: "Show the Welcome Guide Again"), symbol: "hand.wave") { Windows.showOnboarding() }
+                #if !APPSTORE
                 Link(destination: AppInfo.repoURL) {
-                    Label("Source code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                    Label {
+                        Text("Source code on GitHub")
+                    } icon: {
+                        Image(systemName: "chevron.left.forwardslash.chevron.right").frame(width: 18)
+                    }
                 }
-                Link(destination: AppInfo.repoURL.appendingPathComponent("blob/main/PRIVACY.md")) {
-                    Label("Privacy policy", systemImage: "hand.raised")
-                }
-                Button("Show the welcome guide again") { Windows.showOnboarding() }
+                #endif
+            } header: {
+                Text("Help")
+            } footer: {
+                Text("Release notes and help pages come from the NeoPaste project and are read when you open them.")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             Section {
