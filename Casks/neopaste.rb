@@ -1,6 +1,6 @@
 cask "neopaste" do
-  version "1.8.2"
-  sha256 "b4d88040859f5e6107d6b05f6f936a15cbbd5bd723be5585685130b8364cb945"
+  version "1.8.3"
+  sha256 "b7bfbe8f2a2ba34f4c3e383f84dbef091b7f0944e1612fb5068d7bd269246cf8"
 
   url "https://github.com/ArioMoniri/NeoPaste/releases/download/v#{version}/NeoPaste-#{version}.dmg"
   name "NeoPaste"
