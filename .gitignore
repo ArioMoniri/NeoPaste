@@ -18,3 +18,4 @@ node_modules/
 
 # Remotion
 video/out/
+__pycache__/
