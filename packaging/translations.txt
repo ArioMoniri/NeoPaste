@@ -2203,3 +2203,18 @@ Setzt es wieder links neben die Menüleistensymbole. Wenn eine App wie Thaw, Ice
 Le remet à gauche des icônes de la barre des menus. Si une app comme Thaw, Ice ou Bartender gère votre barre des menus, affichez-y aussi NeoPaste. Vous pouvez toujours ouvrir les Réglages en rouvrant NeoPaste.
 Lo vuelve a poner a la izquierda de los iconos de la barra de menús. Si una app como Thaw, Ice o Bartender gestiona tu barra de menús, muestra NeoPaste también allí. Siempre puedes abrir los Ajustes abriendo NeoPaste de nuevo.
 Menü çubuğu simgelerinin soluna geri koyar. Menü çubuğunu Thaw, Ice veya Bartender gibi bir uygulama yönetiyorsa NeoPaste’i orada da göster. Ayarlar’ı her zaman NeoPaste’i yeniden açarak açabilirsin.
+= %@ is hiding NeoPaste’s menu bar icon
+%@ blendet das Menüleistensymbol von NeoPaste aus
+%@ masque l’icône de NeoPaste dans la barre des menus
+%@ está ocultando el icono de NeoPaste en la barra de menús
+%@, NeoPaste’in menü çubuğu simgesini gizliyor
+= %@ put the icon in its Hidden section. Drag NeoPaste to the Visible section in %@’s layout, and it stays in view from then on.
+%1$@ hat das Symbol in seinen Bereich „Ausgeblendet“ gelegt. Zieh NeoPaste im Layout von %2$@ in den Bereich „Sichtbar“, dann bleibt es ab sofort zu sehen.
+%1$@ a placé l’icône dans sa section Masqués. Faites glisser NeoPaste vers la section Visibles dans la disposition de %2$@ : il restera visible ensuite.
+%1$@ puso el icono en su sección Ocultos. Arrastra NeoPaste a la sección Visibles en la disposición de %2$@ y seguirá a la vista desde entonces.
+%1$@ simgeyi Gizli bölümüne koydu. %2$@ düzeninde NeoPaste’i Görünür bölümüne sürükleyin; o andan itibaren görünür kalır.
+= Not Now
+Nicht jetzt
+Plus tard
+Ahora no
+Şimdi değil

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.3] - 2026-12-08
+
+### Added
+
+- When a menu bar manager such as Thaw, Ice or Bartender keeps the NeoPaste icon hidden, NeoPaste says so and opens that app for you; with Thaw, straight to its layout editor, where one drag to Visible brings the icon back for good.
+
 ## [1.8.2] - 2026-12-07
 
 ### Changed

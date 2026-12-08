@@ -30,6 +30,7 @@ enum Keys {
     static let batchSubfolder = "batchSubfolder"
     static let batchAskFolder = "batchAskFolder"
     static let menuBarIcon = "menuBarIcon"
+    static let hiddenIconNoteOff = "hiddenIconNoteOff"
     static let afterSave = "afterSave"
     static let openAfterSave = "openAfterSave"
     static let batchFilter = "batchFilter"

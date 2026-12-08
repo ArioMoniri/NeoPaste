@@ -36,19 +36,71 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         refreshIcon()
     }
 
-    /// Forgets where the icon was and puts it back at the left end of the menu-bar icons.
+    /// Forgets where the icon was and puts it back at the left end of the menu-bar icons. If a
+    /// menu-bar manager still keeps it out of sight, says so and offers to open that app.
     func resetIcon() {
         if let item { NSStatusBar.system.removeStatusItem(item) }
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: "NSStatusItem Preferred Position \(Self.autosaveName)")
         defaults.removeObject(forKey: "NSStatusItem Visible \(Self.autosaveName)")
         makeItem()
+        checkIconShown(afterReset: true)
+    }
+
+    /// Menu-bar managers that hide icons by pushing them off the screen. Thaw opens straight to
+    /// its layout editor; the others open their app.
+    private static let managers: [(bundleID: String, name: String, link: String?)] = [
+        ("com.stonerl.Thaw", "Thaw", "thaw://toggle-layout-editor"),
+        ("com.jordanbaird.Ice", "Ice", nil),
+        ("com.surteesstudios.Bartender", "Bartender", nil)
+    ]
+
+    /// Whether the icon sits on a screen. A manager's hidden section puts it far to the left.
+    private var iconOnScreen: Bool? {
+        guard let window = item?.button?.window else { return nil }
+        let point = NSPoint(x: window.frame.midX, y: window.frame.midY)
+        return NSScreen.screens.contains { $0.frame.contains(point) }
+    }
+
+    /// Checks a few seconds after the icon appears, once the manager has placed it. At launch the
+    /// note can be turned off; after Bring It Back it always shows.
+    func checkIconShown(afterReset: Bool = false) {
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard let self, self.iconOnScreen == false else { return }
+            if !afterReset && UserDefaults.standard.bool(forKey: Keys.hiddenIconNoteOff) { return }
+            let running = NSWorkspace.shared.runningApplications
+            guard let manager = Self.managers.first(where: { manager in
+                running.contains { $0.bundleIdentifier == manager.bundleID || $0.localizedName == manager.name }
+            }) else { return }
+            self.explainHiddenIcon(manager: manager, allowOptOut: !afterReset)
+        }
+    }
+
+    private func explainHiddenIcon(manager: (bundleID: String, name: String, link: String?), allowOptOut: Bool) {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "\(manager.name) is hiding NeoPaste’s menu bar icon")
+        alert.informativeText = String(localized: "\(manager.name) put the icon in its Hidden section. Drag NeoPaste to the Visible section in \(manager.name)’s layout, and it stays in view from then on.")
+        alert.addButton(withTitle: String(localized: "Open \(manager.name)"))
+        alert.addButton(withTitle: String(localized: "Not Now"))
+        alert.showsSuppressionButton = allowOptOut
+        NSApp.activate(ignoringOtherApps: true)
+        let response = alert.runModal()
+        if allowOptOut, alert.suppressionButton?.state == .on {
+            UserDefaults.standard.set(true, forKey: Keys.hiddenIconNoteOff)
+        }
+        guard response == .alertFirstButtonReturn else { return }
+        if let link = manager.link, let url = URL(string: link), NSWorkspace.shared.open(url) { return }
+        if let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: manager.bundleID) {
+            NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+        }
     }
 
     private static let autosaveName = "NeoPasteStatusItem"
 
     func install() {
         makeItem()
+        checkIconShown()
 
         saver.$batchActive.combineLatest(saver.$batchCount)
             .receive(on: RunLoop.main)
