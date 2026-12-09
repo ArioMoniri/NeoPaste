@@ -385,6 +385,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.postNotifications) private var postNotifications = false
     @AppStorage(Keys.hudPosition) private var hudPosition = HUDPosition.notch.rawValue
     @AppStorage(Keys.playSound) private var playSound = false
+    @AppStorage(Keys.hapticFeedback) private var hapticFeedback = false
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
     @ObservedObject private var permissions = PermissionCenter.shared
     @ObservedObject private var saver = SaveCoordinator.shared
@@ -554,6 +555,14 @@ private struct GeneralSettings: View {
                 .settingAnchor(.confirmPosition)
                 Toggle("Play a sound", isOn: $playSound)
                     .settingAnchor(.sound)
+                Toggle(isOn: $hapticFeedback) {
+                    Text("Haptic feedback")
+                    Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when something goes wrong. You feel it while a finger rests on the trackpad.")
+                }
+                .onChangeCompat(of: hapticFeedback) { on in
+                    if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
+                }
+                .settingAnchor(.haptics)
             }
 
             Section("App") {

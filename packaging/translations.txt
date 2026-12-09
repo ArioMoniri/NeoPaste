@@ -2993,3 +2993,13 @@ Finder
 Finder
 Finder
 Finder
+= Haptic feedback
+Haptisches Feedback
+Retour haptique
+Respuesta háptica
+Dokunsal geri bildirim
+= A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when something goes wrong. You feel it while a finger rests on the trackpad.
+Ein Tippen auf einem Force-Touch-Trackpad nach jedem Sichern, ein leichteres im Stapelmodus und zwei, wenn etwas schiefgeht. Du spürst es, solange ein Finger auf dem Trackpad liegt.
+Une pulsation sur un trackpad Force Touch après chaque enregistrement, une plus légère en Mode Lot, et deux en cas de problème. Vous la sentez tant qu’un doigt reste posé sur le trackpad.
+Un toque en un trackpad Force Touch tras cada guardado, uno más suave en Modo Lote y dos cuando algo falla. Lo notas mientras un dedo descansa en el trackpad.
+Her kaydetmeden sonra Force Touch izleme dörtgeninde bir dokunuş, Toplu Mod’da daha hafif bir dokunuş ve bir sorun olduğunda iki dokunuş. Bir parmağınız izleme dörtgeninde dururken hissedersiniz.
