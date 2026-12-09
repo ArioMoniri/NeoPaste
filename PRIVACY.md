@@ -1,8 +1,8 @@
 # Privacy policy for NeoPaste
 
-**Effective date:** 2026-12-07
+**Effective date:** 2026-12-09
 
-NeoPaste does not collect, store or share any personal information. There are no accounts, no analytics and no tracking. The only things that ever leave your Mac are a report or crash report you choose to send, described below.
+NeoPaste does not collect, store or share any personal information. There are no accounts, no analytics and no tracking. The only things that ever leave your Mac are a report or crash report you choose to send, and your settings if you turn on iCloud sync, described below.
 
 ## Clipboard content
 
@@ -15,7 +15,7 @@ NeoPaste does not collect, store or share any personal information. There are no
 
 ## Preferences
 
-Your settings are stored locally in macOS defaults on your Mac. They are not sent anywhere.
+Your settings are stored locally in macOS defaults on your Mac. They are not sent anywhere, unless you turn on "Sync settings with iCloud" in Settings → General (off by default). Then your choices, such as formats, file names, shortcuts and ignored apps, are kept in your own iCloud account so your other Macs can use them: in iCloud key-value storage for the Mac App Store build, and in a NeoPaste folder in iCloud Drive for the direct download. The save folder is never synced. Apple's iCloud terms apply; NeoPaste's developer has no access to them.
 
 ## Network
 
@@ -23,7 +23,7 @@ NeoPaste sends no information about you or your clipboard over the network. As w
 
 - **Update check** (direct-download build only, including Homebrew): asks GitHub's public API for the latest release. Updates of the Mac App Store build come through the App Store. You can turn the update check off in Settings → About.
 - **Release notes and help pages** (both builds): when you open What's New, the release notes or a help page in Settings → About, NeoPaste reads them from the NeoPaste project on GitHub. A copy is kept on your Mac for when you're offline.
-- **Reports** (both builds): when you send a report from Settings → About, its title, your answers and the NeoPaste and macOS versions go to NeoPaste's relay service, which files them as a public issue in the NeoPaste project on GitHub. The relay keeps nothing. If it can't be reached, the report opens in Mail for you to send, or is copied to the clipboard. Nothing is sent until you press Send.
+- **Reports** (both builds): when you send a report from Settings → About, its title, your answers and the NeoPaste and macOS versions go to NeoPaste's relay service, which files them as a public issue in the NeoPaste project on GitHub. The relay keeps nothing. If it can't be reached, the report opens in Mail for you to send, or is copied to the clipboard. A report sent by email goes from your own Mail app, so the developer sees your email address. Nothing is sent until you press Send.
 
 [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to requests made to GitHub.
 

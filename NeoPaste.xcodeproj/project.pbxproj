@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1D6A10D2F00000000A0B0C0 /* NeoPasteWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		05EAD6AA2D2BEB3F00FDF0A3 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 05EAD6A92D2BEB3F00FDF0A3 /* ZIPFoundation */; };
 		05EAD6AD2D2BEB5E00FDF0A3 /* HotKey in Frameworks */ = {isa = PBXBuildFile; productRef = 05EAD6AC2D2BEB5E00FDF0A3 /* HotKey */; };
 /* End PBXBuildFile section */
@@ -26,12 +27,34 @@
 			remoteGlobalIDString = 05EAD65E2D2BEA3B00FDF0A3;
 			remoteInfo = NeoPaste;
 		};
+		E1D6A10B2F00000000A0B0C0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05EAD6572D2BEA3B00FDF0A3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1D6A1012F00000000A0B0C0;
+			remoteInfo = NeoPasteWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E1D6A10E2F00000000A0B0C0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E1D6A10D2F00000000A0B0C0 /* NeoPasteWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		05EAD65F2D2BEA3B00FDF0A3 /* NeoPaste.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeoPaste.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		05EAD6702D2BEA3C00FDF0A3 /* NeoPasteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NeoPasteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		05EAD67A2D2BEA3C00FDF0A3 /* NeoPasteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NeoPasteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NeoPasteWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -43,6 +66,14 @@
 				NeoPasteAppStore.entitlements,
 			);
 			target = 05EAD65E2D2BEA3B00FDF0A3 /* NeoPaste */;
+		};
+		E1D6A1042F00000000A0B0C0 /* Exceptions for "NeoPasteWidgets" folder in "NeoPasteWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				NeoPasteWidgets.entitlements,
+			);
+			target = E1D6A1012F00000000A0B0C0 /* NeoPasteWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -63,6 +94,14 @@
 		05EAD67D2D2BEA3C00FDF0A3 /* NeoPasteUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = NeoPasteUITests;
+			sourceTree = "<group>";
+		};
+		E1D6A1032F00000000A0B0C0 /* NeoPasteWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E1D6A1042F00000000A0B0C0 /* Exceptions for "NeoPasteWidgets" folder in "NeoPasteWidgets" target */,
+			);
+			path = NeoPasteWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -91,6 +130,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E1D6A1062F00000000A0B0C0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -100,6 +146,7 @@
 				05EAD6612D2BEA3B00FDF0A3 /* NeoPaste */,
 				05EAD6732D2BEA3C00FDF0A3 /* NeoPasteTests */,
 				05EAD67D2D2BEA3C00FDF0A3 /* NeoPasteUITests */,
+				E1D6A1032F00000000A0B0C0 /* NeoPasteWidgets */,
 				05EAD6602D2BEA3B00FDF0A3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -110,6 +157,7 @@
 				05EAD65F2D2BEA3B00FDF0A3 /* NeoPaste.app */,
 				05EAD6702D2BEA3C00FDF0A3 /* NeoPasteTests.xctest */,
 				05EAD67A2D2BEA3C00FDF0A3 /* NeoPasteUITests.xctest */,
+				E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,10 +172,12 @@
 				05EAD65B2D2BEA3B00FDF0A3 /* Sources */,
 				05EAD65C2D2BEA3B00FDF0A3 /* Frameworks */,
 				05EAD65D2D2BEA3B00FDF0A3 /* Resources */,
+				E1D6A10E2F00000000A0B0C0 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E1D6A10C2F00000000A0B0C0 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				05EAD6612D2BEA3B00FDF0A3 /* NeoPaste */,
@@ -187,6 +237,28 @@
 			productReference = 05EAD67A2D2BEA3C00FDF0A3 /* NeoPasteUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		E1D6A1012F00000000A0B0C0 /* NeoPasteWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1D6A1082F00000000A0B0C0 /* Build configuration list for PBXNativeTarget "NeoPasteWidgets" */;
+			buildPhases = (
+				E1D6A1052F00000000A0B0C0 /* Sources */,
+				E1D6A1062F00000000A0B0C0 /* Frameworks */,
+				E1D6A1072F00000000A0B0C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1D6A1032F00000000A0B0C0 /* NeoPasteWidgets */,
+			);
+			name = NeoPasteWidgets;
+			packageProductDependencies = (
+			);
+			productName = NeoPasteWidgets;
+			productReference = E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -207,6 +279,9 @@
 					05EAD6792D2BEA3C00FDF0A3 = {
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 05EAD65E2D2BEA3B00FDF0A3;
+					};
+					E1D6A1012F00000000A0B0C0 = {
+						CreatedOnToolsVersion = 16.2;
 					};
 				};
 			};
@@ -235,6 +310,7 @@
 				05EAD65E2D2BEA3B00FDF0A3 /* NeoPaste */,
 				05EAD66F2D2BEA3C00FDF0A3 /* NeoPasteTests */,
 				05EAD6792D2BEA3C00FDF0A3 /* NeoPasteUITests */,
+				E1D6A1012F00000000A0B0C0 /* NeoPasteWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -255,6 +331,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		05EAD6782D2BEA3C00FDF0A3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D6A1072F00000000A0B0C0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -285,6 +368,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E1D6A1052F00000000A0B0C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -297,6 +387,11 @@
 			isa = PBXTargetDependency;
 			target = 05EAD65E2D2BEA3B00FDF0A3 /* NeoPaste */;
 			targetProxy = 05EAD67B2D2BEA3C00FDF0A3 /* PBXContainerItemProxy */;
+		};
+		E1D6A10C2F00000000A0B0C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1D6A1012F00000000A0B0C0 /* NeoPasteWidgets */;
+			targetProxy = E1D6A10B2F00000000A0B0C0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -335,6 +430,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1110;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -355,6 +451,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.11.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -398,6 +495,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1110;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -412,6 +510,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.11.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -432,7 +531,6 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(NEOPASTE_VARIANT_FLAGS)";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -446,7 +544,6 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -468,7 +565,6 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -482,7 +578,6 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -496,11 +591,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPasteTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -515,11 +608,9 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPasteTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -533,10 +624,8 @@
 			buildSettings = {
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPasteUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -550,15 +639,64 @@
 			buildSettings = {
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1100;
 				DEVELOPMENT_TEAM = FF68N39FU5;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.10.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPasteUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TEST_TARGET_NAME = NeoPaste;
+			};
+			name = Release;
+		};
+		E1D6A1092F00000000A0B0C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NeoPasteWidgets/NeoPasteWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FF68N39FU5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoPasteWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NeoPaste;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025-2026 Ariorad Moniri";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E1D6A10A2F00000000A0B0C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NeoPasteWidgets/NeoPasteWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FF68N39FU5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoPasteWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NeoPaste;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025-2026 Ariorad Moniri";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -597,6 +735,15 @@
 			buildConfigurations = (
 				05EAD68B2D2BEA3C00FDF0A3 /* Debug */,
 				05EAD68C2D2BEA3C00FDF0A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1D6A1082F00000000A0B0C0 /* Build configuration list for PBXNativeTarget "NeoPasteWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D6A1092F00000000A0B0C0 /* Debug */,
+				E1D6A10A2F00000000A0B0C0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

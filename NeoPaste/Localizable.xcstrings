@@ -477,6 +477,34 @@
         }
       }
     },
+    "%lld settings found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Einstellungen gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ajustes encontrados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld réglages trouvés"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ayar bulundu"
+          }
+        }
+      }
+    },
     "1 file": {
       "localizations": {
         "de": {
@@ -557,6 +585,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 satır"
+          }
+        }
+      }
+    },
+    "1 setting found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Einstellung gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ajuste encontrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 réglage trouvé"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ayar bulundu"
           }
         }
       }
@@ -1765,30 +1821,30 @@
         }
       }
     },
-    "At the top of the screen": {
+    "At the notch": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oben auf dem Bildschirm"
+            "value": "An der Kerbe"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En la parte superior de la pantalla"
+            "value": "En la muesca"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En haut de l’écran"
+            "value": "À l’encoche"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekranın üstünde"
+            "value": "Çentikte"
           }
         }
       }
@@ -2209,6 +2265,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "İkisi de"
+          }
+        }
+      }
+    },
+    "Bottom centre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unten in der Mitte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abajo en el centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En bas au centre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt orta"
           }
         }
       }
@@ -4677,6 +4761,34 @@
         }
       }
     },
+    "Errors always show on screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler werden immer auf dem Bildschirm angezeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los errores siempre se muestran en pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les erreurs s’affichent toujours à l’écran."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatalar her zaman ekranda gösterilir."
+          }
+        }
+      }
+    },
     "Errors and updates always show at the top of the screen.": {
       "localizations": {
         "de": {
@@ -4701,6 +4813,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hatalar ve güncellemeler her zaman ekranın üstünde gösterilir."
+          }
+        }
+      }
+    },
+    "Errors and updates always show on screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler und Updates werden immer auf dem Bildschirm angezeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los errores y las actualizaciones siempre se muestran en pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les erreurs et les mises à jour s’affichent toujours à l’écran."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatalar ve güncellemeler her zaman ekranda gösterilir."
+          }
+        }
+      }
+    },
+    "Errors show here too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler erscheinen auch hier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los errores también se muestran aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les erreurs s’affichent aussi ici."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatalar da burada gösterilir."
           }
         }
       }
@@ -4953,6 +5121,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca dosyalar"
+          }
+        }
+      }
+    },
+    "Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder"
           }
         }
       }
@@ -5265,6 +5461,34 @@
         }
       }
     },
+    "Formats, names, shortcuts and other choices. The save folder stays on each Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formate, Namen, Kurzbefehle und weitere Optionen. Der Speicherordner bleibt auf jedem Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formatos, nombres, atajos y otras opciones. La carpeta de guardado es propia de cada Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formats, noms, raccourcis et autres choix. Le dossier d’enregistrement reste propre à chaque Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biçimler, adlar, kısayollar ve diğer seçimler. Kaydetme klasörü her Mac’te ayrı kalır."
+          }
+        }
+      }
+    },
     "Formatting is kept for RTF, HTML and PDF.": {
       "localizations": {
         "de": {
@@ -5461,6 +5685,34 @@
         }
       }
     },
+    "Hangs from the notch. On other displays, at the top centre.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hängt an der Kerbe. Auf anderen Bildschirmen oben in der Mitte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuelga de la muesca. En otras pantallas, arriba en el centro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendu à l’encoche. Sur les autres écrans, en haut au centre."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çentikten sarkar. Diğer ekranlarda üst ortada."
+          }
+        }
+      }
+    },
     "Help": {
       "localizations": {
         "de": {
@@ -5601,6 +5853,34 @@
         }
       }
     },
+    "Image format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildformat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato de imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format d’image"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü biçimi"
+          }
+        }
+      }
+    },
     "Image from the clipboard": {
       "localizations": {
         "de": {
@@ -5625,6 +5905,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Panodaki resim"
+          }
+        }
+      }
+    },
+    "Image quality": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildqualität"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calidad de imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualité d’image"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü kalitesi"
           }
         }
       }
@@ -6185,6 +6493,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "İtalik"
+          }
+        }
+      }
+    },
+    "Just above the Dock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt über dem Dock."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Justo encima del Dock."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juste au-dessus du Dock."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dock’un hemen üstünde."
+          }
+        }
+      }
+    },
+    "Just under the menu bar, in the middle.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt unter der Menüleiste, in der Mitte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Justo debajo de la barra de menús, en el centro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juste sous la barre des menus, au milieu."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğunun hemen altında, ortada."
           }
         }
       }
@@ -7757,6 +8121,34 @@
         }
       }
     },
+    "No settings found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Einstellungen gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han encontrado ajustes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun réglage trouvé"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayar bulunamadı"
+          }
+        }
+      }
+    },
     "No subfolders": {
       "localizations": {
         "de": {
@@ -7981,6 +8373,62 @@
         }
       }
     },
+    "Not running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht aktiv"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No está abierto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas lancé"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışmıyor"
+          }
+        }
+      }
+    },
+    "Nothing saved yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts gesichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no se ha guardado nada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d’enregistré pour l’instant"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz bir şey kaydedilmedi"
+          }
+        }
+      }
+    },
     "Nothing to append": {
       "localizations": {
         "de": {
@@ -8089,6 +8537,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gözden geçirilecek bir şey yok"
+          }
+        }
+      }
+    },
+    "Notification Center banners also appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier erscheinen auch Banner der Mitteilungszentrale."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los avisos del centro de notificaciones también aparecen aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les bannières du Centre de notifications apparaissent aussi ici."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim Merkezi afişleri de burada görünür."
           }
         }
       }
@@ -8233,6 +8709,34 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
+        }
+      }
+    },
     "Off after %lld minutes without a copy": {
       "localizations": {
         "de": {
@@ -8285,6 +8789,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "On screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l’écran"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranda"
           }
         }
       }
@@ -8737,6 +9269,34 @@
         }
       }
     },
+    "Opens the clipboard in Review and Edit before saving.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Zwischenablage vor dem Sichern in „Prüfen und Bearbeiten“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el portapapeles en Revisar y editar antes de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre le presse-papiers dans Vérifier et modifier avant l’enregistrement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydetmeden önce panoyu Gözden Geçir ve Düzenle’de açar."
+          }
+        }
+      }
+    },
     "Optional. A small confirmation appears under the menu bar either way.": {
       "localizations": {
         "de": {
@@ -9069,6 +9629,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu Odak açıkken NeoPaste’i duraklat."
+          }
+        }
+      }
+    },
+    "Pause during a Focus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während eines Fokus pausieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar durante un modo de concentración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre pendant une concentration"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odak sırasında duraklat"
           }
         }
       }
@@ -9437,6 +10025,34 @@
         }
       }
     },
+    "Position on screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position auf dem Bildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición en pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position à l’écran"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekrandaki konum"
+          }
+        }
+      }
+    },
     "Press keys…": {
       "localizations": {
         "de": {
@@ -9461,6 +10077,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tuşlara basın…"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizle"
           }
         }
       }
@@ -9825,6 +10469,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod kapanana kadar salt okunur"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır"
           }
         }
       }
@@ -10753,6 +11425,34 @@
         }
       }
     },
+    "Resume NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste fortsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i Sürdür"
+          }
+        }
+      }
+    },
     "Revert": {
       "localizations": {
         "de": {
@@ -11145,6 +11845,34 @@
         }
       }
     },
+    "Running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actif"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "de": {
@@ -11281,6 +12009,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farklı Kaydet…"
+          }
+        }
+      }
+    },
+    "Save Clipboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer le presse-papiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu Kaydet"
           }
         }
       }
@@ -11789,6 +12545,34 @@
         }
       }
     },
+    "Saves are confirmed here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier wird das Sichern bestätigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los guardados se confirman aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les enregistrements sont confirmés ici"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlar burada onaylanır"
+          }
+        }
+      }
+    },
     "Saves every copy until you stop it.": {
       "localizations": {
         "de": {
@@ -11841,6 +12625,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Panodakini NeoPaste’in kayıt klasörüne dosya olarak kaydeder ve dosyayı döndürür."
+          }
+        }
+      }
+    },
+    "Saves what is on the clipboard as a file.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichert den Inhalt der Zwischenablage als Datei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda lo que hay en el portapapeles como archivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre le contenu du presse-papiers dans un fichier."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panodakini dosya olarak kaydeder."
           }
         }
       }
@@ -11929,6 +12741,62 @@
         }
       }
     },
+    "Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        }
+      }
+    },
+    "Search Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen durchsuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en Ajustes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher dans les réglages"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlarda Ara"
+          }
+        }
+      }
+    },
     "Security": {
       "localizations": {
         "de": {
@@ -12009,6 +12877,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yenilikleri Ayarlar → Hakkında’da görün."
+          }
+        }
+      }
+    },
+    "See whether NeoPaste is paused or in Batch Mode, and save the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh, ob NeoPaste pausiert ist oder im Stapelmodus läuft, und sichere die Zwischenablage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira si NeoPaste está en pausa o en Modo Lote y guarda el portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyez si NeoPaste est en pause ou en Mode Lot, et enregistrez le presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’in duraklatılmış mı yoksa Toplu Mod’da mı olduğunu görün ve panoyu kaydedin."
           }
         }
       }
@@ -13021,6 +13917,34 @@
         }
       }
     },
+    "Sync settings with iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen über iCloud synchronisieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar los ajustes con iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser les réglages avec iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarları iCloud ile eşzamanla"
+          }
+        }
+      }
+    },
     "System": {
       "localizations": {
         "de": {
@@ -13101,6 +14025,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metin"
+          }
+        }
+      }
+    },
+    "Text format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textformat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato de texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format de texte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin biçimi"
           }
         }
       }
@@ -13917,6 +14869,34 @@
         }
       }
     },
+    "This is a preview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dies ist eine Vorschau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es una vista previa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceci est un aperçu"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir önizlemedir"
+          }
+        }
+      }
+    },
     "This version makes no network requests.": {
       "localizations": {
         "de": {
@@ -14025,6 +15005,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste’i bir Odak sırasında duraklatmak için Sistem Ayarları → Odak’ı açın, bir Odak seçin, NeoPaste filtresini ekleyin ve “NeoPaste’i Duraklat”ı açın."
+          }
+        }
+      }
+    },
+    "Top centre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben in der Mitte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba en el centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En haut au centre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üst orta"
+          }
+        }
+      }
+    },
+    "Top right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben rechts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba a la derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En haut à droite"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ üst"
           }
         }
       }
@@ -14225,6 +15261,34 @@
         }
       }
     },
+    "Turn on iCloud Drive in System Settings to sync.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere iCloud Drive in den Systemeinstellungen, um zu synchronisieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa iCloud Drive en Ajustes del Sistema para sincronizar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez iCloud Drive dans Réglages Système pour synchroniser."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşzamanlamak için Sistem Ayarları’nda iCloud Drive’ı açın."
+          }
+        }
+      }
+    },
     "Turns Batch Mode on or off. While it is on, NeoPaste saves everything you copy.": {
       "localizations": {
         "de": {
@@ -14305,6 +15369,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "URL şeması"
+          }
+        }
+      }
+    },
+    "Under the menu bar icon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter dem Menüleistensymbol"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajo el icono de la barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous l’icône de la barre des menus"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu simgesinin altında"
           }
         }
       }
@@ -14505,6 +15597,62 @@
         }
       }
     },
+    "Use This Mac’s Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen dieses Macs verwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar los ajustes de este Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser les réglages de ce Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac’in Ayarlarını Kullan"
+          }
+        }
+      }
+    },
+    "Use iCloud Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Einstellungen verwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar los ajustes de iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser les réglages iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Ayarlarını Kullan"
+          }
+        }
+      }
+    },
     "Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.": {
       "localizations": {
         "de": {
@@ -14529,6 +15677,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir klasöre sağ tıklayıp Servisler → Save Clipboard Here’ı, bir dosyada ise Copy Contents to Clipboard’ı seçin."
+          }
+        }
+      }
+    },
+    "Use the settings from iCloud or from this Mac?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einstellungen aus iCloud oder von diesem Mac verwenden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Usar los ajustes de iCloud o los de este Mac?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser les réglages d’iCloud ou ceux de ce Mac ?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar iCloud’dan mı yoksa bu Mac’ten mi kullanılsın?"
           }
         }
       }
@@ -14757,6 +15933,34 @@
         }
       }
     },
+    "What Batch Mode saves": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was der Stapelmodus sichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué guarda el modo por lotes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que le mode Lot enregistre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod’un kaydettikleri"
+          }
+        }
+      }
+    },
     "What’s New": {
       "localizations": {
         "de": {
@@ -14897,6 +16101,62 @@
         }
       }
     },
+    "When the icon is hidden, at the top right instead.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist das Symbol ausgeblendet, stattdessen oben rechts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el icono está oculto, arriba a la derecha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’icône est masquée, en haut à droite à la place."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simge gizliyse onun yerine sağ üstte."
+          }
+        }
+      }
+    },
+    "Where notifications appear.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dort, wo Mitteilungen erscheinen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donde aparecen las notificaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Là où apparaissent les notifications."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlerin göründüğü yer."
+          }
+        }
+      }
+    },
     "Where should files go?": {
       "localizations": {
         "de": {
@@ -14921,6 +16181,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosyalar nereye gitsin?"
+          }
+        }
+      }
+    },
+    "While on, NeoPaste saves everything you copy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solange er an ist, sichert NeoPaste alles, was du kopierst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras está activado, NeoPaste guarda todo lo que copias."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tant qu’il est activé, NeoPaste enregistre tout ce que vous copiez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıkken NeoPaste kopyaladığınız her şeyi kaydeder."
+          }
+        }
+      }
+    },
+    "While paused, NeoPaste keeps nothing you copy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Pause behält NeoPaste nichts, was du kopierst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pausa, NeoPaste no guarda nada de lo que copias."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause, NeoPaste ne garde rien de ce que vous copiez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldığında NeoPaste kopyaladığınız hiçbir şeyi tutmaz."
           }
         }
       }
@@ -15285,6 +16601,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP Arşivi"
+          }
+        }
+      }
+    },
+    "iCloud already has NeoPaste settings. The ones you choose are used on all your Macs that sync.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud enthält bereits NeoPaste-Einstellungen. Die gewählten werden auf allen deinen Macs verwendet, die synchronisieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ya tiene ajustes de NeoPaste. Los que elijas se usarán en todos tus Mac que sincronizan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud contient déjà des réglages NeoPaste. Ceux que vous choisissez seront utilisés sur tous vos Mac synchronisés."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud’da zaten NeoPaste ayarları var. Seçtikleriniz, eşzamanlayan tüm Mac’lerinizde kullanılır."
           }
         }
       }

@@ -5,6 +5,7 @@ on:
     paths:
       - "NeoPaste/**/*.swift"
       - "NeoPasteTests/**/*.swift"
+      - "NeoPasteWidgets/**/*.swift"
       - ".github/scripts/add_license_header.py"
       - ".github/workflows/license-header.yml"
 

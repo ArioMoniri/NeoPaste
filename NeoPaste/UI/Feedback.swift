@@ -35,19 +35,29 @@ final class HUDModel: ObservableObject {
     @Published var pulse = 0
     /// On a display with a camera housing: its height and width. Zero on other displays.
     @Published var notch = CGSize.zero
+    /// The screen edge the pill sits against and comes in from.
+    @Published var edge = HUDEdge.top
+}
+
+enum HUDEdge {
+    case top, trailing, bottom
 }
 
 private enum HUDMetrics {
-    /// Transparent room around the pill, for its shadow and its entrance movement.
+    /// Transparent room around the pill, for its shadow and its entrance movement: `top` on the
+    /// screen edge it sits against, `bottom` on the far side.
     static let top: CGFloat = 10
     static let side: CGFloat = 28
     static let bottom: CGFloat = 32
+    /// Room between the pill and the screen's right edge, or the Dock.
+    static let inset: CGFloat = 12
     static let maxPillWidth: CGFloat = 400
     static let cornerRadius: CGFloat = Radius.panel
 }
 
-/// A small, non-activating confirmation that appears under the menu bar.
-/// It needs no permission, never takes focus and goes away by itself.
+/// A small, non-activating confirmation that appears where Settings says: at the notch, under the
+/// menu bar icon, top right or bottom centre. It needs no permission, never takes focus and goes
+/// away by itself.
 @MainActor
 final class HUD {
     static let shared = HUD()
@@ -58,6 +68,8 @@ final class HUD {
     private var entranceTask: Task<Void, Never>?
     private var dismissTask: Task<Void, Never>?
     private var orderOutTask: Task<Void, Never>?
+    /// Where the visible message was placed, after any fallback; a new place means a fresh entrance.
+    private var shownPosition: HUDPosition?
 
     func saved(_ url: URL, title: String? = nil) {
         StatusMenuController.shared.flashSaved()
@@ -82,6 +94,14 @@ final class HUD {
              duration: 9, always: true)
     }
 
+    /// A sample, so the place chosen in Settings can be seen.
+    func preview() {
+        show(HUDContent(symbol: "checkmark.circle.fill", tint: .green,
+                        title: String(localized: "Saves are confirmed here"),
+                        subtitle: String(localized: "This is a preview"), fileURL: nil),
+             duration: 2.6, always: true, celebrates: true)
+    }
+
     func error(_ message: String, hint: String = "") {
         show(HUDContent(symbol: "exclamationmark.triangle.fill", tint: .orange, title: message, subtitle: hint,
                         fileURL: nil),
@@ -99,8 +119,16 @@ final class HUD {
         self.panel = panel
 
         // A message that replaces a visible one changes in place: no second entrance.
-        let replacing = model.visible && panel.isVisible
-        layout(panel, for: content, growOnly: replacing)
+        let (place, icon) = Self.resolve(Prefs.hudPosition)
+        let replacing = model.visible && panel.isVisible && place == shownPosition
+        if !replacing, model.visible {
+            // Moving to another place: start again from hidden there.
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { model.visible = false }
+        }
+        shownPosition = place
+        layout(panel, for: content, at: place, icon: icon, growOnly: replacing)
 
         if replacing {
             withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
@@ -207,12 +235,19 @@ final class HUD {
         return panel
     }
 
-    /// Sizes the panel to the pill plus its transparent margin and pins it under the menu bar.
-    /// While a message is being replaced the panel only grows, so the pill never jumps.
-    private func layout(_ panel: NSPanel, for content: HUDContent, growOnly: Bool) {
-        let screen = (growOnly ? panel.screen : nil) ?? NSScreen.main ?? NSScreen.screens.first
-        let notch = screen.map(Self.notch(of:)) ?? .zero
+    /// Sizes the panel to the pill plus its transparent margin and pins it to its place on the
+    /// screen with the pointer. While a message is being replaced the panel only grows, so the
+    /// pill never jumps.
+    private func layout(_ panel: NSPanel, for content: HUDContent, at place: HUDPosition, icon: NSRect?,
+                        growOnly: Bool) {
+        let iconScreen = icon.flatMap { frame in
+            NSScreen.screens.first { $0.frame.contains(NSPoint(x: frame.midX, y: frame.midY)) }
+        }
+        let screen = (growOnly ? panel.screen : nil) ?? iconScreen ?? Self.screenWithPointer
+        let notch = place == .notch ? (screen.map(Self.notch(of:)) ?? .zero) : .zero
         if model.notch != notch { model.notch = notch }
+        let edge: HUDEdge = place == .topRight ? .trailing : (place == .bottomCentre ? .bottom : .top)
+        if model.edge != edge { model.edge = edge }
         let hasNotch = notch.height > 0
         // With a notch the message hangs from it, so it starts at the very top of the display.
         let top = hasNotch ? 0 : HUDMetrics.top
@@ -229,21 +264,63 @@ final class HUD {
         }
         if let screen {
             let area = hasNotch ? screen.frame : screen.visibleFrame
-            let origin = NSPoint(x: (area.midX - size.width / 2).rounded(), y: area.maxY - size.height)
-            panel.setFrame(NSRect(origin: origin, size: size), display: true)
+            var x = area.midX - size.width / 2
+            var y = area.maxY - size.height
+            switch place {
+            case .notch:
+                break
+            case .menuBarIcon:
+                // Centred under the icon, but never past the screen's edges.
+                let lowest = area.minX + HUDMetrics.inset - HUDMetrics.side
+                let highest = max(lowest, area.maxX - HUDMetrics.inset + HUDMetrics.side - size.width)
+                x = min(max((icon?.midX ?? area.midX) - size.width / 2, lowest), highest)
+            case .topRight:
+                x = area.maxX - HUDMetrics.inset + HUDMetrics.side - size.width
+            case .bottomCentre:
+                y = area.minY + HUDMetrics.inset
+            }
+            panel.setFrame(NSRect(x: x.rounded(), y: y, width: size.width, height: size.height), display: true)
         } else {
             panel.setContentSize(size)
         }
-        container?.topMargin = top
+        container?.edge = edge
+        container?.nearMargin = top
         container?.pillSize = pill
+    }
+
+    /// Where a message goes: under the icon only while it can be seen, otherwise where
+    /// notifications appear. Also returns the icon's frame.
+    private static func resolve(_ position: HUDPosition) -> (HUDPosition, NSRect?) {
+        guard position == .menuBarIcon else { return (position, nil) }
+        guard let icon = StatusMenuController.shared.iconFrame else { return (.topRight, nil) }
+        return (.menuBarIcon, icon)
+    }
+
+    /// The display the pointer is on, so the message shows where the person is looking.
+    private static var screenWithPointer: NSScreen? {
+        let pointer = NSEvent.mouseLocation
+        return NSScreen.screens.first { NSMouseInRect(pointer, $0.frame, false) } ?? NSScreen.main ?? NSScreen.screens.first
+    }
+
+    /// Whether any connected display has a camera housing.
+    static var anyNotch: Bool {
+        NSScreen.screens.contains { notch(of: $0).height > 0 }
     }
 
     /// The camera housing of a built-in display: its height and width, or zero when there is none.
     private static func notch(of screen: NSScreen) -> CGSize {
+        guard let span = notchSpan(of: screen) else { return .zero }
+        return CGSize(width: span.upperBound - span.lowerBound, height: screen.safeAreaInsets.top)
+    }
+
+    /// Where the camera housing sits along the top of a display, in screen coordinates; nil when
+    /// there is none.
+    static func notchSpan(of screen: NSScreen) -> ClosedRange<CGFloat>? {
         guard let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea,
-              screen.safeAreaInsets.top > 0 else { return .zero }
-        let width = screen.frame.width - left.width - right.width
-        return width > 0 ? CGSize(width: width, height: screen.safeAreaInsets.top) : .zero
+              screen.safeAreaInsets.top > 0 else { return nil }
+        let start = screen.frame.minX + left.width
+        let end = screen.frame.maxX - right.width
+        return start < end ? start...end : nil
     }
 }
 
@@ -255,16 +332,20 @@ private final class HUDContainerView: NSView {
     var pillSize: CGSize = .zero {
         didSet { if pillSize != oldValue { rebuildTrackingArea() } }
     }
-    /// Transparent room above the pill; zero when it hangs from the notch.
-    var topMargin: CGFloat = HUDMetrics.top {
-        didSet { if topMargin != oldValue { rebuildTrackingArea() } }
+    /// The screen edge the pill sits against.
+    var edge = HUDEdge.top {
+        didSet { if edge != oldValue { rebuildTrackingArea() } }
+    }
+    /// Transparent room between that edge and the pill; zero when it hangs from the notch.
+    var nearMargin: CGFloat = HUDMetrics.top {
+        didSet { if nearMargin != oldValue { rebuildTrackingArea() } }
     }
     private var trackingArea: NSTrackingArea?
 
     private var pillRect: NSRect {
-        NSRect(x: (bounds.width - pillSize.width) / 2,
-               y: bounds.height - topMargin - pillSize.height,
-               width: pillSize.width, height: pillSize.height)
+        let x = edge == .trailing ? bounds.width - HUDMetrics.side - pillSize.width : (bounds.width - pillSize.width) / 2
+        let y = edge == .bottom ? nearMargin : bounds.height - nearMargin - pillSize.height
+        return NSRect(x: x, y: y, width: pillSize.width, height: pillSize.height)
     }
 
     private func rebuildTrackingArea() {
@@ -303,21 +384,42 @@ private struct HUDView: View {
 
     var body: some View {
         let shown = model.visible
+        // With Reduce Motion the pill only fades.
+        let moving = !shown && !reduceMotion
         let hasNotch = model.notch.height > 0
+        let edge = model.edge
         HUDPill(content: model.content, hovering: model.hovering, pulse: model.pulse, reduceMotion: reduceMotion,
                 notch: model.notch)
-            // Under the menu bar the pill drops in; from the notch it grows out of it.
-            .scaleEffect(x: shown || reduceMotion ? 1 : (hasNotch ? 0.7 : 0.96),
-                         y: shown || reduceMotion ? 1 : (hasNotch ? 0.5 : 0.96), anchor: .top)
-            .offset(y: shown || reduceMotion || hasNotch ? 0 : -8)
+            // From the notch it grows out of it; elsewhere it slides in from its own edge:
+            // down from the menu bar, in from the right, up from the bottom.
+            .scaleEffect(x: moving ? (hasNotch ? 0.7 : 0.96) : 1,
+                         y: moving ? (hasNotch ? 0.5 : 0.96) : 1, anchor: scaleAnchor)
+            .offset(x: moving && edge == .trailing ? 24 : 0,
+                    y: moving && !hasNotch ? (edge == .top ? -8 : (edge == .bottom ? 8 : 0)) : 0)
             .opacity(shown ? 1 : 0)
             .animation(Motion.resolve(shown ? Motion.gentle : .easeIn(duration: 0.2), reduceMotion: reduceMotion),
                        value: shown)
-            .padding(.top, hasNotch ? 0 : HUDMetrics.top)
+            .padding(.top, edge == .bottom ? HUDMetrics.bottom : (hasNotch ? 0 : HUDMetrics.top))
             .padding(.horizontal, HUDMetrics.side)
-            .padding(.bottom, HUDMetrics.bottom)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .padding(.bottom, edge == .bottom ? HUDMetrics.top : HUDMetrics.bottom)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: frameAlignment)
             .accessibilityElement(children: .combine)
+    }
+
+    private var scaleAnchor: UnitPoint {
+        switch model.edge {
+        case .top: return .top
+        case .trailing: return .trailing
+        case .bottom: return .bottom
+        }
+    }
+
+    private var frameAlignment: Alignment {
+        switch model.edge {
+        case .top: return .top
+        case .trailing: return .topTrailing
+        case .bottom: return .bottom
+        }
     }
 }
 

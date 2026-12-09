@@ -43,6 +43,28 @@ final class SettingsSelection: ObservableObject {
     @Published var tab: SettingsTab = .general
     /// A help page, the release history or the report form, shown as a card over Settings.
     @Published var sheet: SettingsSheet?
+    /// What is typed in the sidebar's search field.
+    @Published var query = ""
+    /// A setting opened from search, for its pane to scroll to.
+    @Published var reveal: SettingsReveal?
+    /// The setting lit up for a moment after search opened it.
+    @Published var flash: SettingsItem?
+    private var flashTask: Task<Void, Never>?
+
+    /// Shows the setting's pane, scrolls to it and lights it up briefly.
+    func open(_ item: SettingsItem) {
+        sheet = nil
+        tab = item.tab
+        reveal = SettingsReveal(item: item)
+        flash = item.anchor
+        flashTask?.cancel()
+        flashTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 1_800_000_000)
+            guard !Task.isCancelled else { return }
+            self?.flash = nil
+        }
+        VoiceOver.announce(item.title)
+    }
 }
 
 enum SettingsSheet: Equatable {
@@ -55,6 +77,13 @@ enum SettingsSheet: Equatable {
 struct SettingsView: View {
     @ObservedObject var selection: SettingsSelection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The result ↑ and ↓ have moved to; Return opens it.
+    @State private var highlighted = 0
+    /// Goes up when ⌘F asks for the search field.
+    @State private var focusSearch = 0
+
+    private var searching: Bool { !selection.query.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var results: [SettingsItem] { SettingsItem.search(selection.query) }
 
     var body: some View {
         // The sidebar is one rounded panel that runs to the top of the window, so the
@@ -68,7 +97,17 @@ struct SettingsView: View {
                 header
                 Divider()
                 detail
+                    .environmentObject(selection)
             }
+        }
+        .background {
+            // ⌘F puts the cursor in the search field, unless a card covers it.
+            Button("Search Settings") { focusSearch += 1 }
+                .keyboardShortcut("f")
+                .disabled(selection.sheet != nil)
+                .opacity(0)
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
         }
         // Fills the window, title-bar strip included; a fixed height would leave a gap below.
         .frame(minWidth: SettingsLayout.width, maxWidth: .infinity,
@@ -100,16 +139,93 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 2) {
             // Room for the window buttons.
             Color.clear.frame(height: 38)
-            ForEach(SettingsTab.allCases) { tab in
-                SidebarRow(tab: tab, selected: selection.tab == tab) { selection.tab = tab }
+            SettingsSearchField(text: $selection.query, focusRequest: focusSearch, onMove: moveHighlight, onSubmit: openHighlighted)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 6)
+            if searching {
+                searchResults
+            } else {
+                ForEach(SettingsTab.allCases) { tab in
+                    SidebarRow(tab: tab, selected: selection.tab == tab) { selection.tab = tab }
+                }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
             SidebarFooter()
         }
         .padding(.horizontal, 8)
         .padding(.bottom, 4)
         .frame(maxHeight: .infinity)
         .glassSurface(cornerRadius: 16)
+        .onChangeCompat(of: selection.query) { query in
+            highlighted = 0
+            // Once typing pauses, VoiceOver hears how many settings match.
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                guard selection.query == query else { return }
+                announceResults()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var searchResults: some View {
+        let found = results
+        if found.isEmpty {
+            VStack(spacing: 6) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 22, weight: .light))
+                    .foregroundStyle(.tertiary)
+                Text("No settings found")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .combine)
+        } else {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 2) {
+                        ForEach(Array(found.enumerated()), id: \.element) { index, item in
+                            SettingsResultRow(item: item, selected: index == highlighted) {
+                                highlighted = index
+                                selection.open(item)
+                            }
+                            .id(item)
+                        }
+                    }
+                }
+                .onChangeCompat(of: highlighted) { index in
+                    guard found.indices.contains(index) else { return }
+                    proxy.scrollTo(found[index])
+                }
+            }
+            .frame(maxHeight: .infinity)
+        }
+    }
+
+    private func moveHighlight(_ step: Int) {
+        let found = results
+        guard !found.isEmpty else { return }
+        highlighted = min(max(highlighted + step, 0), found.count - 1)
+        // Focus stays in the search field, so VoiceOver is told which result Return opens.
+        let item = found[highlighted]
+        VoiceOver.announce(item.title + ", " + item.tab.title)
+    }
+
+    /// Tells VoiceOver how many settings match the search.
+    private func announceResults() {
+        guard searching else { return }
+        switch results.count {
+        case 0: VoiceOver.announce(String(localized: "No settings found"))
+        case 1: VoiceOver.announce(String(localized: "1 setting found"))
+        case let count: VoiceOver.announce(String(localized: "\(count) settings found"))
+        }
+    }
+
+    private func openHighlighted() {
+        let found = results
+        guard found.indices.contains(highlighted) else { return }
+        selection.open(found[highlighted])
     }
 
     private var header: some View {
@@ -177,7 +293,7 @@ enum ConfirmStyle: String, CaseIterable, Identifiable {
     var notification: Bool { self == .notification || self == .both }
     var title: String {
         switch self {
-        case .banner: return String(localized: "At the top of the screen")
+        case .banner: return String(localized: "On screen")
         case .notification: return String(localized: "In Notification Center")
         case .both: return String(localized: "Both")
         case .none: return String(localized: "Nowhere")
@@ -244,10 +360,12 @@ private struct SidebarFooter: View {
 }
 
 private extension View {
-    /// Grouped form that sits directly on the detail pane's background.
-    func settingsPane() -> some View {
+    /// Grouped form that sits directly on the detail pane's background, and scrolls to a
+    /// setting opened from search.
+    func settingsPane(_ tab: SettingsTab) -> some View {
         formStyle(.grouped)
             .scrollContentBackground(.hidden)
+            .modifier(RevealsSettings(tab: tab))
     }
 }
 
@@ -264,6 +382,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
     @AppStorage(Keys.showHUD) private var showHUD = true
     @AppStorage(Keys.postNotifications) private var postNotifications = false
+    @AppStorage(Keys.hudPosition) private var hudPosition = HUDPosition.notch.rawValue
     @AppStorage(Keys.playSound) private var playSound = false
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
     @ObservedObject private var permissions = PermissionCenter.shared
@@ -292,6 +411,23 @@ private struct GeneralSettings: View {
         saver.batchActive
             ? String(localized: "On — \(saver.batchCount) saved")
             : String(localized: "Saves every copy until you stop it.")
+    }
+
+    private var hasNotch: Bool { HUD.anyNotch }
+
+    /// Says where exactly the message goes, and where it goes when that place can't be used.
+    private var positionHint: String {
+        switch HUDPosition(rawValue: hudPosition) ?? .notch {
+        case .notch:
+            return hasNotch ? String(localized: "Hangs from the notch. On other displays, at the top centre.")
+                : String(localized: "Just under the menu bar, in the middle.")
+        case .menuBarIcon: return String(localized: "When the icon is hidden, at the top right instead.")
+        case .topRight:
+            // Notification Center banners use the same corner.
+            return postNotifications && showHUD ? String(localized: "Notification Center banners also appear here.")
+                : String(localized: "Where notifications appear.")
+        case .bottomCentre: return String(localized: "Just above the Dock.")
+        }
     }
 
     /// One choice for where a save is confirmed, stored as the two switches the rest of the app reads.
@@ -327,10 +463,12 @@ private struct GeneralSettings: View {
                     Text("Batch Mode")
                     Text(batchStatus)
                 }
+                .settingAnchor(.batchMode)
                 Toggle(isOn: $monitor.paused) {
                     Text("Pause history and Batch Mode")
                     Text("While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
                 }
+                .settingAnchor(.pause)
             }
 
             Section("Save folder") {
@@ -349,6 +487,7 @@ private struct GeneralSettings: View {
                 } label: {
                     FolderPathLabel(url: folder)
                 }
+                .settingAnchor(.saveFolder)
                 #if !APPSTORE
                 Toggle(isOn: $useFinderWindow) {
                     Text("Save into the frontmost Finder window")
@@ -360,6 +499,7 @@ private struct GeneralSettings: View {
                         if await permissions.requestFinder() == .denied { useFinderWindow = false }
                     }
                 }
+                .settingAnchor(.finderWindow)
                 #endif
             }
 
@@ -367,13 +507,16 @@ private struct GeneralSettings: View {
                 Picker("With the shortcut", selection: $shortcutStyle) {
                     ForEach(SaveStyle.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.saveStyle)
                 Picker("From the menu bar", selection: $menuStyle) {
                     ForEach(SaveStyle.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.menuStyle)
                 Toggle(isOn: $reviewBeforeSave) {
                     Text("Review and edit first")
                     Text("Opens a window to edit text, crop or rotate images, trim a list of files, and name the result.")
                 }
+                .settingAnchor(.review)
             }
 
             Section("Confirmation") {
@@ -385,13 +528,31 @@ private struct GeneralSettings: View {
                         Text("Notifications are turned off for NeoPaste in System Settings.")
                     } else {
                         #if APPSTORE
-                        Text("Errors always show at the top of the screen.")
+                        Text("Errors always show on screen.")
                         #else
-                        Text("Errors and updates always show at the top of the screen.")
+                        Text("Errors and updates always show on screen.")
                         #endif
                     }
                 }
+                .settingAnchor(.confirmStyle)
+                LabeledContent {
+                    HStack {
+                        Picker("Position on screen", selection: $hudPosition) {
+                            ForEach(HUDPosition.allCases) { position in
+                                Text(position.title(hasNotch: hasNotch)).tag(position.rawValue)
+                            }
+                        }
+                        .labelsHidden()
+                        .fixedSize()
+                        Button("Preview") { HUD.shared.preview() }
+                    }
+                } label: {
+                    Text("Position on screen")
+                    Text(positionHint + " " + String(localized: "Errors show here too."))
+                }
+                .settingAnchor(.confirmPosition)
                 Toggle("Play a sound", isOn: $playSound)
+                    .settingAnchor(.sound)
             }
 
             Section("App") {
@@ -399,6 +560,7 @@ private struct GeneralSettings: View {
                     Text("Show NeoPaste in the menu bar")
                     Text("Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.")
                 }
+                .settingAnchor(.menuBarIcon)
                 if iconNeedsShortcut, shortcuts.combos[.save] == nil {
                     Text("Record a Save shortcut first. Without the icon, it’s the only way to save.")
                         .font(.callout)
@@ -422,14 +584,18 @@ private struct GeneralSettings: View {
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
+                    .settingAnchor(.launchAtLogin)
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .pickerStyle(.segmented)
                 .onChangeCompat(of: theme) { _ in Appearance.apply() }
+                .settingAnchor(.appearance)
+                SyncSettingsRow()
+                    .settingAnchor(.syncSettings)
             }
         }
-        .settingsPane()
+        .settingsPane(.general)
     }
 }
 
@@ -460,24 +626,28 @@ private struct SavingSettings: View {
     var body: some View {
         Form {
             Section("Formats") {
-                Picker("Images", selection: $imageFormat) {
+                Picker("Image format", selection: $imageFormat) {
                     ForEach(SmartFormat.imageFormats, id: \.self) { Text(SmartFormat.title(for: $0)).tag($0) }
                 }
-                Picker("Text", selection: $textFormat) {
+                .settingAnchor(.imageFormat)
+                Picker("Text format", selection: $textFormat) {
                     ForEach(SmartFormat.textFormats, id: \.self) { Text(SmartFormat.title(for: $0)).tag($0) }
                 }
+                .settingAnchor(.textFormat)
                 Toggle(isOn: $smartFormats) {
                     Text("Recognise what I copied")
                     Text("Links become .webloc, tables .csv, and JSON, SVG, HTML, XML and Markdown get their own extension.")
                 }
+                .settingAnchor(.smartFormats)
                 Toggle(isOn: $rememberFormat) {
                     Text("Remember the format I chose last")
                     Text("After you pick a format from Save As, the save panel or Review and Edit, the next image or text is saved the same way.")
                 }
+                .settingAnchor(.rememberFormat)
             }
 
             Section("Image size") {
-                LabeledContent("Quality") {
+                LabeledContent("Image quality") {
                     HStack {
                         Slider(value: $imageQuality, in: 0.3...1.0, step: 0.05)
                             .frame(width: 200)
@@ -487,6 +657,7 @@ private struct SavingSettings: View {
                 }
                 .disabled(!lossy)
                 .help(lossy ? String(localized: "Lower quality makes smaller files.") : String(localized: "Quality applies to JPEG and HEIC."))
+                .settingAnchor(.imageQuality)
                 Picker("Longest side", selection: $imageMaxDimension) {
                     Text("Original size").tag(0)
                     Text("At most 3840 px").tag(3840)
@@ -494,6 +665,7 @@ private struct SavingSettings: View {
                     Text("At most 1920 px").tag(1920)
                     Text("At most 1280 px").tag(1280)
                 }
+                .settingAnchor(.imageSize)
                 if !lossy {
                     Text("Quality applies to JPEG and HEIC. Choose one of them above for the smallest files.")
                         .font(.callout).foregroundStyle(.secondary)
@@ -512,6 +684,7 @@ private struct SavingSettings: View {
                             .lineLimit(1).truncationMode(.middle)
                     }
                 }
+                .settingAnchor(.fileName)
                 HStack(spacing: 6) {
                     Text("Insert").foregroundStyle(.secondary)
                     ForEach(["{type}", "{date}", "{time}", "{n}", "{text}"], id: \.self) { token in
@@ -525,42 +698,51 @@ private struct SavingSettings: View {
                 Picker("Organise into", selection: $organisation) {
                     ForEach(FolderOrganisation.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.organise)
             }
 
             Section("After Saving") {
                 Picker("Clipboard", selection: $afterSave) {
                     ForEach(AfterSave.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.afterSave)
                 Toggle(isOn: $openAfterSave) {
                     Text("Open the file")
                     Text("With a file on the clipboard, ⌘V in Finder, Mail or a chat pastes the file itself.")
                 }
+                .settingAnchor(.openAfterSave)
             }
 
             Section("Batch Mode") {
-                Picker("Save", selection: $batchFilter) {
+                Picker("What Batch Mode saves", selection: $batchFilter) {
                     ForEach(BatchFilter.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.batchSave)
                 Picker("Put copies in", selection: $batchInto) {
                     ForEach(BatchInto.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.batchInto)
                 if batchInto == BatchInto.document.rawValue {
                     Picker("Document", selection: $batchDocument) {
                         ForEach(BatchDocument.Kind.allCases) { Text($0.title).tag($0.rawValue) }
                     }
+                    .settingAnchor(.batchDocument)
                     Text(documentHint).font(.callout).foregroundStyle(.secondary)
                     Toggle(isOn: $batchLabels) {
                         Text("Label each copy with the time and app")
                         Text("A small heading such as “14:03:22 · Safari” above every copy.")
                     }
+                    .settingAnchor(.batchLabels)
                 }
                 Toggle(isOn: $batchSkipRepeats) {
                     Text("Skip repeated copies")
                     Text("Copying the same thing twice in a row saves it once.")
                 }
+                .settingAnchor(.batchRepeats)
                 Picker("Turn off when idle", selection: $batchIdle) {
                     ForEach(BatchIdle.allCases) { Text($0.title).tag($0.rawValue) }
                 }
+                .settingAnchor(.batchIdle)
                 Toggle(isOn: $batchAskFolder) {
                     Text("Ask where to save when Batch Mode starts")
                     #if APPSTORE
@@ -569,6 +751,7 @@ private struct SavingSettings: View {
                     Text("Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.")
                     #endif
                 }
+                .settingAnchor(.batchAskFolder)
                 if batchInto == BatchInto.files.rawValue {
                     Toggle(isOn: $batchSubfolder) {
                         Text("Give each Batch Mode run its own folder")
@@ -577,7 +760,7 @@ private struct SavingSettings: View {
                 }
             }
         }
-        .settingsPane()
+        .settingsPane(.saving)
     }
 
     private var documentHint: String {
@@ -603,6 +786,7 @@ private struct ShortcutSettings: View {
             Section {
                 ForEach(ShortcutAction.allCases) { action in
                     LabeledContent(action.title) { ShortcutRecorder(action: action) }
+                        .settingAnchor(.shortcut(action))
                 }
             } footer: {
                 Text("Click a shortcut, then press the new keys. Esc cancels, Delete removes it. Shortcuts work in every app.")
@@ -613,6 +797,7 @@ private struct ShortcutSettings: View {
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }
+                .settingAnchor(.urlScheme)
                 Text("Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.")
                     .font(.callout).foregroundStyle(.secondary)
                 LabeledContent("Shortcuts app") {
@@ -620,19 +805,25 @@ private struct ShortcutSettings: View {
                         if let url = URL(string: "shortcuts://") { NSWorkspace.shared.open(url) }
                     }
                 }
+                .settingAnchor(.shortcutsApp)
                 Text("NeoPaste adds actions to Shortcuts: save the clipboard as a file, add it to your last text file, replace the last save, pause or resume, review, copy a file’s contents and switch Batch Mode. Most of them also show up in Spotlight.")
                     .font(.callout).foregroundStyle(.secondary)
-                Text("To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.")
-                    .font(.callout).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Pause during a Focus")
+                    Text("To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .settingAnchor(.focusFilter)
                 LabeledContent("Command line") {
                     Button("Copy Install Command") { CommandLineTool.copyInstallCommand() }
                         .disabled(CommandLineTool.url == nil)
                 }
+                .settingAnchor(.commandLine)
                 Text("Run the copied command in Terminal once, then use `neopaste save`, `neopaste copy notes.txt` or `neopaste batch on` in scripts.")
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
-        .settingsPane()
+        .settingsPane(.shortcuts)
     }
 }
 
@@ -663,15 +854,18 @@ private struct PrivacySettings: View {
                                   }
                               },
                               openSettings: permissions.openNotificationSettings)
+                .settingAnchor(.notifications)
                 PermissionRow(symbol: "folder", title: String(localized: "Save folder"),
                               reason: String(localized: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it."),
                               state: .granted, allow: {}, openSettings: {})
+                .settingAnchor(.folderAccess)
                 #if !APPSTORE
                 PermissionRow(symbol: "macwindow", title: String(localized: "Finder"),
                               reason: String(localized: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open."),
                               state: permissions.finder, needed: useFinderWindow || permissions.finder != .notAsked,
                               allow: { Task { await permissions.requestFinder() } },
                               openSettings: permissions.openAutomationSettings)
+                .settingAnchor(.finderAccess)
                 #endif
             } header: {
                 Text("Permissions")
@@ -699,6 +893,7 @@ private struct PrivacySettings: View {
                         setExcluded(excluded + [bundleID])
                     }
                 }
+                .settingAnchor(.ignoredApps)
             } header: {
                 Text("Apps to ignore")
             } footer: {
@@ -708,6 +903,7 @@ private struct PrivacySettings: View {
 
             Section {
                 Toggle("Skip codes, keys and card numbers", isOn: $skipLikelySecrets)
+                    .settingAnchor(.skipSecrets)
             } footer: {
                 Text("Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.")
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -716,6 +912,7 @@ private struct PrivacySettings: View {
             Section("Your data") {
                 Label("Clipboard content stays on this Mac. There is no account and no analytics.",
                       systemImage: "lock.shield")
+                .settingAnchor(.yourData)
                 Label("Recent copies are kept in memory only and are forgotten when you quit.",
                       systemImage: "memorychip")
                 Label("Copies marked as secret by password managers are never kept or auto-saved.",
@@ -733,7 +930,7 @@ private struct PrivacySettings: View {
                 #endif
             }
         }
-        .settingsPane()
+        .settingsPane(.privacy)
         .onAppear {
             permissions.refresh()
             folder = SaveLocation.folder()
@@ -783,9 +980,11 @@ private struct AboutSettings: View {
         Form {
             Section {
                 LabeledContent("Version", value: "\(AppInfo.version) (\(AppInfo.build))" + (AppInfo.isAppStore ? String(localized: " · Mac App Store") : ""))
+                    .settingAnchor(.version)
                 #if !APPSTORE
                 // The App Store build is sold under Apple's licence, so it doesn't state these terms.
                 LabeledContent("License", value: String(localized: "Free for personal, non-commercial use"))
+                    .settingAnchor(.license)
                 #endif
             } header: {
                 VStack(spacing: 4) {
@@ -816,23 +1015,29 @@ private struct AboutSettings: View {
                 }
                 .listRowInsets(EdgeInsets())
                 Toggle("Check for updates automatically", isOn: $autoCheck)
+                    .settingAnchor(.updates)
             }
             #else
             Section("Updates") {
                 Text("Updates arrive through the Mac App Store.")
                     .foregroundStyle(.secondary)
+                    .settingAnchor(.updates)
             }
             #endif
 
             Section {
                 AboutRow(title: String(localized: "What’s New"), symbol: "sparkles") { Windows.showReleaseHistory() }
+                    .settingAnchor(.whatsNew)
                 AboutRow(title: String(localized: "Report a Problem or Suggest a Feature"), symbol: "bubble.left.and.bubble.right") {
                     Windows.showFeedback()
                 }
+                .settingAnchor(.feedback)
                 ForEach(OnlineContent.Page.allCases) { page in
                     AboutRow(title: page.title, symbol: page.symbol) { Windows.showPage(page) }
+                        .settingAnchor(.page(page))
                 }
                 AboutRow(title: String(localized: "Show the Welcome Guide Again"), symbol: "hand.wave") { Windows.showOnboarding() }
+                    .settingAnchor(.welcome)
                 #if !APPSTORE
                 Link(destination: AppInfo.repoURL) {
                     Label {
@@ -841,6 +1046,7 @@ private struct AboutSettings: View {
                         Image(systemName: "chevron.left.forwardslash.chevron.right").frame(width: 18)
                     }
                 }
+                .settingAnchor(.sourceCode)
                 #endif
             } header: {
                 Text("Help")
@@ -851,9 +1057,10 @@ private struct AboutSettings: View {
 
             Section {
                 Button("Reset All Settings…", role: .destructive) { confirmReset = true }
+                    .settingAnchor(.reset)
             }
         }
-        .settingsPane()
+        .settingsPane(.about)
         .confirmationDialog("Reset all NeoPaste settings?", isPresented: $confirmReset) {
             Button("Reset", role: .destructive, action: reset)
         } message: {

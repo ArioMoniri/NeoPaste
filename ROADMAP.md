@@ -55,6 +55,18 @@ This is where NeoPaste stands and where it is likely to go. It is maintained by 
 - Release notes, help pages and a report form inside the app, read live from this repository
 - Crash reports, written on the Mac and sent only if you agree
 
+## Shipped in 1.9 to 1.11
+
+- Append to or replace any file, and drag the clipboard out of Review and Edit as a file
+- Help pages and release notes as cards inside Settings
+- More Shortcuts actions, Spotlight and Siri phrases in five languages, and a Focus filter that pauses NeoPaste
+- One-time codes, card numbers and keys kept out of Recent Copies and Batch Mode
+- Share Last Save
+- A desktop widget, and Control Center and menu-bar controls on macOS 26
+- Settings sync with iCloud
+- A choice of where confirmations appear, and Settings search
+- A privacy manifest
+
 ## Next
 
 Nothing is queued. The list that was here came from comparing NeoPaste with tools that do the same job on macOS, Windows and Linux (PasteIntoFile, PowerToys Advanced Paste, Paste As File, Clipboard to File, Dolphin's "Paste Clipboard Contents"), and all but one item on it is now built. New ideas go through [feature requests](https://github.com/ArioMoniri/NeoPaste/issues/new?template=feature_request.yml).
@@ -66,7 +78,7 @@ Open for help:
 ## Not planned for now
 
 - **Finder Sync extension** (a menu item when right-clicking a folder's background): it is a second, sandboxed program inside the app that needs its own signing in both the direct and the App Store build, and it cannot write outside the folders the user has granted. "Save into the frontmost Finder window" and the Finder service on a folder already cover the same job without it.
-- **Cross-device sync, Google Drive and Dropbox APIs**: these need accounts and servers, which NeoPaste deliberately does not have. Save into an iCloud Drive folder or another synced folder instead.
+- **Syncing saved files, Google Drive and Dropbox APIs**: these need accounts and servers, which NeoPaste deliberately does not have. Settings already sync through your own iCloud; for files, save into an iCloud Drive folder or another synced folder.
 - **AI features**: they would mean sending clipboard content off the Mac or shipping a large model, and neither fits a small local utility.
 - **Windows and Linux**: NeoPaste is built on macOS frameworks, and a port would be a separate app.
 

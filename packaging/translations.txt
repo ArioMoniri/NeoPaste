@@ -1788,11 +1788,6 @@ Fehler und Updates erscheinen immer oben auf dem Bildschirm.
 Les erreurs et les mises à jour s’affichent toujours en haut de l’écran.
 Los errores y las actualizaciones siempre aparecen en la parte superior de la pantalla.
 Hatalar ve güncellemeler her zaman ekranın üstünde gösterilir.
-= At the top of the screen
-Oben auf dem Bildschirm
-En haut de l’écran
-En la parte superior de la pantalla
-Ekranın üstünde
 = In Notification Center
 In der Mitteilungszentrale
 Dans le centre de notifications
@@ -2753,3 +2748,248 @@ Um NeoPaste während eines Fokus zu pausieren, Systemeinstellungen → Fokus öf
 Pour mettre NeoPaste en pause pendant une concentration, ouvrez Réglages Système → Concentration, choisissez-en une, ajoutez le filtre NeoPaste et activez « Mettre NeoPaste en pause ».
 Para pausar NeoPaste durante un modo de concentración, abre Ajustes del Sistema → Concentración, elige uno, añade el filtro de NeoPaste y activa «Pausar NeoPaste».
 NeoPaste’i bir Odak sırasında duraklatmak için Sistem Ayarları → Odak’ı açın, bir Odak seçin, NeoPaste filtresini ekleyin ve “NeoPaste’i Duraklat”ı açın.
+= Save Clipboard
+Zwischenablage sichern
+Enregistrer le presse-papiers
+Guardar portapapeles
+Panoyu Kaydet
+= Saves what is on the clipboard as a file.
+Sichert den Inhalt der Zwischenablage als Datei.
+Enregistre le contenu du presse-papiers dans un fichier.
+Guarda lo que hay en el portapapeles como archivo.
+Panodakini dosya olarak kaydeder.
+= Opens the clipboard in Review and Edit before saving.
+Öffnet die Zwischenablage vor dem Sichern in „Prüfen und Bearbeiten“.
+Ouvre le presse-papiers dans Vérifier et modifier avant l’enregistrement.
+Abre el portapapeles en Revisar y editar antes de guardar.
+Kaydetmeden önce panoyu Gözden Geçir ve Düzenle’de açar.
+= Off
+Aus
+Désactivé
+Desactivado
+Kapalı
+= Running
+Aktiv
+Actif
+Activo
+Çalışıyor
+= While paused, NeoPaste keeps nothing you copy.
+Während der Pause behält NeoPaste nichts, was du kopierst.
+En pause, NeoPaste ne garde rien de ce que vous copiez.
+En pausa, NeoPaste no guarda nada de lo que copias.
+Duraklatıldığında NeoPaste kopyaladığınız hiçbir şeyi tutmaz.
+= While on, NeoPaste saves everything you copy.
+Solange er an ist, sichert NeoPaste alles, was du kopierst.
+Tant qu’il est activé, NeoPaste enregistre tout ce que vous copiez.
+Mientras está activado, NeoPaste guarda todo lo que copias.
+Açıkken NeoPaste kopyaladığınız her şeyi kaydeder.
+= See whether NeoPaste is paused or in Batch Mode, and save the clipboard.
+Sieh, ob NeoPaste pausiert ist oder im Stapelmodus läuft, und sichere die Zwischenablage.
+Voyez si NeoPaste est en pause ou en Mode Lot, et enregistrez le presse-papiers.
+Mira si NeoPaste está en pausa o en Modo Lote y guarda el portapapeles.
+NeoPaste’in duraklatılmış mı yoksa Toplu Mod’da mı olduğunu görün ve panoyu kaydedin.
+= Nothing saved yet
+Noch nichts gesichert
+Rien d’enregistré pour l’instant
+Aún no se ha guardado nada
+Henüz bir şey kaydedilmedi
+= Not running
+Nicht aktiv
+Pas lancé
+No está abierto
+Çalışmıyor
+= Ready
+Bereit
+Prêt
+Listo
+Hazır
+= Resume NeoPaste
+NeoPaste fortsetzen
+Reprendre NeoPaste
+Reanudar NeoPaste
+NeoPaste’i Sürdür
+= Sync settings with iCloud
+Einstellungen über iCloud synchronisieren
+Synchroniser les réglages avec iCloud
+Sincronizar los ajustes con iCloud
+Ayarları iCloud ile eşzamanla
+= Formats, names, shortcuts and other choices. The save folder stays on each Mac.
+Formate, Namen, Kurzbefehle und weitere Optionen. Der Speicherordner bleibt auf jedem Mac.
+Formats, noms, raccourcis et autres choix. Le dossier d’enregistrement reste propre à chaque Mac.
+Formatos, nombres, atajos y otras opciones. La carpeta de guardado es propia de cada Mac.
+Biçimler, adlar, kısayollar ve diğer seçimler. Kaydetme klasörü her Mac’te ayrı kalır.
+= Turn on iCloud Drive in System Settings to sync.
+Aktiviere iCloud Drive in den Systemeinstellungen, um zu synchronisieren.
+Activez iCloud Drive dans Réglages Système pour synchroniser.
+Activa iCloud Drive en Ajustes del Sistema para sincronizar.
+Eşzamanlamak için Sistem Ayarları’nda iCloud Drive’ı açın.
+= Use the settings from iCloud or from this Mac?
+Die Einstellungen aus iCloud oder von diesem Mac verwenden?
+Utiliser les réglages d’iCloud ou ceux de ce Mac ?
+¿Usar los ajustes de iCloud o los de este Mac?
+Ayarlar iCloud’dan mı yoksa bu Mac’ten mi kullanılsın?
+= iCloud already has NeoPaste settings. The ones you choose are used on all your Macs that sync.
+iCloud enthält bereits NeoPaste-Einstellungen. Die gewählten werden auf allen deinen Macs verwendet, die synchronisieren.
+iCloud contient déjà des réglages NeoPaste. Ceux que vous choisissez seront utilisés sur tous vos Mac synchronisés.
+iCloud ya tiene ajustes de NeoPaste. Los que elijas se usarán en todos tus Mac que sincronizan.
+iCloud’da zaten NeoPaste ayarları var. Seçtikleriniz, eşzamanlayan tüm Mac’lerinizde kullanılır.
+= Use iCloud Settings
+iCloud-Einstellungen verwenden
+Utiliser les réglages iCloud
+Usar los ajustes de iCloud
+iCloud Ayarlarını Kullan
+= Use This Mac’s Settings
+Einstellungen dieses Macs verwenden
+Utiliser les réglages de ce Mac
+Usar los ajustes de este Mac
+Bu Mac’in Ayarlarını Kullan
+= Search
+Suchen
+Rechercher
+Buscar
+Ara
+= Search Settings
+Einstellungen durchsuchen
+Rechercher dans les réglages
+Buscar en Ajustes
+Ayarlarda Ara
+= No settings found
+Keine Einstellungen gefunden
+Aucun réglage trouvé
+No se han encontrado ajustes
+Ayar bulunamadı
+= 1 setting found
+1 Einstellung gefunden
+1 réglage trouvé
+1 ajuste encontrado
+1 ayar bulundu
+= %lld settings found
+%lld Einstellungen gefunden
+%lld réglages trouvés
+%lld ajustes encontrados
+%lld ayar bulundu
+= On screen
+Auf dem Bildschirm
+À l’écran
+En pantalla
+Ekranda
+= Errors always show on screen.
+Fehler werden immer auf dem Bildschirm angezeigt.
+Les erreurs s’affichent toujours à l’écran.
+Los errores siempre se muestran en pantalla.
+Hatalar her zaman ekranda gösterilir.
+= Errors and updates always show on screen.
+Fehler und Updates werden immer auf dem Bildschirm angezeigt.
+Les erreurs et les mises à jour s’affichent toujours à l’écran.
+Los errores y las actualizaciones siempre se muestran en pantalla.
+Hatalar ve güncellemeler her zaman ekranda gösterilir.
+= Position on screen
+Position auf dem Bildschirm
+Position à l’écran
+Posición en pantalla
+Ekrandaki konum
+= Preview
+Vorschau
+Aperçu
+Vista previa
+Önizle
+= At the notch
+An der Kerbe
+À l’encoche
+En la muesca
+Çentikte
+= Top centre
+Oben in der Mitte
+En haut au centre
+Arriba en el centro
+Üst orta
+= Under the menu bar icon
+Unter dem Menüleistensymbol
+Sous l’icône de la barre des menus
+Bajo el icono de la barra de menús
+Menü çubuğu simgesinin altında
+= Top right
+Oben rechts
+En haut à droite
+Arriba a la derecha
+Sağ üst
+= Bottom centre
+Unten in der Mitte
+En bas au centre
+Abajo en el centro
+Alt orta
+= Hangs from the notch. On other displays, at the top centre.
+Hängt an der Kerbe. Auf anderen Bildschirmen oben in der Mitte.
+Suspendu à l’encoche. Sur les autres écrans, en haut au centre.
+Cuelga de la muesca. En otras pantallas, arriba en el centro.
+Çentikten sarkar. Diğer ekranlarda üst ortada.
+= Just under the menu bar, in the middle.
+Direkt unter der Menüleiste, in der Mitte.
+Juste sous la barre des menus, au milieu.
+Justo debajo de la barra de menús, en el centro.
+Menü çubuğunun hemen altında, ortada.
+= When the icon is hidden, at the top right instead.
+Ist das Symbol ausgeblendet, stattdessen oben rechts.
+Si l’icône est masquée, en haut à droite à la place.
+Si el icono está oculto, arriba a la derecha.
+Simge gizliyse onun yerine sağ üstte.
+= Where notifications appear.
+Dort, wo Mitteilungen erscheinen.
+Là où apparaissent les notifications.
+Donde aparecen las notificaciones.
+Bildirimlerin göründüğü yer.
+= Notification Center banners also appear here.
+Hier erscheinen auch Banner der Mitteilungszentrale.
+Les bannières du Centre de notifications apparaissent aussi ici.
+Los avisos del centro de notificaciones también aparecen aquí.
+Bildirim Merkezi afişleri de burada görünür.
+= Just above the Dock.
+Direkt über dem Dock.
+Juste au-dessus du Dock.
+Justo encima del Dock.
+Dock’un hemen üstünde.
+= Errors show here too.
+Fehler erscheinen auch hier.
+Les erreurs s’affichent aussi ici.
+Los errores también se muestran aquí.
+Hatalar da burada gösterilir.
+= Saves are confirmed here
+Hier wird das Sichern bestätigt
+Les enregistrements sont confirmés ici
+Los guardados se confirman aquí
+Kayıtlar burada onaylanır
+= This is a preview
+Dies ist eine Vorschau
+Ceci est un aperçu
+Esto es una vista previa
+Bu bir önizlemedir
+= Image format
+Bildformat
+Format d’image
+Formato de imagen
+Görüntü biçimi
+= Text format
+Textformat
+Format de texte
+Formato de texto
+Metin biçimi
+= Image quality
+Bildqualität
+Qualité d’image
+Calidad de imagen
+Görüntü kalitesi
+= What Batch Mode saves
+Was der Stapelmodus sichert
+Ce que le mode Lot enregistre
+Qué guarda el modo por lotes
+Toplu Mod’un kaydettikleri
+= Pause during a Focus
+Während eines Fokus pausieren
+Suspendre pendant une concentration
+Pausar durante un modo de concentración
+Odak sırasında duraklat
+= Finder
+Finder
+Finder
+Finder
+Finder

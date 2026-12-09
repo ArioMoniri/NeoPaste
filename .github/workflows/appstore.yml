@@ -145,6 +145,23 @@ jobs:
             echo "::error::The archived app is not sandboxed; the App Store would reject it. Check NeoPaste/NeoPasteAppStore.entitlements."
             exit 1
           fi
+          # The widgets must be there, sandboxed and in the app group, or they can't read NeoPaste's state.
+          FOUND=0
+          for APPEX in "$APP"/Contents/PlugIns/*.appex; do
+            [ -d "$APPEX" ] || continue
+            FOUND=1
+            ENTITLEMENTS="$(codesign -d --entitlements - --xml "$APPEX" 2>/dev/null || true)"
+            for KEY in com.apple.security.app-sandbox com.apple.security.application-groups; do
+              if ! printf '%s' "$ENTITLEMENTS" | grep -q "$KEY"; then
+                echo "::error::$(basename "$APPEX") is missing $KEY. Check NeoPasteWidgets/NeoPasteWidgets.entitlements and its signing."
+                exit 1
+              fi
+            done
+          done
+          if [ "$FOUND" = 0 ]; then
+            echo "::error::The archived app has no widgets extension in Contents/PlugIns."
+            exit 1
+          fi
 
       # destination=upload in the export options: this step uploads the build.
       - name: Export and upload to App Store Connect
