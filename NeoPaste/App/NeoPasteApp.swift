@@ -270,7 +270,10 @@ enum Windows {
     }
 
     #if !APPSTORE
-    static func showWhatsNew() {
+    /// `inFront` is for the window NeoPaste opens by itself. From macOS 14 an app in the
+    /// background can't bring itself forward, so the window would open behind whatever you're
+    /// using; floating it puts it on top, on the screen and Space you're on, until you click it.
+    static func showWhatsNew(inFront: Bool = false) {
         show("whatsnew", title: String(localized: "Software Update"), style: [.titled, .closable, .fullSizeContentView],
              size: NSSize(width: 540, height: 600)) {
             WhatsNewView { close("whatsnew") }
@@ -279,7 +282,27 @@ enum Windows {
             window.titleVisibility = .hidden
             window.isMovableByWindowBackground = true
         }
+        guard inFront, let window = windows["whatsnew"] else { return }
+        window.collectionBehavior.insert(.moveToActiveSpace)
+        if let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main {
+            let visible = screen.visibleFrame
+            window.setFrameOrigin(NSPoint(x: visible.midX - window.frame.width / 2,
+                                          y: visible.midY - window.frame.height / 2))
+        }
+        window.level = .floating
+        window.orderFrontRegardless()
+        if let floatObserver { NotificationCenter.default.removeObserver(floatObserver) }
+        floatObserver = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification,
+                                                               object: window, queue: .main) { _ in
+            Task { @MainActor in
+                window.level = .normal
+                if let floatObserver { NotificationCenter.default.removeObserver(floatObserver) }
+                floatObserver = nil
+            }
+        }
     }
+
+    private static var floatObserver: NSObjectProtocol?
     #endif
 
     static func show<Content: View>(_ id: String, title: String, style: NSWindow.StyleMask, size: NSSize? = nil,

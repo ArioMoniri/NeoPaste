@@ -22,6 +22,19 @@ enum Version {
         }
         return false
     }
+
+    /// How far behind `latest` the running `current` version is, from 0 (same or newer) to 1.
+    /// A major version counts most, then minor versions, then patches.
+    static func staleness(of current: String, behind latest: String) -> Double {
+        guard isNewer(latest, than: current) else { return 0 }
+        let a = parts(latest), b = parts(current)
+        func part(_ list: [Int], _ index: Int) -> Int { index < list.count ? list[index] : 0 }
+        if part(a, 0) > part(b, 0) { return 1 }
+        let minors = part(a, 1) - part(b, 1)
+        let patches = minors > 0 ? part(a, 2) : part(a, 2) - part(b, 2)
+        let steps = Double(max(0, minors) * 3 + max(0, patches))
+        return min(1, 0.2 + steps * 0.1)
+    }
 }
 
 #if !APPSTORE
@@ -127,7 +140,7 @@ final class Updater: ObservableObject {
                 Windows.showWhatsNew()
             }
         } else {
-            Windows.showWhatsNew()
+            Windows.showWhatsNew(inFront: true)
         }
     }
 
