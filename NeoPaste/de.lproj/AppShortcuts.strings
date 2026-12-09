@@ -1,0 +1,9 @@
+/* Siri and Shortcuts phrases for NeoPaste. ${applicationName} stays as is. */
+
+"Add the clipboard to my last file with ${applicationName}" = "Zwischenablage mit ${applicationName} an meine letzte Datei anhängen";
+"Pause ${applicationName}" = "${applicationName} pausieren";
+"Replace my last save with ${applicationName}" = "Meine letzte Sicherung mit ${applicationName} ersetzen";
+"Review the clipboard in ${applicationName}" = "Zwischenablage in ${applicationName} prüfen";
+"Save my clipboard as a file with ${applicationName}" = "Meine Zwischenablage mit ${applicationName} als Datei sichern";
+"Save the clipboard with ${applicationName}" = "Zwischenablage mit ${applicationName} sichern";
+"Set ${applicationName} Batch Mode" = "Stapelmodus von ${applicationName} einstellen";
