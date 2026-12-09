@@ -76,7 +76,7 @@ final class Updater: ObservableObject {
         }
     }
 
-    /// Checks at most every few hours, and only if the user left automatic checks on.
+    /// Checks about once an hour, and only if the user left automatic checks on.
     /// Called at launch, on a timer and when the Mac wakes.
     func checkIfDue() {
         guard UserDefaults.standard.bool(forKey: Keys.autoCheckUpdates) else { return }
@@ -89,7 +89,8 @@ final class Updater: ObservableObject {
         Task { await check() }
     }
 
-    static let checkInterval: TimeInterval = 4 * 3600
+    /// A little under the hourly timer, so each tick checks. GitHub allows 60 such requests an hour.
+    static let checkInterval: TimeInterval = 50 * 60
 
     func check() async {
         if case .downloading = state { return }

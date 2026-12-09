@@ -10053,6 +10053,34 @@
         }
       }
     },
+    "Show NeoPaste in the menu bar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste in der Menüleiste anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar NeoPaste en la barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher NeoPaste dans la barre des menus"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i menü çubuğunda göster"
+          }
+        }
+      }
+    },
     "Show a banner when a file is saved. Optional.": {
       "localizations": {
         "de": {
@@ -11309,6 +11337,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod’u aç veya kapat"
+          }
+        }
+      }
+    },
+    "Turn it off to work with the keyboard shortcuts alone. To get back here, open NeoPaste again from Applications or Spotlight.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte es aus, um nur mit den Tastenkurzbefehlen zu arbeiten. Hierher kommst du zurück, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactívalo para trabajar solo con los atajos de teclado. Para volver aquí, abre NeoPaste de nuevo desde Aplicaciones o Spotlight."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez-le pour travailler uniquement avec les raccourcis clavier. Pour revenir ici, rouvrez NeoPaste depuis Applications ou Spotlight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca klavye kısayollarıyla çalışmak için kapatın. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın."
           }
         }
       }

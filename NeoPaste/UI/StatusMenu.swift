@@ -36,6 +36,19 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         refreshIcon()
     }
 
+    /// Shows or removes the icon to match Settings. Without it, NeoPaste works through its keyboard
+    /// shortcuts, and opening the app again shows Settings.
+    private func applyVisibility() {
+        if Prefs.showMenuBarIcon {
+            guard item == nil else { return }
+            makeItem()
+            checkIconShown()
+        } else if let item {
+            NSStatusBar.system.removeStatusItem(item)
+            self.item = nil
+        }
+    }
+
     /// Forgets where the icon was and puts it back at the left end of the menu-bar icons. If a
     /// menu-bar manager still keeps it out of sight, says so and offers to open that app.
     func resetIcon() {
@@ -73,7 +86,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     func checkIconShown(afterReset: Bool = false) {
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: 3_000_000_000)
-            guard let self, self.iconOnScreen == false else { return }
+            guard let self, Prefs.showMenuBarIcon, self.iconOnScreen == false else { return }
             if !afterReset && UserDefaults.standard.bool(forKey: Keys.hiddenIconNoteOff) { return }
             let running = NSWorkspace.shared.runningApplications
             for manager in Self.managers {
@@ -117,8 +130,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private static let autosaveName = "NeoPasteStatusItem"
 
     func install() {
-        makeItem()
-        checkIconShown()
+        applyVisibility()
 
         saver.$batchActive.combineLatest(saver.$batchCount)
             .receive(on: RunLoop.main)
@@ -141,7 +153,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             .store(in: &cancellables)
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)
-            .sink { [weak self] _ in self?.refreshIcon() }
+            .sink { [weak self] _ in
+                self?.applyVisibility()
+                self?.refreshIcon()
+            }
             .store(in: &cancellables)
     }
 

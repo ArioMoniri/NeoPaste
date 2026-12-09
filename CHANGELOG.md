@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.5] - 2026-12-09
+
+### Added
+
+- Settings → General → Show NeoPaste in the menu bar. Turn it off to work with the keyboard shortcuts alone; the hidden-icon note doesn't appear then. Open NeoPaste again from Applications or Spotlight to get back to Settings.
+
+### Changed
+
+- NeoPaste checks for updates every hour instead of every four hours, so the update window shows up soon after a release.
+
 ## [1.8.4] - 2026-12-09
 
 ### Changed

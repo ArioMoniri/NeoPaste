@@ -232,6 +232,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.shortcutSaveStyle) private var shortcutStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuSaveStyle) private var menuStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuBarIcon) private var menuBarIcon = MenuBarIcon.fixed.rawValue
+    @AppStorage(Keys.showMenuBarIcon) private var showMenuBarIcon = true
     @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
     @AppStorage(Keys.showHUD) private var showHUD = true
     @AppStorage(Keys.postNotifications) private var postNotifications = false
@@ -321,17 +322,23 @@ private struct GeneralSettings: View {
             }
 
             Section("App") {
-                Picker(selection: $menuBarIcon) {
-                    ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
-                } label: {
-                    Text("Menu bar icon shows")
-                    Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
+                Toggle(isOn: $showMenuBarIcon) {
+                    Text("Show NeoPaste in the menu bar")
+                    Text("Turn it off to work with the keyboard shortcuts alone. To get back here, open NeoPaste again from Applications or Spotlight.")
                 }
-                LabeledContent {
-                    Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
-                } label: {
-                    Text("Can’t see the menu bar icon?")
-                    Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
+                if showMenuBarIcon {
+                    Picker(selection: $menuBarIcon) {
+                        ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Text("Menu bar icon shows")
+                        Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
+                    }
+                    LabeledContent {
+                        Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
+                    } label: {
+                        Text("Can’t see the menu bar icon?")
+                        Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
+                    }
                 }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
