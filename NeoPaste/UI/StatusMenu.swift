@@ -6,7 +6,6 @@
 import AppKit
 import Combine
 import QuartzCore
-import Quartz
 
 /// The menu-bar icon and its menu. The menu is rebuilt each time it opens.
 @MainActor
@@ -22,7 +21,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private var flashTask: Task<Void, Never>?
     private var shownSymbol: String?
     /// Quick Look's data source, kept alive while the preview is open.
-    private var preview: QuickLookSource?
 
     private func makeItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -503,14 +501,26 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             }
         }
     }
+    /// Opens a locked copy, so edits can't be lost when the next copy rewrites the document.
     @objc private func previewBatchDocument() {
-        guard let url = saver.batchDocumentURL, let panel = QLPreviewPanel.shared() else { return }
-        let source = QuickLookSource(url: url)
-        preview = source
-        panel.dataSource = source
-        NSApp.activate(ignoringOtherApps: true)
-        panel.reloadData()
-        panel.makeKeyAndOrderFront(nil)
+        guard let url = saver.batchDocumentURL else { return }
+        let fm = FileManager.default
+        let folder = fm.temporaryDirectory.appendingPathComponent("Preview", isDirectory: true)
+        let copy = folder.appendingPathComponent(url.lastPathComponent)
+        do {
+            if fm.fileExists(atPath: folder.path) {
+                for old in try fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) {
+                    try? fm.setAttributes([.immutable: false], ofItemAtPath: old.path)
+                }
+                try fm.removeItem(at: folder)
+            }
+            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+            try SaveLocation.withFileAccess(to: url) { try fm.copyItem(at: url, to: copy) }
+            try fm.setAttributes([.immutable: true], ofItemAtPath: copy.path)
+            NSWorkspace.shared.open(copy)
+        } catch {
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        }
     }
 
     @objc private func showBatchFolder() {
@@ -555,15 +565,4 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     #if !APPSTORE
     @objc private func showUpdate() { Windows.showWhatsNew() }
     #endif
-}
-
-/// Feeds one file to Quick Look, which shows it without letting it be edited.
-private final class QuickLookSource: NSObject, QLPreviewPanelDataSource {
-    let url: URL
-
-    init(url: URL) { self.url = url }
-
-    func numberOfPreviewItems(in panel: QLPreviewPanel!) -> Int { 1 }
-
-    func previewPanel(_ panel: QLPreviewPanel!, previewItemAt index: Int) -> QLPreviewItem! { url as NSURL }
 }

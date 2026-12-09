@@ -495,9 +495,10 @@ private struct ReviewView: View {
         let content = current
         let ext = FileSaver.fileExtension(for: format, content: content)
         do {
-            let folder = FileManager.default.temporaryDirectory
-                .appendingPathComponent("Drag", isDirectory: true)
-                .appendingPathComponent(UUID().uuidString, isDirectory: true)
+            let drags = FileManager.default.temporaryDirectory.appendingPathComponent("Drag", isDirectory: true)
+            // The last drag's copy has been dropped by now, so it can go.
+            try? FileManager.default.removeItem(at: drags)
+            let folder = drags.appendingPathComponent(UUID().uuidString, isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             var target = folder.appendingPathComponent(FileNamer.sanitize(name))
             if !ext.isEmpty { target = target.appendingPathExtension(ext) }

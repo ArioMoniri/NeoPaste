@@ -96,6 +96,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 /// `neopaste://` commands for scripts, Shortcuts and launchers. See docs/AUTOMATION.md.
 @MainActor
 enum URLCommands {
+    private enum Change { case append, replace }
+
+    /// Files the user let a link change during this run, so a script isn't asked about the same file twice.
+    private static var allowed: Set<String> = []
+
+    /// Any web page can open a `neopaste://` link, so a link that changes a named file asks first.
+    private static func confirmed(_ change: Change, _ file: URL) -> Bool {
+        let key = "\(change)|\(file.standardizedFileURL.path)"
+        if allowed.contains(key) { return true }
+        let alert = NSAlert()
+        switch change {
+        case .append:
+            alert.messageText = String(localized: "Add the clipboard to “\(file.lastPathComponent)”?")
+        case .replace:
+            alert.messageText = String(localized: "Replace “\(file.lastPathComponent)” with the clipboard?")
+        }
+        alert.informativeText = String(localized: "A link or script asked NeoPaste to change \(file.path).")
+        alert.addButton(withTitle: change == .append ? String(localized: "Add Clipboard") : String(localized: "Replace"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return false }
+        allowed.insert(key)
+        return true
+    }
+
     static func handle(_ url: URL) {
         guard url.scheme?.lowercased() == "neopaste" else { return }
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
@@ -122,12 +147,14 @@ enum URLCommands {
                                            override: asks ? .askWhere : .none, folder: folder)
         case "replace":
             if let file = file() {
+                guard confirmed(.replace, file) else { return }
                 SaveCoordinator.shared.replaceFile(file)
             } else {
                 SaveCoordinator.shared.replaceLastSave()
             }
         case "append":
             if let file = file() {
+                guard confirmed(.append, file) else { return }
                 SaveCoordinator.shared.appendClipboard(to: file)
             } else {
                 SaveCoordinator.shared.appendToLastTextFile()

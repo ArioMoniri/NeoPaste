@@ -2238,3 +2238,373 @@ Schalte es aus, um nur mit den Tastenkurzbefehlen zu arbeiten. Hierher kommst du
 Désactivez-le pour travailler uniquement avec les raccourcis clavier. Pour revenir ici, rouvrez NeoPaste depuis Applications ou Spotlight.
 Desactívalo para trabajar solo con los atajos de teclado. Para volver aquí, abre NeoPaste de nuevo desde Aplicaciones o Spotlight.
 Yalnızca klavye kısayollarıyla çalışmak için kapatın. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın.
+= Your save folder isn’t available
+Der Speicherordner ist nicht verfügbar
+Votre dossier d’enregistrement n’est pas disponible
+Tu carpeta de guardado no está disponible
+Kayıt klasörünüz kullanılamıyor
+= Saving to Downloads until it’s back. Choose it again in Settings → General.
+Bis er wieder da ist, wird in „Downloads“ gesichert. Bitte unter Einstellungen → Allgemein erneut wählen.
+Enregistrement dans Téléchargements en attendant. Choisissez-le à nouveau dans Réglages → Général.
+Se guardará en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → General.
+Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Genel’den yeniden seçin.
+= Link
+Link
+Lien
+Enlace
+Bağlantı
+= Calendar
+Kalender
+Calendrier
+Calendario
+Takvim
+= Contact
+Kontakt
+Contact
+Contacto
+Kişi
+= Table
+Tabelle
+Tableau
+Tabla
+Tablo
+= Script
+Skript
+Script
+Script
+Betik
+= Already saved by Batch Mode
+Schon vom Stapelmodus gesichert
+Déjà enregistré par le mode Lot
+Ya guardado por el modo Lote
+Toplu Mod bunu zaten kaydetti
+= That file doesn’t exist any more.
+Diese Datei gibt es nicht mehr.
+Ce fichier n’existe plus.
+Ese archivo ya no existe.
+Bu dosya artık yok.
+= Couldn’t move %@ to the Trash
+%@ konnte nicht in den Papierkorb gelegt werden
+Impossible de placer %@ dans la Corbeille
+No se pudo mover %@ a la Papelera
+%@ Çöp Sepeti’ne taşınamadı
+= It was left as it is, so nothing was replaced.
+Sie bleibt unverändert, es wurde nichts ersetzt.
+Il est resté tel quel : rien n’a été remplacé.
+Se ha dejado como estaba, así que no se ha reemplazado nada.
+Olduğu gibi bırakıldı, hiçbir şey değiştirilmedi.
+= The old version is in the Trash.
+Die alte Version liegt im Papierkorb.
+L’ancienne version est dans la Corbeille.
+La versión anterior está en la Papelera.
+Eski sürüm Çöp Sepeti’nde.
+= Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.
+Etwas am Ende anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen.
+Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF et de code conviennent.
+Añadir al final lo estropearía. Sirven archivos de texto, Markdown, CSV, RTF y código.
+Sonuna ekleme yapmak dosyayı bozar. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur.
+= Can’t add to %@
+An %@ kann nichts angehängt werden
+Impossible d’ajouter à %@
+No se puede añadir a %@
+%@ dosyasına eklenemiyor
+= Add Clipboard
+Zwischenablage anhängen
+Ajouter le presse-papiers
+Añadir portapapeles
+Panoyu Ekle
+= Choose a file to add the clipboard to. Text, Markdown, CSV, RTF and code files work.
+Bitte eine Datei wählen, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen.
+Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF et de code conviennent.
+Elige un archivo al que añadir el portapapeles. Sirven archivos de texto, Markdown, CSV, RTF y código.
+Panonun ekleneceği bir dosya seçin. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur.
+= Replace
+Ersetzen
+Remplacer
+Reemplazar
+Değiştir
+= Choose a file to replace with the clipboard. The old version goes to the Trash.
+Bitte eine Datei wählen, die durch die Zwischenablage ersetzt wird. Die alte Version kommt in den Papierkorb.
+Choisissez un fichier à remplacer par le presse-papiers. L’ancienne version va dans la Corbeille.
+Elige un archivo para reemplazarlo por el portapapeles. La versión anterior va a la Papelera.
+Panoyla değiştirilecek bir dosya seçin. Eski sürüm Çöp Sepeti’ne gider.
+= Into %@
+Nach %@
+Dans %@
+En %@
+Hedef: %@
+= Pictures aren’t kept
+Bilder werden nicht übernommen
+Les images ne sont pas conservées
+Las imágenes no se conservan
+Resimler saklanmaz
+= Off after %lld minutes without a copy
+Aus nach %lld Minuten ohne Kopie
+Désactivé après %lld minutes sans copie
+Se desactiva tras %lld minutos sin copiar
+Kopyalama olmadan %lld dakika sonra kapanır
+= Batch Mode is on, and Pause is off
+Stapelmodus ist an, Pause ist aus
+Le mode Lot est activé et la pause est levée
+El modo Lote está activado y la pausa, desactivada
+Toplu Mod açık, duraklatma kapatıldı
+= %lld couldn’t be saved
+%lld konnten nicht gesichert werden
+%lld n’ont pas pu être enregistrés
+%lld no se pudieron guardar
+%lld tanesi kaydedilemedi
+= Batch Mode turned off after %lld minutes without a copy
+Stapelmodus nach %lld Minuten ohne Kopie ausgeschaltet
+Mode Lot désactivé après %lld minutes sans copie
+El modo Lote se desactivó tras %lld minutos sin copiar
+Toplu Mod, %lld dakika kopyalama olmadığı için kapandı
+= Copies from now on aren’t saved.
+Ab jetzt werden Kopien nicht gesichert.
+Les copies ne sont plus enregistrées à partir de maintenant.
+A partir de ahora, las copias no se guardan.
+Bundan sonraki kopyalar kaydedilmez.
+= Picture noted, not kept
+Bild vermerkt, nicht übernommen
+Image signalée, non conservée
+Imagen anotada, no conservada
+Resim not edildi, saklanmadı
+= A plain-text document keeps text only.
+Ein Dokument aus reinem Text enthält nur Text.
+Un document en texte brut ne garde que le texte.
+Un documento de texto sin formato solo guarda texto.
+Düz metin belgesi yalnızca metni saklar.
+= Skipped — same as the last copy
+Übersprungen — gleich wie die letzte Kopie
+Ignoré — identique à la dernière copie
+Omitido — igual que la última copia
+Atlandı — son kopyayla aynı
+= Skipped — Batch Mode is set to “%@”
+Übersprungen — Stapelmodus steht auf „%@“
+Ignoré — le mode Lot est réglé sur « %@ »
+Omitido — el modo Lote está en «%@»
+Atlandı — Toplu Mod “%@” olarak ayarlı
+= NeoPaste can’t write to %@
+NeoPaste kann nicht in %@ schreiben
+NeoPaste ne peut pas écrire dans %@
+NeoPaste no puede escribir en %@
+NeoPaste %@ dosyasına yazamıyor
+= Choose the file again so NeoPaste may write to it.
+Bitte die Datei erneut wählen, damit NeoPaste hineinschreiben darf.
+Choisissez à nouveau le fichier pour que NeoPaste puisse y écrire.
+Vuelve a elegir el archivo para que NeoPaste pueda escribir en él.
+NeoPaste’in yazabilmesi için dosyayı yeniden seçin.
+= Format:
+Format:
+Format :
+Formato:
+Biçim:
+= %@ is a common app shortcut (Save, Print, New, Open). Other apps won’t get it while NeoPaste runs.
+%@ ist ein gängiger Kurzbefehl in Apps (Sichern, Drucken, Neu, Öffnen). Solange NeoPaste läuft, erhalten andere Apps ihn nicht.
+%@ est un raccourci courant des apps (Enregistrer, Imprimer, Nouveau, Ouvrir). Les autres apps ne le recevront plus tant que NeoPaste est ouvert.
+%@ es un atajo habitual en las apps (Guardar, Imprimir, Nuevo, Abrir). Las demás apps no lo recibirán mientras NeoPaste esté abierto.
+%@ uygulamalarda sık kullanılan bir kısayoldur (Kaydet, Yazdır, Yeni, Aç). NeoPaste çalışırken diğer uygulamalar bu kısayolu alamaz.
+= Review and Edit is still open
+„Prüfen und Bearbeiten“ ist noch geöffnet
+« Vérifier et modifier » est toujours ouvert
+«Revisar y editar» sigue abierto
+Gözden Geçir ve Düzenle hâlâ açık
+= Save or cancel those changes first.
+Sichere oder verwirf diese Änderungen zuerst.
+Enregistrez ou annulez d’abord ces modifications.
+Guarda o cancela antes esos cambios.
+Önce bu değişiklikleri kaydedin veya iptal edin.
+= Discard changes?
+Änderungen verwerfen?
+Abandonner les modifications ?
+¿Descartar los cambios?
+Değişiklikler atılsın mı?
+= Your edits haven’t been saved.
+Deine Änderungen wurden nicht gesichert.
+Vos modifications n’ont pas été enregistrées.
+Tus cambios no se han guardado.
+Düzenlemeleriniz kaydedilmedi.
+= Discard
+Verwerfen
+Abandonner
+Descartar
+At
+= Keep Editing
+Weiter bearbeiten
+Continuer à modifier
+Seguir editando
+Düzenlemeye Devam Et
+= to %@
+nach %@
+dans %@
+en %@
+%@ konumuna
+= Drag the file to a Finder window, the Desktop or another app
+Ziehe die Datei in ein Finder-Fenster, auf den Schreibtisch oder in eine andere App
+Faites glisser le fichier vers une fenêtre du Finder, le Bureau ou une autre app
+Arrastra el archivo a una ventana del Finder, al escritorio o a otra app
+Dosyayı bir Finder penceresine, masaüstüne veya başka bir uygulamaya sürükleyin
+= File to drag
+Datei zum Ziehen
+Fichier à faire glisser
+Archivo para arrastrar
+Sürüklenecek dosya
+= Open Release Page
+Release-Seite öffnen
+Ouvrir la page de la version
+Abrir la página de la versión
+Sürüm Sayfasını Aç
+= Record a Save shortcut first. Without the icon, it’s the only way to save.
+Lege zuerst einen Kurzbefehl zum Sichern fest. Ohne das Symbol ist er der einzige Weg zum Sichern.
+Enregistrez d’abord un raccourci d’enregistrement. Sans l’icône, c’est le seul moyen d’enregistrer.
+Graba antes un atajo para guardar. Sin el icono, es la única forma de guardar.
+Önce bir Kaydet kısayolu kaydedin. Simge olmadan kaydetmenin tek yolu budur.
+= On — %lld saved
+Ein — %lld gesichert
+Activé — %lld enregistrés
+Activado — %lld guardados
+Açık — %lld kaydedildi
+= Saves every copy until you stop it.
+Sichert jede Kopie, bis du ihn beendest.
+Enregistre chaque copie jusqu’à ce que vous l’arrêtiez.
+Guarda cada copia hasta que lo detengas.
+Siz durdurana kadar her kopyayı kaydeder.
+= Start
+Starten
+Démarrer
+Iniciar
+Başlat
+= Stop
+Beenden
+Arrêter
+Detener
+Durdur
+= Pause history and Batch Mode
+Verlauf und Stapelmodus pausieren
+Mettre en pause l’historique et le mode Lot
+Pausar el historial y el modo Lote
+Geçmişi ve Toplu Mod’u duraklat
+= Errors always show at the top of the screen.
+Fehler erscheinen immer oben auf dem Bildschirm.
+Les erreurs s’affichent toujours en haut de l’écran.
+Los errores siempre aparecen en la parte superior de la pantalla.
+Hatalar her zaman ekranın üstünde gösterilir.
+= Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.
+Schalte es aus, um nur mit den Tastenkurzbefehlen zu arbeiten. Solange der Stapelmodus oder die Pause aktiv ist, bleibt es sichtbar. Hierher kommst du zurück, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest.
+Désactivez-le pour travailler uniquement avec les raccourcis clavier. Elle reste affichée tant que le mode Lot ou la pause est actif. Pour revenir ici, rouvrez NeoPaste depuis Applications ou Spotlight.
+Desactívalo para trabajar solo con los atajos de teclado. Sigue visible mientras el modo Lote o la pausa estén activos. Para volver aquí, abre NeoPaste de nuevo desde Aplicaciones o Spotlight.
+Yalnızca klavye kısayollarıyla çalışmak için kapatın. Toplu Mod veya duraklatma açıkken yine görünür. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın.
+= Otherwise it uses the save folder.
+Andernfalls wird der Speicherordner verwendet.
+Sinon, il utilise le dossier d’enregistrement.
+Si no, usa la carpeta de guardado.
+Aksi halde kayıt klasörünü kullanır.
+= Text keeps its styling and pictures sit in line. Opens in TextEdit and Pages. It is a package, so zip it before sending it.
+Text behält seine Formatierung, Bilder stehen im Text. Öffnet sich in TextEdit und Pages. Es ist ein Paket, also komprimiere es vor dem Versenden als ZIP.
+Le texte garde sa mise en forme et les images sont dans le texte. S’ouvre dans TextEdit et Pages. C’est un paquet : compressez-le en ZIP avant de l’envoyer.
+El texto conserva su formato y las imágenes van en línea. Se abre en TextEdit y Pages. Es un paquete, así que comprímelo en ZIP antes de enviarlo.
+Metin biçimini korur, görseller metnin içinde yer alır. TextEdit ve Pages ile açılır. Bir pakettir; göndermeden önce ZIP olarak sıkıştırın.
+= Last checked %@.
+Zuletzt geprüft %@.
+Dernière vérification %@.
+Última comprobación %@.
+Son denetim: %@.
+= NeoPaste’s menu bar icon is out of sight
+Das Menüleistensymbol von NeoPaste ist nicht zu sehen
+L’icône de NeoPaste dans la barre des menus n’est pas visible
+El icono de NeoPaste en la barra de menús no se ve
+NeoPaste’in menü çubuğu simgesi görünmüyor
+= The menu bar may be too full, or the icon may sit behind the camera housing. Quit a menu bar app you don’t need, or hold ⌘ and drag icons to make room. To reach Settings, open NeoPaste again from Applications or Spotlight.
+Die Menüleiste ist vielleicht zu voll, oder das Symbol liegt hinter der Kameraaussparung. Beende eine Menüleisten-App, die du nicht brauchst, oder halte ⌘ gedrückt und ziehe Symbole, um Platz zu schaffen. Die Einstellungen erreichst du, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest.
+La barre des menus est peut-être trop pleine, ou l’icône se trouve derrière l’encoche de la caméra. Quittez une app de la barre des menus dont vous n’avez pas besoin, ou maintenez ⌘ et faites glisser des icônes pour libérer de la place. Pour ouvrir les réglages, rouvrez NeoPaste depuis Applications ou Spotlight.
+Puede que la barra de menús esté demasiado llena o que el icono quede detrás de la muesca de la cámara. Cierra una app de la barra de menús que no necesites, o mantén pulsada ⌘ y arrastra iconos para hacer sitio. Para llegar a los ajustes, abre NeoPaste de nuevo desde Aplicaciones o Spotlight.
+Menü çubuğu çok dolu olabilir veya simge kamera çentiğinin arkasında kalmış olabilir. İhtiyacınız olmayan bir menü çubuğu uygulamasından çıkın ya da ⌘ tuşunu basılı tutup simgeleri sürükleyerek yer açın. Ayarlar’a ulaşmak için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın.
+= %@, paused
+%@, pausiert
+%@, en pause
+%@, en pausa
+%@, duraklatıldı
+= Append to Other File…
+An andere Datei anhängen …
+Ajouter à un autre fichier…
+Añadir a otro archivo…
+Başka Bir Dosyaya Ekle…
+= Replace Other File…
+Andere Datei ersetzen …
+Remplacer un autre fichier…
+Reemplazar otro archivo…
+Başka Bir Dosyayı Değiştir…
+= Replace “%@” (Old One to Trash)
+„%@“ ersetzen (alte Version in den Papierkorb)
+Remplacer « %@ » (ancienne version à la corbeille)
+Reemplazar «%@» (la anterior a la papelera)
+“%@” dosyasını değiştir (eskisi Çöp Sepeti’ne)
+= The old version goes to the Trash.
+Die alte Version kommt in den Papierkorb.
+L’ancienne version est placée dans la corbeille.
+La versión anterior va a la papelera.
+Eski sürüm Çöp Sepeti’ne taşınır.
+= Stop Batch Mode (%lld saved)
+Stapelmodus beenden (%lld gesichert)
+Arrêter le mode Lot (%lld enregistrés)
+Detener el modo Lote (%lld guardados)
+Toplu Mod’u Durdur (%lld kaydedildi)
+= Preview Batch Document
+Vorschau des Stapeldokuments
+Aperçu du document du lot
+Previsualizar el documento del lote
+Toplu Belgeyi Önizle
+= Read-only until Batch Mode is off
+Schreibgeschützt, bis der Stapelmodus aus ist
+En lecture seule jusqu’à l’arrêt du mode Lot
+Solo lectura hasta que se desactive el modo Lote
+Toplu Mod kapanana kadar salt okunur
+= Pause History and Batch Mode
+Verlauf und Stapelmodus pausieren
+Mettre en pause l’historique et le mode Lot
+Pausar el historial y el modo Lote
+Geçmişi ve Toplu Mod’u Duraklat
+= Save %@
+%@ sichern
+Enregistrer %@
+Guardar %@
+%@ kaydet
+= Save this copy as a file (hold ⌥ to copy it again)
+Diese Kopie als Datei sichern (⌥ gedrückt halten, um sie erneut zu kopieren)
+Enregistrer cette copie dans un fichier (maintenez ⌥ pour la recopier)
+Guardar esta copia como archivo (mantén ⌥ para volver a copiarla)
+Bu kopyayı dosya olarak kaydet (yeniden kopyalamak için ⌥ tuşunu basılı tutun)
+= Copy Again: %@
+Erneut kopieren: %@
+Recopier : %@
+Volver a copiar: %@
+Yeniden Kopyala: %@
+= Copied again
+Erneut kopiert
+Recopié
+Copiado de nuevo
+Yeniden kopyalandı
+= Click it to record another; Esc cancels. Look for NeoPaste in the menu bar at the top right, not in the Dock.
+Klicke darauf, um einen anderen aufzuzeichnen; Esc bricht ab. NeoPaste findest du oben rechts in der Menüleiste, nicht im Dock.
+Cliquez dessus pour en enregistrer un autre ; Échap annule. Cherchez NeoPaste en haut à droite, dans la barre des menus, pas dans le Dock.
+Haz clic para grabar otro; Esc cancela. Busca NeoPaste arriba a la derecha, en la barra de menús, no en el Dock.
+Başka bir tane kaydetmek için tıklayın; Esc iptal eder. NeoPaste’i Dock’ta değil, sağ üstteki menü çubuğunda arayın.
+= For many copies in a row, start Batch Mode from the menu.
+Für viele Kopien hintereinander starte den Stapelmodus im Menü.
+Pour de nombreuses copies à la suite, démarrez le mode Lot depuis le menu.
+Para muchas copias seguidas, inicia el modo Lote desde el menú.
+Art arda çok sayıda kopya için menüden Toplu Mod’u başlatın.
+= Add the clipboard to “%@”?
+Die Zwischenablage an „%@“ anhängen?
+Ajouter le presse-papiers à « %@ » ?
+¿Añadir el portapapeles a «%@»?
+Pano “%@” dosyasına eklensin mi?
+= Replace “%@” with the clipboard?
+„%@“ durch die Zwischenablage ersetzen?
+Remplacer « %@ » par le presse-papiers ?
+¿Reemplazar «%@» por el portapapeles?
+“%@” pano ile değiştirilsin mi?
+= A link or script asked NeoPaste to change %@.
+Ein Link oder Skript möchte, dass NeoPaste %@ ändert.
+Un lien ou un script demande à NeoPaste de modifier %@.
+Un enlace o script pidió a NeoPaste cambiar %@.
+Bir bağlantı veya betik, NeoPaste’ten %@ dosyasını değiştirmesini istedi.
