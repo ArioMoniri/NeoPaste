@@ -7,7 +7,7 @@
 <h3 align="center">Paste whatever you copied straight into a file on macOS with one shortcut: text, code, screenshots, tables, links and files.</h3>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.0/NeoPaste-1.9.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="48"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.1/NeoPaste-1.9.1.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="48"></a>
   &nbsp;
   <a href="#mac-app-store"><img src="docs/media/badges/mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a>
   &nbsp;
@@ -88,7 +88,7 @@ Requires macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ### Download
 
-[**Download NeoPaste 1.8.5 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.0/NeoPaste-1.9.0.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
+[**Download NeoPaste 1.8.5 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.1/NeoPaste-1.9.1.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
 
 <details>
 <summary><b>Which Macs it runs on</b> — macOS 13 to 26, Apple silicon and Intel</summary>
