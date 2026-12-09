@@ -87,7 +87,26 @@ final class ClipboardMonitor: ObservableObject {
     @Published private(set) var history: [HistoryItem] = []
 
     /// While paused, new copies are neither kept in the recent list nor saved by Batch Mode.
-    @Published var paused = false
+    @Published var paused = false {
+        didSet {
+            // Paused or resumed by hand (menu, Settings, a Shortcut, a link, Batch Mode): the pause is the
+            // user's from now on, so a Focus that ends later leaves it as it is.
+            guard paused != oldValue, !changingForFocus else { return }
+            UserDefaults.standard.set(false, forKey: Keys.focusPaused)
+        }
+    }
+
+    /// True while the pause comes from the NeoPaste Focus filter rather than from the user.
+    var pausedByFocus: Bool { UserDefaults.standard.bool(forKey: Keys.focusPaused) }
+    private var changingForFocus = false
+
+    /// Pauses or resumes for a Focus, remembering that the Focus, not the user, made the change.
+    func setPausedForFocus(_ on: Bool) {
+        changingForFocus = true
+        defer { changingForFocus = false }
+        paused = on
+        UserDefaults.standard.set(on, forKey: Keys.focusPaused)
+    }
 
     /// Called for every new copy the user makes while the app runs.
     var onNewCopy: ((ClipboardContent) -> Void)?
@@ -167,11 +186,13 @@ final class ClipboardMonitor: ObservableObject {
     /// Whether a new copy goes into the recent list and to Batch Mode.
     /// Secrets, copies made while paused and copies from excluded apps do not.
     static func keeps(types: [NSPasteboard.PasteboardType], frontApp: String?, excluded: [String],
-                      paused: Bool) -> Bool {
+                      paused: Bool, content: ClipboardContent = .empty, skipSecrets: Bool = false) -> Bool {
         if paused { return false }
         // Password managers mark secrets as concealed: show them, never keep or auto-save them.
         if concealedTypes.contains(where: types.contains) { return false }
         if let frontApp, excluded.contains(frontApp) { return false }
+        // Codes, keys and card numbers copied from anywhere else, when that is turned on.
+        if skipSecrets, case .text(let text) = content, SecretDetector.isLikelySecret(text) { return false }
         return true
     }
 
@@ -190,7 +211,8 @@ final class ClipboardMonitor: ObservableObject {
         // The app in front when the clipboard changed is, in practice, the one that copied.
         guard Self.keeps(types: pasteboard.types ?? [],
                          frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
-                         excluded: Prefs.excludedApps, paused: paused) else { return }
+                         excluded: Prefs.excludedApps, paused: paused,
+                         content: new, skipSecrets: Prefs.skipLikelySecrets) else { return }
         history.insert(HistoryItem(content: new, date: Date()), at: 0)
         if history.count > historyLimit { history.removeLast(history.count - historyLimit) }
         onNewCopy?(new)

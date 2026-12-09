@@ -15,6 +15,12 @@ enum IntentFailure: Error, CustomLocalizedStringResourceConvertible {
     case wrongFormat(String)
     case saveFailed
     case unreadable
+    case noTextFile
+    case nothingToReplace
+    case cantAppend(String)
+    case cantReplace(String)
+    case fileFailed(String)
+    case cantReview
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -22,7 +28,21 @@ enum IntentFailure: Error, CustomLocalizedStringResourceConvertible {
         case .wrongFormat(let format): return "The clipboard content can’t be saved as \(format)."
         case .saveFailed: return "NeoPaste couldn’t save the clipboard. Check the save folder in Settings."
         case .unreadable: return "That file is not text, an image or a PDF, so it can’t be put on the clipboard."
+        case .noTextFile: return "There is no text file to add to yet. Save some text first."
+        case .nothingToReplace: return "Nothing to replace yet. Save something first."
+        case .cantAppend(let name): return "The clipboard content can’t be added to \(name)."
+        case .cantReplace(let name): return "The clipboard content doesn’t fit \(name), so it was not replaced."
+        case .fileFailed(let name): return "NeoPaste couldn’t change \(name). It may have been moved or locked."
+        case .cantReview: return "Review and Edit can’t open what is on the clipboard. Copy text, an image or files."
         }
+    }
+}
+
+/// The formats offered in the Format menu of Save Clipboard as a File: every format NeoPaste can save,
+/// taken from SmartFormat so the menu grows with it. Whether one fits is checked when the action runs.
+struct SaveFormatOptions: DynamicOptionsProvider {
+    func results() async throws -> [String] {
+        SmartFormat.allFormats
     }
 }
 
@@ -33,8 +53,13 @@ struct SaveClipboardIntent: AppIntent {
     static var openAppWhenRun = false
 
     @Parameter(title: "Format",
-               description: "For example png, jpg, pdf, txt or md. Leave empty for the usual format.")
+               description: "Leave empty for the usual format. The action fails when the format doesn’t fit what is on the clipboard.",
+               optionsProvider: SaveFormatOptions())
     var format: String?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Save the clipboard as \(\.$format)")
+    }
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
@@ -91,9 +116,93 @@ struct SetBatchModeIntent: AppIntent {
                description: "Collect the run in one document instead of a file for each copy. Leave empty to follow Settings.")
     var oneDocument: Bool?
 
+    static var parameterSummary: some ParameterSummary {
+        Summary("Set Batch Mode to \(\.$on)") {
+            \.$oneDocument
+        }
+    }
+
     @MainActor
     func perform() async throws -> some IntentResult {
         SaveCoordinator.shared.setBatch(on, into: oneDocument.map { $0 ? .document : .files })
+        return .result()
+    }
+}
+
+struct PauseIntent: AppIntent {
+    static var title: LocalizedStringResource = "Pause or Resume NeoPaste"
+    static var description = IntentDescription(
+        "Pauses or resumes Recent Copies and Batch Mode. While paused, NeoPaste keeps nothing you copy.")
+    static var openAppWhenRun = false
+
+    @Parameter(title: "Paused", default: true, displayName: Bool.IntentDisplayName(true: "Pause", false: "Resume"))
+    var on: Bool
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$on) NeoPaste")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        ClipboardMonitor.shared.paused = on
+        return .result()
+    }
+}
+
+struct AppendClipboardIntent: AppIntent {
+    static var title: LocalizedStringResource = "Add Clipboard to Last Text File"
+    static var description = IntentDescription(
+        "Adds the clipboard to the end of the last text file NeoPaste saved or added to.")
+    static var openAppWhenRun = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        // Read the clipboard here: NeoPaste's own copy of it only catches up on its next check,
+        // and a "Copy to Clipboard" step may have run a moment ago.
+        let content = ClipboardMonitor.read(.general)
+        guard !content.isEmpty else { throw IntentFailure.emptyClipboard }
+        let coordinator = SaveCoordinator.shared
+        guard let url = coordinator.lastTextFile else { throw IntentFailure.noTextFile }
+        guard FileSaver.canAppend(content, to: url) else { throw IntentFailure.cantAppend(url.lastPathComponent) }
+        guard coordinator.appendToLastTextFile(content) else { throw IntentFailure.fileFailed(url.lastPathComponent) }
+        return .result()
+    }
+}
+
+struct ReplaceLastSaveIntent: AppIntent {
+    static var title: LocalizedStringResource = "Replace Last Saved File"
+    static var description = IntentDescription(
+        "Replaces the last file NeoPaste saved with the clipboard. The old version goes to the Trash.")
+    static var openAppWhenRun = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        let content = ClipboardMonitor.read(.general)
+        guard !content.isEmpty else { throw IntentFailure.emptyClipboard }
+        let coordinator = SaveCoordinator.shared
+        guard let url = coordinator.lastSave else { throw IntentFailure.nothingToReplace }
+        guard SaveCoordinator.replacementFormat(for: url, content: content) != nil else {
+            throw IntentFailure.cantReplace(url.lastPathComponent)
+        }
+        guard coordinator.replaceLastSave(with: content) else { throw IntentFailure.fileFailed(url.lastPathComponent) }
+        return .result()
+    }
+}
+
+struct ReviewClipboardIntent: AppIntent {
+    static var title: LocalizedStringResource = "Review and Edit Clipboard"
+    static var description = IntentDescription(
+        "Opens the clipboard in NeoPaste’s Review and Edit window before saving.")
+    // NeoPaste is already running in the menu bar and actions run inside it. Opening the app would send a
+    // reopen event, which shows Settings; the Review and Edit window brings NeoPaste forward by itself.
+    static var openAppWhenRun = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        let content = ClipboardMonitor.read(.general)
+        guard !content.isEmpty else { throw IntentFailure.emptyClipboard }
+        guard ReviewWindowController.canReview(content) else { throw IntentFailure.cantReview }
+        SaveCoordinator.shared.review(content)
         return .result()
     }
 }
@@ -105,6 +214,15 @@ struct NeoPasteShortcuts: AppShortcutsProvider {
                               "Save my clipboard as a file with \(.applicationName)"])
         AppShortcut(intent: SetBatchModeIntent(),
                     phrases: ["Set \(.applicationName) Batch Mode"])
+        // No "Resume" phrase: a phrase can't set Paused, so it would pause too.
+        AppShortcut(intent: PauseIntent(),
+                    phrases: ["Pause \(.applicationName)"])
+        AppShortcut(intent: AppendClipboardIntent(),
+                    phrases: ["Add the clipboard to my last file with \(.applicationName)"])
+        AppShortcut(intent: ReplaceLastSaveIntent(),
+                    phrases: ["Replace my last save with \(.applicationName)"])
+        AppShortcut(intent: ReviewClipboardIntent(),
+                    phrases: ["Review the clipboard in \(.applicationName)"])
     }
 }
 

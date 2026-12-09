@@ -141,6 +141,16 @@ enum SmartFormat {
 
     static let imageFormats = ["png", "jpg", "heic", "tiff", "gif", "bmp", "pdf"]
     static let textFormats = ["txt", "md", "rtf", "html", "pdf"]
+    /// Every extension `detect(_:)` can suggest for copied text: links, data and code.
+    static let detectedFormats = ["webloc", "csv", "json", "xml", "svg", "ics", "vcf",
+                                  "swift", "py", "js", "sql", "css", "c", "sh"]
+
+    /// Every format a save can be asked for, without repeats, for menus such as the one in Shortcuts.
+    static var allFormats: [String] {
+        var seen = Set<String>()
+        let all = imageFormats + ["ico", "ocr"] + textFormats + ["webarchive"] + detectedFormats + ["copy", "zip", "folder"]
+        return all.filter { seen.insert($0).inserted }
+    }
 
     /// Formats offered in the "Save As" menu for the given content, best guess first.
     static func formats(for content: ClipboardContent) -> [String] {

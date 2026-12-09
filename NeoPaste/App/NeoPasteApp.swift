@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         PermissionCenter.shared.refresh()
 
         ClipboardMonitor.shared.start()
+        NeoPasteFocusFilter.restoreAfterLaunch()
         ShortcutManager.shared.handler = { action in
             switch action {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)

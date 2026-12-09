@@ -20,9 +20,21 @@ Open the Shortcuts app, add an action and search for NeoPaste.
 
 | Action | What it does | Result |
 | --- | --- | --- |
-| Save Clipboard as a File | Saves the clipboard in the save folder. An optional Format, for example `png` or `md`. | The saved file, for the next action to use |
+| Save Clipboard as a File | Saves the clipboard in the save folder. **Format** is a menu of every format NeoPaste knows ([Formats](#formats)); leave it empty for the usual one. A format that doesn't fit the clipboard makes the action fail. | The saved file, for the next action to use |
+| Add Clipboard to Last Text File | Adds the clipboard to the end of the last text file saved or added to, as the menu's Append does | Nothing |
+| Replace Last Saved File | Moves the last saved file to the Trash and saves the clipboard in its place, under the same name | Nothing |
 | Copy a File’s Contents | Puts the text, image or PDF inside a file on the clipboard | Nothing |
 | Set Batch Mode | Turns Batch Mode on or off. **Into One Document** collects the run in one file; leave it empty to follow Settings | Nothing |
+| Pause or Resume NeoPaste | Pauses or resumes keeping copies (Recent Copies and Batch Mode) | Nothing |
+| Review and Edit Clipboard | Opens the clipboard in Review and Edit | Nothing |
+
+Each action reads the clipboard the moment it runs, so a **Copy to Clipboard** step just before it is picked up. When an action can't do its job (the clipboard is empty, there is no file to add to or replace, the clipboard doesn't fit the file, or the file can't be written), it fails with a message, so the shortcut stops instead of carrying on as if it had worked.
+
+All of them except Copy a File’s Contents also show up in Spotlight and can be run with Siri, with phrases such as "Save the clipboard with NeoPaste", "Pause NeoPaste" and "Replace my last save with NeoPaste". The Siri phrases are in English.
+
+### Focus filter
+
+NeoPaste can pause itself while a Focus is on, for example during a screen share. Open System Settings → Focus, pick a Focus, click **Add Filter**, choose NeoPaste and turn on **Pause NeoPaste**. When the Focus ends, NeoPaste resumes, unless you paused or resumed it yourself in the meantime: then your choice stays.
 
 ## Command line
 

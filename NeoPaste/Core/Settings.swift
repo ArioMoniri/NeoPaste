@@ -44,6 +44,9 @@ enum Keys {
     static let rememberFormat = "rememberLastFormat"
     static let lastFormats = "lastFormats"
     static let excludedApps = "excludedApps"
+    static let skipLikelySecrets = "skipLikelySecrets"
+    /// Set while a Focus filter, not the user, has paused NeoPaste.
+    static let focusPaused = "focusPausedNeoPaste"
     static let autoCheckUpdates = "automaticUpdates"
     static let lastUpdateCheck = "lastUpdateCheck"
     static let lastSeenVersion = "lastSeenVersion"
@@ -211,6 +214,7 @@ struct Prefs {
             Keys.batchSkipRepeats: true,
             Keys.batchIdle: BatchIdle.never.rawValue,
             Keys.rememberFormat: false,
+            Keys.skipLikelySecrets: true,
             Keys.autoCheckUpdates: true
         ])
     }
@@ -252,6 +256,8 @@ struct Prefs {
     static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
     /// Bundle identifiers of apps whose copies are never kept or auto-saved.
     static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }
+    /// Whether one-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode.
+    static var skipLikelySecrets: Bool { d.bool(forKey: Keys.skipLikelySecrets) }
 
     /// The format last chosen by hand for a kind of content ("image", "text"…), if it is being remembered.
     static func lastFormat(for kind: String) -> String? {

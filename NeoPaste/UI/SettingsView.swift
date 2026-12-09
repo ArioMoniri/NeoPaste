@@ -620,7 +620,9 @@ private struct ShortcutSettings: View {
                         if let url = URL(string: "shortcuts://") { NSWorkspace.shared.open(url) }
                     }
                 }
-                Text("NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.")
+                Text("NeoPaste adds actions to Shortcuts: save the clipboard as a file, add it to your last text file, replace the last save, pause or resume, review, copy a file’s contents and switch Batch Mode. Most of them also show up in Spotlight.")
+                    .font(.callout).foregroundStyle(.secondary)
+                Text("To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.")
                     .font(.callout).foregroundStyle(.secondary)
                 LabeledContent("Command line") {
                     Button("Copy Install Command") { CommandLineTool.copyInstallCommand() }
@@ -642,6 +644,7 @@ private struct PrivacySettings: View {
     @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
     @State private var folder = SaveLocation.folder()
     @State private var excluded = Prefs.excludedApps
+    @AppStorage(Keys.skipLikelySecrets) private var skipLikelySecrets = true
 
     private func setExcluded(_ list: [String]) {
         excluded = list
@@ -700,6 +703,13 @@ private struct PrivacySettings: View {
                 Text("Apps to ignore")
             } footer: {
                 Text("Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            Section {
+                Toggle("Skip codes, keys and card numbers", isOn: $skipLikelySecrets)
+            } footer: {
+                Text("One-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode. You can still save them yourself. Checked on this Mac only.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 

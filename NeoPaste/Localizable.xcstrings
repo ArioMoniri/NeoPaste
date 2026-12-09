@@ -1,6 +1,34 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "${on} NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste ${on}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${on} NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${on} NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i ${on}"
+          }
+        }
+      }
+    },
     "%@ and %lld more": {
       "localizations": {
         "de": {
@@ -869,6 +897,34 @@
         }
       }
     },
+    "Add Clipboard to Last Text File": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage an letzte Textdatei anhängen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir el portapapeles al último archivo de texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter le presse-papiers au dernier fichier texte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu Son Metin Dosyasına Ekle"
+          }
+        }
+      }
+    },
     "Add an App…": {
       "localizations": {
         "de": {
@@ -977,6 +1033,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonuna ekleme yapmak dosyayı bozar. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur."
+          }
+        }
+      }
+    },
+    "Adds the clipboard to the end of the last text file NeoPaste saved or added to.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hängt die Zwischenablage an das Ende der letzten Textdatei an, die NeoPaste gesichert oder ergänzt hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade el portapapeles al final del último archivo de texto que NeoPaste guardó o amplió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute le presse-papiers à la fin du dernier fichier texte que NeoPaste a enregistré ou complété."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu, NeoPaste’in kaydettiği veya eklediği son metin dosyasının sonuna ekler."
           }
         }
       }
@@ -4957,34 +5041,6 @@
         }
       }
     },
-    "For example png, jpg, pdf, txt or md. Leave empty for the usual format.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zum Beispiel png, jpg, pdf, txt oder md. Leer lassen für das übliche Format."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por ejemplo png, jpg, pdf, txt o md. Déjalo vacío para el formato habitual."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Par exemple png, jpg, pdf, txt ou md. Laissez vide pour le format habituel."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Örneğin png, jpg, pdf, txt veya md. Olağan biçim için boş bırakın."
-          }
-        }
-      }
-    },
     "For many copies in a row, start Batch Mode from the menu.": {
       "localizations": {
         "de": {
@@ -6273,6 +6329,34 @@
         }
       }
     },
+    "Leave empty for the usual format. The action fails when the format doesn’t fit what is on the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen für das übliche Format. Die Aktion schlägt fehl, wenn das Format nicht zum Inhalt der Zwischenablage passt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjalo vacío para el formato habitual. La acción falla si el formato no encaja con lo que hay en el portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez vide pour le format habituel. L’action échoue si le format ne convient pas au contenu du presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olağan biçim için boş bırakın. Biçim panodakine uymazsa eylem başarısız olur."
+          }
+        }
+      }
+    },
     "Leave the clipboard as it is": {
       "localizations": {
         "de": {
@@ -6637,6 +6721,34 @@
         }
       }
     },
+    "NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste"
+          }
+        }
+      }
+    },
     "NeoPaste %@": {
       "localizations": {
         "de": {
@@ -6721,30 +6833,30 @@
         }
       }
     },
-    "NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.": {
+    "NeoPaste adds actions to Shortcuts: save the clipboard as a file, add it to your last text file, replace the last save, pause or resume, review, copy a file’s contents and switch Batch Mode. Most of them also show up in Spotlight.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "NeoPaste ergänzt die Kurzbefehle-App um eigene Aktionen: Zwischenablage als Datei sichern, Inhalt einer Datei kopieren und Stapelmodus umschalten."
+            "value": "NeoPaste ergänzt Kurzbefehle um Aktionen: Zwischenablage als Datei sichern, an die letzte Textdatei anhängen, die letzte Sicherung ersetzen, pausieren oder fortsetzen, prüfen, Inhalt einer Datei kopieren und Stapelmodus umschalten. Die meisten davon erscheinen auch in Spotlight."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "NeoPaste añade sus propias acciones a la app Atajos: guardar el portapapeles como archivo, copiar el contenido de un archivo y cambiar el modo Lote."
+            "value": "NeoPaste añade acciones a Atajos: guardar el portapapeles como archivo, añadirlo a tu último archivo de texto, reemplazar lo último guardado, pausar o reanudar, revisar, copiar el contenido de un archivo y cambiar el modo Lote. La mayoría también aparecen en Spotlight."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "NeoPaste ajoute ses propres actions à l’app Raccourcis : enregistrer le presse-papiers dans un fichier, copier le contenu d’un fichier et basculer le mode Lot."
+            "value": "NeoPaste ajoute des actions à Raccourcis : enregistrer le presse-papiers dans un fichier, l’ajouter à votre dernier fichier texte, remplacer le dernier enregistrement, suspendre ou reprendre, vérifier, copier le contenu d’un fichier et basculer le mode Lot. La plupart apparaissent aussi dans Spotlight."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "NeoPaste, Kestirmeler uygulamasına kendi eylemlerini ekler: panoyu dosya olarak kaydetme, bir dosyanın içeriğini kopyalama ve Toplu Mod’u değiştirme."
+            "value": "NeoPaste, Kestirmeler’e eylemler ekler: panoyu dosya olarak kaydetme, son metin dosyanıza ekleme, son kaydı değiştirme, duraklatma veya sürdürme, gözden geçirme, bir dosyanın içeriğini kopyalama ve Toplu Mod’u değiştirme. Çoğu Spotlight’ta da görünür."
           }
         }
       }
@@ -6857,6 +6969,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste bu klasöre yazamıyor"
+          }
+        }
+      }
+    },
+    "NeoPaste couldn’t change %@. It may have been moved or locked.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste konnte %@ nicht ändern. Die Datei wurde vielleicht bewegt oder geschützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste no pudo cambiar %@. Puede que se haya movido o bloqueado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste n’a pas pu modifier %@. Le fichier a peut-être été déplacé ou verrouillé."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@ dosyasını değiştiremedi. Taşınmış veya kilitlenmiş olabilir."
           }
         }
       }
@@ -7729,6 +7869,34 @@
         }
       }
     },
+    "Not paused": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht pausiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas en pause"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatılmadı"
+          }
+        }
+      }
+    },
     "Nothing to append": {
       "localizations": {
         "de": {
@@ -7781,6 +7949,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz değiştirilecek bir şey yok"
+          }
+        }
+      }
+    },
+    "Nothing to replace yet. Save something first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts zu ersetzen. Zuerst etwas sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay nada que reemplazar. Guarda algo primero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à remplacer pour l’instant. Enregistrez d’abord quelque chose."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz değiştirilecek bir şey yok. Önce bir şey kaydedin."
           }
         }
       }
@@ -8089,6 +8285,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görselleri ve PDF’leri içinde barındıran tek sayfa. Her tarayıcıda açılır."
+          }
+        }
+      }
+    },
+    "One-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode. You can still save them yourself. Checked on this Mac only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmalcodes, API-Schlüssel und Kartennummern bleiben aus „Letzte Kopien“ und dem Stapelmodus heraus. Manuelles Sichern bleibt möglich. Die Prüfung erfolgt nur auf diesem Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los códigos de un solo uso, las claves de API y los números de tarjeta quedan fuera de Copias recientes y del modo Lote. Puedes guardarlos tú igualmente. Se comprueba solo en este Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les codes à usage unique, clés d’API et numéros de carte restent hors des copies récentes et du mode Lot. Vous pouvez toujours les enregistrer vous-même. La vérification se fait uniquement sur ce Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek kullanımlık kodlar, API anahtarları ve kart numaraları Son Kopyalar’a ve Toplu Mod’a girmez. Yine de kendiniz kaydedebilirsiniz. Yalnızca bu Mac’te denetlenir."
           }
         }
       }
@@ -8429,6 +8653,34 @@
         }
       }
     },
+    "Opens the clipboard in NeoPaste’s Review and Edit window before saving.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Zwischenablage vor dem Sichern im Fenster „Prüfen und Bearbeiten“ von NeoPaste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el portapapeles en la ventana Revisar y editar de NeoPaste antes de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre le presse-papiers dans la fenêtre Vérifier et modifier de NeoPaste avant l’enregistrement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydetmeden önce panoyu NeoPaste’in Gözden Geçir ve Düzenle penceresinde açar."
+          }
+        }
+      }
+    },
     "Optional. A small confirmation appears under the menu bar either way.": {
       "localizations": {
         "de": {
@@ -8653,6 +8905,34 @@
         }
       }
     },
+    "Pause": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pausieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "duraklat"
+          }
+        }
+      }
+    },
     "Pause History and Batch Mode": {
       "localizations": {
         "de": {
@@ -8677,6 +8957,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçmişi ve Toplu Mod’u Duraklat"
+          }
+        }
+      }
+    },
+    "Pause NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste pausieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre NeoPaste en pause"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i Duraklat"
+          }
+        }
+      }
+    },
+    "Pause NeoPaste while this Focus is on.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste pausieren, solange dieser Fokus aktiv ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar NeoPaste mientras este modo de concentración esté activado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre NeoPaste en pause tant que cette concentration est activée."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Odak açıkken NeoPaste’i duraklat."
           }
         }
       }
@@ -8709,6 +9045,34 @@
         }
       }
     },
+    "Pause or Resume NeoPaste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste pausieren oder fortsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar o reanudar NeoPaste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre ou reprendre NeoPaste"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i Duraklat veya Sürdür"
+          }
+        }
+      }
+    },
     "Pause — Keep and Save Nothing": {
       "localizations": {
         "de": {
@@ -8733,6 +9097,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duraklat — Hiçbir Şeyi Saklama ve Kaydetme"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
+          }
+        }
+      }
+    },
+    "Pauses or resumes Recent Copies and Batch Mode. While paused, NeoPaste keeps nothing you copy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausiert „Letzte Kopien“ und den Stapelmodus oder setzt sie fort. Während der Pause behält NeoPaste nichts, was kopiert wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa o reanuda Copias recientes y el modo Lote. Mientras está en pausa, NeoPaste no guarda nada de lo que copies."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met en pause ou reprend les copies récentes et le mode Lot. Pendant la pause, NeoPaste ne garde rien de ce que vous copiez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Kopyalar’ı ve Toplu Mod’u duraklatır veya sürdürür. Duraklatıldığında NeoPaste kopyaladığınız hiçbir şeyi saklamaz."
           }
         }
       }
@@ -9829,6 +10249,34 @@
         }
       }
     },
+    "Replace Last Saved File": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt gesicherte Datei ersetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar el último archivo guardado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer le dernier fichier enregistré"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Kaydedilen Dosyayı Değiştir"
+          }
+        }
+      }
+    },
     "Replace Other File…": {
       "localizations": {
         "de": {
@@ -9965,6 +10413,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ değiştirildi"
+          }
+        }
+      }
+    },
+    "Replaces the last file NeoPaste saved with the clipboard. The old version goes to the Trash.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzt die zuletzt von NeoPaste gesicherte Datei durch die Zwischenablage. Die alte Version kommt in den Papierkorb."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplaza el último archivo que guardó NeoPaste por el portapapeles. La versión anterior va a la Papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplace le dernier fichier enregistré par NeoPaste par le presse-papiers. L’ancienne version va dans la Corbeille."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’in kaydettiği son dosyayı panoyla değiştirir. Eski sürüm Çöp Sepeti’ne gider."
           }
         }
       }
@@ -10193,6 +10669,34 @@
         }
       }
     },
+    "Resume": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fortsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sürdür"
+          }
+        }
+      }
+    },
     "Revert": {
       "localizations": {
         "de": {
@@ -10245,6 +10749,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gözden Geçir ve Düzenle"
+          }
+        }
+      }
+    },
+    "Review and Edit Clipboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage prüfen und bearbeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar y editar el portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier et modifier le presse-papiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu Gözden Geçir ve Düzenle"
+          }
+        }
+      }
+    },
+    "Review and Edit can’t open what is on the clipboard. Copy text, an image or files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Prüfen und Bearbeiten“ kann den Inhalt der Zwischenablage nicht öffnen. Bitte Text, ein Bild oder Dateien kopieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar y editar no puede abrir lo que hay en el portapapeles. Copia texto, una imagen o archivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier et modifier ne peut pas ouvrir le contenu du presse-papiers. Copiez du texte, une image ou des fichiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözden Geçir ve Düzenle panodakini açamıyor. Metin, bir görüntü veya dosyalar kopyalayın."
           }
         }
       }
@@ -10977,6 +11537,34 @@
         }
       }
     },
+    "Save the clipboard as ${format}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage als ${format} sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar el portapapeles como ${format}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer le presse-papiers en ${format}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu ${format} olarak kaydet"
+          }
+        }
+      }
+    },
     "Save this copy as a file": {
       "localizations": {
         "de": {
@@ -11537,6 +12125,34 @@
         }
       }
     },
+    "Set Batch Mode to ${on}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus auf ${on} setzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poner el modo Lote en ${on}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Régler le mode Lot sur ${on}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod’u ${on} yap"
+          }
+        }
+      }
+    },
     "Settings were reset": {
       "localizations": {
         "de": {
@@ -11925,6 +12541,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu Sürümü Atla"
+          }
+        }
+      }
+    },
+    "Skip codes, keys and card numbers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codes, Schlüssel und Kartennummern überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir códigos, claves y números de tarjeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les codes, clés et numéros de carte"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodları, anahtarları ve kart numaralarını atla"
           }
         }
       }
@@ -12713,6 +13357,34 @@
         }
       }
     },
+    "The clipboard content can’t be added to %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Inhalt der Zwischenablage kann nicht an %@ angehängt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenido del portapapeles no se puede añadir a %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le contenu du presse-papiers ne peut pas être ajouté à %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano içeriği %@ dosyasına eklenemez."
+          }
+        }
+      }
+    },
     "The clipboard content can’t be saved as %@.": {
       "localizations": {
         "de": {
@@ -12765,6 +13437,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pano içeriği bu biçime dönüştürülemedi."
+          }
+        }
+      }
+    },
+    "The clipboard content doesn’t fit %@, so it was not replaced.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Inhalt der Zwischenablage passt nicht zu %@, daher wurde nichts ersetzt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El contenido del portapapeles no encaja con %@, así que no se ha reemplazado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le contenu du presse-papiers ne convient pas à %@, qui n’a donc pas été remplacé."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano içeriği %@ dosyasına uymuyor, bu yüzden değiştirilmedi."
           }
         }
       }
@@ -13077,6 +13777,34 @@
         }
       }
     },
+    "There is no text file to add to yet. Save some text first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Textdatei zum Anhängen. Zuerst Text sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ningún archivo de texto al que añadir. Guarda primero algo de texto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a pas encore de fichier texte auquel ajouter. Enregistrez d’abord du texte."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz eklenecek bir metin dosyası yok. Önce biraz metin kaydedin."
+          }
+        }
+      }
+    },
     "There is nothing on the clipboard to save.": {
       "localizations": {
         "de": {
@@ -13185,6 +13913,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başlık"
+          }
+        }
+      }
+    },
+    "To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um NeoPaste während eines Fokus zu pausieren, Systemeinstellungen → Fokus öffnen, einen Fokus wählen, den NeoPaste-Filter hinzufügen und „NeoPaste pausieren“ einschalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para pausar NeoPaste durante un modo de concentración, abre Ajustes del Sistema → Concentración, elige uno, añade el filtro de NeoPaste y activa «Pausar NeoPaste»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour mettre NeoPaste en pause pendant une concentration, ouvrez Réglages Système → Concentration, choisissez-en une, ajoutez le filtre NeoPaste et activez « Mettre NeoPaste en pause »."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’i bir Odak sırasında duraklatmak için Sistem Ayarları → Odak’ı açın, bir Odak seçin, NeoPaste filtresini ekleyin ve “NeoPaste’i Duraklat”ı açın."
           }
         }
       }
