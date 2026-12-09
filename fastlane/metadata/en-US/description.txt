@@ -39,6 +39,6 @@ KEYBOARD AND AUTOMATION
 • neopaste:// URL scheme for launchers and scripts
 
 PRIVACY
-Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are held in memory only, copies that password managers mark as secret are never kept or saved, and you can list apps whose copies are ignored. NeoPaste only goes online when you open its release notes or help pages, or send a report.
+Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are held in memory only, copies that password managers mark as secret are never kept or saved automatically, and you can list apps whose copies are ignored. NeoPaste only goes online when you open its release notes or help pages, or send a report.
 
-Free, with no in-app purchases. The source code is public: https://github.com/ArioMoniri/NeoPaste
+No in-app purchases. The source code is public: https://github.com/ArioMoniri/NeoPaste

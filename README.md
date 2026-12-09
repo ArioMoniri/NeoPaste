@@ -282,7 +282,7 @@ Yes. Batch Mode saves each copy as its own file in a dated folder, or collects a
 
 ### Does my clipboard leave my Mac?
 
-No. There is no account and no analytics. Recent copies are kept in memory only, and copies marked secret by password managers are never kept or saved.
+No. There is no account and no analytics. Recent copies are kept in memory only, and copies marked secret by password managers are never kept or saved automatically.
 
 ### Which Macs does it run on?
 
