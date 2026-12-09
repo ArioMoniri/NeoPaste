@@ -600,16 +600,16 @@ private struct GeneralSettings: View {
                     .id(SettingsItem.iconMissing)
                 }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
+                    .settingAnchor(.launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
-                    .settingAnchor(.launchAtLogin)
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .pickerStyle(.segmented)
-                .onChangeCompat(of: theme) { _ in Appearance.apply() }
                 .settingAnchor(.appearance)
+                .onChangeCompat(of: theme) { _ in Appearance.apply() }
                 SyncSettingsRow()
                     .settingAnchor(.syncSettings)
             }
