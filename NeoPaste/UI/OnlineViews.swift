@@ -170,7 +170,6 @@ struct ReleaseHistoryView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .noFocusRing()
                 if isOpen {
                     ForEach(ReleaseNotes.sections(of: release.notes)) { section in
                         ReleaseSectionView(section: section)

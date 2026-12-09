@@ -5,14 +5,17 @@
 
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// "Review and Edit": change what is about to be saved, then name it and pick the format.
 /// Images can be rotated, flipped, cropped and scaled; rich text keeps its formatting;
 /// a list of copied files can be trimmed.
 @MainActor
-final class ReviewWindowController {
+final class ReviewWindowController: NSObject, NSWindowDelegate {
     static let shared = ReviewWindowController()
     private var window: NSWindow?
+    /// The open window holds edits that haven't been saved.
+    var dirty = false
 
     static func canReview(_ content: ClipboardContent) -> Bool {
         switch content {
@@ -22,11 +25,23 @@ final class ReviewWindowController {
     }
 
     func show(_ content: ClipboardContent, format: String) {
+        // Unsaved edits are never replaced: the open window comes forward instead.
+        if let window, window.isVisible, dirty {
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            HUD.shared.info(String(localized: "Review and Edit is still open"),
+                            subtitle: String(localized: "Save or cancel those changes first."), symbol: "eye")
+            return
+        }
         window?.close()
+        dirty = false
         EditMenu.install()
-        let view = ReviewView(content: content, format: format) { [weak self] in self?.window?.close() }
+        // Worked out once: it can ask Finder, and the footer and both saves must agree.
+        let destination = FileSaver.destinationFolder(for: content)
+        let view = ReviewView(content: content, format: format, destination: destination, host: self)
         let window = NSWindow(contentViewController: NSHostingController(rootView: view))
         window.styleMask = [.titled, .closable, .resizable]
+        window.delegate = self
         window.title = String(localized: "Review and Edit")
         window.isReleasedWhenClosed = false
         window.setContentSize(NSSize(width: 700, height: 540))
@@ -35,6 +50,64 @@ final class ReviewWindowController {
         self.window = window
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    /// Closes without asking, once the edits are saved.
+    func close() {
+        dirty = false
+        window?.close()
+    }
+
+    /// Cancel, Esc or the close button: asks first when there are unsaved edits.
+    func cancel() {
+        guard dirty, let window else {
+            close()
+            return
+        }
+        // Esc or the close button again while the question is up: it is already being asked.
+        guard window.attachedSheet == nil else { return }
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Discard changes?")
+        alert.informativeText = String(localized: "Your edits haven’t been saved.")
+        alert.addButton(withTitle: String(localized: "Discard"))
+        alert.addButton(withTitle: String(localized: "Keep Editing"))
+        alert.beginSheetModal(for: window) { [weak self] response in
+            if response == .alertFirstButtonReturn { self?.close() }
+        }
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        guard dirty else { return true }
+        cancel()
+        return false
+    }
+
+    /// Save As… as a sheet: cancelling it leaves the edits in place, and the window closes only
+    /// once the file is written.
+    func saveAs(_ content: ClipboardContent, format: String, name: String, in folder: URL,
+                options: FileSaver.Options) {
+        guard let window else { return }
+        let ext = FileSaver.fileExtension(for: format, content: content)
+        let panel = NSSavePanel()
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.directoryURL = folder
+        if format != "folder", !ext.isEmpty, let type = UTType(filenameExtension: ext) {
+            panel.allowedContentTypes = [type]
+            panel.nameFieldStringValue = name
+        } else {
+            panel.nameFieldStringValue = ext.isEmpty ? name : "\(name).\(ext)"
+        }
+        panel.beginSheetModal(for: window) { [weak self] response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let saved = try FileSaver.write(content, format: format, to: url, options: options)
+                SaveCoordinator.shared.didSave(saved)
+                self?.close()
+            } catch {
+                HUD.shared.error(String(localized: "Couldn’t save the clipboard"), hint: error.localizedDescription)
+            }
+        }
     }
 }
 
@@ -70,7 +143,10 @@ enum EditMenu {
 
 private struct ReviewView: View {
     let original: ClipboardContent
-    let close: () -> Void
+    /// Where Save writes: the usual destination, never a Batch Mode folder.
+    let destination: URL
+    let host: ReviewWindowController
+    private let startName: String
 
     @State private var text: String
     @State private var rich: NSAttributedString
@@ -89,12 +165,15 @@ private struct ReviewView: View {
     @StateObject private var richBox = RichTextBox()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(content: ClipboardContent, format: String, close: @escaping () -> Void) {
+    init(content: ClipboardContent, format: String, destination: URL, host: ReviewWindowController) {
         self.original = content
-        self.close = close
+        self.destination = destination
+        self.host = host
+        let startName = FileSaver.suggestedName(for: content, format: format)
+        self.startName = startName
         _text = State(initialValue: content.plainText ?? "")
         _format = State(initialValue: format)
-        _name = State(initialValue: FileSaver.suggestedName(for: content, format: format))
+        _name = State(initialValue: startName)
         var startImage: Data?
         var startRich = NSAttributedString()
         var startFiles: [URL] = []
@@ -142,6 +221,23 @@ private struct ReviewView: View {
 
     private var formats: [String] { SmartFormat.formats(for: current) }
 
+    /// Something was edited or renamed, so closing without saving loses work.
+    private var dirty: Bool {
+        if name != startName { return true }
+        switch kind {
+        case .image: return !undoStack.isEmpty
+        case .rich: return richChanged
+        case .files:
+            if case .files(let urls) = original { return files.count != urls.count }
+            return false
+        case .plain: return text != (original.plainText ?? "")
+        }
+    }
+
+    private var options: FileSaver.Options {
+        FileSaver.Options(quality: quality, maxDimension: Prefs.imageMaxDimension)
+    }
+
     private var canSave: Bool {
         switch kind {
         case .image: return imageData != nil
@@ -167,6 +263,7 @@ private struct ReviewView: View {
             withAnimation(Motion.resolve(Motion.gentle, reduceMotion: reduceMotion)) { appeared = true }
         }
         .task(id: "\(format)-\(quality)-\(undoStack.count)") { await measure() }
+        .onChangeCompat(of: dirty) { host.dirty = $0 }
     }
 
     // MARK: Tools
@@ -185,7 +282,10 @@ private struct ReviewView: View {
                 Toggle(isOn: $cropping) { Label("Crop", systemImage: "crop") }
                     .toggleStyle(.button)
                     .help("Drag on the image to choose the part to keep")
-                    .onChangeCompat(of: cropping) { on in if !on { selection = nil } }
+                    // Starts with a frame just inside the edges, so Apply Crop works without a mouse.
+                    .onChangeCompat(of: cropping) { on in
+                        selection = on ? CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.8) : nil
+                    }
                 if cropping {
                     Button("Apply Crop") { if let selection { apply(.crop(selection)) } }
                         .disabled((selection?.width ?? 0) < 0.01 || (selection?.height ?? 0) < 0.01)
@@ -307,6 +407,7 @@ private struct ReviewView: View {
     private var controls: some View {
         VStack(spacing: 12) {
             HStack(spacing: 10) {
+                dragHandle
                 TextField("File name", text: $name)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityLabel("File name")
@@ -333,12 +434,12 @@ private struct ReviewView: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Spacer(minLength: 12)
-                Button("Cancel", role: .cancel, action: close)
+                Button("Cancel", role: .cancel) { host.cancel() }
                     .keyboardShortcut(.cancelAction)
                 Button("Save As…") {
-                    let content = current, chosen = format, fileName = name
-                    close()
-                    SaveCoordinator.shared.saveWithPanel(content, format: chosen, suggestedName: fileName)
+                    let content = current
+                    noteFormat(for: content)
+                    host.saveAs(content, format: format, name: name, in: destination, options: options)
                 }
                 .disabled(!canSave)
                 Button("Save") { save() }
@@ -371,8 +472,43 @@ private struct ReviewView: View {
         if let encodedSize {
             parts.append(ByteCountFormatter.string(fromByteCount: Int64(encodedSize), countStyle: .file))
         }
-        parts.append("to \(SaveLocation.displayPath(FileSaver.destinationFolder(for: original)))")
+        parts.append(String(localized: "to \(SaveLocation.displayPath(destination))"))
         return parts.joined(separator: " · ")
+    }
+
+    /// The file as it would be saved, as an icon to drag into Finder, onto the Desktop or into another app.
+    private var dragHandle: some View {
+        let ext = FileSaver.fileExtension(for: format, content: current)
+        let type = format == "folder" ? UTType.folder : (UTType(filenameExtension: ext) ?? .data)
+        return Image(nsImage: NSWorkspace.shared.icon(for: type))
+            .resizable()
+            .frame(width: 28, height: 28)
+            .opacity(canSave ? 1 : 0.4)
+            .onDrag { dragItem() }
+            .help("Drag the file to a Finder window, the Desktop or another app")
+            .accessibilityLabel("File to drag")
+    }
+
+    /// Writes the file to a temporary folder as the drag starts; where it is dropped gets a copy.
+    private func dragItem() -> NSItemProvider {
+        guard canSave else { return NSItemProvider() }
+        let content = current
+        let ext = FileSaver.fileExtension(for: format, content: content)
+        do {
+            let folder = FileManager.default.temporaryDirectory
+                .appendingPathComponent("Drag", isDirectory: true)
+                .appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            var target = folder.appendingPathComponent(FileNamer.sanitize(name))
+            if !ext.isEmpty { target = target.appendingPathExtension(ext) }
+            let url = try FileSaver.write(content, format: format, to: target, options: options)
+            let provider = NSItemProvider(object: url as NSURL)
+            provider.suggestedName = url.lastPathComponent
+            return provider
+        } catch {
+            NSSound.beep()
+            return NSItemProvider()
+        }
     }
 
     // MARK: Actions
@@ -425,26 +561,32 @@ private struct ReviewView: View {
         encodedSize = size
     }
 
+    private func noteFormat(for content: ClipboardContent) {
+        if format != SmartFormat.defaultFormat(for: original) { SmartFormat.noteChosen(format, for: content) }
+    }
+
+    /// Closes the window only once the file is written, so a failed save keeps the edits.
     private func save() {
         let content = current
-        if format != SmartFormat.defaultFormat(for: original) { SmartFormat.noteChosen(format, for: content) }
-        close()
+        noteFormat(for: content)
+        let saved: URL?
         if lossy {
             do {
-                let folder = FileSaver.destinationFolder(for: content)
-                let options = FileSaver.Options(quality: quality, maxDimension: Prefs.imageMaxDimension)
                 let url = try SaveLocation.withAccess(to: SaveLocation.folder()) { () -> URL in
-                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                    let target = folder.appendingPathComponent(FileNamer.sanitize(name)).appendingPathExtension(FileSaver.fileExtension(for: format, content: content))
+                    try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+                    let target = destination.appendingPathComponent(FileNamer.sanitize(name)).appendingPathExtension(FileSaver.fileExtension(for: format, content: content))
                     return try FileSaver.write(content, format: format, to: FileNamer.unique(target), options: options)
                 }
                 SaveCoordinator.shared.didSave(url)
+                saved = url
             } catch {
                 HUD.shared.error(String(localized: "Couldn’t save the image"), hint: String(localized: "Check the save folder in Settings."))
+                saved = nil
             }
         } else {
-            SaveCoordinator.shared.saveDirectly(content, format: format, name: name)
+            saved = SaveCoordinator.shared.saveDirectly(content, format: format, name: name, folder: destination)
         }
+        if saved != nil { host.close() }
     }
 }
 
@@ -700,7 +842,6 @@ struct WhatsNewView: View {
             } else {
                 Button("All release notes") { Windows.showReleaseHistory() }
                     .buttonStyle(.link)
-                    .noFocusRing()
             }
             Spacer()
             Button("Skip This Version") {
@@ -730,6 +871,12 @@ struct WhatsNewView: View {
             Spacer()
             HStack {
                 Spacer()
+                if failed != nil {
+                    Button("Open Release Page") {
+                        NSWorkspace.shared.open(AppInfo.repoURL.appendingPathComponent("releases/latest"))
+                        close()
+                    }
+                }
                 Button("Close", action: close).keyboardShortcut(.defaultAction)
             }
         }

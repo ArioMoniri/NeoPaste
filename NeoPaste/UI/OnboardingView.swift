@@ -42,6 +42,8 @@ struct OnboardingView: View {
         }
         .frame(width: 520, height: 440)
         .background(.background)
+        // Closing the window counts as done, so the guide doesn't come back at every launch.
+        .onDisappear { UserDefaults.standard.set(true, forKey: Keys.onboardingDone) }
     }
 
     @ViewBuilder private var page: some View {
@@ -80,7 +82,7 @@ struct OnboardingView: View {
                     Spacer()
                     ShortcutRecorder(action: .save)
                 }
-                Text("Click it to record a different one. NeoPaste lives in the menu bar, not the Dock.")
+                Text("Click it to record another; Esc cancels. Look for NeoPaste in the menu bar at the top right, not in the Dock.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -141,9 +143,13 @@ struct OnboardingView: View {
             Text(saved ? String(localized: "That’s it") : String(localized: "Try it"))
                 .font(.title2.bold())
                 .contentTransition(.opacity)
-            HStack(spacing: 6) {
-                Text("Copy something, then press")
-                KeyCap(text: shortcuts.display(.save).isEmpty ? String(localized: "your shortcut") : shortcuts.display(.save))
+            VStack(spacing: 6) {
+                HStack(spacing: 6) {
+                    Text("Copy something, then press")
+                    KeyCap(text: shortcuts.display(.save).isEmpty ? String(localized: "your shortcut") : shortcuts.display(.save))
+                }
+                Text("For many copies in a row, start Batch Mode from the menu.")
+                    .font(.callout)
             }
             .foregroundStyle(.secondary)
 
@@ -202,7 +208,7 @@ struct OnboardingView: View {
         Image(systemName: name)
             .font(.system(size: 52, weight: .regular))
             .foregroundStyle(tint)
-            .frame(height: 84)
+            .frame(height: 68)
             .symbolSwapTransition()
             .modifier(HeroArrival())
             .accessibilityHidden(true)
@@ -225,6 +231,7 @@ struct OnboardingView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
+                .keyboardShortcut(step == 0 ? KeyboardShortcut.cancelAction : nil)
                 Spacer()
                 Button {
                     if step == lastStep { complete() } else { go(to: step + 1) }

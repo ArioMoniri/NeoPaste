@@ -63,7 +63,7 @@ final class HUD {
         StatusMenuController.shared.flashSaved()
         show(HUDContent(symbol: "checkmark.circle.fill", tint: .green,
                         title: title ?? String(localized: "Saved \(url.lastPathComponent)"),
-                        subtitle: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())) — click to show",
+                        subtitle: String(localized: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())) — click to show"),
                         fileURL: url),
              duration: 2.6, celebrates: true)
     }
@@ -91,6 +91,8 @@ final class HUD {
     // MARK: Showing and hiding
 
     private func show(_ content: HUDContent, duration: Double, always: Bool = false, celebrates: Bool = false) {
+        // Spoken even when banners are off: the panel itself is never focused, so VoiceOver can't find it.
+        VoiceOver.announce(content.subtitle.isEmpty ? content.title : "\(content.title), \(content.subtitle)")
         guard Prefs.showHUD || always else { return }
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let panel = self.panel ?? makePanel()
@@ -411,6 +413,18 @@ private struct HUDFallbackShadow: ViewModifier {
     }
 }
 
+// MARK: - VoiceOver
+
+@MainActor
+enum VoiceOver {
+    /// Asks VoiceOver to read `text` out; does nothing when VoiceOver is off.
+    static func announce(_ text: String) {
+        guard !text.isEmpty else { return }
+        NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                             userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+    }
+}
+
 // MARK: - System notifications (optional)
 
 @MainActor
@@ -425,7 +439,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         guard Prefs.postNotifications, PermissionCenter.shared.notifications == .granted else { return }
         let content = UNMutableNotificationContent()
         content.title = title ?? String(localized: "Saved \(url.lastPathComponent)")
-        content.body = body ?? "In \(SaveLocation.displayPath(url.deletingLastPathComponent())). Click to show in Finder."
+        content.body = body ?? String(localized: "In \(SaveLocation.displayPath(url.deletingLastPathComponent())). Click to show in Finder.")
         content.userInfo = ["path": url.path]
         post(content)
     }
