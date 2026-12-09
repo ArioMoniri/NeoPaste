@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest&color=16a8a0&style=for-the-badge"></a>
   <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/ArioMoniri/NeoPaste/build-check.yml?label=build&style=for-the-badge"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/ArioMoniri/NeoPaste/total?label=downloads&color=22c55e&style=for-the-badge&logo=github"></a>
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-8b5cf6?style=for-the-badge&logo=apple&logoColor=white">
   <img alt="Universal" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-f59e0b?style=for-the-badge">
 </p>
