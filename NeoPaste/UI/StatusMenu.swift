@@ -47,12 +47,18 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         checkIconShown(afterReset: true)
     }
 
-    /// Menu-bar managers that hide icons by pushing them off the screen. Thaw opens straight to
-    /// its layout editor; the others open their app.
-    private static let managers: [(bundleID: String, name: String, link: String?)] = [
-        ("com.stonerl.Thaw", "Thaw", "thaw://toggle-layout-editor"),
-        ("com.jordanbaird.Ice", "Ice", nil),
-        ("com.surteesstudios.Bartender", "Bartender", nil)
+    /// Menu-bar managers that hide icons by pushing them off the screen, and the settings pane
+    /// where their layout is (the apps' own names, not translated).
+    private struct Manager {
+        let bundleID: String
+        let name: String
+        let pane: String
+    }
+
+    private static let managers = [
+        Manager(bundleID: "com.stonerl.Thaw", name: "Thaw", pane: "Layout"),
+        Manager(bundleID: "com.jordanbaird.Ice", name: "Ice", pane: "Menu Bar Layout"),
+        Manager(bundleID: "com.surteesstudios.Bartender", name: "Bartender", pane: "Menu Bar Items")
     ]
 
     /// Whether the icon sits on a screen. A manager's hidden section puts it far to the left.
@@ -70,17 +76,20 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             guard let self, self.iconOnScreen == false else { return }
             if !afterReset && UserDefaults.standard.bool(forKey: Keys.hiddenIconNoteOff) { return }
             let running = NSWorkspace.shared.runningApplications
-            guard let manager = Self.managers.first(where: { manager in
-                running.contains { $0.bundleIdentifier == manager.bundleID || $0.localizedName == manager.name }
-            }) else { return }
-            self.explainHiddenIcon(manager: manager, allowOptOut: !afterReset)
+            for manager in Self.managers {
+                guard let app = running.first(where: {
+                    $0.bundleIdentifier == manager.bundleID || $0.localizedName == manager.name
+                }) else { continue }
+                self.explainHiddenIcon(manager: manager, app: app, allowOptOut: !afterReset)
+                return
+            }
         }
     }
 
-    private func explainHiddenIcon(manager: (bundleID: String, name: String, link: String?), allowOptOut: Bool) {
+    private func explainHiddenIcon(manager: Manager, app: NSRunningApplication, allowOptOut: Bool) {
         let alert = NSAlert()
         alert.messageText = String(localized: "\(manager.name) is hiding NeoPaste’s menu bar icon")
-        alert.informativeText = String(localized: "\(manager.name) put the icon in its Hidden section. Drag NeoPaste to the Visible section in \(manager.name)’s layout, and it stays in view from then on.")
+        alert.informativeText = String(localized: "\(manager.name) put the icon in its Hidden section. In \(manager.name)’s settings, open \(manager.pane) and drag NeoPaste up to the items that are shown. It stays in view from then on.")
         alert.addButton(withTitle: String(localized: "Open \(manager.name)"))
         alert.addButton(withTitle: String(localized: "Not Now"))
         alert.showsSuppressionButton = allowOptOut
@@ -90,10 +99,24 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             UserDefaults.standard.set(true, forKey: Keys.hiddenIconNoteOff)
         }
         guard response == .alertFirstButtonReturn else { return }
-        if let link = manager.link, let url = URL(string: link), NSWorkspace.shared.open(url) { return }
-        if let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: manager.bundleID) {
-            NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+        openSettings(of: manager, app: app)
+    }
+
+    /// Opens the manager's settings. Thaw takes a link: Thaw 3 opens its quick layout editor, and
+    /// Thaw 2, which doesn't know that link, opens Settings. Ice and Bartender show their settings
+    /// when they're opened again.
+    private func openSettings(of manager: Manager, app: NSRunningApplication) {
+        if manager.name == "Thaw" {
+            let version = app.bundleURL.flatMap { Bundle(url: $0)?.infoDictionary?["CFBundleShortVersionString"] as? String }
+            let major = version.flatMap { Int($0.split(separator: ".").first ?? "") } ?? 0
+            let link = major >= 3 ? "thaw://toggle-layout-editor" : "thaw://open-settings"
+            if let url = URL(string: link), NSWorkspace.shared.open(url) { return }
         }
+        guard let url = app.bundleURL ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: manager.bundleID)
+        else { return }
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = true
+        NSWorkspace.shared.openApplication(at: url, configuration: configuration)
     }
 
     private static let autosaveName = "NeoPasteStatusItem"

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.4] - 2026-12-09
+
+### Fixed
+
+- Open Thaw in the hidden-icon note now opens Thaw's settings in Thaw 2. It used a link only Thaw 3 knows, so nothing happened. The note also names the settings pane to open: Layout in Thaw, Menu Bar Layout in Ice, Menu Bar Items in Bartender.
+
 ## [1.8.3] - 2026-12-08
 
 ### Added
