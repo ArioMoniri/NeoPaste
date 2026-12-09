@@ -60,6 +60,7 @@ final class ShortcutManager: ObservableObject {
     var handler: ((ShortcutAction) -> Void)?
 
     private var hotKeys: [ShortcutAction: HotKey] = [:]
+    private var paused = false
     private static let carbonMask = UInt32(cmdKey | shiftKey | optionKey | controlKey)
 
     func start() {
@@ -79,6 +80,13 @@ final class ShortcutManager: ObservableObject {
                 register(action)
             }
         }
+    }
+
+    /// Registers the shortcuts again from what is stored, after settings arrived from another Mac.
+    func reload() {
+        hotKeys.removeAll()
+        combos.removeAll()
+        start()
     }
 
     func set(_ combo: KeyCombo?, for action: ShortcutAction) {
@@ -112,6 +120,7 @@ final class ShortcutManager: ObservableObject {
 
     /// Pauses the shortcuts while the user is recording a new one.
     func setPaused(_ paused: Bool) {
+        self.paused = paused
         hotKeys.values.forEach { $0.isPaused = paused }
     }
 
@@ -148,6 +157,8 @@ final class ShortcutManager: ObservableObject {
             return
         }
         let hotKey = HotKey(keyCombo: combo)
+        // Shortcuts registered while one is being recorded stay quiet too.
+        if paused { hotKey.isPaused = true }
         hotKey.keyDownHandler = { [weak self] in
             Task { @MainActor in self?.handler?(action) }
         }

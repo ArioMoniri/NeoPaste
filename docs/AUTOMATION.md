@@ -30,11 +30,17 @@ Open the Shortcuts app, add an action and search for NeoPaste.
 
 Each action reads the clipboard the moment it runs, so a **Copy to Clipboard** step just before it is picked up. When an action can't do its job (the clipboard is empty, there is no file to add to or replace, the clipboard doesn't fit the file, or the file can't be written), it fails with a message, so the shortcut stops instead of carrying on as if it had worked.
 
-All of them except Copy a File’s Contents also show up in Spotlight and can be run with Siri, with phrases such as "Save the clipboard with NeoPaste", "Pause NeoPaste" and "Replace my last save with NeoPaste". The Siri phrases are in English.
+All of them except Copy a File’s Contents also show up in Spotlight and can be run with Siri, with phrases such as "Save the clipboard with NeoPaste", "Pause NeoPaste" and "Replace my last save with NeoPaste". The Siri phrases work in English, German, French, Spanish and Turkish.
 
 ### Focus filter
 
 NeoPaste can pause itself while a Focus is on, for example during a screen share. Open System Settings → Focus, pick a Focus, click **Add Filter**, choose NeoPaste and turn on **Pause NeoPaste**. When the Focus ends, NeoPaste resumes, unless you paused or resumed it yourself in the meantime: then your choice stays.
+
+### Widget and Control Center
+
+On macOS 14 and later, add the NeoPaste widget from the desktop's **Edit Widgets** menu or from Notification Center. It shows whether NeoPaste is paused or in Batch Mode and what it saved last, with buttons to save, pause and start Batch Mode. On macOS 26, Control Center and the menu bar also offer NeoPaste controls: Save Clipboard, Review and Edit, Pause NeoPaste and Batch Mode. If NeoPaste isn't running, a button opens it and then does what you asked.
+
+The widget sends its commands to NeoPaste as local system notifications. Like `neopaste://` links, any app on your Mac could send the same ones; they can only do what the menu does.
 
 ## Command line
 

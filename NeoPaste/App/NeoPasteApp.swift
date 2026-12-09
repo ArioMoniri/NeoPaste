@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         ClipboardMonitor.shared.start()
         NeoPasteFocusFilter.restoreAfterLaunch()
+        SharedState.start()
         ShortcutManager.shared.handler = { action in
             switch action {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
@@ -38,6 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         ShortcutManager.shared.start()
+        SettingsSync.shared.start()
         StatusMenuController.shared.install()
         // ⌘V, ⌘Z and ⌘A in Settings and the report form need menu items to travel through.
         EditMenu.install()
@@ -91,6 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Quitting, updating or logging out ends a Batch Mode run cleanly: the document is written
         // in full and the run is in Recent Saves.
         SaveCoordinator.shared.endBatchForQuit()
+        SharedState.stop()
     }
 }
 
@@ -253,7 +256,11 @@ enum Windows {
     static let settingsSelection = SettingsSelection()
 
     static func showSettings(tab: SettingsTab? = nil) {
-        if let tab { settingsSelection.tab = tab }
+        if let tab {
+            // Leaves any search, so the sidebar shows the pane it was sent to.
+            settingsSelection.query = ""
+            settingsSelection.tab = tab
+        }
         show("settings", title: String(localized: "NeoPaste Settings"),
              style: [.titled, .closable, .miniaturizable, .fullSizeContentView],
              size: NSSize(width: SettingsLayout.width, height: SettingsLayout.height)) {
@@ -269,10 +276,13 @@ enum Windows {
             window.toolbar = NSToolbar(identifier: "NeoPasteSettings")
             window.toolbarStyle = .unified
             window.titlebarSeparatorStyle = .none
-            // A card left open shouldn't greet you the next time Settings opens.
+            // A card or a search left open shouldn't greet you the next time Settings opens.
             NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
                                                    queue: .main) { _ in
-                Task { @MainActor in settingsSelection.sheet = nil }
+                Task { @MainActor in
+                    settingsSelection.sheet = nil
+                    settingsSelection.query = ""
+                }
             }
         }
     }

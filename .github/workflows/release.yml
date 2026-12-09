@@ -166,20 +166,29 @@ jobs:
           fi
 
           # Entitlements as Xcode resolved them for the archive; fall back to
-          # the source file.
+          # the source file, with the team filled in.
+          entitlements_of() {
+            codesign -d --entitlements - --xml "$1" > "$3" 2>/dev/null || true
+            if [ ! -s "$3" ] || ! plutil -lint "$3" >/dev/null 2>&1; then
+              sed "s/\$(TeamIdentifierPrefix)/$TEAM_ID./g" "$2" > "$3"
+            fi
+            plutil -convert xml1 "$3"
+          }
           ENTITLEMENTS="$RUNNER_TEMP/NeoPaste.entitlements"
-          codesign -d --entitlements - --xml "$APP" > "$ENTITLEMENTS" 2>/dev/null || true
-          if [ ! -s "$ENTITLEMENTS" ] || ! plutil -lint "$ENTITLEMENTS" >/dev/null 2>&1; then
-            cp NeoPaste/NeoPaste.entitlements "$ENTITLEMENTS"
-          fi
-          plutil -convert xml1 "$ENTITLEMENTS"
+          entitlements_of "$APP" NeoPaste/NeoPaste.entitlements "$ENTITLEMENTS"
 
-          # Nested code first (there is none while the Swift packages link
-          # statically, but this keeps working if that changes), then the app.
+          # Nested code first, then the app. App extensions (the widgets) keep
+          # their own entitlements: they must stay sandboxed.
           find "$APP/Contents" -depth \
             \( -name '*.dylib' -o -name '*.framework' -o -name '*.xpc' -o -name '*.appex' -o -name '*.bundle' \) \
             -print0 | while IFS= read -r -d '' ITEM; do
-              codesign --force --timestamp --options runtime \
+              ARGS=()
+              if [ "${ITEM##*.}" = "appex" ]; then
+                NAME="$(basename "$ITEM" .appex)"
+                entitlements_of "$ITEM" "$NAME/$NAME.entitlements" "$RUNNER_TEMP/$NAME.entitlements"
+                ARGS=(--entitlements "$RUNNER_TEMP/$NAME.entitlements")
+              fi
+              codesign --force --timestamp --options runtime ${ARGS[@]+"${ARGS[@]}"} \
                 --keychain "$SIGN_KEYCHAIN" --sign "$SIGN_IDENTITY" "$ITEM"
             done
 

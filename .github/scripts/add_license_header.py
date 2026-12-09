@@ -21,7 +21,7 @@ LICENSE_HEADER = """//
 
 MARKER = "PolyForm Noncommercial"
 OLD_MARKER = "Licensed under the Apache License"
-SOURCE_DIRS = ("NeoPaste", "NeoPasteTests")
+SOURCE_DIRS = ("NeoPaste", "NeoPasteTests", "NeoPasteWidgets")
 # The marker must appear near the top of the file to count as a header.
 HEADER_WINDOW = 12
 

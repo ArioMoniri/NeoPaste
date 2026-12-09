@@ -53,11 +53,13 @@ NeoPaste picks the right file type for what you copied:
 
 | | |
 | :-- | :-- |
-| 🎯 **One shortcut, no dialog** | A small confirmation appears; click it to see the file in Finder. |
+| 🎯 **One shortcut, no dialog** | A small confirmation appears at the notch, under the icon or in a corner — you choose; click it to see the file in Finder. |
 | ✏️ **Review and Edit** | Crop, rotate or resize an image, edit text, pick the name and format — or drag the clipboard out as a file. |
 | ➕ **Append &amp; Replace** | Add to the end of any text, Markdown, CSV or RTF file, or replace a file (the old one goes to the Trash). |
 | 📚 **Batch Mode** | Save every copy, one file each or all in one growing document, until you stop it. |
 | ⌨️ **No menu bar needed** | Turn the icon off and work with shortcuts alone. |
+| 🧩 **Widget &amp; Control Center** | A desktop widget, plus Control Center and menu-bar controls on macOS 26: save, pause or start Batch Mode in one click. |
+| ☁️ **iCloud settings sync** | The same formats, names and shortcuts on all your Macs. Settings search (<kbd>⌘</kbd><kbd>F</kbd>) finds any option. |
 | 🤖 **Automation** | Shortcuts, Spotlight and Siri actions, a Focus filter, a `neopaste` command, `neopaste://` links and Finder services. |
 | 🔒 **Private** | Your clipboard never leaves your Mac. Codes, keys and card numbers are skipped. No account, no analytics. |
 | 🌍 **5 languages** | English, Deutsch, Français, Español, Türkçe. |
@@ -127,6 +129,8 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 | 📚 Batch Mode | File per copy or one document, labels, skip repeats, filter by kind, optional auto-stop. |
 | 🎛️ Menu bar icon | Fixed, showing what's on the clipboard, or off. |
 | 🙈 Apps to ignore | Copies from these apps are never kept or saved. |
+| 📍 Confirmations | At the notch, under the menu bar icon, top right, bottom centre, or as a notification. |
+| ☁️ Sync | Keep settings the same on all your Macs through iCloud. The save folder stays per Mac. |
 
 </details>
 
@@ -139,6 +143,7 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 | :-- | :-- |
 | 🔀 Shortcuts, Spotlight &amp; Siri | Save, Add to Last Text File, Replace Last Save, Pause or Resume, Review and Edit, Copy a File's Contents, Set Batch Mode |
 | 🌙 Focus | Add the NeoPaste filter to a Focus to pause it while that Focus is on |
+| 🧩 Widget &amp; controls | Desktop widget; Control Center and menu-bar controls on macOS 26 |
 | 🖥️ Terminal | `neopaste save`, `neopaste append notes.md`, `neopaste batch on --document html` |
 | 🔗 URLs | `neopaste://save`, `append`, `replace`, `copy`, `batch`, `pause` |
 | 🗂️ Finder | Services → **Save Clipboard Here** / **Copy Contents to Clipboard** |
@@ -210,7 +215,7 @@ It may be off (Settings → General) or hidden by a menu bar manager such as Tha
 
 None at first launch. NeoPaste asks only when you turn on a feature that needs it: 🔔 notifications, 📂 a save folder, or 🗂️ Finder automation (DMG version, to save into the open Finder window). It never asks for Accessibility or Full Disk Access.
 
-It goes online only to read release notes and help pages, to send a report you write, and (DMG version) to check for updates. None of that includes clipboard content. Details: [PRIVACY.md](PRIVACY.md).
+It goes online only to read release notes and help pages, to send a report you write, to sync settings through your iCloud if you turn that on, and (DMG version) to check for updates. None of that includes clipboard content. Details: [PRIVACY.md](PRIVACY.md).
 
 </details>
 

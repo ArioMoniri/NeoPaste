@@ -1,6 +1,6 @@
 NeoPaste is a menu bar app. It has no Dock icon and no main window; after launch, look for the NeoPaste icon on the right side of the menu bar.
 
-No account, sign-in or purchase is needed. The app does not use the network.
+No account, sign-in or purchase is needed. The app uses the network only when the user opens release notes or a help page, or sends a report they wrote; clipboard content is never sent.
 
 How to test:
 1. Launch NeoPaste. Its icon appears in the menu bar.
@@ -24,3 +24,6 @@ About the earlier rejection of version 1.0 (guideline 2.4.5): this is a rewritte
 The remaining entitlements and where they are used:
 - com.apple.security.files.downloads.read-write: Downloads is the default save folder, so the first save works without a dialog (step 4 above).
 - com.apple.security.files.user-selected.read-write and files.bookmarks.app-scope: the user can choose another save folder in Settings > General, or use "Save As"; the choice is remembered with a security-scoped bookmark.
+- com.apple.security.network.client: release notes, help pages and the report form (Settings > About).
+- com.apple.security.application-groups: shared with the NeoPaste widget extension, which shows whether NeoPaste is paused or in Batch Mode and what it saved last. To try it, add the NeoPaste widget from the desktop's Edit Widgets menu.
+- com.apple.developer.ubiquity-kvstore-identifier: "Sync settings with iCloud" in Settings > General (off by default) keeps the user's choices in iCloud key-value storage.

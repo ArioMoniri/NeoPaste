@@ -14,5 +14,13 @@
 	<true/>
 	<key>com.apple.security.files.bookmarks.app-scope</key>
 	<true/>
+	<!-- Shared with the NeoPasteWidgets extension, which shows NeoPaste's state. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(TeamIdentifierPrefix)com.Falcon.NeoPaste</string>
+	</array>
+	<!-- iCloud key-value storage, for "Sync settings with iCloud" in Settings → General. -->
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
 </dict>
 </plist>

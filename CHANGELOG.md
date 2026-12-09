@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.11.0] - 2026-12-09
+
+### Added
+
+- A NeoPaste widget for the desktop and Notification Center (macOS 14 and later). It shows whether NeoPaste is paused or in Batch Mode and what it saved last, and saves, pauses or starts Batch Mode with one click.
+- Control Center and menu-bar controls on macOS 26: Save Clipboard, Review and Edit, Pause NeoPaste and Batch Mode.
+- Widget and control buttons open NeoPaste if it isn't running, then do what you asked.
+- Sync settings with iCloud, in Settings → General. Formats, file names, shortcuts, Batch Mode options, ignored apps and other choices stay the same on all your Macs; the save folder stays on each Mac. If iCloud already has different settings when you turn it on, NeoPaste asks which to keep.
+- Choose where confirmations appear: at the notch, under the menu bar icon, top right or bottom centre, with a Preview button. Each slides in from its own edge, and Reduce Motion is respected.
+- Search Settings from the sidebar (⌘F). It finds every setting in every pane, and the help pages, then jumps to the setting and highlights it.
+- Siri and Shortcuts phrases in German, French, Spanish and Turkish.
+- A privacy manifest for NeoPaste and its widget: no tracking and no data collected.
+
+### Changed
+
+- Clearer setting names: Image format, Text format, Image quality, What Batch Mode saves and Position on screen.
+
 ## [1.10.0] - 2026-12-09
 
 ### Added

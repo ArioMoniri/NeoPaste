@@ -85,6 +85,18 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         return NSScreen.screens.contains { $0.frame.contains(point) }
     }
 
+    /// The icon's frame on screen, or nil when it is removed or out of sight.
+    var iconFrame: NSRect? {
+        guard let item, item.isVisible, let frame = item.button?.window?.frame,
+              let screen = NSScreen.screens.first(where: { $0.frame.contains(NSPoint(x: frame.midX, y: frame.midY)) })
+        else { return nil }
+        // On a display with a notch, icons that don't fit are placed behind the camera housing.
+        if let notch = HUD.notchSpan(of: screen), frame.maxX > notch.lowerBound, frame.minX < notch.upperBound {
+            return nil
+        }
+        return frame
+    }
+
     /// Checks a few seconds after the icon appears, once the manager has placed it. At launch the
     /// note can be turned off; after Bring It Back it always shows.
     func checkIconShown(afterReset: Bool = false) {

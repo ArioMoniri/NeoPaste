@@ -1,0 +1,9 @@
+/* Siri and Shortcuts phrases for NeoPaste. ${applicationName} stays as is. */
+
+"Add the clipboard to my last file with ${applicationName}" = "${applicationName} ile panoyu son dosyama ekle";
+"Pause ${applicationName}" = "${applicationName} uygulamasını duraklat";
+"Replace my last save with ${applicationName}" = "${applicationName} ile son kaydımı değiştir";
+"Review the clipboard in ${applicationName}" = "Panoyu ${applicationName} içinde gözden geçir";
+"Save my clipboard as a file with ${applicationName}" = "${applicationName} ile panomu dosya olarak kaydet";
+"Save the clipboard with ${applicationName}" = "${applicationName} ile panoyu kaydet";
+"Set ${applicationName} Batch Mode" = "${applicationName} Toplu Modunu ayarla";

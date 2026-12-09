@@ -21,6 +21,7 @@ enum Keys {
     static let folderOrganisation = "folderOrganisation"
     static let theme = "theme"
     static let showHUD = "showHUD"
+    static let hudPosition = "hudPosition"
     static let postNotifications = "showNotifications"
     static let playSound = "playSound"
     static let askedForNotifications = "askedForNotifications"
@@ -57,6 +58,13 @@ enum Keys {
     static let shortcutBatch = "ToggleBatchShortcut"
     static let shortcutBatchDocument = "BatchDocumentShortcut"
     static let shortcutSaveAsking = "SaveAskingShortcut"
+    static let syncSettings = "syncSettingsWithICloud"
+    /// When the synced settings last changed, here or on another Mac.
+    static let syncUpdated = "syncSettingsUpdated"
+    /// The synced values as last sent or received, so a change from iCloud isn't sent back.
+    static let syncSnapshot = "syncSettingsSnapshot"
+    /// The menu bar icon stays on this Mac only, because another Mac hid it and no Save shortcut is set here.
+    static let syncKeptMenuBarIcon = "syncKeptMenuBarIcon"
 }
 
 enum SaveStyle: String, CaseIterable, Identifiable {
@@ -136,6 +144,22 @@ enum BatchIdle: Int, CaseIterable, Identifiable {
     }
 }
 
+/// Where on screen saves, errors and updates are confirmed.
+enum HUDPosition: String, CaseIterable, Identifiable {
+    case notch, menuBarIcon, topRight, bottomCentre
+    var id: String { rawValue }
+
+    /// Without a notch, the first place is simply the top centre of the screen.
+    func title(hasNotch: Bool) -> String {
+        switch self {
+        case .notch: return hasNotch ? String(localized: "At the notch") : String(localized: "Top centre")
+        case .menuBarIcon: return String(localized: "Under the menu bar icon")
+        case .topRight: return String(localized: "Top right")
+        case .bottomCentre: return String(localized: "Bottom centre")
+        }
+    }
+}
+
 enum Theme: String, CaseIterable, Identifiable {
     case system, light, dark
     var id: String { rawValue }
@@ -199,6 +223,7 @@ struct Prefs {
             Keys.folderOrganisation: FolderOrganisation.none.rawValue,
             Keys.theme: Theme.system.rawValue,
             Keys.showHUD: true,
+            Keys.hudPosition: HUDPosition.notch.rawValue,
             Keys.postNotifications: false,
             Keys.playSound: false,
             Keys.batchSubfolder: true,
@@ -237,6 +262,7 @@ struct Prefs {
     }
     static var theme: Theme { Theme(rawValue: d.string(forKey: Keys.theme) ?? "") ?? .system }
     static var showHUD: Bool { d.bool(forKey: Keys.showHUD) }
+    static var hudPosition: HUDPosition { HUDPosition(rawValue: d.string(forKey: Keys.hudPosition) ?? "") ?? .notch }
     static var postNotifications: Bool { d.bool(forKey: Keys.postNotifications) }
     static var playSound: Bool { d.bool(forKey: Keys.playSound) }
     static var batchSubfolder: Bool { d.bool(forKey: Keys.batchSubfolder) }
