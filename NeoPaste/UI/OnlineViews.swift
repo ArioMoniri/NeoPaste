@@ -8,11 +8,33 @@ import SwiftUI
 
 // MARK: - Shared pieces
 
+/// In a window of its own a page keeps a usable size and runs under the title bar; as a pop-up
+/// card it fills the card.
+private struct WindowFrame: ViewModifier {
+    let minHeight: CGFloat
+    @Environment(\.sheetDismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        if dismiss == nil {
+            content
+                .frame(minWidth: 560, maxWidth: .infinity, minHeight: minHeight, maxHeight: .infinity)
+                .ignoresSafeArea(.container, edges: .top)
+        } else {
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+}
+
+private extension View {
+    func windowFrame(minHeight: CGFloat) -> some View { modifier(WindowFrame(minHeight: minHeight)) }
+}
+
 /// The header every online window shares: logo, title and a line under it.
 private struct OnlineHeader: View {
     let title: String
     let subtitle: String
     var symbol: String?
+    @Environment(\.sheetDismiss) private var dismiss
 
     var body: some View {
         HStack(spacing: 14) {
@@ -22,6 +44,7 @@ private struct OnlineHeader: View {
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 52, height: 52)
                     .background(Color.accentColor.opacity(0.12), in: .squircle(Radius.card))
+                    .overlay(RoundedRectangle.squircle(Radius.card).strokeBorder(Color.accentColor.opacity(0.3)))
             } else {
                 LogoView(size: 52)
             }
@@ -30,9 +53,15 @@ private struct OnlineHeader: View {
                 Text(subtitle).font(.callout).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
+            if let dismiss {
+                SheetCloseButton(action: dismiss)
+                    .frame(maxHeight: .infinity, alignment: .top)
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 22)
-        .padding(.top, 40)
+        // In a window of its own, room for the window buttons.
+        .padding(.top, dismiss == nil ? 40 : 18)
         .padding(.bottom, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LinearGradient(colors: [Color.accentColor.opacity(0.14), Color.accentColor.opacity(0.02)],
@@ -118,8 +147,7 @@ struct ReleaseHistoryView: View {
                 }
             }
         }
-        .frame(minWidth: 560, maxWidth: .infinity, minHeight: 620, maxHeight: .infinity)
-        .ignoresSafeArea(.container, edges: .top)
+        .windowFrame(minHeight: 620)
         .environment(\.openURL, OpenURLAction(handler: OnlineLinks.handle))
         .task { await load() }
     }
@@ -178,6 +206,7 @@ struct ReleaseHistoryView: View {
             }
             .padding(14)
             .background(.quaternary.opacity(0.25), in: .squircle(Radius.card))
+            .overlay(RoundedRectangle.squircle(Radius.card).strokeBorder(.primary.opacity(0.08)))
         }
 
         private func badge(_ text: String, color: Color) -> some View {
@@ -217,8 +246,7 @@ struct OnlinePageView: View {
                 LoadState(error: error) { Task { await load() } }
             }
         }
-        .frame(minWidth: 560, maxWidth: .infinity, minHeight: 560, maxHeight: .infinity)
-        .ignoresSafeArea(.container, edges: .top)
+        .windowFrame(minHeight: 560)
         .environment(\.openURL, OpenURLAction(handler: OnlineLinks.handle))
         .task { await load() }
     }
@@ -344,6 +372,7 @@ private struct MarkdownBlocksView: View {
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.quaternary.opacity(0.5), in: .squircle(Radius.control))
+                .overlay(RoundedRectangle.squircle(Radius.control).strokeBorder(.primary.opacity(0.08)))
         case .table(let rows):
             Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 8) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
@@ -359,6 +388,7 @@ private struct MarkdownBlocksView: View {
             }
             .padding(12)
             .background(.quaternary.opacity(0.35), in: .squircle(Radius.control))
+            .overlay(RoundedRectangle.squircle(Radius.control).strokeBorder(.primary.opacity(0.08)))
         case .rule:
             Divider()
         }
@@ -402,8 +432,7 @@ struct FeedbackView: View {
                 footer(form)
             }
         }
-        .frame(minWidth: 560, maxWidth: .infinity, minHeight: 640, maxHeight: .infinity)
-        .ignoresSafeArea(.container, edges: .top)
+        .windowFrame(minHeight: 640)
         .environment(\.openURL, OpenURLAction(handler: OnlineLinks.handle))
         .task { await load() }
     }

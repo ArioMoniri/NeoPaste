@@ -268,6 +268,11 @@ enum Windows {
             window.toolbar = NSToolbar(identifier: "NeoPasteSettings")
             window.toolbarStyle = .unified
             window.titlebarSeparatorStyle = .none
+            // A card left open shouldn't greet you the next time Settings opens.
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
+                                                   queue: .main) { _ in
+                Task { @MainActor in settingsSelection.sheet = nil }
+            }
         }
     }
 
@@ -287,7 +292,18 @@ enum Windows {
         }
     }
 
+    /// While Settings is open, help pages, the release history and the report form open as a
+    /// card over it; otherwise each gets a window of its own.
+    private static func showInSettings(_ sheet: SettingsSheet) -> Bool {
+        guard let window = windows["settings"], window.isVisible, !window.isMiniaturized else { return false }
+        settingsSelection.sheet = sheet
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+        return true
+    }
+
     static func showReleaseHistory() {
+        if showInSettings(.releases) { return }
         show("releases", title: String(localized: "What’s New in NeoPaste"), style: [.titled, .closable, .resizable, .fullSizeContentView],
              size: NSSize(width: 580, height: 660), resizable: true) {
             ReleaseHistoryView()
@@ -295,6 +311,7 @@ enum Windows {
     }
 
     static func showPage(_ page: OnlineContent.Page) {
+        if showInSettings(.page(page)) { return }
         show("page-\(page.rawValue)", title: page.title, style: [.titled, .closable, .resizable, .fullSizeContentView],
              size: NSSize(width: 600, height: 640), resizable: true) {
             OnlinePageView(page: page)
@@ -303,12 +320,15 @@ enum Windows {
 
     /// Answers to fill in when the report form next opens, such as a crash log.
     static var feedbackDraft: FeedbackDraft?
+    private static var drafts = 0
 
     static func showFeedback(draft: FeedbackDraft? = nil) {
         if let draft {
             feedbackDraft = draft
+            drafts += 1
             close("feedback")
         }
+        if showInSettings(.feedback(drafts)) { return }
         show("feedback", title: String(localized: "Report a Problem or Suggest a Feature"),
              style: [.titled, .closable, .resizable, .fullSizeContentView],
              size: NSSize(width: 580, height: 700), resizable: true) {

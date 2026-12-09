@@ -41,6 +41,15 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 @MainActor
 final class SettingsSelection: ObservableObject {
     @Published var tab: SettingsTab = .general
+    /// A help page, the release history or the report form, shown as a card over Settings.
+    @Published var sheet: SettingsSheet?
+}
+
+enum SettingsSheet: Equatable {
+    case page(OnlineContent.Page)
+    case releases
+    /// The number makes a new draft open a fresh form.
+    case feedback(Int)
 }
 
 struct SettingsView: View {
@@ -65,6 +74,26 @@ struct SettingsView: View {
         .frame(minWidth: SettingsLayout.width, maxWidth: .infinity,
                minHeight: SettingsLayout.height, maxHeight: .infinity)
         .ignoresSafeArea(.container, edges: .top)
+        .accessibilityHidden(selection.sheet != nil)
+        .overlay {
+            if let sheet = selection.sheet {
+                PopupSheet(dismiss: closeSheet) { sheetContent(sheet) }
+                    .ignoresSafeArea()
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+            }
+        }
+        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: selection.sheet)
+    }
+
+    private func closeSheet() { selection.sheet = nil }
+
+    @ViewBuilder
+    private func sheetContent(_ sheet: SettingsSheet) -> some View {
+        switch sheet {
+        case .page(let page): OnlinePageView(page: page).id(page)
+        case .releases: ReleaseHistoryView()
+        case .feedback(let draft): FeedbackView(close: closeSheet).id(draft)
+        }
     }
 
     private var sidebar: some View {
