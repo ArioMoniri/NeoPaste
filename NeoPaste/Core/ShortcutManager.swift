@@ -33,9 +33,10 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         }
     }
 
+    /// ⌃⌥⌘V: free in common apps, unlike ⇧⌘S (Save As or Duplicate).
     var defaultCombo: KeyCombo? {
         switch self {
-        case .save: return KeyCombo(key: .s, modifiers: [.command, .shift])
+        case .save: return KeyCombo(key: .v, modifiers: [.control, .option, .command])
         case .saveAsking, .toggleBatch, .batchDocument: return nil
         }
     }

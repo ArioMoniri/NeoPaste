@@ -6,6 +6,7 @@
 import AppKit
 import Combine
 import QuartzCore
+import Quartz
 
 /// The menu-bar icon and its menu. The menu is rebuilt each time it opens.
 @MainActor
@@ -20,6 +21,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private var flashing = false
     private var flashTask: Task<Void, Never>?
     private var shownSymbol: String?
+    /// Quick Look's data source, kept alive while the preview is open.
+    private var preview: QuickLookSource?
 
     private func makeItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -37,12 +40,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     /// Shows or removes the icon to match Settings. Without it, NeoPaste works through its keyboard
-    /// shortcuts, and opening the app again shows Settings.
+    /// shortcuts, and opening the app again shows Settings. While Batch Mode or Pause is on the icon
+    /// stays, since it is the only sign of them and the way to turn them off.
     private func applyVisibility() {
-        if Prefs.showMenuBarIcon {
+        if Prefs.showMenuBarIcon || saver.batchActive || monitor.paused {
             guard item == nil else { return }
             makeItem()
-            checkIconShown()
+            if Prefs.showMenuBarIcon { checkIconShown() }
         } else if let item {
             NSStatusBar.system.removeStatusItem(item)
             self.item = nil
@@ -96,6 +100,22 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 self.explainHiddenIcon(manager: manager, app: app, allowOptOut: !afterReset)
                 return
             }
+            self.explainHiddenIcon(allowOptOut: !afterReset)
+        }
+    }
+
+    /// No known manager is running: the menu bar is probably too full, or the icon is behind the
+    /// camera housing.
+    private func explainHiddenIcon(allowOptOut: Bool) {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "NeoPaste’s menu bar icon is out of sight")
+        alert.informativeText = String(localized: "The menu bar may be too full, or the icon may sit behind the camera housing. Quit a menu bar app you don’t need, or hold ⌘ and drag icons to make room. To reach Settings, open NeoPaste again from Applications or Spotlight.")
+        alert.addButton(withTitle: String(localized: "OK"))
+        alert.showsSuppressionButton = allowOptOut
+        NSApp.activate(ignoringOtherApps: true)
+        alert.runModal()
+        if allowOptOut, alert.suppressionButton?.state == .on {
+            UserDefaults.standard.set(true, forKey: Keys.hiddenIconNoteOff)
         }
     }
 
@@ -134,7 +154,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         saver.$batchActive.combineLatest(saver.$batchCount)
             .receive(on: RunLoop.main)
-            .sink { [weak self] _ in self?.refreshIcon() }
+            .sink { [weak self] _ in
+                self?.applyVisibility()
+                self?.refreshIcon()
+            }
             .store(in: &cancellables)
         #if !APPSTORE
         Updater.shared.$state
@@ -149,7 +172,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             .store(in: &cancellables)
         monitor.$paused
             .receive(on: RunLoop.main)
-            .sink { [weak self] _ in self?.refreshIcon() }
+            .sink { [weak self] _ in
+                self?.applyVisibility()
+                self?.refreshIcon()
+            }
             .store(in: &cancellables)
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)
@@ -233,6 +259,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let title = batch && saver.batchCount > 0 ? " \(saver.batchCount)" : ""
         button.toolTip = monitor.paused ? String(localized: "NeoPaste — paused")
             : (batch ? String(localized: "NeoPaste — Batch Mode is saving every copy") : "NeoPaste")
+        if monitor.paused { label = String(localized: "\(label), paused") }
+        button.setAccessibilityLabel(label)
         if shownSymbol == symbol, button.title == title, button.image != nil { return }
         shownSymbol = symbol
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
@@ -287,30 +315,42 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         add(menu, String(localized: "Review and Edit…"), #selector(review), enabled: ReviewWindowController.canReview(content),
             symbol: "eye")
 
-        if content.plainText != nil, let last = saver.lastTextFile {
-            add(menu, String(localized: "Append to “\(last.lastPathComponent)”"), #selector(append), symbol: "text.append")
+        if content.plainText != nil {
+            if let last = saver.lastTextFile {
+                add(menu, String(localized: "Append to “\(last.lastPathComponent)”"), #selector(append), symbol: "text.append")
+            }
+            add(menu, String(localized: "Append to Other File…"), #selector(appendToChosen), symbol: "text.append")
         }
+        let trashNote = String(localized: "The old version goes to the Trash.")
         if let last = saver.lastSave, SaveCoordinator.replacementFormat(for: last, content: content) != nil {
-            add(menu, String(localized: "Replace “\(last.lastPathComponent)”"), #selector(replaceLast),
-                symbol: "arrow.triangle.2.circlepath")
+            let replace = add(menu, String(localized: "Replace “\(last.lastPathComponent)” (Old One to Trash)"),
+                              #selector(replaceLast), symbol: "arrow.triangle.2.circlepath")
+            replace.toolTip = trashNote
+        }
+        if !content.isEmpty {
+            let replace = add(menu, String(localized: "Replace Other File…"), #selector(replaceChosen),
+                              symbol: "arrow.triangle.2.circlepath")
+            replace.toolTip = trashNote
         }
         add(menu, String(localized: "Copy a File’s Contents…"), #selector(copyContents), symbol: "doc.on.clipboard")
         menu.addItem(.separator())
 
-        let batch = add(menu, String(localized: "Batch Mode — Save Every Copy"), #selector(toggleBatch),
-                        symbol: "square.stack.3d.down.right")
-        batch.state = saver.batchActive ? .on : .off
-        if let combo = shortcuts.combos[.toggleBatch], let key = combo.key?.description, key.count == 1 {
-            batch.keyEquivalent = key.lowercased()
-            batch.keyEquivalentModifierMask = combo.modifiers
-        }
-        if let combo = shortcuts.combos[.batchDocument], let key = combo.key?.description, key.count == 1, !saver.batchActive {
-            let item = add(menu, String(localized: "Batch Mode — Collect in One Document"), #selector(startBatchDocument),
-                           symbol: "doc.richtext")
-            item.keyEquivalent = key.lowercased()
-            item.keyEquivalentModifierMask = combo.modifiers
-        }
-        if !saver.batchActive {
+        if saver.batchActive {
+            let stop = add(menu, String(localized: "Stop Batch Mode (\(saver.batchCount) saved)"), #selector(toggleBatch),
+                           symbol: "stop.circle")
+            setKey(of: stop, to: .toggleBatch)
+            if saver.batchDocumentURL != nil {
+                // Read-only: the next copy rewrites the document, so edits made now would be lost.
+                let preview = add(menu, String(localized: "Preview Batch Document"), #selector(previewBatchDocument),
+                                  symbol: "eye")
+                preview.toolTip = String(localized: "Read-only until Batch Mode is off")
+            } else if saver.batchCount > 0 {
+                add(menu, String(localized: "Show Batch Folder"), #selector(showBatchFolder), symbol: "folder")
+            }
+        } else {
+            let start = add(menu, String(localized: "Start Batch Mode"), #selector(toggleBatch),
+                            symbol: "square.stack.3d.down.right")
+            setKey(of: start, to: .toggleBatch)
             // Start a run in a chosen way without changing Settings.
             let startAs = NSMenuItem(title: String(localized: "Start Batch Mode Into"), action: nil, keyEquivalent: "")
             startAs.image = NSImage(systemSymbolName: "square.stack.3d.down.right", accessibilityDescription: nil)
@@ -320,20 +360,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             for kind in BatchDocument.Kind.allCases {
                 let row = add(sub, kind.title, #selector(startBatchInto(_:)), symbol: kind.symbol)
                 row.representedObject = kind.rawValue
+                // The "into one document" shortcut starts the document kind chosen in Settings.
+                if kind == Prefs.batchDocument { setKey(of: row, to: .batchDocument) }
             }
             startAs.submenu = sub
             menu.addItem(startAs)
         }
-        if saver.batchActive, let destination = saver.batchDestination {
-            if saver.batchDocumentURL != nil {
-                let open = add(menu, String(localized: "Open Batch Document"), #selector(openBatchDestination), symbol: "doc.richtext")
-                open.toolTip = destination.lastPathComponent
-            } else if saver.batchCount > 0 {
-                add(menu, String(localized: "Show Batch Folder"), #selector(openBatchDestination), symbol: "folder")
-            }
-        }
 
-        let pause = add(menu, String(localized: "Pause — Keep and Save Nothing"), #selector(togglePause), symbol: "pause.circle")
+        let pause = add(menu, String(localized: "Pause History and Batch Mode"), #selector(togglePause), symbol: "pause.circle")
         pause.state = monitor.paused ? .on : .off
         pause.toolTip = String(localized: "While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
 
@@ -344,10 +378,16 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             let sub = NSMenu()
             sub.autoenablesItems = false
             for (index, entry) in history.prefix(10).enumerated() {
-                let row = add(sub, Self.clip(entry.content.summary), #selector(saveHistoryItem(_:)))
+                let summary = Self.clip(entry.content.summary)
+                let row = add(sub, String(localized: "Save \(summary)"), #selector(saveHistoryItem(_:)))
                 row.tag = index
                 row.image = NSImage(systemSymbolName: entry.content.symbol, accessibilityDescription: nil)
-                row.toolTip = String(localized: "Save this copy as a file")
+                row.toolTip = String(localized: "Save this copy as a file (hold ⌥ to copy it again)")
+                let again = add(sub, String(localized: "Copy Again: \(summary)"), #selector(copyHistoryItem(_:)))
+                again.tag = index
+                again.image = NSImage(systemSymbolName: "doc.on.clipboard", accessibilityDescription: nil)
+                again.isAlternate = true
+                again.keyEquivalentModifierMask = .option
             }
             sub.addItem(.separator())
             add(sub, String(localized: "Save All \(history.count) as Files"), #selector(saveAll))
@@ -392,6 +432,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         menu.addItem(quit)
     }
 
+    /// Shows the global shortcut for `action` next to `item`, when it is a single key.
+    private func setKey(of item: NSMenuItem, to action: ShortcutAction) {
+        guard let combo = shortcuts.combos[action], let key = combo.key?.description, key.count == 1 else { return }
+        item.keyEquivalent = key.lowercased()
+        item.keyEquivalentModifierMask = combo.modifiers
+    }
+
     @discardableResult
     private func add(_ menu: NSMenu, _ title: String, _ action: Selector, enabled: Bool = true,
                      symbol: String? = nil) -> NSMenuItem {
@@ -410,7 +457,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     // MARK: Actions
 
     /// A modifier held while choosing a menu item changes that one save, whatever Settings say.
+    /// ⌃⌥ together is VoiceOver's own key, not a request to choose where.
     static func override(for flags: NSEvent.ModifierFlags) -> SaveCoordinator.Override {
+        if flags.contains([.control, .option]) { return .none }
         if flags.contains(.option) { return .askWhere }
         if flags.contains(.shift) { return .review }
         return .none
@@ -428,13 +477,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     @objc private func replaceLast() { saver.replaceLastSave() }
+    @objc private func appendToChosen() { afterMenuCloses { $0.saver.appendToChosenFile() } }
+    @objc private func replaceChosen() { afterMenuCloses { $0.saver.replaceChosenFile() } }
     @objc private func copyContents() { afterMenuCloses { $0.saver.chooseFileToCopy() } }
     @objc private func togglePause() { monitor.paused.toggle() }
 
     @objc private func review() { afterMenuCloses { $0.saver.review() } }
     @objc private func append() { saver.appendToLastTextFile() }
     @objc private func toggleBatch() { afterMenuCloses { $0.saver.toggleBatch() } }
-    @objc private func startBatchDocument() { afterMenuCloses { $0.saver.setBatch(true, into: .document) } }
     @objc private func startBatchFiles() { afterMenuCloses { $0.saver.setBatch(true, into: .files) } }
     @objc private func startBatchInto(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String, let kind = BatchDocument.Kind(rawValue: raw) else { return }
@@ -451,13 +501,19 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             }
         }
     }
-    @objc private func openBatchDestination() {
-        guard let destination = saver.batchDestination else { return }
-        if saver.batchDocumentURL != nil {
-            NSWorkspace.shared.open(destination)
-        } else {
-            NSWorkspace.shared.activateFileViewerSelecting([destination])
-        }
+    @objc private func previewBatchDocument() {
+        guard let url = saver.batchDocumentURL, let panel = QLPreviewPanel.shared() else { return }
+        let source = QuickLookSource(url: url)
+        preview = source
+        panel.dataSource = source
+        NSApp.activate(ignoringOtherApps: true)
+        panel.reloadData()
+        panel.makeKeyAndOrderFront(nil)
+    }
+
+    @objc private func showBatchFolder() {
+        guard let folder = saver.batchDestination else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([folder])
     }
     @objc private func saveAll() { saver.saveAllHistory() }
     @objc private func clearHistory() { monitor.clearHistory() }
@@ -468,6 +524,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         guard history.indices.contains(sender.tag) else { return }
         let content = history[sender.tag].content
         saver.saveDirectly(content, format: SmartFormat.defaultFormat(for: content))
+    }
+
+    @objc private func copyHistoryItem(_ sender: NSMenuItem) {
+        let history = monitor.history
+        guard history.indices.contains(sender.tag) else { return }
+        let content = history[sender.tag].content
+        monitor.place(content)
+        HUD.shared.info(String(localized: "Copied again"), subtitle: content.summary, symbol: "doc.on.clipboard.fill")
     }
 
     @objc private func reveal(_ sender: NSMenuItem) {
@@ -489,4 +553,15 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     #if !APPSTORE
     @objc private func showUpdate() { Windows.showWhatsNew() }
     #endif
+}
+
+/// Feeds one file to Quick Look, which shows it without letting it be edited.
+private final class QuickLookSource: NSObject, QLPreviewPanelDataSource {
+    let url: URL
+
+    init(url: URL) { self.url = url }
+
+    func numberOfPreviewItems(in panel: QLPreviewPanel!) -> Int { 1 }
+
+    func previewPanel(_ panel: QLPreviewPanel!, previewItemAt index: Int) -> QLPreviewItem! { url as NSURL }
 }
