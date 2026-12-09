@@ -86,6 +86,15 @@ struct VersionTests {
         #expect(!Version.isNewer("1.5", than: "1.5.0"))
         #expect(!Version.isNewer("v1.4.0", than: "1.5.0"))
     }
+
+    @Test func measuresHowFarBehind() {
+        #expect(Version.staleness(of: "1.8.4", behind: "1.8.4") == 0)
+        #expect(Version.staleness(of: "1.9.0", behind: "1.8.4") == 0)
+        #expect(abs(Version.staleness(of: "1.8.3", behind: "1.8.4") - 0.3) < 0.001)
+        #expect(Version.staleness(of: "1.8.3", behind: "1.8.6") < Version.staleness(of: "1.6.0", behind: "1.8.0"))
+        #expect(Version.staleness(of: "1.8.4", behind: "2.0.0") == 1)
+        #expect(Version.staleness(of: "1.2.0", behind: "1.9.0") == 1)
+    }
 }
 
 @MainActor

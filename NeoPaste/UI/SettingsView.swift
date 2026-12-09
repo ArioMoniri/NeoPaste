@@ -702,7 +702,7 @@ private struct AboutSettings: View {
             #if !APPSTORE
             Section("Updates") {
                 UpdateBanner(title: updateTitle, detail: updateDetail, highlighted: updater.available != nil,
-                             busy: isChecking, acknowledged: finishedChecks) {
+                             busy: isChecking, acknowledged: finishedChecks, staleness: staleness) {
                     if case .available(let release) = updater.state, !isChecking {
                         Button("See What’s New in \(release.version)…") { Windows.showWhatsNew() }
                             .buttonStyle(.borderedProminent)
@@ -782,6 +782,17 @@ private struct AboutSettings: View {
         }
     }
 
+    /// Colours the banner: 0 is green (up to date), rising through red to purple the further this
+    /// copy is behind the latest release. Nil keeps the logo's colours (not checked, or no answer).
+    private var staleness: Double? {
+        switch updater.state {
+        case .upToDate: return 0
+        case .available(let release), .downloading(let release):
+            return Version.staleness(of: AppInfo.version, behind: release.version)
+        default: return nil
+        }
+    }
+
     private var updateTitle: String {
         if manualCheck { return String(localized: "Checking…") }
         switch updater.state {
@@ -830,6 +841,8 @@ private struct UpdateBanner<Action: View>: View {
     var busy = false
     /// Goes up by one when a check the user asked for ends: the icon pops and a light sweeps across.
     var acknowledged = 0
+    /// How far behind the latest release this copy is, 0...1; nil for the logo's colours.
+    var staleness: Double?
     @ViewBuilder var action: () -> Action
 
     @State private var hovering = false
@@ -837,11 +850,30 @@ private struct UpdateBanner<Action: View>: View {
     @State private var pop = false
     @State private var sweep = false
     @State private var drift = false
+    @State private var shimmer = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// A wide band of the logo's colours and their neighbours; it slides behind the text.
+    /// The hue the banner is built around: green when current, then amber, red and finally purple.
+    private var baseHue: Double? {
+        guard let staleness else { return nil }
+        let hue = 0.36 - min(max(staleness, 0), 1) * 0.56
+        return hue < 0 ? hue + 1 : hue
+    }
+
+    /// A wide band of colours that slides behind the text: neighbours of the base hue, so it stays
+    /// a living gradient in one family of tones; without one, the logo's colours.
     private var colors: [Color] {
-        [
+        if let hue = baseHue {
+            let steps: [(Double, Double, Double)] = [(-0.05, 0.80, 0.72), (0.0, 0.85, 0.80), (0.05, 0.75, 0.88),
+                                                     (0.02, 0.90, 0.66), (-0.04, 0.70, 0.84), (0.06, 0.82, 0.74),
+                                                     (-0.05, 0.80, 0.72)]
+            return steps.map { shift, saturation, brightness in
+                var value = hue + shift
+                if value < 0 { value += 1 } else if value > 1 { value -= 1 }
+                return Color(hue: value, saturation: saturation, brightness: brightness)
+            }
+        }
+        return [
             Color(red: 0.05, green: 0.70, blue: 0.78),
             Color(red: 0.14, green: 0.76, blue: 0.50),
             Color(red: 0.20, green: 0.50, blue: 0.96),
@@ -850,6 +882,10 @@ private struct UpdateBanner<Action: View>: View {
             Color(red: 0.97, green: 0.56, blue: 0.28),
             Color(red: 0.05, green: 0.70, blue: 0.78),
         ]
+    }
+
+    private var glow: Color {
+        baseHue.map { Color(hue: $0, saturation: 0.8, brightness: 0.85) } ?? Color(red: 0.1, green: 0.7, blue: 0.8)
     }
 
     private var textChange: AnyTransition {
@@ -874,10 +910,12 @@ private struct UpdateBanner<Action: View>: View {
             icon
                 .frame(width: 30, height: 30)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline).foregroundStyle(.white)
+                MarqueeText(text: title, font: .headline)
+                    .foregroundStyle(.white)
                     .id(title)
                     .transition(textChange)
-                Text(detail).font(.callout).foregroundStyle(.white.opacity(0.86))
+                MarqueeText(text: detail, font: .callout)
+                    .foregroundStyle(.white.opacity(0.86))
                     .id(detail)
                     .transition(textChange)
             }
@@ -896,6 +934,8 @@ private struct UpdateBanner<Action: View>: View {
                     .offset(x: drift ? -420 : 420)
                     .saturation(hovering ? 1.25 : 1)
                     .brightness(hovering ? 0.05 : 0)
+                    .hueRotation(.degrees(shimmer ? 12 : 0))
+                    .animation(.easeInOut(duration: 1.2), value: staleness)
                 // Keeps white text readable over the lighter colours.
                 Color.black.opacity(0.14)
                 // A sheen along the top edge, like glass catching light.
@@ -919,10 +959,17 @@ private struct UpdateBanner<Action: View>: View {
                 .strokeBorder(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.08)],
                                              startPoint: .top, endPoint: .bottom), lineWidth: 1)
         )
-        .shadow(color: Color(red: 0.1, green: 0.7, blue: 0.8).opacity(hovering ? 0.45 : 0), radius: 14, y: 3)
+        .shadow(color: glow.opacity(hovering ? 0.5 : 0), radius: 14, y: 3)
         .scaleEffect(hovering && !reduceMotion ? 1.01 : 1)
         .onHover { inside in
             withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) { hovering = inside }
+            guard !reduceMotion else { return }
+            // While the pointer is over it, the tones breathe within their own family.
+            if inside {
+                withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) { shimmer = true }
+            } else {
+                withAnimation(.easeOut(duration: 0.4)) { shimmer = false }
+            }
         }
         .onAppear {
             guard !reduceMotion else { return }
@@ -946,6 +993,79 @@ private struct UpdateBanner<Action: View>: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { sweep = false }
         }
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// One line of text that scrolls in a seamless loop when it is wider than its space: it rests at
+/// the start, glides through, and the edges fade. With Reduce Motion it is cut short instead, and
+/// the whole text shows as a tooltip.
+private struct MarqueeText: View {
+    let text: String
+    let font: Font
+
+    @State private var textWidth: CGFloat = 0
+    @State private var boxWidth: CGFloat = 0
+    @State private var start = Date()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let gap: CGFloat = 36
+    private let speed: CGFloat = 30
+    private let rest: Double = 1.8
+
+    private var overflows: Bool { boxWidth > 0 && textWidth > boxWidth + 0.5 }
+
+    var body: some View {
+        // The hidden copy gives the line its height and takes the width it is offered.
+        Text(text).font(font).lineLimit(1).hidden()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(GeometryReader { proxy in
+                Color.clear
+                    .onAppear { boxWidth = proxy.size.width }
+                    .onChangeCompat(of: proxy.size.width) { boxWidth = $0 }
+            })
+            .background(alignment: .leading) {
+                Text(text).font(font).lineLimit(1).fixedSize().hidden()
+                    .background(GeometryReader { proxy in
+                        Color.clear
+                            .onAppear { textWidth = proxy.size.width }
+                            .onChangeCompat(of: proxy.size.width) { textWidth = $0 }
+                    })
+            }
+            .overlay(alignment: .leading) { line }
+            .help(overflows ? text : "")
+            .onChangeCompat(of: text) { _ in start = Date() }
+    }
+
+    @ViewBuilder private var line: some View {
+        if overflows && !reduceMotion {
+            TimelineView(.animation) { context in
+                let distance = textWidth + gap
+                let travel = Double(distance / speed)
+                let elapsed = context.date.timeIntervalSince(start).truncatingRemainder(dividingBy: travel + rest)
+                let offset = elapsed < rest ? 0 : CGFloat(Self.ease((elapsed - rest) / travel)) * distance
+                HStack(spacing: gap) {
+                    Text(text)
+                    Text(text)
+                }
+                .font(font).lineLimit(1).fixedSize()
+                .offset(x: -offset)
+            }
+            .frame(width: boxWidth, alignment: .leading)
+            .clipped()
+            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.04),
+                                         .init(color: .black, location: 0.9), .init(color: .clear, location: 1)],
+                                 startPoint: .leading, endPoint: .trailing))
+            .transition(.opacity)
+        } else {
+            Text(text).font(font).lineLimit(1).truncationMode(.tail)
+                .frame(width: boxWidth, alignment: .leading)
+        }
+    }
+
+    /// Starts and ends the glide gently, so each loop eases off the rest and settles back into it.
+    private static func ease(_ t: Double) -> Double {
+        let x = min(max(t, 0), 1)
+        return x < 0.5 ? 2 * x * x : 1 - pow(-2 * x + 2, 2) / 2
     }
 }
 #endif

@@ -4,9 +4,15 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [1.8.4] - 2026-12-09
 
+### Changed
+
+- The Software Update window that opens by itself when an update is out now appears in front of other apps, on the screen and Space you're using. From macOS 14, an app in the background can't bring itself forward, so it could open behind your windows and go unseen.
+- The update banner in Settings → About takes its colour from how far behind the latest release your copy is: green when up to date, then amber, red and purple. It's still a moving gradient, and its tones shimmer while the pointer is over it.
+- Banner text that doesn't fit now scrolls in a loop instead of being cut off.
+
 ### Fixed
 
-- Open Thaw in the hidden-icon note now opens Thaw's settings in Thaw 2. It used a link only Thaw 3 knows, so nothing happened. The note also names the settings pane to open: Layout in Thaw, Menu Bar Layout in Ice, Menu Bar Items in Bartender.
+- The hidden-icon note now opens Thaw 2's settings. It used a link only Thaw 3 knows, so nothing happened. For Ice and Bartender, which can't be opened to their settings from outside, it says where to go: Layout in Thaw, Menu Bar Layout in Ice, Menu Bar Items in Bartender.
 
 ## [1.8.3] - 2026-12-08
 

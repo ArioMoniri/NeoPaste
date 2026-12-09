@@ -85,30 +85,30 @@
         }
       }
     },
-    "%@ put the icon in its Hidden section. In %@’s settings, open %@ and drag NeoPaste up to the items that are shown. It stays in view from then on.": {
+    "%@ put the icon in its Hidden section. Open %@’s settings from its menu bar icon, choose %@, and drag NeoPaste up to the items that are shown. It stays in view from then on.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ hat das Symbol in seinen Bereich „Ausgeblendet“ gelegt. Öffne in den Einstellungen von %2$@ den Bereich „%3$@“ und zieh NeoPaste zu den angezeigten Symbolen. Danach bleibt es zu sehen."
+            "value": "%1$@ hat das Symbol in seinen Bereich „Ausgeblendet“ gelegt. Öffne die Einstellungen von %2$@ über sein Menüleistensymbol, wähle „%3$@“ und zieh NeoPaste zu den angezeigten Symbolen. Danach bleibt es zu sehen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ puso el icono en su sección Ocultos. En los ajustes de %2$@, abre «%3$@» y arrastra NeoPaste a los elementos que se muestran. Seguirá a la vista desde entonces."
+            "value": "%1$@ puso el icono en su sección Ocultos. Abre los ajustes de %2$@ desde su icono en la barra de menús, elige «%3$@» y arrastra NeoPaste a los elementos que se muestran. Seguirá a la vista desde entonces."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ a placé l’icône dans sa section Masqués. Dans les réglages de %2$@, ouvrez « %3$@ » et faites glisser NeoPaste vers les éléments affichés. Il restera visible ensuite."
+            "value": "%1$@ a placé l’icône dans sa section Masqués. Ouvrez les réglages de %2$@ depuis son icône dans la barre des menus, choisissez « %3$@ » et faites glisser NeoPaste vers les éléments affichés. Il restera visible ensuite."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ simgeyi Gizli bölümüne koydu. %2$@ ayarlarında “%3$@” bölümünü açın ve NeoPaste’i gösterilen öğelerin yanına sürükleyin. O andan itibaren görünür kalır."
+            "value": "%1$@ simgeyi Gizli bölümüne koydu. %2$@ ayarlarını menü çubuğu simgesinden açın, “%3$@” bölümünü seçin ve NeoPaste’i gösterilen öğelerin yanına sürükleyin. O andan itibaren görünür kalır."
           }
         }
       }
@@ -6889,6 +6889,34 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
     "On": {
       "localizations": {
         "de": {
@@ -7025,6 +7053,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ dosyasını aç"
+          }
+        }
+      }
+    },
+    "Open %@ Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-Einstellungen öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir los ajustes de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages de %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Ayarlarını Aç"
           }
         }
       }

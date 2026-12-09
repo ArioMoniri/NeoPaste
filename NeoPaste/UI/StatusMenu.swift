@@ -87,36 +87,31 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     private func explainHiddenIcon(manager: Manager, app: NSRunningApplication, allowOptOut: Bool) {
+        // Only Thaw can be sent to its settings reliably (a documented link). Ice and Bartender
+        // may not show anything when opened again, so for them the note just says where to go.
+        let canOpen = manager.name == "Thaw"
         let alert = NSAlert()
         alert.messageText = String(localized: "\(manager.name) is hiding NeoPaste’s menu bar icon")
-        alert.informativeText = String(localized: "\(manager.name) put the icon in its Hidden section. In \(manager.name)’s settings, open \(manager.pane) and drag NeoPaste up to the items that are shown. It stays in view from then on.")
-        alert.addButton(withTitle: String(localized: "Open \(manager.name)"))
-        alert.addButton(withTitle: String(localized: "Not Now"))
+        alert.informativeText = String(localized: "\(manager.name) put the icon in its Hidden section. Open \(manager.name)’s settings from its menu bar icon, choose \(manager.pane), and drag NeoPaste up to the items that are shown. It stays in view from then on.")
+        if canOpen {
+            alert.addButton(withTitle: String(localized: "Open \(manager.name) Settings"))
+            alert.addButton(withTitle: String(localized: "Not Now"))
+        } else {
+            alert.addButton(withTitle: String(localized: "OK"))
+        }
         alert.showsSuppressionButton = allowOptOut
         NSApp.activate(ignoringOtherApps: true)
         let response = alert.runModal()
         if allowOptOut, alert.suppressionButton?.state == .on {
             UserDefaults.standard.set(true, forKey: Keys.hiddenIconNoteOff)
         }
-        guard response == .alertFirstButtonReturn else { return }
-        openSettings(of: manager, app: app)
-    }
-
-    /// Opens the manager's settings. Thaw takes a link: Thaw 3 opens its quick layout editor, and
-    /// Thaw 2, which doesn't know that link, opens Settings. Ice and Bartender show their settings
-    /// when they're opened again.
-    private func openSettings(of manager: Manager, app: NSRunningApplication) {
-        if manager.name == "Thaw" {
-            let version = app.bundleURL.flatMap { Bundle(url: $0)?.infoDictionary?["CFBundleShortVersionString"] as? String }
-            let major = version.flatMap { Int($0.split(separator: ".").first ?? "") } ?? 0
-            let link = major >= 3 ? "thaw://toggle-layout-editor" : "thaw://open-settings"
-            if let url = URL(string: link), NSWorkspace.shared.open(url) { return }
+        guard canOpen, response == .alertFirstButtonReturn else { return }
+        // Thaw 3 opens its quick layout editor; Thaw 2 doesn't know that link, so it gets Settings.
+        let version = app.bundleURL.flatMap { Bundle(url: $0)?.infoDictionary?["CFBundleShortVersionString"] as? String }
+        let major = version.flatMap { Int($0.split(separator: ".").first ?? "") } ?? 0
+        if let url = URL(string: major >= 3 ? "thaw://toggle-layout-editor" : "thaw://open-settings") {
+            NSWorkspace.shared.open(url)
         }
-        guard let url = app.bundleURL ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: manager.bundleID)
-        else { return }
-        let configuration = NSWorkspace.OpenConfiguration()
-        configuration.activates = true
-        NSWorkspace.shared.openApplication(at: url, configuration: configuration)
     }
 
     private static let autosaveName = "NeoPasteStatusItem"
