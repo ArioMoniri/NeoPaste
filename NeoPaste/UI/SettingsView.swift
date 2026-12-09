@@ -394,6 +394,16 @@ private struct GeneralSettings: View {
     /// Turning the icon off was refused because no Save shortcut is set.
     @State private var iconNeedsShortcut = false
 
+    /// The haptics toggle. Turning it on taps once, as a preview; a change from iCloud or a reset doesn't.
+    private var hapticFeedbackOn: Binding<Bool> {
+        Binding {
+            hapticFeedback
+        } set: { on in
+            hapticFeedback = on
+            if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
+        }
+    }
+
     /// Without the icon the Save shortcut is the only way in, so the icon stays until one is set.
     private var menuBarIconShown: Binding<Bool> {
         Binding {
@@ -555,12 +565,9 @@ private struct GeneralSettings: View {
                 .settingAnchor(.confirmPosition)
                 Toggle("Play a sound", isOn: $playSound)
                     .settingAnchor(.sound)
-                Toggle(isOn: $hapticFeedback) {
+                Toggle(isOn: hapticFeedbackOn) {
                     Text("Haptic feedback")
                     Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when something goes wrong. You feel it while a finger rests on the trackpad.")
-                }
-                .onChangeCompat(of: hapticFeedback) { on in
-                    if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
                 }
                 .settingAnchor(.haptics)
             }
