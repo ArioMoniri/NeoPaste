@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.11.1] - 2026-12-10
+
+### Added
+
+- Haptic feedback, in Settings → General: a tap on a Force Touch trackpad after each save, a lighter one in Batch Mode and two when a save fails. You feel it while a finger rests on the trackpad. It's off by default and syncs through iCloud.
+
+### Fixed
+
+- Opening a setting from Settings search now scrolls to it even when it's far down a pane that hasn't been scrolled yet.
+- The search field's focus ring no longer shows through pop-up cards in Settings.
+- Saving from the Finder Services menu now plays the sound, as other saves do.
+
 ## [1.11.0] - 2026-12-09
 
 ### Added

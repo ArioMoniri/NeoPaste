@@ -102,8 +102,9 @@ final class HUD {
              duration: 2.6, always: true, celebrates: true)
     }
 
-    func error(_ message: String, hint: String = "") {
-        Cue.failed()
+    /// `failed` is false for a warning about a save that still went through, so it doesn't feel like a failure.
+    func error(_ message: String, hint: String = "", failed: Bool = true) {
+        if failed { Cue.failed() }
         show(HUDContent(symbol: "exclamationmark.triangle.fill", tint: .orange, title: message, subtitle: hint,
                         fileURL: nil),
              duration: 5, always: true)
@@ -582,14 +583,14 @@ enum Cue {
     /// After a save. A Batch Mode save gets a lighter tap, as it comes while the user is busy elsewhere.
     @MainActor static func saved(batch: Bool = false) {
         if Prefs.playSound { NSSound(named: "Pop")?.play() }
-        tap(batch ? .alignment : .levelChange)
+        tap(batch ? .generic : .levelChange)
     }
 
     /// When a save, append or replace fails: two taps, so it doesn't feel like a save.
     @MainActor static func failed() {
         tap(.generic)
         Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 120_000_000)
+            try? await Task.sleep(nanoseconds: 160_000_000)
             tap(.generic)
         }
     }

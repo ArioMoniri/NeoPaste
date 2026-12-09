@@ -67,10 +67,10 @@ struct HapticFeedbackTests {
         }
     }
 
-    @Test func batchSaveTapsAlignment() async {
+    @Test func batchSaveTapsGeneric() async {
         await withRecorder(haptics: true) { recorder in
             Cue.saved(batch: true)
-            #expect(recorder.patterns == [.alignment])
+            #expect(recorder.patterns == [.generic])
         }
     }
 
@@ -115,6 +115,15 @@ struct HapticFeedbackTests {
             try await Task.sleep(nanoseconds: 100_000_000)
             setHaptics(true)
             try await Task.sleep(nanoseconds: 300_000_000)
+            #expect(recorder.patterns == [])
+        }
+    }
+
+    /// "Your save folder isn't available" warns about a save that still went through, so it doesn't tap.
+    @Test func warningDoesNotTap() async throws {
+        try await withRecorder(haptics: true) { recorder in
+            HUD.shared.error("Test warning", failed: false)
+            try await Task.sleep(nanoseconds: 250_000_000)
             #expect(recorder.patterns == [])
         }
     }

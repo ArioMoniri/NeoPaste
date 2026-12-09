@@ -567,7 +567,7 @@ private struct GeneralSettings: View {
                     .settingAnchor(.sound)
                 Toggle(isOn: hapticFeedbackOn) {
                     Text("Haptic feedback")
-                    Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when something goes wrong. You feel it while a finger rests on the trackpad.")
+                    Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it only while a finger rests on the trackpad. A mouse or keyboard can’t tap, so keep the sound on too.")
                 }
                 .settingAnchor(.haptics)
             }

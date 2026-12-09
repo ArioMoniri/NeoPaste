@@ -486,6 +486,13 @@ struct RevealsSettings: ViewModifier {
             // Lets a pane that is just arriving lay out its rows first.
             try? await Task.sleep(nanoseconds: 120_000_000)
             guard selection.reveal == target else { return }
+            // A grouped form only builds the rows near what is on screen, and scrolling to a row not built yet
+            // does nothing. So it steps down through the rows above the target, each one building the next.
+            let rows = SettingsItem.allCases.filter { $0.tab == tab && $0.anchor == $0 }
+            for row in rows.prefix(while: { $0 != target.item.anchor }) {
+                proxy.scrollTo(row, anchor: .bottom)
+                try? await Task.sleep(nanoseconds: 16_000_000)
+            }
             withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
                 proxy.scrollTo(target.item.anchor, anchor: .center)
             }

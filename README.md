@@ -138,6 +138,7 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 | 🎛️ Menu bar icon | Fixed, showing what's on the clipboard, or off. |
 | 🙈 Apps to ignore | Copies from these apps are never kept or saved. |
 | 📍 Confirmations | At the notch, under the menu bar icon, top right, bottom centre, or as a notification. |
+| 👆 Haptic feedback | A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, two when a save fails. |
 | ☁️ Sync | Keep settings the same on all your Macs through iCloud. The save folder stays per Mac. |
 
 </details>
