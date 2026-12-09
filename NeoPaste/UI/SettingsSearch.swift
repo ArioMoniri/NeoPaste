@@ -441,7 +441,8 @@ struct SettingsReveal: Equatable {
 }
 
 extension View {
-    /// Marks a row search can scroll to and light up.
+    /// Marks a row search can scroll to and light up. Put it before `onChangeCompat`: after it, the form
+    /// can't find the row.
     func settingAnchor(_ item: SettingsItem) -> some View {
         modifier(SettingAnchor(item: item))
     }

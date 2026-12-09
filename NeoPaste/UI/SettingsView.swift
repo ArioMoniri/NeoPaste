@@ -505,13 +505,13 @@ private struct GeneralSettings: View {
                     Text("Save into the frontmost Finder window")
                     Text("Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.")
                 }
+                .settingAnchor(.finderWindow)
                 .onChangeCompat(of: useFinderWindow) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestFinder() == .denied { useFinderWindow = false }
                     }
                 }
-                .settingAnchor(.finderWindow)
                 #endif
             }
 
