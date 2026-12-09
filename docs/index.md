@@ -11,9 +11,9 @@ permalink: /
 NeoPaste saves whatever is on your Mac clipboard as a file with one shortcut. Copy anything, press **⌃⌥⌘V**, and it is written to your folder as `.txt`, `.md`, `.png`, `.csv`, `.json`, `.pdf` or whatever fits what you copied. No app to open, no save dialog: a small confirmation appears at the top of the screen, and a click shows the file in Finder.
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img src="media/badges/download-dmg.svg" alt="Download the Mac DMG" height="64"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img src="media/badges/download-dmg.svg" alt="Download the Mac DMG" height="80"></a>
   &nbsp;
-  <a href="https://github.com/ArioMoniri/NeoPaste#-install"><img src="media/badges/homebrew.svg" alt="Install with Homebrew" height="64"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste#-install"><img src="media/badges/homebrew.svg" alt="Install with Homebrew" height="80"></a>
 </p>
 
 `brew install --cask neopaste` · [Source on GitHub](https://github.com/ArioMoniri/NeoPaste)

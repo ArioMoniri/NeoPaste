@@ -8,19 +8,21 @@
 <sub>Text · code · screenshots · tables · links · files &nbsp;—&nbsp; free · private · macOS 13 to 26 · Apple silicon &amp; Intel</sub></p>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.11.0/NeoPaste-1.11.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="64"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.11.0/NeoPaste-1.11.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="80"></a>
   &nbsp;&nbsp;
-  <a href="#-install"><img src="docs/media/badges/mac-app-store.svg" alt="Download on the Mac App Store" height="64"></a>
+  <a href="#-install"><img src="docs/media/badges/mac-app-store.svg" alt="Download on the Mac App Store" height="80"></a>
   &nbsp;&nbsp;
-  <a href="#-install"><img src="docs/media/badges/homebrew.svg" alt="Install with Homebrew" height="64"></a>
+  <a href="#-install"><img src="docs/media/badges/homebrew.svg" alt="Install with Homebrew" height="80"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest&color=16a8a0&style=for-the-badge"></a>
-  <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/ArioMoniri/NeoPaste/build-check.yml?label=build&style=for-the-badge"></a>
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/ArioMoniri/NeoPaste/total?label=downloads&color=22c55e&style=for-the-badge&logo=github"></a>
-  <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-8b5cf6?style=for-the-badge&logo=apple&logoColor=white">
-  <img alt="Universal" src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-f59e0b?style=for-the-badge">
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases"><img alt="Total downloads" height="30" src="https://img.shields.io/github/downloads/ArioMoniri/NeoPaste/total?label=downloads&color=22c55e&labelColor=1f2937&logo=icloud&logoColor=white&style=flat"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" height="30" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest&color=14b8a6&labelColor=1f2937&logo=git&logoColor=white&style=flat"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/stargazers"><img alt="Stars" height="30" src="https://img.shields.io/github/stars/ArioMoniri/NeoPaste?label=stars&color=eab308&labelColor=1f2937&logo=github&logoColor=white&style=flat"></a>
+  <br>
+  <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" height="30" src="https://img.shields.io/github/actions/workflow/status/ArioMoniri/NeoPaste/build-check.yml?label=build&labelColor=1f2937&logo=githubactions&logoColor=white&style=flat"></a>
+  <a href="#-install"><img alt="Homebrew cask" height="30" src="https://img.shields.io/badge/brew-neopaste-f59e0b?labelColor=1f2937&logo=homebrew&logoColor=white&style=flat"></a>
+  <img alt="macOS 13 or later, Apple silicon and Intel" height="30" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-8b5cf6?labelColor=1f2937&logo=apple&logoColor=white&style=flat">
 </p>
 
 <p align="center">
@@ -240,6 +242,6 @@ The App Store variant: add `NEOPASTE_VARIANT_FLAGS=APPSTORE NEOPASTE_ENTITLEMENT
 
 🐞 [Report a bug or ask for a feature](https://github.com/ArioMoniri/NeoPaste/issues/new/choose) · 📜 [Changelog](CHANGELOG.md) · 🗺️ [Roadmap](ROADMAP.md) · 🙌 [Contributing](CONTRIBUTING.md) · 💬 [Support](SUPPORT.md) · 🛡️ [Security](SECURITY.md) · 🌐 [Website](https://ariomoniri.github.io/NeoPaste/)
 
-<sub>Copyright © 2025–2026 Ariorad Moniri · [PolyForm Noncommercial 1.0.0](LICENSE): free for personal and non-commercial use; commercial use needs a license · Name and logo: [TRADEMARK.md](TRADEMARK.md) · Uses [HotKey](https://github.com/soffes/HotKey) and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation).</sub>
+<sub>Copyright © 2025–2026 Ariorad Moniri · [PolyForm Noncommercial 1.0.0](LICENSE): free for personal and non-commercial use; commercial use needs a license ([in plain words](LICENSING.md)) · Name and logo: [TRADEMARK.md](TRADEMARK.md) · Uses [HotKey](https://github.com/soffes/HotKey) and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation).</sub>
 
 <p align="center">Made with 💚 by <a href="https://github.com/ArioMoniri">Ariorad Moniri</a> · <a href="https://buymeacoffee.com/ariomoniri">☕ Buy me a coffee</a></p>
