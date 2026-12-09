@@ -64,6 +64,8 @@ final class ReviewWindowController: NSObject, NSWindowDelegate {
             close()
             return
         }
+        // Esc or the close button again while the question is up: it is already being asked.
+        guard window.attachedSheet == nil else { return }
         let alert = NSAlert()
         alert.messageText = String(localized: "Discard changes?")
         alert.informativeText = String(localized: "Your edits haven’t been saved.")

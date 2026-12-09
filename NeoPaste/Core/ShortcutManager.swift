@@ -40,6 +40,10 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .saveAsking, .toggleBatch, .batchDocument: return nil
         }
     }
+
+    /// The Save default before ⌃⌥⌘V. An upgrade that never changed it keeps it, so the keys
+    /// people already use go on working; Settings → Shortcuts can change it.
+    static let legacySave = KeyCombo(key: .s, modifiers: [.command, .shift])
 }
 
 private struct StoredCombo: Codable {
@@ -59,6 +63,14 @@ final class ShortcutManager: ObservableObject {
     private static let carbonMask = UInt32(cmdKey | shiftKey | optionKey | controlKey)
 
     func start() {
+        // Settles the Save shortcut once: an install that finished onboarding before this version
+        // was using ⇧⌘S and keeps it; a new one stores today's default.
+        if UserDefaults.standard.data(forKey: ShortcutAction.save.defaultsKey) == nil {
+            let upgrading = UserDefaults.standard.bool(forKey: Keys.onboardingDone)
+            if let combo = upgrading ? ShortcutAction.legacySave : ShortcutAction.save.defaultCombo {
+                store(combo, for: .save)
+            }
+        }
         for action in ShortcutAction.allCases {
             let data = UserDefaults.standard.data(forKey: action.defaultsKey)
             if let data, data.isEmpty { continue } // The user removed this shortcut on purpose.
@@ -73,8 +85,7 @@ final class ShortcutManager: ObservableObject {
         hotKeys[action] = nil
         if let combo {
             combos[action] = combo
-            let stored = StoredCombo(keyCode: combo.carbonKeyCode, modifiers: combo.carbonModifiers)
-            UserDefaults.standard.set(try? JSONEncoder().encode(stored), forKey: action.defaultsKey)
+            store(combo, for: action)
             register(action)
         } else {
             combos[action] = nil
@@ -88,8 +99,15 @@ final class ShortcutManager: ObservableObject {
             UserDefaults.standard.removeObject(forKey: action.defaultsKey)
             hotKeys[action] = nil
             combos[action] = nil
+            // Stored so that start() gives today's defaults, not an upgrade's earlier Save shortcut.
+            if let combo = action.defaultCombo { store(combo, for: action) }
         }
         start()
+    }
+
+    private func store(_ combo: KeyCombo, for action: ShortcutAction) {
+        let stored = StoredCombo(keyCode: combo.carbonKeyCode, modifiers: combo.carbonModifiers)
+        UserDefaults.standard.set(try? JSONEncoder().encode(stored), forKey: action.defaultsKey)
     }
 
     /// Pauses the shortcuts while the user is recording a new one.

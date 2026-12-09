@@ -381,6 +381,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 let summary = Self.clip(entry.content.summary)
                 let row = add(sub, String(localized: "Save \(summary)"), #selector(saveHistoryItem(_:)))
                 row.tag = index
+                // No modifiers, so the ⌥ alternate below replaces it while Option is held.
+                row.keyEquivalentModifierMask = []
                 row.image = NSImage(systemSymbolName: entry.content.symbol, accessibilityDescription: nil)
                 row.toolTip = String(localized: "Save this copy as a file (hold ⌥ to copy it again)")
                 let again = add(sub, String(localized: "Copy Again: \(summary)"), #selector(copyHistoryItem(_:)))
