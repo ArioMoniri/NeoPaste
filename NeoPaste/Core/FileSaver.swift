@@ -120,6 +120,12 @@ enum SaveLocation {
         return try withAccess(to: folder(), body)
     }
 
+    /// The security-scoped URLs that give access to a file: its own bookmark when it was picked in a
+    /// panel, and the save folder. For work that ends later, such as sharing the file.
+    static func accessScopes(for url: URL) -> [URL] {
+        [pickedFile(url), folder()].compactMap { $0 }
+    }
+
     private static var bookmarkCreation: URL.BookmarkCreationOptions {
         AppInfo.isAppStore ? [.withSecurityScope] : []
     }

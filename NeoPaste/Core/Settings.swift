@@ -256,7 +256,7 @@ struct Prefs {
     static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
     /// Bundle identifiers of apps whose copies are never kept or auto-saved.
     static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }
-    /// Whether one-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode.
+    /// Whether copies that look like one-time codes, card numbers or keys stay out of Recent Copies and Batch Mode.
     static var skipLikelySecrets: Bool { d.bool(forKey: Keys.skipLikelySecrets) }
 
     /// The format last chosen by hand for a kind of content ("image", "text"…), if it is being remembered.

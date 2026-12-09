@@ -702,14 +702,14 @@ private struct PrivacySettings: View {
             } header: {
                 Text("Apps to ignore")
             } footer: {
-                Text("Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.")
+                Text("Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself. Copies from an iPhone or iPad through Universal Clipboard are not affected.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             Section {
                 Toggle("Skip codes, keys and card numbers", isOn: $skipLikelySecrets)
             } footer: {
-                Text("One-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode. You can still save them yourself. Checked on this Mac only.")
+                Text("Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
@@ -720,6 +720,10 @@ private struct PrivacySettings: View {
                       systemImage: "memorychip")
                 Label("Copies marked as secret by password managers are never kept or auto-saved.",
                       systemImage: "key")
+                if skipLikelySecrets {
+                    Label("Copies that look like codes, keys or card numbers are not kept or auto-saved either.",
+                          systemImage: "creditcard")
+                }
                 #if !APPSTORE
                 Label("NeoPaste goes online to check for updates (you can turn this off in About), and when you open release notes, a help page or send a report.",
                       systemImage: "network")

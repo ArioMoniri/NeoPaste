@@ -36,22 +36,15 @@ extension Shape where Self == RoundedRectangle {
 }
 
 extension View {
-    /// A floating surface: Liquid Glass where the system has it, a material with a hairline otherwise.
-    @ViewBuilder
+    /// A floating surface: Liquid Glass where the system has it, a material with a hairline otherwise,
+    /// and a solid background with Reduce Transparency on.
     func glassSurface(cornerRadius: CGFloat = Radius.card, interactive: Bool = false) -> some View {
-        if #available(macOS 26.0, *) {
-            glassEffect(interactive ? .regular.interactive() : .regular, in: .squircle(cornerRadius))
-        } else {
-            background(.regularMaterial, in: .squircle(cornerRadius))
-                .overlay(RoundedRectangle.squircle(cornerRadius).strokeBorder(.primary.opacity(0.08)))
-        }
+        modifier(GlassSurface(cornerRadius: cornerRadius, interactive: interactive))
     }
 
     /// A quiet grouped card inside a window (not floating, so no glass).
     func card(padding: CGFloat = 14) -> some View {
-        self.padding(padding)
-            .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
-            .overlay(RoundedRectangle.squircle(Radius.card).strokeBorder(.primary.opacity(0.07)))
+        modifier(Card(padding: padding))
     }
 
     /// `onChange` that works on macOS 13 and avoids the deprecated form on 14+.
@@ -82,6 +75,59 @@ extension View {
         } else {
             self
         }
+    }
+}
+
+private struct GlassSurface: ViewModifier {
+    let cornerRadius: CGFloat
+    let interactive: Bool
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        surface(content)
+            .overlay {
+                if let opacity = outlineOpacity {
+                    RoundedRectangle.squircle(cornerRadius).strokeBorder(.primary.opacity(opacity), lineWidth: 1)
+                }
+            }
+    }
+
+    private var hasLiquidGlass: Bool {
+        if #available(macOS 26.0, *) { return true }
+        return false
+    }
+
+    /// A single outline: stronger with Increase Contrast; Liquid Glass otherwise draws its own edge.
+    private var outlineOpacity: Double? {
+        if contrast == .increased { return 0.35 }
+        if hasLiquidGlass { return nil }
+        return reduceTransparency ? 0.15 : 0.08
+    }
+
+    @ViewBuilder
+    private func surface(_ content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            // Liquid Glass turns opaque by itself with Reduce Transparency.
+            content.glassEffect(interactive ? .regular.interactive() : .regular, in: .squircle(cornerRadius))
+        } else if reduceTransparency {
+            // A solid colour that still stands apart from the window behind it.
+            content.background(Color(nsColor: .controlBackgroundColor), in: .squircle(cornerRadius))
+        } else {
+            content.background(.regularMaterial, in: .squircle(cornerRadius))
+        }
+    }
+}
+
+private struct Card: ViewModifier {
+    let padding: CGFloat
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        content.padding(padding)
+            .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
+            .overlay(RoundedRectangle.squircle(Radius.card)
+                .strokeBorder(.primary.opacity(contrast == .increased ? 0.35 : 0.07)))
     }
 }
 
@@ -118,15 +164,7 @@ struct PopupSheet<Content: View>: View {
                 content()
                     .environment(\.sheetDismiss, dismiss)
                     .frame(width: min(640, proxy.size.width - 56), height: max(320, proxy.size.height - 56))
-                    .background(.regularMaterial)
-                    .background(Color(nsColor: .windowBackgroundColor).opacity(0.6))
-                    .clipShape(.squircle(Radius.panel))
-                    .overlay(
-                        RoundedRectangle.squircle(Radius.panel)
-                            .strokeBorder(LinearGradient(colors: [.white.opacity(colorScheme == .dark ? 0.22 : 0.6),
-                                                                  .primary.opacity(0.08)],
-                                                         startPoint: .top, endPoint: .bottom), lineWidth: 1)
-                    )
+                    .modifier(PopupSurface())
                     .shadow(color: .black.opacity(0.35), radius: 30, y: 14)
                     .accessibilityAddTraits(.isModal)
                 Button("Close", action: dismiss)
@@ -136,6 +174,43 @@ struct PopupSheet<Content: View>: View {
                     .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+}
+
+/// The pop-up card's background and edge: a material over a tint of the window colour, solid with
+/// Reduce Transparency, and a single stronger outline with Increase Contrast.
+private struct PopupSurface: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        fill(content)
+            .clipShape(.squircle(Radius.panel))
+            .overlay(outline)
+    }
+
+    @ViewBuilder
+    private func fill(_ content: Content) -> some View {
+        if reduceTransparency {
+            content.background(Color(nsColor: .windowBackgroundColor))
+        } else {
+            content
+                .background(.regularMaterial)
+                .background(Color(nsColor: .windowBackgroundColor).opacity(0.6))
+        }
+    }
+
+    @ViewBuilder
+    private var outline: some View {
+        if contrast == .increased {
+            RoundedRectangle.squircle(Radius.panel).strokeBorder(.primary.opacity(0.35), lineWidth: 1)
+        } else {
+            RoundedRectangle.squircle(Radius.panel)
+                .strokeBorder(LinearGradient(colors: [.white.opacity(colorScheme == .dark ? 0.22 : 0.6),
+                                                      .primary.opacity(0.08)],
+                                             startPoint: .top, endPoint: .bottom), lineWidth: 1)
         }
     }
 }

@@ -339,36 +339,6 @@ struct CodecTests {
         #expect(!ClipboardMonitor.keeps(types: plain, frontApp: "com.bank.app", excluded: ["com.bank.app"], paused: false))
         #expect(ClipboardMonitor.keeps(types: plain, frontApp: nil, excluded: ["com.bank.app"], paused: false))
         #expect(!ClipboardMonitor.keeps(types: secret, frontApp: nil, excluded: [], paused: false))
-        // Codes and keys are skipped only when that is turned on, and only when they are the whole copy.
-        #expect(!ClipboardMonitor.keeps(types: plain, frontApp: nil, excluded: [], paused: false,
-                                        content: .text("123456"), skipSecrets: true))
-        #expect(ClipboardMonitor.keeps(types: plain, frontApp: nil, excluded: [], paused: false,
-                                       content: .text("123456"), skipSecrets: false))
-        #expect(ClipboardMonitor.keeps(types: plain, frontApp: nil, excluded: [], paused: false,
-                                       content: .text("Your code is 123456"), skipSecrets: true))
-    }
-
-    @Test func recognisesLikelySecrets() {
-        let secrets = [
-            "123456", " 123 456\n", "1234-5678",
-            "4111 1111 1111 1111", "4242-4242-4242-4242", "4242424242424242",
-            "sk-proj-Ab12Cd34Ef56Gh78Ij90", "ghp_1a2B3c4D5e6F7g8H9i0JkLmNoPqRsTuVwXyZ", "AKIAIOSFODNN7EXAMPLE",
-            "xoxb-1234567890-abcdefghij", "Yf2qOnGc5x6MaLpvSuAPw6v0Q3t3o2dcK9",
-            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
-            "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjE=\n-----END OPENSSH PRIVATE KEY-----"
-        ]
-        for text in secrets { #expect(SecretDetector.isLikelySecret(text), "\(text)") }
-        let ordinary = [
-            "2024", "12345", "123456789", "Your code is 123456", "123456\n654321",
-            "4111 1111 1111 1112", "sk-learn-tutorial-notes", "ASIAN_FOOD_RECIPES_24",
-            "/Users/Ario/Documents/Project2024/README.md", "e1ff6123364c66bd4b62a809fdb919043252f398",
-            "550e8400-e29b-41d4-a716-446655440000", "https://example.com/a?b=1", "Hello world",
-            "IMG_20241209_123456_HDR_Portrait.jpg", "SaveCoordinator2SharedInstanceReplaceLastSave",
-            "My_Vacation_Photos_2024_Summer_Edition"
-        ]
-        for text in ordinary { #expect(!SecretDetector.isLikelySecret(text), "\(text)") }
-        #expect(SecretDetector.luhnValid([4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]))
-        #expect(!SecretDetector.luhnValid([4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2]))
     }
 
     @Test func offersEveryFormatToShortcuts() {

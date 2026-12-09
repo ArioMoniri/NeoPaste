@@ -47,6 +47,7 @@ final class SaveCoordinator: ObservableObject {
         let paths = UserDefaults.standard.stringArray(forKey: Keys.recentFiles) ?? []
         recents = paths.map { URL(fileURLWithPath: $0) }
         monitor.onNewCopy = { [weak self] content in self?.handleNewCopy(content) }
+        monitor.onSkippedSecret = { [weak self] in self?.handleSkippedSecret() }
     }
 
     // MARK: Saving
@@ -604,6 +605,17 @@ final class SaveCoordinator: ObservableObject {
             HUD.shared.saved(url, title: String(localized: "Batch Mode · \(batchCount) saved"))
         }
         Sound.saved()
+    }
+
+    /// A copy left out because it looks like a code, card number or key: the user is still at work,
+    /// and a run should say why nothing was saved.
+    private func handleSkippedSecret() {
+        guard batchActive else { return }
+        restartBatchIdleTimer()
+        guard Date().timeIntervalSince(lastSkipNotice) > 4 else { return }
+        lastSkipNotice = Date()
+        HUD.shared.info(String(localized: "Looks like a code or key, not saved"),
+                        subtitle: String(localized: "You can turn this off in Settings → Privacy."), symbol: "lock")
     }
 
     private static func isPicture(_ content: ClipboardContent) -> Bool {

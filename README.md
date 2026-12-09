@@ -58,15 +58,15 @@ NeoPaste picks the right file type for what you copied:
 | ➕ **Append &amp; Replace** | Add to the end of any text, Markdown, CSV or RTF file, or replace a file (the old one goes to the Trash). |
 | 📚 **Batch Mode** | Save every copy, one file each or all in one growing document, until you stop it. |
 | ⌨️ **No menu bar needed** | Turn the icon off and work with shortcuts alone. |
-| 🤖 **Automation** | Shortcuts actions, a `neopaste` command, `neopaste://` links and Finder services. |
-| 🔒 **Private** | Your clipboard never leaves your Mac. No account, no analytics. |
+| 🤖 **Automation** | Shortcuts, Spotlight and Siri actions, a Focus filter, a `neopaste` command, `neopaste://` links and Finder services. |
+| 🔒 **Private** | Your clipboard never leaves your Mac. Codes, keys and card numbers are skipped. No account, no analytics. |
 | 🌍 **5 languages** | English, Deutsch, Français, Español, Türkçe. |
 
 ## 📦 Install
 
 | | How | Updates |
 | :-- | :-- | :-- |
-| 💿 **Download** | [**NeoPaste 1.9.1 DMG**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.1/NeoPaste-1.9.1.dmg) → drag to Applications. Signed &amp; notarized. | In the app |
+| 💿 **Download** | [**Latest DMG**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.9.1/NeoPaste-1.9.1.dmg) → drag to Applications. Signed &amp; notarized. | In the app |
 | 🍺 **Homebrew** | `brew tap ariomoniri/neopaste https://github.com/ArioMoniri/NeoPaste`<br>`brew install --cask neopaste` | `brew upgrade --cask neopaste` |
 | 🛍️ **Mac App Store** | Waiting for Apple's review. Sandboxed. | By the App Store |
 
@@ -78,13 +78,13 @@ NeoPaste picks the right file type for what you copied:
 Each release has a `.sha256` file next to the DMG. With both in one folder:
 
 ```bash
-shasum -a 256 -c NeoPaste-1.9.1.dmg.sha256
+shasum -a 256 -c NeoPaste-*.dmg.sha256
 ```
 
 Confirm it is signed and notarized:
 
 ```bash
-spctl --assess --type open --context context:primary-signature -v NeoPaste-1.9.1.dmg
+spctl --assess --type open --context context:primary-signature -v NeoPaste-*.dmg
 ```
 
 </details>
@@ -106,7 +106,7 @@ spctl --assess --type open --context context:primary-signature -v NeoPaste-1.9.1
 | 📋 Copy a File's Contents | The reverse: put a file's text, image or PDF on the clipboard. |
 | 📚 Batch Mode | Save every copy until you stop it, as files in a dated folder or one document. |
 | ⏸️ Pause | Stop keeping copies until you switch it back. |
-| 🕘 Recent Saves | Reopen something you saved. |
+| 🕘 Recent Saves | Reopen something you saved, or **Share Last Save** with AirDrop, Mail or Messages. |
 
 Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 
@@ -137,7 +137,8 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 
 | Way | What you get |
 | :-- | :-- |
-| 🔀 Shortcuts | **Save Clipboard as a File**, **Copy a File's Contents**, **Set Batch Mode** |
+| 🔀 Shortcuts, Spotlight &amp; Siri | Save, Add to Last Text File, Replace Last Save, Pause or Resume, Review and Edit, Copy a File's Contents, Set Batch Mode |
+| 🌙 Focus | Add the NeoPaste filter to a Focus to pause it while that Focus is on |
 | 🖥️ Terminal | `neopaste save`, `neopaste append notes.md`, `neopaste batch on --document html` |
 | 🔗 URLs | `neopaste://save`, `append`, `replace`, `copy`, `batch`, `pause` |
 | 🗂️ Finder | Services → **Save Clipboard Here** / **Copy Contents to Clipboard** |

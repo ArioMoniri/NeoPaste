@@ -34,7 +34,7 @@ Atajo de «%@»
 %lld archivos
 %lld dosya
 = %lld items
-%lld Objekte
+%lld Einträge
 %lld éléments
 %lld elementos
 %lld öğe
@@ -54,7 +54,7 @@ yüzde %lld
 1 archivo
 1 dosya
 = 1 item
-1 Objekt
+1 Eintrag
 1 élément
 1 elemento
 1 öğe
@@ -388,16 +388,26 @@ Inhalt von %@ kopiert
 Contenu de %@ copié
 Contenido de %@ copiado
 %@ içeriği kopyalandı
-= Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.
-Kopien, die entstehen, während eine dieser Apps im Vordergrund ist, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Manuelles Sichern bleibt möglich.
-Les copies faites lorsqu’une de ces apps est au premier plan ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Vous pouvez toujours les enregistrer vous-même.
-Las copias hechas mientras una de estas apps está en primer plano no se añaden a Copias recientes y el modo Lote no las guarda. Puedes guardarlas tú igualmente.
-Bu uygulamalardan biri öndeyken yapılan kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Yine de kendiniz kaydedebilirsiniz.
+= Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself. Copies from an iPhone or iPad through Universal Clipboard are not affected.
+Kopien, die entstehen, während eine dieser Apps im Vordergrund ist, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Manuelles Sichern bleibt möglich. Kopien, die per universeller Zwischenablage von einem iPhone oder iPad kommen, sind nicht betroffen.
+Les copies faites lorsqu’une de ces apps est au premier plan ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Vous pouvez toujours les enregistrer vous-même. Les copies venues d’un iPhone ou d’un iPad par le presse-papiers universel ne sont pas concernées.
+Las copias hechas mientras una de estas apps está en primer plano no se añaden a Copias recientes y el modo Lote no las guarda. Puedes guardarlas tú igualmente. Las copias que llegan de un iPhone o iPad mediante el Portapapeles Universal no se ven afectadas.
+Bu uygulamalardan biri öndeyken yapılan kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Yine de kendiniz kaydedebilirsiniz. Evrensel Pano ile iPhone veya iPad’den gelen kopyalar bundan etkilenmez.
 = Copies marked as secret by password managers are never kept or auto-saved.
 Kopien, die Passwortmanager als geheim kennzeichnen, werden nie behalten oder automatisch gesichert.
 Les copies marquées comme secrètes par les gestionnaires de mots de passe ne sont jamais gardées ni enregistrées automatiquement.
 Las copias que los gestores de contraseñas marcan como secretas nunca se conservan ni se guardan automáticamente.
 Parola yöneticilerinin gizli olarak işaretlediği kopyalar asla saklanmaz veya otomatik kaydedilmez.
+= Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.
+Kopien, die wie ein Einmalcode aus Nachrichten oder Mail, eine Kartennummer, ein API-Schlüssel oder ein privater Schlüssel aussehen, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Das Menü zeigt sie trotzdem an, und Sichern funktioniert weiterhin.
+Les copies qui ressemblent à un code à usage unique de Messages ou Mail, à un numéro de carte, à une clé d’API ou à une clé privée ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Le menu les affiche toujours et Enregistrer fonctionne toujours.
+Las copias que parecen un código de un solo uso de Mensajes o Mail, un número de tarjeta, una clave de API o una clave privada no se añaden a Copias recientes y el modo Lote no las guarda. El menú las sigue mostrando y Guardar sigue funcionando.
+Mesajlar veya Mail’den gelen tek kullanımlık kod, kart numarası, API anahtarı ya da özel anahtar gibi görünen kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Menü bunları yine gösterir ve Kaydet yine çalışır.
+= Copies that look like codes, keys or card numbers are not kept or auto-saved either.
+Kopien, die wie Codes, Schlüssel oder Kartennummern aussehen, werden ebenfalls nicht behalten oder automatisch gesichert.
+Les copies qui ressemblent à des codes, des clés ou des numéros de carte ne sont pas non plus gardées ni enregistrées automatiquement.
+Las copias que parecen códigos, claves o números de tarjeta tampoco se conservan ni se guardan automáticamente.
+Kod, anahtar veya kart numarası gibi görünen kopyalar da saklanmaz veya otomatik kaydedilmez.
 = Copy
 Kopieren
 Copier
@@ -778,6 +788,11 @@ Längste Seite
 Côté le plus long
 Lado más largo
 En uzun kenar
+= Looks like a code or key, not saved
+Sieht nach einem Code oder Schlüssel aus, nicht gesichert
+Ressemble à un code ou une clé, non enregistré
+Parece un código o una clave, no se ha guardado
+Kod veya anahtar gibi görünüyor, kaydedilmedi
 = Lower quality makes smaller files.
 Geringere Qualität ergibt kleinere Dateien.
 Une qualité plus basse donne des fichiers plus petits.
@@ -1388,6 +1403,11 @@ Einstellungen …
 Réglages…
 Ajustes…
 Ayarlar…
+= Share Last Save
+Zuletzt Gesichertes teilen
+Partager le dernier enregistrement
+Compartir lo último guardado
+Son Kaydı Paylaş
 = Shell Script
 Shell-Skript
 Script shell
@@ -1423,6 +1443,11 @@ Karşılama kılavuzunu yeniden göster
 Passer
 Omitir
 Atla
+= Skip codes, keys and card numbers
+Codes, Schlüssel und Kartennummern überspringen
+Ignorer les codes, clés et numéros de carte
+Omitir códigos, claves y números de tarjeta
+Kodları, anahtarları ve kart numaralarını atla
 = Smaller
 Kleiner
 Plus petit
@@ -1693,6 +1718,11 @@ Mit dem Kurzbefehl
 Avec le raccourci
 Con el atajo
 Kısayolla
+= You can turn this off in Settings → Privacy.
+Das lässt sich unter Einstellungen → Datenschutz ausschalten.
+Vous pouvez désactiver ceci dans Réglages → Confidentialité.
+Puedes desactivarlo en Ajustes → Privacidad.
+Bunu Ayarlar → Gizlilik’ten kapatabilirsiniz.
 = Your data
 Deine Daten
 Vos données
@@ -1853,16 +1883,6 @@ Alles, was du kopierst, landet in einem Dokument.
 Tout ce que vous copiez va dans un seul document.
 Todo lo que copias va a un solo documento.
 Kopyaladığınız her şey tek bir belgeye girer.
-= 1 item
-1 Eintrag
-1 élément
-1 elemento
-1 öğe
-= %lld items
-%lld Einträge
-%lld éléments
-%lld elementos
-%lld öğe
 = Batch finished — %@ in %@
 Stapel beendet — %1$@ in %2$@
 Lot terminé — %1$@ dans %2$@
@@ -2678,16 +2698,6 @@ NeoPaste pausieren, solange dieser Fokus aktiv ist.
 Mettre NeoPaste en pause tant que cette concentration est activée.
 Pausar NeoPaste mientras este modo de concentración esté activado.
 Bu Odak açıkken NeoPaste’i duraklat.
-= Skip codes, keys and card numbers
-Codes, Schlüssel und Kartennummern überspringen
-Ignorer les codes, clés et numéros de carte
-Omitir códigos, claves y números de tarjeta
-Kodları, anahtarları ve kart numaralarını atla
-= One-time codes, API keys and card numbers stay out of Recent Copies and Batch Mode. You can still save them yourself. Checked on this Mac only.
-Einmalcodes, API-Schlüssel und Kartennummern bleiben aus „Letzte Kopien“ und dem Stapelmodus heraus. Manuelles Sichern bleibt möglich. Die Prüfung erfolgt nur auf diesem Mac.
-Les codes à usage unique, clés d’API et numéros de carte restent hors des copies récentes et du mode Lot. Vous pouvez toujours les enregistrer vous-même. La vérification se fait uniquement sur ce Mac.
-Los códigos de un solo uso, las claves de API y los números de tarjeta quedan fuera de Copias recientes y del modo Lote. Puedes guardarlos tú igualmente. Se comprueba solo en este Mac.
-Tek kullanımlık kodlar, API anahtarları ve kart numaraları Son Kopyalar’a ve Toplu Mod’a girmez. Yine de kendiniz kaydedebilirsiniz. Yalnızca bu Mac’te denetlenir.
 = Pause or Resume NeoPaste
 NeoPaste pausieren oder fortsetzen
 Suspendre ou reprendre NeoPaste
