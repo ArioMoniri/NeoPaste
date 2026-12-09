@@ -68,7 +68,7 @@ Contributors are prompted to sign the CLA through [CLA assistant](https://cla-as
 
 ## What the license means for your contribution
 
-From version 1.5.0, NeoPaste is under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is a source-available license, not an open-source one: anyone may use and modify the code for non-commercial purposes, and commercial use needs the author's written permission. Your contribution is distributed under the same terms, and the CLA lets the author also grant those commercial permissions for the project as a whole. If that does not suit you, please do not submit code. [LICENSE.md](LICENSE.md) has a plain-language summary.
+From version 1.5.0, NeoPaste is under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is a source-available license, not an open-source one: anyone may use and modify the code for non-commercial purposes, and commercial use needs the author's written permission. Your contribution is distributed under the same terms, and the CLA lets the author also grant those commercial permissions for the project as a whole. If that does not suit you, please do not submit code. [LICENSING.md](LICENSING.md) has a plain-language summary.
 
 ## Reporting bugs and suggesting ideas
 
