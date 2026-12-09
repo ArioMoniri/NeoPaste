@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9.1] - 2026-12-09
+
+### Changed
+
+- Help and Support, Privacy Policy, Security, Roadmap, What's New and the report form now open as a card over Settings instead of a separate window. Settings dims behind it; press Esc, click the close button or click outside to go back. Opened from the menu bar with Settings closed, they still get a window of their own.
+- Cards, code blocks and tables have a fine outline, so they stand apart from the background in light and dark appearance.
+
 ## [1.9.0] - 2026-12-09
 
 ### Added

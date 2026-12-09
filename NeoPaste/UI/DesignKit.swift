@@ -51,6 +51,7 @@ extension View {
     func card(padding: CGFloat = 14) -> some View {
         self.padding(padding)
             .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
+            .overlay(RoundedRectangle.squircle(Radius.card).strokeBorder(.primary.opacity(0.07)))
     }
 
     /// `onChange` that works on macOS 13 and avoids the deprecated form on 14+.
@@ -81,5 +82,82 @@ extension View {
         } else {
             self
         }
+    }
+}
+
+// MARK: - Pop-up sheet
+
+private struct SheetDismissKey: EnvironmentKey {
+    static let defaultValue: (() -> Void)? = nil
+}
+
+extension EnvironmentValues {
+    /// Set while a view is shown as a pop-up card inside a window; calling it closes the card.
+    /// `nil` when the view has a window of its own.
+    var sheetDismiss: (() -> Void)? {
+        get { self[SheetDismissKey.self] }
+        set { self[SheetDismissKey.self] = newValue }
+    }
+}
+
+/// A card that rises over a window's content, which dims behind it, as in System Settings.
+/// Esc, the close button or a click outside closes it.
+struct PopupSheet<Content: View>: View {
+    let dismiss: () -> Void
+    @ViewBuilder let content: () -> Content
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                Rectangle()
+                    .fill(.black.opacity(colorScheme == .dark ? 0.45 : 0.25))
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: dismiss)
+                    .accessibilityHidden(true)
+                content()
+                    .environment(\.sheetDismiss, dismiss)
+                    .frame(width: min(640, proxy.size.width - 56), height: max(320, proxy.size.height - 56))
+                    .background(.regularMaterial)
+                    .background(Color(nsColor: .windowBackgroundColor).opacity(0.6))
+                    .clipShape(.squircle(Radius.panel))
+                    .overlay(
+                        RoundedRectangle.squircle(Radius.panel)
+                            .strokeBorder(LinearGradient(colors: [.white.opacity(colorScheme == .dark ? 0.22 : 0.6),
+                                                                  .primary.opacity(0.08)],
+                                                         startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                    )
+                    .shadow(color: .black.opacity(0.35), radius: 30, y: 14)
+                    .accessibilityAddTraits(.isModal)
+                Button("Close", action: dismiss)
+                    .keyboardShortcut(.cancelAction)
+                    .opacity(0)
+                    .frame(width: 0, height: 0)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+}
+
+/// The round close button a pop-up card shows in its corner.
+struct SheetCloseButton: View {
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "xmark")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(hovering ? .primary : .secondary)
+                .frame(width: 26, height: 26)
+                .background(.primary.opacity(hovering ? 0.14 : 0.07), in: Circle())
+                .overlay(Circle().strokeBorder(.primary.opacity(0.08)))
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .animation(Motion.quick, value: hovering)
+        .help(String(localized: "Close"))
+        .accessibilityLabel(Text("Close"))
     }
 }
