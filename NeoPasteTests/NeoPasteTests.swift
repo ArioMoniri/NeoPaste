@@ -323,6 +323,10 @@ struct CodecTests {
         #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.txt"), content: .image(png)) == nil)
         #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.txt"), content: .text("hi")) == "txt")
         #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.png"), content: .text("hi")) == nil)
+        // Text goes into any plain-text file, but not into one that must stay well-formed.
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/main.swift"), content: .text("hi")) == "swift")
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.csv"), content: .text("a,b\n1,2")) == "csv")
+        #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.json"), content: .text("hi")) == nil)
         #expect(SaveCoordinator.replacementFormat(for: URL(fileURLWithPath: "/tmp/a.zip"),
                                                   content: .files([URL(fileURLWithPath: "/tmp/b")])) == nil)
     }
@@ -502,6 +506,9 @@ struct AppendTests {
         #expect(FileSaver.appendix("b", table: false, fileEnd: "ne", header: nil) == "\n\nb")
         #expect(FileSaver.appendix("b", table: false, fileEnd: "e\n", header: nil) == "\nb")
         #expect(FileSaver.appendix("b", table: false, fileEnd: "\n\n", header: nil) == "b")
+        // Windows line endings count as line endings.
+        #expect(FileSaver.appendix("b", table: false, fileEnd: "\r\n", header: nil) == "\nb")
+        #expect(FileSaver.appendix("4,5,6", table: true, fileEnd: "\r\n", header: nil) == "4,5,6\n")
     }
 
     @Test func appendsRowsWithoutTheHeaderAgain() {

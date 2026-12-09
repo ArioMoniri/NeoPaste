@@ -111,7 +111,10 @@ final class SaveCoordinator: ObservableObject {
         if ext == "jpeg" { ext = "jpg" }
         if case .image = content, ext == "txt" { return nil }
         if case .files = content { return nil }
-        return SmartFormat.formats(for: content).contains(ext) ? ext : nil
+        if SmartFormat.formats(for: content).contains(ext) { return ext }
+        // Text fits any plain-text file, such as code, a log or a CSV table, and is written as it is.
+        if content.plainText != nil, [FileSaver.AppendKind.text, .table].contains(FileSaver.appendKind(for: url)) { return ext }
+        return nil
     }
 
     /// Replaces the last saved file with the clipboard, keeping its name and place.
@@ -205,6 +208,11 @@ final class SaveCoordinator: ObservableObject {
                 ? String(localized: "Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.")
                 : String(localized: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file.")
             HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"), hint: hint)
+            return
+        }
+        guard SaveLocation.withFileAccess(to: url, { FileManager.default.fileExists(atPath: url.path) }) else {
+            HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"),
+                             hint: String(localized: "That file doesn’t exist any more."))
             return
         }
         do {
@@ -473,7 +481,13 @@ final class SaveCoordinator: ObservableObject {
         let saved = batchCount, failed = batchFailed
         if saved > 0, let destination {
             // Remembered once, now: mid-run, every copy would push the user's own saves out of Recent Saves.
-            remember(destination)
+            // A run of files without a folder of its own saved into the save folder itself, which is no
+            // "save" to list or to replace: its last file stands for it instead.
+            if batchInto == .files, !batchMadeFolder {
+                if let last = lastBatchURL { remember(last) }
+            } else {
+                remember(destination)
+            }
         } else if batchMadeFolder, let folder = batchFolder,
                   (try? FileManager.default.contentsOfDirectory(atPath: folder.path))?.isEmpty == true {
             try? FileManager.default.removeItem(at: folder)

@@ -342,9 +342,13 @@ enum FileSaver {
     /// What to write after a file that ends with `fileEnd` (its last two characters) and, for a table,
     /// starts with the line `header`.
     static func appendix(_ text: String, table: Bool, fileEnd: String, header: String?) -> String {
+        // Scalars, not characters: in Swift "\r\n" is one character, which hasSuffix("\n") misses.
+        let end = Array(fileEnd.unicodeScalars)
+        let endsLine = end.last == "\n"
+        let endsParagraph = endsLine && end.count >= 2 && end[end.count - 2] == "\n"
         guard table else {
-            if fileEnd.isEmpty || fileEnd.hasSuffix("\n\n") { return text }
-            return (fileEnd.hasSuffix("\n") ? "\n" : "\n\n") + text
+            if end.isEmpty || endsParagraph { return text }
+            return (endsLine ? "\n" : "\n\n") + text
         }
         var rows = TextCodec.csv(from: text).components(separatedBy: .newlines)
             .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -353,7 +357,7 @@ enum FileSaver {
             rows.removeFirst()
         }
         guard !rows.isEmpty else { return "" }
-        let lead = fileEnd.isEmpty || fileEnd.hasSuffix("\n") ? "" : "\n"
+        let lead = end.isEmpty || endsLine ? "" : "\n"
         return lead + rows.joined(separator: "\n") + "\n"
     }
 
@@ -385,7 +389,14 @@ enum FileSaver {
         var attributes: NSDictionary?
         let read = try NSAttributedString(url: url, options: [.documentType: type], documentAttributes: &attributes)
         let document = NSMutableAttributedString(attributedString: read)
-        let body: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13)]
+        // Plain text takes on the style the document ends with, so it reads as part of it.
+        var body: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13)]
+        if document.length > 0 {
+            var last = document.attributes(at: document.length - 1, effectiveRange: nil)
+            last[.attachment] = nil
+            last[.link] = nil
+            if last[.font] != nil { body = last }
+        }
         let addition: NSAttributedString
         switch content {
         case .richText(let data):
