@@ -590,12 +590,14 @@ private struct GeneralSettings: View {
                         Text("Menu bar icon shows")
                         Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
                     }
+                    .id(SettingsItem.iconStyle)
                     LabeledContent {
                         Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
                     } label: {
                         Text("Can’t see the menu bar icon?")
                         Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
                     }
+                    .id(SettingsItem.iconMissing)
                 }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
