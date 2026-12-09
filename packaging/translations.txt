@@ -2228,3 +2228,13 @@ OK
 OK
 Aceptar
 Tamam
+= Show NeoPaste in the menu bar
+NeoPaste in der Menüleiste anzeigen
+Afficher NeoPaste dans la barre des menus
+Mostrar NeoPaste en la barra de menús
+NeoPaste’i menü çubuğunda göster
+= Turn it off to work with the keyboard shortcuts alone. To get back here, open NeoPaste again from Applications or Spotlight.
+Schalte es aus, um nur mit den Tastenkurzbefehlen zu arbeiten. Hierher kommst du zurück, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest.
+Désactivez-le pour travailler uniquement avec les raccourcis clavier. Pour revenir ici, rouvrez NeoPaste depuis Applications ou Spotlight.
+Desactívalo para trabajar solo con los atajos de teclado. Para volver aquí, abre NeoPaste de nuevo desde Aplicaciones o Spotlight.
+Yalnızca klavye kısayollarıyla çalışmak için kapatın. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın.
