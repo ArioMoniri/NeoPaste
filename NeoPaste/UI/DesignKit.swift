@@ -53,17 +53,6 @@ extension View {
             .background(.quaternary.opacity(0.5), in: .squircle(Radius.card))
     }
 
-    /// No focus ring on a control whose selection or hover state already shows where it is
-    /// (macOS 14+; macOS 13 keeps the ring).
-    @ViewBuilder
-    func noFocusRing() -> some View {
-        if #available(macOS 14.0, *) {
-            focusEffectDisabled()
-        } else {
-            self
-        }
-    }
-
     /// `onChange` that works on macOS 13 and avoids the deprecated form on 14+.
     @ViewBuilder
     func onChangeCompat<Value: Equatable>(of value: Value, _ action: @escaping (Value) -> Void) -> some View {

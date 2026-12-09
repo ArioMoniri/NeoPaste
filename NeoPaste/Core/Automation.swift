@@ -115,10 +115,14 @@ struct NeoPasteShortcuts: AppShortcutsProvider {
 enum CommandLineTool {
     static var url: URL? { Bundle.main.url(forResource: "neopaste", withExtension: nil) }
 
-    /// Puts on the clipboard the one command that makes `neopaste` available in Terminal.
+    /// The one command that makes `neopaste` available in Terminal.
+    static var installCommand: String? {
+        url.map { "sudo mkdir -p /usr/local/bin && sudo ln -sf '\($0.path)' /usr/local/bin/neopaste" }
+    }
+
+    /// Puts the install command on the clipboard.
     static func copyInstallCommand() {
-        guard let path = url?.path else { return }
-        let command = "sudo mkdir -p /usr/local/bin && sudo ln -sf '\(path)' /usr/local/bin/neopaste"
+        guard let command = installCommand else { return }
         ClipboardMonitor.shared.place(.text(command))
         HUD.shared.info(String(localized: "Install command copied"), subtitle: String(localized: "Paste it into Terminal and press Return."),
                         symbol: "terminal")

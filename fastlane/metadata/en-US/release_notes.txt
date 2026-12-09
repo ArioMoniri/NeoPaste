@@ -1,10 +1,10 @@
 First release on the Mac App Store.
 
-- Save text, code, images, PDFs and copied files from the clipboard with one shortcut (⌘⇧S) or from the menu bar
-- Smart formats: links as .webloc, plus JSON, CSV, SVG, HTML and Markdown
-- Images as PNG, JPEG, HEIC, TIFF, GIF, BMP or PDF, with adjustable quality and maximum size
-- Text as TXT, Markdown, RTF, HTML or PDF
-- Review & Edit window before saving
-- Batch Mode: save everything you copy into a dated folder
-- File-name templates, subfolders by date or type, and append to the last text file
-- Light, dark or system appearance
+- Save text, code, screenshots, tables, links, PDFs and copied files from the clipboard with one shortcut (⌃⌥⌘V) or from the menu bar
+- Smart formats: links as .webloc, plus JSON, CSV, SVG, HTML, Markdown and code
+- Images as PNG, JPEG, HEIC, TIFF, GIF, BMP, PDF or ICO, or the text in them as .txt
+- Review & Edit before saving, and drag the clipboard out of it as a file
+- Append to or Replace any file you pick; Replace keeps the old version in the Trash
+- Batch Mode: save everything you copy, as separate files or into one document, until you stop it
+- File-name templates and subfolders by date or type
+- Works without the menu bar icon, from keyboard shortcuts

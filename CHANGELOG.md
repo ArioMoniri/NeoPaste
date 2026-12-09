@@ -2,6 +2,40 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9.0] - 2026-12-09
+
+### Added
+
+- Append to or replace any file you choose, from the menu (Append to Other File…, Replace Other File…), `neopaste append FILE` / `neopaste replace FILE`, or neopaste:// links. Append suits the file: text gets a blank line, CSV gets new rows without repeating the header, and RTF keeps its styling. NeoPaste refuses JSON, HTML and XML rather than break them. Replace moves the old file to the Trash first, so you can always get it back.
+- Drag the file icon in Review and Edit to a Finder window, the Desktop or another app to drop the clipboard there as a file.
+- Settings → General has Batch Mode Start/Stop with a count, and a Pause switch.
+- Recent Copies items say Save. Hold ⌥ to put a copy back on the clipboard instead.
+- If an update fails to install, an Open Release Page button lets you download it yourself.
+
+### Changed
+
+- The default Save shortcut for new installs is ⌃⌥⌘V, so ⇧⌘S works again for Save As and Duplicate in other apps. Shortcuts you already set are kept. The recorder warns you when you pick a shortcut most apps use, such as ⌘S or ⌘P.
+- Batch Mode runs until you stop it. If you set a time limit, any copy restarts it, and when it does stop you get a warning you can't miss.
+- Batch Mode's start message says where it saves and what it saves, and says when it turned Pause off for you. Copies it skips get a short note, and the end-of-run summary counts copies that couldn't be saved.
+- Batch Mode files no longer crowd out Recent Saves or take over Append and Replace. The run's folder or document is added once, when you stop.
+- Pressing Save on something Batch Mode already saved says so instead of saving it twice.
+- While Batch Mode runs, the menu shows one Stop Batch Mode (N saved) item, and the batch document opens as a read-only Quick Look preview.
+- The menu bar icon stays visible while Batch Mode or Pause is on, even if you turned it off. It can't be turned off until a Save shortcut is set.
+- Collecting into one document stays fast on long runs, and a picture or PDF copied in Finder goes into the document itself.
+- Short comma-separated text such as an address is no longer saved as CSV, and a range copied from Numbers or Excel can be saved as CSV or JSON.
+- A neopaste:// link that would change a file you name asks first, since any web page can open such a link.
+- The welcome guide says where the menu bar icon is and mentions Batch Mode.
+
+### Fixed
+
+- Review and Edit no longer loses your edits. The window closes only after a save works, Save As opens as a sheet you can cancel, and closing with unsaved changes asks first. Crop starts with a frame already in place.
+- Closing the welcome window no longer brings it back at every launch.
+- Copy, paste and undo shortcuts work in every NeoPaste window.
+- If your save folder goes missing, NeoPaste tells you once that it is saving to Downloads.
+- VoiceOver reads out saves, errors and Batch Mode changes, says when NeoPaste is paused, and reads the update banner only once. Holding VoiceOver's ⌃⌥ keys no longer turns Save into Ask Where. Keyboard focus rings are back in the Settings sidebar and the About list.
+- Save banners and notifications appear in your language.
+- Quitting during Batch Mode ends the run cleanly.
+
 ## [1.8.5] - 2026-12-09
 
 ### Added

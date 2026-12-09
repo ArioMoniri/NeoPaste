@@ -33,13 +33,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .save: SaveCoordinator.shared.saveNow(source: .shortcut)
             case .saveAsking: SaveCoordinator.shared.saveNow(source: .shortcut, override: .askWhere)
             case .toggleBatch: SaveCoordinator.shared.toggleBatch()
-            case .batchDocument:
-                let saver = SaveCoordinator.shared
-                saver.setBatch(!saver.batchActive, into: .document)
+            case .batchDocument: SaveCoordinator.shared.toggleBatchDocument()
             }
         }
         ShortcutManager.shared.start()
         StatusMenuController.shared.install()
+        // ⌘V, ⌘Z and ⌘A in Settings and the report form need menu items to travel through.
+        EditMenu.install()
         NSApp.servicesProvider = ServiceProvider.shared
 
         #if !APPSTORE
@@ -85,16 +85,52 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        // Quitting, updating or logging out ends a Batch Mode run cleanly: the document is written
+        // in full and the run is in Recent Saves.
+        SaveCoordinator.shared.endBatchForQuit()
+    }
 }
 
 /// `neopaste://` commands for scripts, Shortcuts and launchers. See docs/AUTOMATION.md.
 @MainActor
 enum URLCommands {
+    private enum Change { case append, replace }
+
+    /// Files the user let a link change during this run, so a script isn't asked about the same file twice.
+    private static var allowed: Set<String> = []
+
+    /// Any web page can open a `neopaste://` link, so a link that changes a named file asks first.
+    private static func confirmed(_ change: Change, _ file: URL) -> Bool {
+        let key = "\(change)|\(file.standardizedFileURL.path)"
+        if allowed.contains(key) { return true }
+        let alert = NSAlert()
+        switch change {
+        case .append:
+            alert.messageText = String(localized: "Add the clipboard to “\(file.lastPathComponent)”?")
+        case .replace:
+            alert.messageText = String(localized: "Replace “\(file.lastPathComponent)” with the clipboard?")
+        }
+        alert.informativeText = String(localized: "A link or script asked NeoPaste to change \(file.path).")
+        alert.addButton(withTitle: change == .append ? String(localized: "Add Clipboard") : String(localized: "Replace"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return false }
+        allowed.insert(key)
+        return true
+    }
+
     static func handle(_ url: URL) {
         guard url.scheme?.lowercased() == "neopaste" else { return }
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
         func value(_ name: String) -> String? {
             components?.queryItems?.first { $0.name == name }?.value
+        }
+        /// The file named by `path`, with "~" expanded.
+        func file() -> URL? {
+            guard let path = value("path"), !path.isEmpty else { return nil }
+            return URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
         }
         switch (url.host ?? "").lowercased() {
         case "save":
@@ -110,10 +146,22 @@ enum URLCommands {
             SaveCoordinator.shared.saveNow(source: .automation, format: format == "jpeg" ? "jpg" : format,
                                            override: asks ? .askWhere : .none, folder: folder)
         case "replace":
-            SaveCoordinator.shared.replaceLastSave()
+            if let file = file() {
+                guard confirmed(.replace, file) else { return }
+                SaveCoordinator.shared.replaceFile(file)
+            } else {
+                SaveCoordinator.shared.replaceLastSave()
+            }
+        case "append":
+            if let file = file() {
+                guard confirmed(.append, file) else { return }
+                SaveCoordinator.shared.appendClipboard(to: file)
+            } else {
+                SaveCoordinator.shared.appendToLastTextFile()
+            }
         case "copy":
-            if let path = value("path"), !path.isEmpty {
-                SaveCoordinator.shared.copyContents(of: URL(fileURLWithPath: (path as NSString).expandingTildeInPath))
+            if let file = file() {
+                SaveCoordinator.shared.copyContents(of: file)
             } else {
                 SaveCoordinator.shared.chooseFileToCopy()
             }
@@ -231,6 +279,11 @@ enum Windows {
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
             window.isMovableByWindowBackground = true
+            // Closing the window counts as Skip, so the guide doesn't open again at every launch.
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
+                                                   queue: .main) { _ in
+                UserDefaults.standard.set(true, forKey: Keys.onboardingDone)
+            }
         }
     }
 

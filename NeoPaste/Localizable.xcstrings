@@ -29,6 +29,34 @@
         }
       }
     },
+    "%@ is a common app shortcut (Save, Print, New, Open). Other apps won’t get it while NeoPaste runs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist ein gängiger Kurzbefehl in Apps (Sichern, Drucken, Neu, Öffnen). Solange NeoPaste läuft, erhalten andere Apps ihn nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ es un atajo habitual en las apps (Guardar, Imprimir, Nuevo, Abrir). Las demás apps no lo recibirán mientras NeoPaste esté abierto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est un raccourci courant des apps (Enregistrer, Imprimer, Nouveau, Ouvrir). Les autres apps ne le recevront plus tant que NeoPaste est ouvert."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ uygulamalarda sık kullanılan bir kısayoldur (Kaydet, Yazdır, Yeni, Aç). NeoPaste çalışırken diğer uygulamalar bu kısayolu alamaz."
+          }
+        }
+      }
+    },
     "%@ is hiding NeoPaste’s menu bar icon": {
       "localizations": {
         "de": {
@@ -225,6 +253,34 @@
         }
       }
     },
+    "%@, paused": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, pausiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, en pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, en pause"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, duraklatıldı"
+          }
+        }
+      }
+    },
     "%lld Files": {
       "localizations": {
         "de": {
@@ -249,6 +305,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld Dosya"
+          }
+        }
+      }
+    },
+    "%lld couldn’t be saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld konnten nicht gesichert werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld no se pudieron guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld n’ont pas pu être enregistrés"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesi kaydedilemedi"
           }
         }
       }
@@ -589,6 +673,62 @@
         }
       }
     },
+    "A link or script asked NeoPaste to change %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Link oder Skript möchte, dass NeoPaste %@ ändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un enlace o script pidió a NeoPaste cambiar %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lien ou un script demande à NeoPaste de modifier %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bağlantı veya betik, NeoPaste’ten %@ dosyasını değiştirmesini istedi."
+          }
+        }
+      }
+    },
+    "A plain-text document keeps text only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Dokument aus reinem Text enthält nur Text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un documento de texto sin formato solo guarda texto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un document en texte brut ne garde que le texte."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz metin belgesi yalnızca metni saklar."
+          }
+        }
+      }
+    },
     "A problem, an idea or a question.": {
       "localizations": {
         "de": {
@@ -701,6 +841,34 @@
         }
       }
     },
+    "Add Clipboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage anhängen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter le presse-papiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu Ekle"
+          }
+        }
+      }
+    },
     "Add an App…": {
       "localizations": {
         "de": {
@@ -729,6 +897,34 @@
         }
       }
     },
+    "Add the clipboard to “%@”?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zwischenablage an „%@“ anhängen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Añadir el portapapeles a «%@»?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter le presse-papiers à « %@ » ?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano “%@” dosyasına eklensin mi?"
+          }
+        }
+      }
+    },
     "Added to %@": {
       "localizations": {
         "de": {
@@ -753,6 +949,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ dosyasına eklendi"
+          }
+        }
+      }
+    },
+    "Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwas am Ende anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir al final lo estropearía. Sirven archivos de texto, Markdown, CSV, RTF y código."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF et de code conviennent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuna ekleme yapmak dosyayı bozar. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur."
           }
         }
       }
@@ -981,6 +1205,34 @@
         }
       }
     },
+    "Already saved by Batch Mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon vom Stapelmodus gesichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya guardado por el modo Lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà enregistré par le mode Lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod bunu zaten kaydetti"
+          }
+        }
+      }
+    },
     "Already used for “%@”.": {
       "localizations": {
         "de": {
@@ -1117,6 +1369,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "Append to Other File…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An andere Datei anhängen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a otro archivo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à un autre fichier…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka Bir Dosyaya Ekle…"
           }
         }
       }
@@ -1597,6 +1877,62 @@
         }
       }
     },
+    "Batch Mode is on, and Pause is off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus ist an, Pause ist aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modo Lote está activado y la pausa, desactivada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode Lot est activé et la pause est levée"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod açık, duraklatma kapatıldı"
+          }
+        }
+      }
+    },
+    "Batch Mode turned off after %lld minutes without a copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus nach %lld Minuten ohne Kopie ausgeschaltet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modo Lote se desactivó tras %lld minutos sin copiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Lot désactivé après %lld minutes sans copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod, %lld dakika kopyalama olmadığı için kapandı"
+          }
+        }
+      }
+    },
     "Batch Mode · %lld saved": {
       "localizations": {
         "de": {
@@ -1821,6 +2157,34 @@
         }
       }
     },
+    "Calendar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendrier"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim"
+          }
+        }
+      }
+    },
     "Calendar Event (.ics)": {
       "localizations": {
         "de": {
@@ -1873,6 +2237,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Can’t add to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An %@ kann nichts angehängt werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede añadir a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ajouter à %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dosyasına eklenemiyor"
           }
         }
       }
@@ -2157,6 +2549,62 @@
         }
       }
     },
+    "Choose a file to add the clipboard to. Text, Markdown, CSV, RTF and code files work.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte eine Datei wählen, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un archivo al que añadir el portapapeles. Sirven archivos de texto, Markdown, CSV, RTF y código."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF et de code conviennent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panonun ekleneceği bir dosya seçin. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur."
+          }
+        }
+      }
+    },
+    "Choose a file to replace with the clipboard. The old version goes to the Trash.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte eine Datei wählen, die durch die Zwischenablage ersetzt wird. Die alte Version kommt in den Papierkorb."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un archivo para reemplazarlo por el portapapeles. La versión anterior va a la Papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un fichier à remplacer par le presse-papiers. L’ancienne version va dans la Corbeille."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyla değiştirilecek bir dosya seçin. Eski sürüm Çöp Sepeti’ne gider."
+          }
+        }
+      }
+    },
     "Choose a save folder in Settings → General.": {
       "localizations": {
         "de": {
@@ -2237,6 +2685,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir uygulama seçin, örneğin bir parola yöneticisi. NeoPaste orada kopyaladıklarınızı saklamaz."
+          }
+        }
+      }
+    },
+    "Choose the file again so NeoPaste may write to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte die Datei erneut wählen, damit NeoPaste hineinschreiben darf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a elegir el archivo para que NeoPaste pueda escribir en él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez à nouveau le fichier pour que NeoPaste puisse y écrire."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’in yazabilmesi için dosyayı yeniden seçin."
           }
         }
       }
@@ -2461,6 +2937,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farklı bir tane kaydetmek için tıklayın. NeoPaste Dock’ta değil, menü çubuğunda durur."
+          }
+        }
+      }
+    },
+    "Click it to record another; Esc cancels. Look for NeoPaste in the menu bar at the top right, not in the Dock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke darauf, um einen anderen aufzuzeichnen; Esc bricht ab. NeoPaste findest du oben rechts in der Menüleiste, nicht im Dock."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic para grabar otro; Esc cancela. Busca NeoPaste arriba a la derecha, en la barra de menús, no en el Dock."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez dessus pour en enregistrer un autre ; Échap annule. Cherchez NeoPaste en haut à droite, dans la barre des menus, pas dans le Dock."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir tane kaydetmek için tıklayın; Esc iptal eder. NeoPaste’i Dock’ta değil, sağ üstteki menü çubuğunda arayın."
           }
         }
       }
@@ -2745,6 +3249,34 @@
         }
       }
     },
+    "Contact": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi"
+          }
+        }
+      }
+    },
     "Contact Card (.vcf)": {
       "localizations": {
         "de": {
@@ -2801,6 +3333,34 @@
         }
       }
     },
+    "Copied again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut kopiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recopié"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kopyalandı"
+          }
+        }
+      }
+    },
     "Copied the contents of %@": {
       "localizations": {
         "de": {
@@ -2825,6 +3385,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ içeriği kopyalandı"
+          }
+        }
+      }
+    },
+    "Copies from now on aren’t saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab jetzt werden Kopien nicht gesichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A partir de ahora, las copias no se guardan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les copies ne sont plus enregistrées à partir de maintenant."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundan sonraki kopyalar kaydedilmez."
           }
         }
       }
@@ -2909,6 +3497,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Copy Again: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut kopieren: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a copiar: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recopier : %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Kopyala: %@"
           }
         }
       }
@@ -3277,6 +3893,34 @@
         }
       }
     },
+    "Couldn’t move %@ to the Trash": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konnte nicht in den Papierkorb gelegt werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo mover %@ a la Papelera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de placer %@ dans la Corbeille"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Çöp Sepeti’ne taşınamadı"
+          }
+        }
+      }
+    },
     "Couldn’t save into %@": {
       "localizations": {
         "de": {
@@ -3501,6 +4145,62 @@
         }
       }
     },
+    "Discard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwerfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At"
+          }
+        }
+      }
+    },
+    "Discard changes?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen verwerfen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Descartar los cambios?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner les modifications ?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler atılsın mı?"
+          }
+        }
+      }
+    },
     "Document": {
       "localizations": {
         "de": {
@@ -3697,6 +4397,34 @@
         }
       }
     },
+    "Drag the file to a Finder window, the Desktop or another app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehe die Datei in ein Finder-Fenster, auf den Schreibtisch oder in eine andere App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra el archivo a una ventana del Finder, al escritorio o a otra app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser le fichier vers une fenêtre du Finder, le Bureau ou une autre app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı bir Finder penceresine, masaüstüne veya başka bir uygulamaya sürükleyin"
+          }
+        }
+      }
+    },
     "Drag to choose the part to keep": {
       "localizations": {
         "de": {
@@ -3777,6 +4505,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boş"
+          }
+        }
+      }
+    },
+    "Errors always show at the top of the screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler erscheinen immer oben auf dem Bildschirm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los errores siempre aparecen en la parte superior de la pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les erreurs s’affichent toujours en haut de l’écran."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatalar her zaman ekranın üstünde gösterilir."
           }
         }
       }
@@ -4005,6 +4761,34 @@
         }
       }
     },
+    "File to drag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei zum Ziehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivo para arrastrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier à faire glisser"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüklenecek dosya"
+          }
+        }
+      }
+    },
     "Files only": {
       "localizations": {
         "de": {
@@ -4201,6 +4985,34 @@
         }
       }
     },
+    "For many copies in a row, start Batch Mode from the menu.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für viele Kopien hintereinander starte den Stapelmodus im Menü."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para muchas copias seguidas, inicia el modo Lote desde el menú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour de nombreuses copies à la suite, démarrez le mode Lot depuis le menu."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art arda çok sayıda kopya için menüden Toplu Mod’u başlatın."
+          }
+        }
+      }
+    },
     "Forget These Copies": {
       "localizations": {
         "de": {
@@ -4253,6 +5065,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biçim"
+          }
+        }
+      }
+    },
+    "Format:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format :"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biçim:"
           }
         }
       }
@@ -5041,6 +5881,34 @@
         }
       }
     },
+    "Into %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef: %@"
+          }
+        }
+      }
+    },
     "Into One Document": {
       "localizations": {
         "de": {
@@ -5153,6 +6021,34 @@
         }
       }
     },
+    "It was left as it is, so nothing was replaced.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie bleibt unverändert, es wurde nichts ersetzt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha dejado como estaba, así que no se ha reemplazado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il est resté tel quel : rien n’a été remplacé."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olduğu gibi bırakıldı, hiçbir şey değiştirilmedi."
+          }
+        }
+      }
+    },
     "Italic": {
       "localizations": {
         "de": {
@@ -5177,6 +6073,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "İtalik"
+          }
+        }
+      }
+    },
+    "Keep Editing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter bearbeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir editando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer à modifier"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenlemeye Devam Et"
           }
         }
       }
@@ -5293,6 +6217,34 @@
         }
       }
     },
+    "Last checked %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt geprüft %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última comprobación %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière vérification %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son denetim: %@."
+          }
+        }
+      }
+    },
     "Later": {
       "localizations": {
         "de": {
@@ -5401,6 +6353,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlace"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lien"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
           }
         }
       }
@@ -5821,6 +6801,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "NeoPaste kayıt klasörüne yazamıyor. Ayarlar’da yeniden seçin."
+          }
+        }
+      }
+    },
+    "NeoPaste can’t write to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste kann nicht in %@ schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste no puede escribir en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste ne peut pas écrire dans %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste %@ dosyasına yazamıyor"
           }
         }
       }
@@ -6413,6 +7421,34 @@
         }
       }
     },
+    "NeoPaste’s menu bar icon is out of sight": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Menüleistensymbol von NeoPaste ist nicht zu sehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El icono de NeoPaste en la barra de menús no se ve"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’icône de NeoPaste dans la barre des menus n’est pas visible"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NeoPaste’in menü çubuğu simgesi görünmüyor"
+          }
+        }
+      }
+    },
     "Never": {
       "localizations": {
         "de": {
@@ -6917,6 +7953,34 @@
         }
       }
     },
+    "Off after %lld minutes without a copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus nach %lld Minuten ohne Kopie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se desactiva tras %lld minutos sin copiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé après %lld minutes sans copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalama olmadan %lld dakika sonra kapanır"
+          }
+        }
+      }
+    },
     "On": {
       "localizations": {
         "de": {
@@ -6941,6 +8005,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "On — %lld saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein — %lld gesichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado — %lld guardados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé — %lld enregistrés"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık — %lld kaydedildi"
           }
         }
       }
@@ -7165,6 +8257,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oturum açtığımda NeoPaste’i aç"
+          }
+        }
+      }
+    },
+    "Open Release Page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Release-Seite öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la página de la versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la page de la version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm Sayfasını Aç"
           }
         }
       }
@@ -7421,6 +8541,34 @@
         }
       }
     },
+    "Otherwise it uses the save folder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andernfalls wird der Speicherordner verwendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si no, usa la carpeta de guardado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinon, il utilise le dossier d’enregistrement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aksi halde kayıt klasörünü kullanır."
+          }
+        }
+      }
+    },
     "PDF document": {
       "localizations": {
         "de": {
@@ -7501,6 +8649,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal’e yapıştırıp Return’e basın."
+          }
+        }
+      }
+    },
+    "Pause History and Batch Mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf und Stapelmodus pausieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar el historial y el modo Lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en pause l’historique et le mode Lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi ve Toplu Mod’u Duraklat"
+          }
+        }
+      }
+    },
+    "Pause history and Batch Mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf und Stapelmodus pausieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar el historial y el modo Lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en pause l’historique et le mode Lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi ve Toplu Mod’u duraklat"
           }
         }
       }
@@ -7589,6 +8793,34 @@
         }
       }
     },
+    "Picture noted, not kept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild vermerkt, nicht übernommen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen anotada, no conservada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image signalée, non conservée"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim not edildi, saklanmadı"
+          }
+        }
+      }
+    },
     "Pictures and PDFs go in a folder next to the document and are linked from it.": {
       "localizations": {
         "de": {
@@ -7613,6 +8845,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görseller ve PDF’ler belgenin yanındaki bir klasöre konur ve belgeden bağlanır."
+          }
+        }
+      }
+    },
+    "Pictures aren’t kept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder werden nicht übernommen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las imágenes no se conservan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les images ne sont pas conservées"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resimler saklanmaz"
           }
         }
       }
@@ -7725,6 +8985,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tuşlara basın…"
+          }
+        }
+      }
+    },
+    "Preview Batch Document": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau des Stapeldokuments"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previsualizar el documento del lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu du document du lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Belgeyi Önizle"
           }
         }
       }
@@ -8037,6 +9325,34 @@
         }
       }
     },
+    "Read-only until Batch Mode is off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreibgeschützt, bis der Stapelmodus aus ist"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura hasta que se desactive el modo Lote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En lecture seule jusqu’à l’arrêt du mode Lot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod kapanana kadar salt okunur"
+          }
+        }
+      }
+    },
     "Recent Copies": {
       "localizations": {
         "de": {
@@ -8173,6 +9489,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kısayol Kaydet"
+          }
+        }
+      }
+    },
+    "Record a Save shortcut first. Without the icon, it’s the only way to save.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege zuerst einen Kurzbefehl zum Sichern fest. Ohne das Symbol ist er der einzige Weg zum Sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graba antes un atajo para guardar. Sin el icono, es la única forma de guardar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez d’abord un raccourci d’enregistrement. Sans l’icône, c’est le seul moyen d’enregistrer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce bir Kaydet kısayolu kaydedin. Simge olmadan kaydetmenin tek yolu budur."
           }
         }
       }
@@ -8457,6 +9801,62 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştir"
+          }
+        }
+      }
+    },
+    "Replace Other File…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Datei ersetzen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar otro archivo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer un autre fichier…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka Bir Dosyayı Değiştir…"
+          }
+        }
+      }
+    },
     "Replace “%@”": {
       "localizations": {
         "de": {
@@ -8481,6 +9881,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” dosyasını değiştir"
+          }
+        }
+      }
+    },
+    "Replace “%@” (Old One to Trash)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ersetzen (alte Version in den Papierkorb)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reemplazar «%@» (la anterior a la papelera)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer « %@ » (ancienne version à la corbeille)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” dosyasını değiştir (eskisi Çöp Sepeti’ne)"
+          }
+        }
+      }
+    },
+    "Replace “%@” with the clipboard?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ durch die Zwischenablage ersetzen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Reemplazar «%@» por el portapapeles?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer « %@ » par le presse-papiers ?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” pano ile değiştirilsin mi?"
           }
         }
       }
@@ -8793,6 +10249,34 @@
         }
       }
     },
+    "Review and Edit is still open": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Prüfen und Bearbeiten“ ist noch geöffnet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Revisar y editar» sigue abierto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Vérifier et modifier » est toujours ouvert"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözden Geçir ve Düzenle hâlâ açık"
+          }
+        }
+      }
+    },
     "Review and Edit…": {
       "localizations": {
         "de": {
@@ -9069,6 +10553,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaydet"
           }
         }
       }
@@ -9353,6 +10865,34 @@
         }
       }
     },
+    "Save or cancel those changes first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere oder verwirf diese Änderungen zuerst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda o cancela antes esos cambios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez ou annulez d’abord ces modifications."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce bu değişiklikleri kaydedin veya iptal edin."
+          }
+        }
+      }
+    },
     "Save some text first, then append to it.": {
       "localizations": {
         "de": {
@@ -9461,6 +11001,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu kopyayı dosya olarak kaydet"
+          }
+        }
+      }
+    },
+    "Save this copy as a file (hold ⌥ to copy it again)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kopie als Datei sichern (⌥ gedrückt halten, um sie erneut zu kopieren)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar esta copia como archivo (mantén ⌥ para volver a copiarla)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer cette copie dans un fichier (maintenez ⌥ pour la recopier)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kopyayı dosya olarak kaydet (yeniden kopyalamak için ⌥ tuşunu basılı tutun)"
           }
         }
       }
@@ -9577,6 +11145,34 @@
         }
       }
     },
+    "Saves every copy until you stop it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichert jede Kopie, bis du ihn beendest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cada copia hasta que lo detengas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre chaque copie jusqu’à ce que vous l’arrêtiez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz durdurana kadar her kopyayı kaydeder."
+          }
+        }
+      }
+    },
     "Saves what is on the clipboard as a file in NeoPaste’s save folder and returns the file.": {
       "localizations": {
         "de": {
@@ -9629,6 +11225,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydetme"
+          }
+        }
+      }
+    },
+    "Saving to Downloads until it’s back. Choose it again in Settings → General.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis er wieder da ist, wird in „Downloads“ gesichert. Bitte unter Einstellungen → Allgemein erneut wählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardará en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → General."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement dans Téléchargements en attendant. Choisissez-le à nouveau dans Réglages → Général."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Genel’den yeniden seçin."
+          }
+        }
+      }
+    },
+    "Script": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skript"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Script"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Script"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betik"
           }
         }
       }
@@ -10305,6 +11957,62 @@
         }
       }
     },
+    "Skipped — Batch Mode is set to “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungen — Stapelmodus steht auf „%@“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitido — el modo Lote está en «%@»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré — le mode Lot est réglé sur « %@ »"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlandı — Toplu Mod “%@” olarak ayarlı"
+          }
+        }
+      }
+    },
+    "Skipped — same as the last copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungen — gleich wie die letzte Kopie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitido — igual que la última copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré — identique à la dernière copie"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlandı — son kopyayla aynı"
+          }
+        }
+      }
+    },
     "Smaller": {
       "localizations": {
         "de": {
@@ -10417,6 +12125,34 @@
         }
       }
     },
+    "Start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlat"
+          }
+        }
+      }
+    },
     "Start Batch Mode": {
       "localizations": {
         "de": {
@@ -10501,6 +12237,62 @@
         }
       }
     },
+    "Stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
+        }
+      }
+    },
+    "Stop Batch Mode (%lld saved)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stapelmodus beenden (%lld gesichert)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener el modo Lote (%lld guardados)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le mode Lot (%lld enregistrés)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplu Mod’u Durdur (%lld kaydedildi)"
+          }
+        }
+      }
+    },
     "System": {
       "localizations": {
         "de": {
@@ -10525,6 +12317,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sistem"
+          }
+        }
+      }
+    },
+    "Table": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tableau"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo"
           }
         }
       }
@@ -10581,6 +12401,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resimdeki Metin (.txt)"
+          }
+        }
+      }
+    },
+    "Text keeps its styling and pictures sit in line. Opens in TextEdit and Pages. It is a package, so zip it before sending it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text behält seine Formatierung, Bilder stehen im Text. Öffnet sich in TextEdit und Pages. Es ist ein Paket, also komprimiere es vor dem Versenden als ZIP."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto conserva su formato y las imágenes van en línea. Se abre en TextEdit y Pages. Es un paquete, así que comprímelo en ZIP antes de enviarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le texte garde sa mise en forme et les images sont dans le texte. S’ouvre dans TextEdit et Pages. C’est un paquet : compressez-le en ZIP avant de l’envoyer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin biçimini korur, görseller metnin içinde yer alır. TextEdit ve Pages ile açılır. Bir pakettir; göndermeden önce ZIP olarak sıkıştırın."
           }
         }
       }
@@ -10749,6 +12597,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teşekkürler. Raporun %lld numarasıyla kaydedildi."
+          }
+        }
+      }
+    },
+    "That file doesn’t exist any more.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei gibt es nicht mehr."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese archivo ya no existe."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier n’existe plus."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya artık yok."
           }
         }
       }
@@ -11029,6 +12905,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "İndirilen dosya NeoPaste geliştiricisi tarafından imzalanmamış, bu yüzden yüklenmedi."
+          }
+        }
+      }
+    },
+    "The menu bar may be too full, or the icon may sit behind the camera housing. Quit a menu bar app you don’t need, or hold ⌘ and drag icons to make room. To reach Settings, open NeoPaste again from Applications or Spotlight.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Menüleiste ist vielleicht zu voll, oder das Symbol liegt hinter der Kameraaussparung. Beende eine Menüleisten-App, die du nicht brauchst, oder halte ⌘ gedrückt und ziehe Symbole, um Platz zu schaffen. Die Einstellungen erreichst du, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede que la barra de menús esté demasiado llena o que el icono quede detrás de la muesca de la cámara. Cierra una app de la barra de menús que no necesites, o mantén pulsada ⌘ y arrastra iconos para hacer sitio. Para llegar a los ajustes, abre NeoPaste de nuevo desde Aplicaciones o Spotlight."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre des menus est peut-être trop pleine, ou l’icône se trouve derrière l’encoche de la caméra. Quittez une app de la barre des menus dont vous n’avez pas besoin, ou maintenez ⌘ et faites glisser des icônes pour libérer de la place. Pour ouvrir les réglages, rouvrez NeoPaste depuis Applications ou Spotlight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu çok dolu olabilir veya simge kamera çentiğinin arkasında kalmış olabilir. İhtiyacınız olmayan bir menü çubuğu uygulamasından çıkın ya da ⌘ tuşunu basılı tutup simgeleri sürükleyerek yer açın. Ayarlar’a ulaşmak için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın."
+          }
+        }
+      }
+    },
+    "The old version goes to the Trash.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die alte Version kommt in den Papierkorb."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión anterior va a la papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ancienne version est placée dans la corbeille."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski sürüm Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "The old version is in the Trash.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die alte Version liegt im Papierkorb."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión anterior está en la Papelera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ancienne version est dans la Corbeille."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski sürüm Çöp Sepeti’nde."
           }
         }
       }
@@ -11337,6 +13297,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod’u aç veya kapat"
+          }
+        }
+      }
+    },
+    "Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte es aus, um nur mit den Tastenkurzbefehlen zu arbeiten. Solange der Stapelmodus oder die Pause aktiv ist, bleibt es sichtbar. Hierher kommst du zurück, indem du NeoPaste erneut über „Programme“ oder Spotlight öffnest."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactívalo para trabajar solo con los atajos de teclado. Sigue visible mientras el modo Lote o la pausa estén activos. Para volver aquí, abre NeoPaste de nuevo desde Aplicaciones o Spotlight."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez-le pour travailler uniquement avec les raccourcis clavier. Elle reste affichée tant que le mode Lot ou la pause est actif. Pour revenir ici, rouvrez NeoPaste depuis Applications ou Spotlight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca klavye kısayollarıyla çalışmak için kapatın. Toplu Mod veya duraklatma açıkken yine görünür. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın."
           }
         }
       }
@@ -12293,6 +14281,62 @@
         }
       }
     },
+    "Your edits haven’t been saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Änderungen wurden nicht gesichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus cambios no se han guardado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos modifications n’ont pas été enregistrées."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenlemeleriniz kaydedilmedi."
+          }
+        }
+      }
+    },
+    "Your save folder isn’t available": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Speicherordner ist nicht verfügbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu carpeta de guardado no está disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre dossier d’enregistrement n’est pas disponible"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt klasörünüz kullanılamıyor"
+          }
+        }
+      }
+    },
     "Your shortcut": {
       "localizations": {
         "de": {
@@ -12429,6 +14473,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS, NeoPaste’in hangi klasörün açık olduğunu görmesi için bir kez soracak."
+          }
+        }
+      }
+    },
+    "to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dans %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konumuna"
           }
         }
       }

@@ -51,7 +51,7 @@ enum ClipboardContent: Equatable {
         case .text(let text):
             let detected = SmartFormat.detect(text)
             let lines = text.split(whereSeparator: \.isNewline).count
-            let label = detected?.label ?? String(localized: "Text")
+            let label = detected?.localizedLabel ?? String(localized: "Text")
             return lines > 1 ? String(localized: "\(label) · \(lines) lines") : String(localized: "\(label) · \(text.count) characters")
         case .richText: return String(localized: "Rich text")
         case .pdf: return String(localized: "PDF document")

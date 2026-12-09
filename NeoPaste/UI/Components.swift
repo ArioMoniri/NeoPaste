@@ -11,7 +11,8 @@ import SwiftUI
 
 // MARK: - Shortcut recorder
 
-/// A field that records a global shortcut. Click, press the keys; Esc cancels, Delete removes.
+/// A field that records a global shortcut. Click, press the keys; Esc cancels, Delete removes,
+/// Tab and Return move on.
 struct ShortcutRecorder: View {
     let action: ShortcutAction
     @ObservedObject private var manager = ShortcutManager.shared
@@ -65,8 +66,7 @@ struct ShortcutRecorder: View {
         recording = true
         manager.setPaused(true)
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            handle(event)
-            return nil
+            handle(event) ? nil : event
         }
     }
 
@@ -77,22 +77,32 @@ struct ShortcutRecorder: View {
         recording = false
     }
 
-    private func handle(_ event: NSEvent) {
+    /// Shows `text` under the field and reads it out with VoiceOver.
+    private func warn(_ text: String) {
+        hint = text
+        VoiceOver.announce(text)
+    }
+
+    /// Returns false for a key that should go on to the window: Tab or Return without modifiers.
+    private func handle(_ event: NSEvent) -> Bool {
         let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
         switch Int(event.keyCode) {
         case kVK_Escape:
             stop()
-            return
+            return true
         case kVK_Delete where flags.isEmpty, kVK_ForwardDelete where flags.isEmpty:
             stop()
             manager.set(nil, for: action)
-            return
+            return true
+        case kVK_Tab where flags.isEmpty, kVK_Return where flags.isEmpty:
+            stop()
+            return false
         default:
             break
         }
         guard !flags.intersection([.command, .option, .control]).isEmpty else {
-            hint = String(localized: "Include ⌘, ⌥ or ⌃ so it doesn’t clash with typing.")
-            return
+            warn(String(localized: "Include ⌘, ⌥ or ⌃ so it doesn’t clash with typing."))
+            return true
         }
         var carbon: UInt32 = 0
         if flags.contains(.command) { carbon |= UInt32(cmdKey) }
@@ -101,22 +111,29 @@ struct ShortcutRecorder: View {
         if flags.contains(.shift) { carbon |= UInt32(shiftKey) }
         let combo = KeyCombo(carbonKeyCode: UInt32(event.keyCode), carbonModifiers: carbon)
         guard combo.key != nil else {
-            hint = String(localized: "That key can’t be used in a shortcut.")
-            return
+            warn(String(localized: "That key can’t be used in a shortcut."))
+            return true
         }
-        if Self.reserved.contains(ShortcutManager.display(combo)) {
-            hint = String(localized: "\(ShortcutManager.display(combo)) is used by macOS. Try another.")
-            return
+        let display = ShortcutManager.display(combo)
+        if Self.reserved.contains(display) {
+            warn(String(localized: "\(display) is used by macOS. Try another."))
+            return true
         }
         if let other = manager.conflict(for: combo, excluding: action) {
-            hint = String(localized: "Already used for “\(other.title)”.")
-            return
+            warn(String(localized: "Already used for “\(other.title)”."))
+            return true
         }
         stop()
         manager.set(combo, for: action)
+        // Allowed, but it takes the keys away from every other app while NeoPaste runs.
+        if Self.common.contains(display) {
+            warn(String(localized: "\(display) is a common app shortcut (Save, Print, New, Open). Other apps won’t get it while NeoPaste runs."))
+        }
+        return true
     }
 
     private static let reserved: Set<String> = ["⌘C", "⌘V", "⌘X", "⌘Q", "⌘W", "⌘A", "⌘Z", "⌘Tab", "⌘Space", "⌘H", "⌘M"]
+    private static let common: Set<String> = ["⌘S", "⇧⌘S", "⌘P", "⌘N", "⌘O"]
 }
 
 // MARK: - Permission row

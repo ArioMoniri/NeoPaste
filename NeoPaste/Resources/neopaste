@@ -14,7 +14,11 @@ Usage: neopaste <command> [options]
   save [--format FORMAT] [--to FOLDER] [--ask] [-]
                         Save the clipboard as a file. With "-", read standard
                         input onto the clipboard first.
-  replace               Write the clipboard over the last saved file.
+  append [FILE]         Add the clipboard to the end of FILE, or of the last
+                        text file saved or added to. Text, Markdown, CSV, RTF
+                        and code files; JSON, HTML and XML are refused.
+  replace [FILE]        Move FILE, or the last saved file, to the Trash and
+                        save the clipboard in its place under the same name.
   copy FILE             Put a file's text, image or PDF on the clipboard.
   batch [on|off] [--files | --document [FORMAT]]
                         Turn Batch Mode on or off, or switch it. --document
@@ -32,6 +36,7 @@ Examples:
   neopaste save --format md
   git diff | neopaste save - --to ~/Desktop
   neopaste copy notes.txt
+  neopaste append ~/notes.md
   neopaste batch on --document html
 USAGE
 }
@@ -88,7 +93,16 @@ case "$command" in
     done
     send "neopaste://save$query"
     ;;
-  replace)  send "neopaste://replace" ;;
+  append|replace)
+    if [ "$#" -ge 1 ]; then
+      file="$(absolute "$1")"
+      # -e, not -f: an RTFD document is a folder.
+      [ -e "$file" ] || { echo "neopaste: no such file: $1" >&2; exit 66; }
+      send "neopaste://$command?path=$(encode "$file")"
+    else
+      send "neopaste://$command"
+    fi
+    ;;
   copy)
     [ "$#" -ge 1 ] || { echo "neopaste: copy needs a file" >&2; exit 64; }
     file="$(absolute "$1")"

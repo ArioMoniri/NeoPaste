@@ -1,35 +1,44 @@
-NeoPaste turns whatever is on your clipboard into a file. Copy something, press ⌘⇧S, and the file is in your save folder. It lives in the menu bar and stays out of the way.
+NeoPaste saves whatever is on your clipboard as a file. Copy something, press ⌃⌥⌘V (Control-Option-Command-V), and the file is in your save folder, in the right format. No app to open, no save dialog. It lives in the menu bar and stays out of the way.
 
 WHAT IT SAVES
 • Text and code
-• Images and screenshots
+• Screenshots and images
+• Tables, as CSV or JSON
+• Links, contacts and calendar events
 • PDFs
-• Files you copied in Finder
+• Files you copied in Finder, as a copy, a ZIP or a folder
 
 HOW YOU SAVE
-• One global shortcut (⌘⇧S by default; you can change it)
-• Or from the menu bar icon
-• Optionally through a Review & Edit window, where you can check and change the content, name and format before saving
+• One global shortcut: ⌃⌥⌘V by default, and you can pick another
+• Or from the menu bar icon, or with Save Clipboard Here on a folder in Finder
+• Save As picks the format for one save
+• Review & Edit shows the content first: rotate, flip, crop or resize an image, edit text, choose the name and format. You can also drag the clipboard out of the window as a file, into Finder or another app.
 
 FORMATS
-• Smart formats: NeoPaste recognises what you copied. Links are saved as .webloc, and JSON, CSV, SVG, HTML and Markdown get the matching file type.
-• Images: PNG, JPEG, HEIC, TIFF, GIF, BMP or PDF, with adjustable quality and a maximum size.
+• Smart formats: NeoPaste recognises what you copied. Links are saved as .webloc, and JSON, CSV, SVG, HTML, Markdown and code get the matching file type.
+• Images: PNG, JPEG, HEIC, TIFF, GIF, BMP, PDF or ICO, with adjustable quality and a maximum size.
+• The text in a screenshot or image, as a .txt file.
 • Text: TXT, Markdown, RTF, HTML or PDF.
+
+APPEND AND REPLACE
+• Append adds the copied text to the end of a text file: the one you saved last, or any file you pick.
+• Replace writes the clipboard over a file, keeping its name and place. The old version goes to the Trash, so you can get it back.
+• Copy a File's Contents does the reverse and puts a file's text, image or PDF on the clipboard.
+
+BATCH MODE
+Turn on Batch Mode and everything you copy is saved until you turn it off: each copy as its own file in a dated folder, or all of them in one document that grows as you copy. The document can be rich text with pictures in line, a single web page, Markdown or plain text, with each copy labelled by time and app. If you like, Batch Mode can stop by itself after a time without a copy. Useful when collecting quotes, screenshots or research.
 
 ORGANISING
 • File-name templates
 • Subfolders by date or by type
-• Append to the last text file instead of creating a new one
 • Recent saves in the menu
 
-BATCH MODE
-Turn on Batch Mode and everything you copy is saved until you turn it off: each copy as its own file in a dated folder, or all of them in one document that grows as you copy. The document can be rich text with pictures in line, a single web page, Markdown or plain text, with each copy labelled by time and app. Useful when collecting quotes, screenshots or research.
-
-OTHER
-• Light, dark or system appearance
-• neopaste:// URL scheme for automation
+KEYBOARD AND AUTOMATION
+• The menu bar icon can be turned off (Settings → General), and you work with the keyboard shortcuts alone
+• Shortcuts actions: save the clipboard as a file, copy a file's contents, switch Batch Mode
+• neopaste:// URL scheme for launchers and scripts
 
 PRIVACY
-Clipboard content stays on your Mac. There is no account and no analytics. NeoPaste only goes online when you open its release notes or help pages, or send a report.
+Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are held in memory only, copies that password managers mark as secret are never kept or saved automatically, and you can list apps whose copies are ignored. NeoPaste only goes online when you open its release notes or help pages, or send a report.
 
 No in-app purchases. The source code is public: https://github.com/ArioMoniri/NeoPaste

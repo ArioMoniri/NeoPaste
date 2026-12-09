@@ -190,7 +190,6 @@ private struct SidebarRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .noFocusRing()
         .onHover { inside in
             withAnimation(Motion.quick) { hovering = inside }
         }
@@ -239,6 +238,32 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.playSound) private var playSound = false
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
     @ObservedObject private var permissions = PermissionCenter.shared
+    @ObservedObject private var saver = SaveCoordinator.shared
+    @ObservedObject private var monitor = ClipboardMonitor.shared
+    @ObservedObject private var shortcuts = ShortcutManager.shared
+    /// Turning the icon off was refused because no Save shortcut is set.
+    @State private var iconNeedsShortcut = false
+
+    /// Without the icon the Save shortcut is the only way in, so the icon stays until one is set.
+    private var menuBarIconShown: Binding<Bool> {
+        Binding {
+            showMenuBarIcon
+        } set: { on in
+            if !on, shortcuts.combos[.save] == nil {
+                iconNeedsShortcut = true
+                VoiceOver.announce(String(localized: "Record a Save shortcut first. Without the icon, it’s the only way to save."))
+                return
+            }
+            iconNeedsShortcut = false
+            showMenuBarIcon = on
+        }
+    }
+
+    private var batchStatus: String {
+        saver.batchActive
+            ? String(localized: "On — \(saver.batchCount) saved")
+            : String(localized: "Saves every copy until you stop it.")
+    }
 
     /// One choice for where a save is confirmed, stored as the two switches the rest of the app reads.
     private var confirmation: Binding<ConfirmStyle> {
@@ -264,6 +289,21 @@ private struct GeneralSettings: View {
 
     var body: some View {
         Form {
+            Section {
+                LabeledContent {
+                    Button(saver.batchActive ? String(localized: "Stop") : String(localized: "Start")) {
+                        saver.setBatch(!saver.batchActive)
+                    }
+                } label: {
+                    Text("Batch Mode")
+                    Text(batchStatus)
+                }
+                Toggle(isOn: $monitor.paused) {
+                    Text("Pause history and Batch Mode")
+                    Text("While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
+                }
+            }
+
             Section("Save folder") {
                 LabeledContent {
                     HStack {
@@ -315,16 +355,25 @@ private struct GeneralSettings: View {
                     if postNotifications, permissions.notifications == .denied {
                         Text("Notifications are turned off for NeoPaste in System Settings.")
                     } else {
+                        #if APPSTORE
+                        Text("Errors always show at the top of the screen.")
+                        #else
                         Text("Errors and updates always show at the top of the screen.")
+                        #endif
                     }
                 }
                 Toggle("Play a sound", isOn: $playSound)
             }
 
             Section("App") {
-                Toggle(isOn: $showMenuBarIcon) {
+                Toggle(isOn: menuBarIconShown) {
                     Text("Show NeoPaste in the menu bar")
-                    Text("Turn it off to work with the keyboard shortcuts alone. To get back here, open NeoPaste again from Applications or Spotlight.")
+                    Text("Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.")
+                }
+                if iconNeedsShortcut, shortcuts.combos[.save] == nil {
+                    Text("Record a Save shortcut first. Without the icon, it’s the only way to save.")
+                        .font(.callout)
+                        .foregroundStyle(.orange)
                 }
                 if showMenuBarIcon {
                     Picker(selection: $menuBarIcon) {
@@ -375,7 +424,7 @@ private struct SavingSettings: View {
     @AppStorage(Keys.batchDocument) private var batchDocument = BatchDocument.Kind.rtfd.rawValue
     @AppStorage(Keys.batchLabels) private var batchLabels = true
     @AppStorage(Keys.batchSkipRepeats) private var batchSkipRepeats = true
-    @AppStorage(Keys.batchIdle) private var batchIdle = BatchIdle.tenMinutes.rawValue
+    @AppStorage(Keys.batchIdle) private var batchIdle = BatchIdle.never.rawValue
 
     private var lossy: Bool { imageFormat == "jpg" || imageFormat == "heic" }
 
@@ -485,7 +534,11 @@ private struct SavingSettings: View {
                 }
                 Toggle(isOn: $batchAskFolder) {
                     Text("Ask where to save when Batch Mode starts")
+                    #if APPSTORE
+                    Text("Otherwise it uses the save folder.")
+                    #else
                     Text("Otherwise it uses the save folder, or the frontmost Finder window if that is turned on.")
+                    #endif
                 }
                 if batchInto == BatchInto.files.rawValue {
                     Toggle(isOn: $batchSubfolder) {
@@ -500,7 +553,7 @@ private struct SavingSettings: View {
 
     private var documentHint: String {
         switch BatchDocument.Kind(rawValue: batchDocument) ?? .rtfd {
-        case .rtfd: return String(localized: "Text keeps its styling and pictures sit in line. Opens in TextEdit, Pages and Word.")
+        case .rtfd: return String(localized: "Text keeps its styling and pictures sit in line. Opens in TextEdit and Pages. It is a package, so zip it before sending it.")
         case .html: return String(localized: "One self-contained page with pictures and PDFs inside. Opens in any browser.")
         case .md: return String(localized: "Pictures and PDFs go in a folder next to the document and are linked from it.")
         case .txt: return String(localized: "Text only. Pictures and PDFs are noted by size, not kept.")
@@ -668,7 +721,6 @@ private struct AboutRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .noFocusRing()
     }
 }
 
@@ -818,7 +870,7 @@ private struct AboutSettings: View {
         if isChecking { return String(localized: "Asking GitHub for the latest version…") }
         guard let date = updater.lastChecked else { return String(localized: "Not checked yet.") }
         if Date().timeIntervalSince(date) < 60 { return String(localized: "Checked just now.") }
-        return "Last checked \(date.formatted(.relative(presentation: .named)))."
+        return String(localized: "Last checked \(date.formatted(.relative(presentation: .named))).")
     }
     #endif
 
@@ -1004,8 +1056,7 @@ private struct UpdateBanner<Action: View>: View {
 }
 
 /// One line of text that scrolls in a seamless loop when it is wider than its space: it rests at
-/// the start, glides through, and the edges fade. With Reduce Motion it is cut short instead, and
-/// the whole text shows as a tooltip.
+/// the start, glides through, and the edges fade. With Reduce Motion it wraps instead.
 private struct MarqueeText: View {
     let text: String
     let font: Font
@@ -1021,7 +1072,20 @@ private struct MarqueeText: View {
 
     private var overflows: Bool { boxWidth > 0 && textWidth > boxWidth + 0.5 }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if reduceMotion {
+            Text(text).font(font)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            marquee
+                // The scrolling line repeats the text; VoiceOver reads it once.
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(text)
+        }
+    }
+
+    private var marquee: some View {
         // The hidden copy gives the line its height and takes the width it is offered.
         Text(text).font(font).lineLimit(1).hidden()
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1044,7 +1108,7 @@ private struct MarqueeText: View {
     }
 
     @ViewBuilder private var line: some View {
-        if overflows && !reduceMotion {
+        if overflows {
             TimelineView(.animation) { context in
                 let distance = textWidth + gap
                 let travel = Double(distance / speed)
@@ -1064,7 +1128,7 @@ private struct MarqueeText: View {
                                  startPoint: .leading, endPoint: .trailing))
             .transition(.opacity)
         } else {
-            Text(text).font(font).lineLimit(1).truncationMode(.tail)
+            Text(text).font(font).lineLimit(1)
                 .frame(width: boxWidth, alignment: .leading)
         }
     }

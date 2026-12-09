@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import UniformTypeIdentifiers
 import ZIPFoundation
 
 /// Remembers the folder the user picked and hands out access to it.
@@ -18,9 +19,25 @@ enum SaveLocation {
         guard let data = UserDefaults.standard.data(forKey: Keys.saveFolderBookmark) else { return downloads }
         var stale = false
         guard let url = try? URL(resolvingBookmarkData: data, options: bookmarkResolution,
-                                 relativeTo: nil, bookmarkDataIsStale: &stale) else { return downloads }
+                                 relativeTo: nil, bookmarkDataIsStale: &stale) else {
+            warnUnavailable()
+            return downloads
+        }
         if stale { store(url) }
         return url
+    }
+
+    private static var warnedUnavailable = false
+
+    /// Says once per session that the chosen folder is gone, so saves going to Downloads are no surprise.
+    private static func warnUnavailable() {
+        guard !warnedUnavailable else { return }
+        warnedUnavailable = true
+        // Later, not now: this can run while a view is being drawn.
+        Task { @MainActor in
+            HUD.shared.error(String(localized: "Your save folder isn’t available"),
+                             hint: String(localized: "Saving to Downloads until it’s back. Choose it again in Settings → General."))
+        }
     }
 
     static var isCustom: Bool { UserDefaults.standard.data(forKey: Keys.saveFolderBookmark) != nil }
@@ -57,6 +74,50 @@ enum SaveLocation {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         return try body()
+    }
+
+    // MARK: Files picked in a panel
+
+    private static var fileBookmarks: [String: Data] {
+        (UserDefaults.standard.dictionary(forKey: Keys.fileBookmarks) as? [String: Data]) ?? [:]
+    }
+
+    /// Keeps a bookmark of a file picked in a panel, so the App Store build can still write to it
+    /// after a relaunch. Bookmarks of files not in `wanted` are dropped.
+    static func rememberFile(_ url: URL, keeping wanted: Set<String>) {
+        guard let data = try? url.bookmarkData(options: bookmarkCreation, includingResourceValuesForKeys: nil,
+                                               relativeTo: nil) else { return }
+        var all = fileBookmarks.filter { wanted.contains($0.key) }
+        all[url.standardizedFileURL.path] = data
+        UserDefaults.standard.set(all, forKey: Keys.fileBookmarks)
+    }
+
+    /// The bookmarked copy of `url`, which carries the access the panel gave, if it was ever picked.
+    private static func pickedFile(_ url: URL) -> URL? {
+        guard let data = fileBookmarks[url.standardizedFileURL.path] else { return nil }
+        var stale = false
+        return try? URL(resolvingBookmarkData: data, options: bookmarkResolution, relativeTo: nil,
+                        bookmarkDataIsStale: &stale)
+    }
+
+    /// Whether NeoPaste may write to `url` without asking. Always outside the sandbox; in the App Store
+    /// build only inside the save folder or Downloads, or for a file picked in a panel before.
+    static func mayWrite(_ url: URL) -> Bool {
+        #if APPSTORE
+        let path = url.standardizedFileURL.path
+        let inside = [folder(), downloads].contains { path.hasPrefix($0.standardizedFileURL.path + "/") }
+        return inside || pickedFile(url) != nil
+        #else
+        return true
+        #endif
+    }
+
+    /// Runs `body` with access to a file: through its bookmark when it was picked in a panel, and to the save folder.
+    static func withFileAccess<T>(to url: URL, _ body: () throws -> T) rethrows -> T {
+        let picked = pickedFile(url)
+        let access = picked?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { picked?.stopAccessingSecurityScopedResource() } }
+        return try withAccess(to: folder(), body)
     }
 
     private static var bookmarkCreation: URL.BookmarkCreationOptions {
@@ -239,13 +300,131 @@ enum FileSaver {
         }
     }
 
-    /// Adds text to the end of an existing text file, separated by a blank line.
+    // MARK: Appending
+
+    /// How the clipboard is added to the end of a file.
+    enum AppendKind: Equatable {
+        /// Plain text, Markdown and code: after a blank line.
+        case text
+        /// CSV: the rows, without a header the file already starts with.
+        case table
+        /// RTF and RTFD: the styled text, and in RTFD pictures too.
+        case rich
+        /// JSON, HTML, XML and anything that isn't text: adding to the end would break the file.
+        case refused
+    }
+
+    static func appendKind(for url: URL) -> AppendKind {
+        let ext = url.pathExtension.lowercased()
+        switch ext {
+        case "csv": return .table
+        case "rtf", "rtfd": return .rich
+        case "txt", "text", "md", "markdown", "log", "py", "js", "ts", "swift", "sh", "sql", "css", "c", "h": return .text
+        case "", "json", "html", "htm", "xhtml", "xml", "svg", "plist", "webloc", "ics", "vcf": return .refused
+        default:
+            guard let type = UTType(filenameExtension: ext), type.conforms(to: .text),
+                  ![UTType.json, .html, .xml, .propertyList].contains(where: { type.conforms(to: $0) }) else { return .refused }
+            return .text
+        }
+    }
+
+    /// Whether `content` can be added to the end of `url` without breaking it.
+    static func canAppend(_ content: ClipboardContent, to url: URL) -> Bool {
+        switch appendKind(for: url) {
+        case .refused: return false
+        case .rich:
+            if case .image = content { return url.pathExtension.lowercased() == "rtfd" }
+            return content.plainText != nil
+        case .text, .table: return content.plainText != nil
+        }
+    }
+
+    /// What to write after a file that ends with `fileEnd` (its last two characters) and, for a table,
+    /// starts with the line `header`.
+    static func appendix(_ text: String, table: Bool, fileEnd: String, header: String?) -> String {
+        // Scalars, not characters: in Swift "\r\n" is one character, which hasSuffix("\n") misses.
+        let end = Array(fileEnd.unicodeScalars)
+        let endsLine = end.last == "\n"
+        let endsParagraph = endsLine && end.count >= 2 && end[end.count - 2] == "\n"
+        guard table else {
+            if end.isEmpty || endsParagraph { return text }
+            return (endsLine ? "\n" : "\n\n") + text
+        }
+        var rows = TextCodec.csv(from: text).components(separatedBy: .newlines)
+            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        if let header, let first = rows.first,
+           first.trimmingCharacters(in: .whitespaces) == header.trimmingCharacters(in: .whitespaces) {
+            rows.removeFirst()
+        }
+        guard !rows.isEmpty else { return "" }
+        let lead = end.isEmpty || endsLine ? "" : "\n"
+        return lead + rows.joined(separator: "\n") + "\n"
+    }
+
+    /// Adds text to the end of a text file or CSV table. Only the ends of the file are read.
     static func append(_ text: String, to url: URL) throws {
-        try SaveLocation.withAccess(to: SaveLocation.folder()) {
-            let handle = try FileHandle(forWritingTo: url)
-            defer { try? handle.close() }
-            try handle.seekToEnd()
-            try handle.write(contentsOf: Data(("\n\n" + text).utf8))
+        let table = appendKind(for: url) == .table
+        let handle = try FileHandle(forUpdating: url)
+        defer { try? handle.close() }
+        let size = try handle.seekToEnd()
+        var fileEnd = ""
+        var header: String?
+        if size > 0 {
+            try handle.seek(toOffset: size - min(size, 2))
+            fileEnd = String(decoding: try handle.readToEnd() ?? Data(), as: UTF8.self)
+            if table {
+                try handle.seek(toOffset: 0)
+                let head = try handle.read(upToCount: 64 * 1024) ?? Data()
+                header = String(decoding: head, as: UTF8.self).components(separatedBy: .newlines).first
+            }
+        }
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data(appendix(text, table: table, fileEnd: fileEnd, header: header).utf8))
+    }
+
+    /// Adds the clipboard to the end of an RTF or RTFD document, keeping the document's own settings.
+    static func appendRich(_ content: ClipboardContent, to url: URL) throws {
+        let rtfd = url.pathExtension.lowercased() == "rtfd"
+        let type: NSAttributedString.DocumentType = rtfd ? .rtfd : .rtf
+        var attributes: NSDictionary?
+        let read = try NSAttributedString(url: url, options: [.documentType: type], documentAttributes: &attributes)
+        let document = NSMutableAttributedString(attributedString: read)
+        // Plain text takes on the style the document ends with, so it reads as part of it.
+        var body: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13)]
+        if document.length > 0 {
+            var last = document.attributes(at: document.length - 1, effectiveRange: nil)
+            last[.attachment] = nil
+            last[.link] = nil
+            if last[.font] != nil { body = last }
+        }
+        let addition: NSAttributedString
+        switch content {
+        case .richText(let data):
+            guard let rich = NSAttributedString(rtf: data, documentAttributes: nil) else { throw SaveError.conversionFailed }
+            addition = rich
+        case .text(let text):
+            addition = NSAttributedString(string: text, attributes: body)
+        case .image(let data) where rtfd:
+            let wrapper = FileWrapper(regularFileWithContents: try ImageCodec.encode(data, as: "png", quality: 1, maxDimension: 0))
+            wrapper.preferredFilename = FileNamer.name(template: AppInfo.defaultTemplate, type: "Image") + ".png"
+            addition = NSAttributedString(attachment: NSTextAttachment(fileWrapper: wrapper))
+        default:
+            throw SaveError.conversionFailed
+        }
+        if document.length > 0 { document.append(NSAttributedString(string: "\n\n", attributes: body)) }
+        document.append(addition)
+
+        var settings = (attributes as? [NSAttributedString.DocumentAttributeKey: Any]) ?? [:]
+        settings[.documentType] = type
+        let range = NSRange(location: 0, length: document.length)
+        if rtfd {
+            guard let wrapper = document.rtfdFileWrapper(from: range, documentAttributes: settings) else {
+                throw SaveError.conversionFailed
+            }
+            try wrapper.write(to: url, options: .atomic, originalContentsURL: nil)
+        } else {
+            guard let data = document.rtf(from: range, documentAttributes: settings) else { throw SaveError.conversionFailed }
+            try data.write(to: url, options: .atomic)
         }
     }
 }

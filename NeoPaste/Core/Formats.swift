@@ -15,7 +15,20 @@ import Vision
 enum SmartFormat {
     struct Detected: Equatable {
         let ext: String
+        /// English, because it also names files (`{type}`).
         let label: String
+
+        /// The label in the user's language, for menus.
+        var localizedLabel: String {
+            switch label {
+            case "Link": return String(localized: "Link")
+            case "Calendar": return String(localized: "Calendar")
+            case "Contact": return String(localized: "Contact")
+            case "Table": return String(localized: "Table")
+            case "Script": return String(localized: "Script")
+            default: return label
+            }
+        }
     }
 
     static func detect(_ raw: String) -> Detected? {
@@ -53,8 +66,9 @@ enum SmartFormat {
         }
         if lines.count >= 3 {
             let commas = lines.map { $0.filter { $0 == "," }.count }
-            if let first = commas.first, first >= 1, commas.allSatisfy({ $0 == first }),
-               lines.allSatisfy({ $0.count < 400 }) {
+            // Three columns or more, so that an address or a few lines of prose stay text.
+            if let first = commas.first, first >= 2, commas.allSatisfy({ $0 == first }),
+               lines.allSatisfy({ $0.count < 400 }), !looksLikeProse(lines) {
                 return Detected(ext: "csv", label: "CSV")
             }
         }
@@ -63,6 +77,13 @@ enum SmartFormat {
             return Detected(ext: "md", label: "Markdown")
         }
         return nil
+    }
+
+    /// Most fields after a comma start with a space and a word: sentences, not a table.
+    private static func looksLikeProse(_ lines: [Substring]) -> Bool {
+        let fields = lines.flatMap { $0.split(separator: ",", omittingEmptySubsequences: false).dropFirst() }
+        let wordy = fields.filter { $0.first == " " && $0.dropFirst().first?.isLetter == true }.count
+        return wordy * 2 > fields.count
     }
 
     /// Source code, recognised only from strong signals so that prose is never renamed.
@@ -132,7 +153,11 @@ enum SmartFormat {
             case "csv": return ["csv", "json"] + textFormats
             default: return textFormats.contains(detected.ext) ? textFormats : [detected.ext] + textFormats
             }
-        case .richText: return ["rtf", "txt", "md", "html", "pdf", "webarchive"]
+        case .richText:
+            let rich = ["rtf", "txt", "md", "html", "pdf", "webarchive"]
+            // A range copied from Numbers or Excel is rich text whose plain text is the table.
+            if let plain = content.plainText, detect(plain)?.ext == "csv" { return ["csv", "json"] + rich }
+            return rich
         case .pdf: return ["pdf"]
         case .files(let urls): return urls.count == 1 ? ["copy", "zip"] : ["zip", "folder"]
         case .empty: return []
