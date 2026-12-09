@@ -16,13 +16,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases"><img alt="Total downloads" height="30" src="https://img.shields.io/github/downloads/ArioMoniri/NeoPaste/total?label=downloads&color=22c55e&labelColor=1f2937&logo=icloud&logoColor=white&style=flat"></a>
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" height="30" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest&color=14b8a6&labelColor=1f2937&logo=git&logoColor=white&style=flat"></a>
-  <a href="https://github.com/ArioMoniri/NeoPaste/stargazers"><img alt="Stars" height="30" src="https://img.shields.io/github/stars/ArioMoniri/NeoPaste?label=stars&color=eab308&labelColor=1f2937&logo=github&logoColor=white&style=flat"></a>
-  <br>
-  <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" height="30" src="https://img.shields.io/github/actions/workflow/status/ArioMoniri/NeoPaste/build-check.yml?label=build&labelColor=1f2937&logo=githubactions&logoColor=white&style=flat"></a>
-  <a href="#-install"><img alt="Homebrew cask" height="30" src="https://img.shields.io/badge/brew-neopaste-f59e0b?labelColor=1f2937&logo=homebrew&logoColor=white&style=flat"></a>
-  <img alt="macOS 13 or later, Apple silicon and Intel" height="30" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-8b5cf6?labelColor=1f2937&logo=apple&logoColor=white&style=flat">
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases"><img alt="Total downloads" height="39" src="https://img.shields.io/github/downloads/ArioMoniri/NeoPaste/total?label=total%20downloads&color=22c55e&logo=icloud&labelColor=1f2937&logoColor=white&style=flat"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/latest"><img alt="Latest release" height="39" src="https://img.shields.io/github/v/release/ArioMoniri/NeoPaste?label=latest%20release&color=14b8a6&logo=git&labelColor=1f2937&logoColor=white&style=flat"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/ArioMoniri/NeoPaste/stargazers"><img alt="GitHub stars" height="39" src="https://img.shields.io/github/stars/ArioMoniri/NeoPaste?label=github%20stars&color=eab308&logo=github&labelColor=1f2937&logoColor=white&style=flat"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ArioMoniri/NeoPaste/actions/workflows/build-check.yml"><img alt="Build" height="38" src="https://img.shields.io/github/actions/workflow/status/ArioMoniri/NeoPaste/build-check.yml?label=build&logo=githubactions&labelColor=1f2937&logoColor=white&style=flat"></a>
+  &nbsp;&nbsp;
+  <a href="#-install"><img alt="Homebrew cask" height="38" src="https://img.shields.io/badge/brew-neopaste-f59e0b?logo=homebrew&labelColor=1f2937&logoColor=white&style=flat"></a>
+  &nbsp;&nbsp;
+  <img alt="macOS 13 or later, Apple silicon and Intel" height="38" src="https://img.shields.io/badge/macOS_13+-Apple_silicon_%7C_Intel-8b5cf6?logo=apple&labelColor=1f2937&logoColor=white&style=flat">
 </p>
 
 <p align="center">

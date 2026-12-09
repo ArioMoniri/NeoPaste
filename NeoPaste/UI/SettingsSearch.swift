@@ -308,6 +308,9 @@ struct SettingsSearchField: NSViewRepresentable {
     @Binding var text: String
     /// Goes up each time ⌘F asks for the field.
     let focusRequest: Int
+    /// While a card covers Settings, the field gives up the keyboard and is disabled: its focus
+    /// ring is drawn by AppKit above SwiftUI and would show through the card.
+    let covered: Bool
     let onMove: (Int) -> Void
     let onSubmit: () -> Void
 
@@ -328,6 +331,8 @@ struct SettingsSearchField: NSViewRepresentable {
     func updateNSView(_ field: NSSearchField, context: Context) {
         context.coordinator.parent = self
         if field.stringValue != text { field.stringValue = text }
+        if covered, field.currentEditor() != nil { field.window?.makeFirstResponder(nil) }
+        field.isEnabled = !covered
         if context.coordinator.focusRequest != focusRequest {
             context.coordinator.focusRequest = focusRequest
             DispatchQueue.main.async { field.window?.makeFirstResponder(field) }

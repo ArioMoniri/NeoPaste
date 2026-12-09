@@ -139,7 +139,8 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 2) {
             // Room for the window buttons.
             Color.clear.frame(height: 38)
-            SettingsSearchField(text: $selection.query, focusRequest: focusSearch, onMove: moveHighlight, onSubmit: openHighlighted)
+            SettingsSearchField(text: $selection.query, focusRequest: focusSearch, covered: selection.sheet != nil,
+                                onMove: moveHighlight, onSubmit: openHighlighted)
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 6)
             if searching {
