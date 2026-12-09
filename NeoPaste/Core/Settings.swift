@@ -27,6 +27,7 @@ enum Keys {
     static let onboardingDone = "onboardingDone"
     static let recentFiles = "RecentFiles"
     static let lastTextFile = "lastTextFile"
+    static let fileBookmarks = "fileBookmarks"
     static let batchSubfolder = "batchSubfolder"
     static let batchAskFolder = "batchAskFolder"
     static let menuBarIcon = "menuBarIcon"
@@ -208,7 +209,7 @@ struct Prefs {
             Keys.batchDocument: BatchDocument.Kind.rtfd.rawValue,
             Keys.batchLabels: true,
             Keys.batchSkipRepeats: true,
-            Keys.batchIdle: BatchIdle.tenMinutes.rawValue,
+            Keys.batchIdle: BatchIdle.never.rawValue,
             Keys.rememberFormat: false,
             Keys.autoCheckUpdates: true
         ])
@@ -247,7 +248,7 @@ struct Prefs {
     }
     static var batchLabels: Bool { d.bool(forKey: Keys.batchLabels) }
     static var batchSkipRepeats: Bool { d.bool(forKey: Keys.batchSkipRepeats) }
-    static var batchIdle: BatchIdle { BatchIdle(rawValue: d.integer(forKey: Keys.batchIdle)) ?? .tenMinutes }
+    static var batchIdle: BatchIdle { BatchIdle(rawValue: d.integer(forKey: Keys.batchIdle)) ?? .never }
     static var rememberFormat: Bool { d.bool(forKey: Keys.rememberFormat) }
     /// Bundle identifiers of apps whose copies are never kept or auto-saved.
     static var excludedApps: [String] { d.stringArray(forKey: Keys.excludedApps) ?? [] }

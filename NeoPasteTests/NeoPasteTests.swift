@@ -35,8 +35,13 @@ struct SmartFormatTests {
 
     @Test func detectsTables() {
         #expect(SmartFormat.detect("a\tb\n1\t2")?.ext == "csv")
-        #expect(SmartFormat.detect("a,b\n1,2\n3,4")?.ext == "csv")
+        #expect(SmartFormat.detect("a,b,c\n1,2,3\n3,4,5")?.ext == "csv")
         #expect(SmartFormat.detect("Hello, world.\nThis is prose, mostly, really.") == nil)
+        // Two columns, or commas followed by words, are an address or prose.
+        #expect(SmartFormat.detect("a,b\n1,2\n3,4") == nil)
+        #expect(SmartFormat.detect("Jane Doe, Apt 4\n12 Main St, Springfield\nIL, USA") == nil)
+        #expect(SmartFormat.detect("red, green, blue\nsun, moon, stars\none, two, three") == nil)
+        #expect(SmartFormat.detect("id, age, score\n1, 36, 7\n2, 41, 9")?.ext == "csv")
     }
 
     @Test func plainTextStaysPlain() {
@@ -262,9 +267,9 @@ struct CodecTests {
         #expect(rows[1]["age"] is NSNull)
         #expect(throws: (any Error).self) { try TableCodec.json(from: "only one row") }
         // Offered for tables only, and used by the text encoder.
-        #expect(SmartFormat.formats(for: .text("a,b\n1,2\n3,4")).contains("json"))
+        #expect(SmartFormat.formats(for: .text("a,b,c\n1,2,3\n3,4,5")).contains("json"))
         #expect(!SmartFormat.formats(for: .text("plain words")).contains("json"))
-        let encoded = try TextCodec.encode(plain: "a,b\n1,2\n3,4", rich: nil, as: "json")
+        let encoded = try TextCodec.encode(plain: "a,b,c\n1,2,3\n3,4,5", rich: nil, as: "json")
         #expect((try JSONSerialization.jsonObject(with: encoded) as? [[String: Any]])?.count == 2)
     }
 
@@ -414,6 +419,7 @@ struct BatchDocumentTests {
         try document.add(.text("first <copy>"), app: "Safari", date: Date())
         try document.add(.image(png()), app: nil, date: Date())
         try document.add(.files([URL(fileURLWithPath: "/tmp/a b.txt")]), app: "Finder", date: Date())
+        try document.finish()
         #expect(document.count == 3)
         let html = try String(contentsOf: document.url, encoding: .utf8)
         #expect(html.contains("<pre>first &lt;copy&gt;</pre>"))
@@ -431,6 +437,7 @@ struct BatchDocumentTests {
         let document = BatchDocument(kind: .md, url: folder.appendingPathComponent("Run.md"), labels: false)
         try document.add(.text("note"), app: nil, date: Date())
         try document.add(.image(png()), app: nil, date: Date())
+        try document.finish()
         let markdown = try String(contentsOf: document.url, encoding: .utf8)
         #expect(markdown == "# Run\n\nnote\n\n---\n\n![Image 002.png](Run%20files/Image%20002.png)\n")
         #expect(FileManager.default.fileExists(atPath: document.assetsFolder.appendingPathComponent("Image 002.png").path))
@@ -443,14 +450,99 @@ struct BatchDocumentTests {
         let text = BatchDocument(kind: .txt, url: folder.appendingPathComponent("Run.txt"), labels: false)
         try text.add(.text("one"), app: nil, date: Date())
         try text.add(.image(png()), app: nil, date: Date())
+        try text.finish()
         #expect(try String(contentsOf: text.url, encoding: .utf8) == "one\n\n[Image 4×3]\n")
 
         let rich = BatchDocument(kind: .rtfd, url: folder.appendingPathComponent("Run.rtfd"), labels: true)
         try rich.add(.text("hello"), app: "Notes", date: Date())
         try rich.add(.image(png()), app: nil, date: Date())
+        try rich.finish()
         let contents = try FileManager.default.contentsOfDirectory(atPath: rich.url.path)
         #expect(contents.contains("TXT.rtf"))
         #expect(contents.contains("Image 002.png"))
+    }
+
+    @Test func takesInPicturesCopiedInFinder() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-batch-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let picture = folder.appendingPathComponent("shot.png")
+        try png().write(to: picture)
+        let note = folder.appendingPathComponent("note.txt")
+        try Data("hi".utf8).write(to: note)
+        #expect(try BatchPiece(.files([picture]), number: 3).asset?.name == "Image 003.png")
+        #expect(try BatchPiece(.files([note]), number: 1).asset == nil)
+        #expect(try BatchPiece(.files([picture, note]), number: 1).asset == nil)
+    }
+}
+
+@MainActor
+struct AppendTests {
+    private func file(_ name: String) -> URL { URL(fileURLWithPath: "/tmp/\(name)") }
+
+    @Test func choosesHowToAppend() {
+        #expect(FileSaver.appendKind(for: file("notes.txt")) == .text)
+        #expect(FileSaver.appendKind(for: file("notes.md")) == .text)
+        #expect(FileSaver.appendKind(for: file("main.swift")) == .text)
+        #expect(FileSaver.appendKind(for: file("data.csv")) == .table)
+        #expect(FileSaver.appendKind(for: file("letter.rtf")) == .rich)
+        #expect(FileSaver.appendKind(for: file("Run.rtfd")) == .rich)
+        for name in ["data.json", "page.html", "feed.xml", "icon.svg", "shot.png", "Report.pdf", "Makefile"] {
+            #expect(FileSaver.appendKind(for: file(name)) == .refused)
+        }
+        #expect(FileSaver.canAppend(.text("a"), to: file("notes.txt")))
+        #expect(!FileSaver.canAppend(.image(Data()), to: file("notes.txt")))
+        #expect(FileSaver.canAppend(.image(Data()), to: file("Run.rtfd")))
+        #expect(!FileSaver.canAppend(.image(Data()), to: file("letter.rtf")))
+        #expect(!FileSaver.canAppend(.text("a"), to: file("data.json")))
+    }
+
+    @Test func separatesAppendedText() {
+        #expect(FileSaver.appendix("b", table: false, fileEnd: "", header: nil) == "b")
+        #expect(FileSaver.appendix("b", table: false, fileEnd: "ne", header: nil) == "\n\nb")
+        #expect(FileSaver.appendix("b", table: false, fileEnd: "e\n", header: nil) == "\nb")
+        #expect(FileSaver.appendix("b", table: false, fileEnd: "\n\n", header: nil) == "b")
+    }
+
+    @Test func appendsRowsWithoutTheHeaderAgain() {
+        #expect(FileSaver.appendix("a,b,c\n4,5,6\n", table: true, fileEnd: "3\n", header: "a,b,c") == "4,5,6\n")
+        #expect(FileSaver.appendix("a\tb\tc\n7\t8\t9", table: true, fileEnd: "6", header: "a,b,c") == "\n7,8,9\n")
+        #expect(FileSaver.appendix("x,y,z", table: true, fileEnd: "", header: nil) == "x,y,z\n")
+        #expect(FileSaver.appendix("a,b,c", table: true, fileEnd: "3\n", header: "a,b,c") == "")
+    }
+
+    @Test func appendsToFiles() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("neopaste-append-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+
+        let csv = folder.appendingPathComponent("data.csv")
+        try Data("a,b,c\n1,2,3\n".utf8).write(to: csv)
+        try FileSaver.append("a,b,c\n4,5,6", to: csv)
+        #expect(try String(contentsOf: csv, encoding: .utf8) == "a,b,c\n1,2,3\n4,5,6\n")
+
+        let empty = folder.appendingPathComponent("empty.txt")
+        try Data().write(to: empty)
+        try FileSaver.append("first", to: empty)
+        #expect(try String(contentsOf: empty, encoding: .utf8) == "first")
+
+        let rtf = folder.appendingPathComponent("letter.rtf")
+        let start = NSAttributedString(string: "Dear Ada")
+        let data = try #require(start.rtf(from: NSRange(location: 0, length: start.length), documentAttributes: [:]))
+        try data.write(to: rtf)
+        try FileSaver.appendRich(.text("Thanks"), to: rtf)
+        let back = try NSAttributedString(url: rtf, options: [.documentType: NSAttributedString.DocumentType.rtf],
+                                          documentAttributes: nil)
+        #expect(back.string.hasPrefix("Dear Ada") && back.string.hasSuffix("Thanks"))
+    }
+
+    @Test func offersCSVForCopiedSpreadsheets() throws {
+        let table = NSAttributedString(string: "a\tb\n1\t2")
+        let rtf = try #require(table.rtf(from: NSRange(location: 0, length: table.length), documentAttributes: [:]))
+        #expect(Array(SmartFormat.formats(for: .richText(rtf)).prefix(2)) == ["csv", "json"])
+        let prose = NSAttributedString(string: "Just a sentence.")
+        let plain = try #require(prose.rtf(from: NSRange(location: 0, length: prose.length), documentAttributes: [:]))
+        #expect(!SmartFormat.formats(for: .richText(plain)).contains("csv"))
     }
 }
 

@@ -4,9 +4,11 @@
 //
 
 import AppKit
+import UniformTypeIdentifiers
 
 /// One file that a Batch Mode run fills with everything copied, in order: text, rich text,
-/// images, PDFs and file links. It is rewritten after every copy, so it can be opened mid-run.
+/// images, PDFs and file links. It is written soon after each copy, at most every 1.5 seconds,
+/// away from the main thread, and once more when the run ends.
 @MainActor
 final class BatchDocument {
     enum Kind: String, CaseIterable, Identifiable {
@@ -28,15 +30,24 @@ final class BatchDocument {
             case .txt: return "doc.plaintext"
             }
         }
+        /// Whether pictures and PDFs go into the document, rather than a note of their size.
+        var keepsPictures: Bool { self != .txt }
     }
 
     let kind: Kind
     let url: URL
     private(set) var count = 0
+    /// Called when writing the document in the background fails.
+    var onFailure: ((Error) -> Void)?
     private let title: String
     private let labels: Bool
     private var fragments: [String] = []
     private let rich = NSMutableAttributedString()
+    private var dirty = false
+    private var lastWrite = Date.distantPast
+    private var pendingWrite: Task<Void, Never>?
+    private static let queue = DispatchQueue(label: "NeoPaste.BatchDocument", qos: .utility)
+    private static let writeInterval: TimeInterval = 1.5
 
     init(kind: Kind, url: URL, labels: Bool) {
         self.kind = kind
@@ -50,33 +61,74 @@ final class BatchDocument {
         url.deletingLastPathComponent().appendingPathComponent("\(title) files", isDirectory: true)
     }
 
-    /// Adds `content` to the end and writes the document again.
+    /// Adds `content` to the end. The document is written shortly after.
     func add(_ content: ClipboardContent, app: String?, date: Date) throws {
         let piece = try BatchPiece(content, number: count + 1)
         let label = labels ? BatchRender.label(date: date, app: app) : nil
         switch kind {
         case .html:
             fragments.append(BatchRender.html(piece, label: label))
-            try Data(BatchRender.htmlDocument(title: title, fragments: fragments).utf8).write(to: url, options: .atomic)
         case .md:
             if let asset = piece.asset {
                 try FileManager.default.createDirectory(at: assetsFolder, withIntermediateDirectories: true)
                 try asset.data.write(to: assetsFolder.appendingPathComponent(asset.name), options: .atomic)
             }
             fragments.append(BatchRender.markdown(piece, label: label, assets: assetsFolder.lastPathComponent))
-            try Data(BatchRender.markdownDocument(title: title, fragments: fragments).utf8).write(to: url, options: .atomic)
         case .txt:
             fragments.append(BatchRender.plain(piece, label: label))
-            try Data(BatchRender.plainDocument(fragments: fragments).utf8).write(to: url, options: .atomic)
         case .rtfd:
             appendRich(piece, label: label)
-            let range = NSRange(location: 0, length: rich.length)
-            guard let wrapper = rich.rtfdFileWrapper(from: range, documentAttributes: [.documentType: NSAttributedString.DocumentType.rtfd]) else {
-                throw SaveError.conversionFailed
-            }
-            try wrapper.write(to: url, options: .atomic, originalContentsURL: nil)
         }
         count += 1
+        scheduleWrite()
+    }
+
+    /// Writes whatever is still waiting and returns once it is on disk. For the end of a run.
+    func finish() throws {
+        pendingWrite?.cancel()
+        pendingWrite = nil
+        guard dirty else {
+            Self.queue.sync {} // Waits for a write already under way.
+            return
+        }
+        dirty = false
+        let snapshot = self.snapshot, url = self.url
+        try Self.queue.sync { try snapshot.write(to: url) }
+    }
+
+    private func scheduleWrite() {
+        dirty = true
+        guard pendingWrite == nil else { return }
+        let wait = max(0, Self.writeInterval - Date().timeIntervalSince(lastWrite))
+        pendingWrite = Task { [weak self] in
+            if wait > 0 { try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
+            guard !Task.isCancelled, let self else { return }
+            self.pendingWrite = nil
+            self.writeInBackground()
+        }
+    }
+
+    private func writeInBackground() {
+        dirty = false
+        lastWrite = Date()
+        let snapshot = self.snapshot, url = self.url
+        Self.queue.async {
+            do {
+                try snapshot.write(to: url)
+            } catch {
+                Task { @MainActor in self.onFailure?(error) }
+            }
+        }
+    }
+
+    /// The document as it is now, for the writing queue to use while new copies arrive.
+    private var snapshot: BatchSnapshot {
+        switch kind {
+        case .html: return .html(title: title, fragments: fragments)
+        case .md: return .markdown(title: title, fragments: fragments)
+        case .txt: return .plain(fragments: fragments)
+        case .rtfd: return .rtfd(NSAttributedString(attributedString: rich))
+        }
     }
 
     private func appendRich(_ piece: BatchPiece, label: String?) {
@@ -104,6 +156,31 @@ final class BatchDocument {
                 attributes[.link] = file
                 rich.append(NSAttributedString(string: file.path, attributes: attributes))
             }
+        }
+    }
+}
+
+/// A batch document's contents at one moment, written away from the main thread.
+enum BatchSnapshot {
+    case html(title: String, fragments: [String])
+    case markdown(title: String, fragments: [String])
+    case plain(fragments: [String])
+    case rtfd(NSAttributedString)
+
+    func write(to url: URL) throws {
+        switch self {
+        case .html(let title, let fragments):
+            try Data(BatchRender.htmlDocument(title: title, fragments: fragments).utf8).write(to: url, options: .atomic)
+        case .markdown(let title, let fragments):
+            try Data(BatchRender.markdownDocument(title: title, fragments: fragments).utf8).write(to: url, options: .atomic)
+        case .plain(let fragments):
+            try Data(BatchRender.plainDocument(fragments: fragments).utf8).write(to: url, options: .atomic)
+        case .rtfd(let rich):
+            let range = NSRange(location: 0, length: rich.length)
+            guard let wrapper = rich.rtfdFileWrapper(from: range, documentAttributes: [.documentType: NSAttributedString.DocumentType.rtfd]) else {
+                throw SaveError.conversionFailed
+            }
+            try wrapper.write(to: url, options: .atomic, originalContentsURL: nil)
         }
     }
 }
@@ -138,9 +215,25 @@ enum BatchPiece {
         case .pdf(let data):
             self = .pdf(Asset(name: String(format: "Document %03d.pdf", number), data: data, mime: "application/pdf"))
         case .files(let urls):
-            self = .files(urls)
+            // One picture or PDF copied in Finder goes in itself, like a copied image would.
+            if urls.count == 1, let inline = Self.inline(urls[0], number: number) {
+                self = inline
+            } else {
+                self = .files(urls)
+            }
         case .empty:
             throw SaveError.conversionFailed
+        }
+    }
+
+    /// The image or PDF in `file`, or nil for any other file or one that can't be read.
+    private static func inline(_ file: URL, number: Int) -> BatchPiece? {
+        guard let type = (try? file.resourceValues(forKeys: [.contentTypeKey]))?.contentType,
+              type.conforms(to: .image) || type.conforms(to: .pdf),
+              let content = try? FileReader.content(of: file) else { return nil }
+        switch content {
+        case .image, .pdf: return try? BatchPiece(content, number: number)
+        default: return nil
         }
     }
 
@@ -219,9 +312,11 @@ enum BatchRender {
     }
 
     static func htmlDocument(title: String, fragments: [String]) -> String {
-        """
+        let language = Locale.current.language.languageCode?.identifier ?? "en"
+        let count = fragments.count == 1 ? String(localized: "1 item") : String(localized: "\(fragments.count) items")
+        return """
         <!DOCTYPE html>
-        <html lang="en"><head><meta charset="utf-8">
+        <html lang="\(language)"><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="generator" content="NeoPaste">
         <title>\(escape(title))</title>
@@ -239,7 +334,7 @@ enum BatchRender {
         </style></head>
         <body>
         <h1>\(escape(title))</h1>
-        <p class="count">\(fragments.count) \(fragments.count == 1 ? "item" : "items")</p>
+        <p class="count">\(escape(count))</p>
         \(fragments.joined())</body></html>
 
         """
