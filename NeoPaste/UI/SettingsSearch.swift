@@ -489,9 +489,9 @@ struct RevealsSettings: ViewModifier {
             // A grouped form only builds the rows near what is on screen, and scrolling to a row not built yet
             // does nothing. So it steps down through the rows above the target, each one building the next.
             let rows = SettingsItem.allCases.filter { $0.tab == tab && $0.anchor == $0 }
-            for row in rows.prefix(while: { $0 != target.item.anchor }) {
+            for row in rows.prefix(while: { $0 != target.item.anchor }) + [target.item.anchor] {
                 proxy.scrollTo(row, anchor: .bottom)
-                try? await Task.sleep(nanoseconds: 16_000_000)
+                try? await Task.sleep(nanoseconds: 30_000_000)
             }
             withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
                 proxy.scrollTo(target.item.anchor, anchor: .center)
