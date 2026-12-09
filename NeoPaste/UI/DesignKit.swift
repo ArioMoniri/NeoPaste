@@ -48,13 +48,8 @@ extension View {
     }
 
     /// `onChange` that works on macOS 13 and avoids the deprecated form on 14+.
-    @ViewBuilder
     func onChangeCompat<Value: Equatable>(of value: Value, _ action: @escaping (Value) -> Void) -> some View {
-        if #available(macOS 14.0, *) {
-            onChange(of: value) { _, new in action(new) }
-        } else {
-            onChange(of: value, perform: action)
-        }
+        modifier(OnChangeCompat(value: value, action: action))
     }
 
     /// SF Symbol swaps animate with the replace effect on macOS 14+, and cross-fade before that.
@@ -234,5 +229,20 @@ struct SheetCloseButton: View {
         .animation(Motion.quick, value: hovering)
         .help(String(localized: "Close"))
         .accessibilityLabel(Text("Close"))
+    }
+}
+
+/// A modifier rather than an `if` on the view itself: a form row built from an `if` loses the `id`
+/// that Settings search scrolls to.
+private struct OnChangeCompat<Value: Equatable>: ViewModifier {
+    let value: Value
+    let action: (Value) -> Void
+
+    func body(content: Content) -> some View {
+        if #available(macOS 14.0, *) {
+            content.onChange(of: value) { _, new in action(new) }
+        } else {
+            content.onChange(of: value, perform: action)
+        }
     }
 }
