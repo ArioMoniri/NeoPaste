@@ -1,1 +1,1 @@
-Save your clipboard as a file
+Save clipboard as a file

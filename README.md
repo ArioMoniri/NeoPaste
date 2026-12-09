@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/media/header.png" alt="NeoPaste" width="100%">
+  <img src="docs/media/header.png" alt="NeoPaste – save the clipboard as a file on your Mac with one shortcut" width="100%">
 </p>
 
-<h3 align="center">Save whatever is on your clipboard as a file, with one shortcut.</h3>
+<h1 align="center">NeoPaste: save the clipboard as a file on your Mac</h1>
+
+<h3 align="center">Paste whatever you copied straight into a file on macOS with one shortcut: text, code, screenshots, tables, links and files.</h3>
 
 <p align="center">
   <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.8.5/NeoPaste-1.8.5.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="48"></a>
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="Formatted text is saved as a file with Shift-Command-S, a copied table is saved as JSON from the menu bar, then an image is rotated in Review and Edit and saved" width="860">
+  <img src="docs/media/demo.gif" alt="On a Mac, formatted text is saved as a file with a keyboard shortcut, a copied table is saved as JSON from the menu bar, then a screenshot is rotated in Review and Edit and saved as PNG" width="860">
 </p>
 
 <p align="center">
@@ -28,18 +30,20 @@
 </p>
 
 <p align="center">
-  <a href="#what-it-does">What it does</a> ·
+  <a href="#save-the-clipboard-as-a-file-on-mac">What it does</a> ·
   <a href="#install">Install</a> ·
-  <a href="#use">Use</a> ·
+  <a href="#how-to-paste-the-clipboard-into-a-file">Use</a> ·
   <a href="#settings">Settings</a> ·
-  <a href="#automation">Automation</a> ·
-  <a href="#permissions-and-privacy">Permissions and privacy</a> ·
+  <a href="#automation-shortcuts-terminal-pbpaste-to-file-and-urls">Automation</a> ·
+  <a href="#how-neopaste-compares">Compare</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#permissions-and-privacy">Privacy</a> ·
   <a href="#build-from-source">Build</a>
 </p>
 
-## What it does
+## Save the clipboard as a file on Mac
 
-You copied something and you want it as a file. Normally that means opening an app, pasting, and going through a save dialog. With NeoPaste you press **⇧⌘S**: the file is written to your folder and a small confirmation appears at the top of the screen.
+NeoPaste is a free menu-bar app for macOS 13 and later that saves the clipboard as a file. Copy anything, press **⌃⌥⌘V**, and NeoPaste writes it to your folder in the right format (a `.png` for a screenshot, `.csv` for a table, `.txt` or `.md` for text, `.json` for JSON, `.webloc` for a link) and shows a small confirmation at the top of the screen. No app to open, no save dialog. It does on a Mac what Paste Into File or the “paste as file” part of PowerToys Advanced Paste do on Windows, and it handles what `pbpaste > file` cannot: images, rich text and copied files.
 
 NeoPaste looks at what you copied and picks the file type:
 
@@ -61,7 +65,7 @@ NeoPaste looks at what you copied and picks the file type:
 
 ```mermaid
 flowchart LR
-    A["Copy anything<br/>⌘C"] --> B["Press ⇧⌘S"]
+    A["Copy anything<br/>⌘C"] --> B["Press ⌃⌥⌘V"]
     B --> C{"What is it?"}
     C -->|text or code| D[".txt .md .py .swift …"]
     C -->|image| E[".png .jpg .heic .pdf …"]
@@ -84,7 +88,7 @@ Requires macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ### Download
 
-[**Download NeoPaste 1.5.0 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.8.5/NeoPaste-1.8.5.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
+[**Download NeoPaste 1.8.5 (DMG)**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.8.5/NeoPaste-1.8.5.dmg), open it, and drag NeoPaste onto Applications. The app is signed and notarized, and it updates itself from then on.
 
 <details>
 <summary><b>Which Macs it runs on</b> — macOS 13 to 26, Apple silicon and Intel</summary>
@@ -109,17 +113,17 @@ On macOS 26 the app uses Liquid Glass. On macOS 13–15 it uses the standard sys
 Each release has a `.sha256` file next to the DMG. With both in the same folder:
 
 ```bash
-shasum -a 256 -c NeoPaste-1.5.0.dmg.sha256
+shasum -a 256 -c NeoPaste-1.8.5.dmg.sha256
 ```
 
 ```text
-NeoPaste-1.5.0.dmg: OK
+NeoPaste-1.8.5.dmg: OK
 ```
 
 To confirm the app is signed and notarized:
 
 ```bash
-spctl --assess --type open --context context:primary-signature -v NeoPaste-1.5.0.dmg
+spctl --assess --type open --context context:primary-signature -v NeoPaste-1.8.5.dmg
 ```
 
 </details>
@@ -145,11 +149,13 @@ brew uninstall --cask neopaste
 
 Waiting for Apple’s review; the button above will link to the store once it is approved. The store version is sandboxed and is updated by the App Store.
 
-## Use
+## How to paste the clipboard into a file
 
 1. Copy anything.
-2. Press **⇧⌘S**. You can pick a different shortcut on first launch or in Settings.
+2. Press **⌃⌥⌘V**. You can pick a different shortcut on first launch or in Settings. A shortcut you set in an earlier version is kept.
 3. Click the confirmation to show the file in Finder.
+
+You can also right-click a folder in Finder and choose Services → **Save Clipboard Here**.
 
 Everything else is in the menu-bar menu:
 
@@ -157,13 +163,25 @@ Everything else is in the menu-bar menu:
 | --- | --- |
 | Save Now | Save in the usual format. Hold **⌥** while choosing it to pick the place, **⇧** to review first. |
 | Save As | Choose the format for this one save. For an image this includes the text in it, as a `.txt` file. |
-| Review and Edit | Rotate, flip, crop or resize an image, edit text, then name the file and pick the format. |
-| Append to last text file | Add the copied text to the file you saved before. |
-| Replace last save | Write the clipboard over the file you saved last, keeping its name and place. |
+| Review and Edit | Rotate, flip, crop or resize an image, edit text, then name the file and pick the format. You can also drag the clipboard out of the window as a file, into Finder or another app. |
+| Append | Add the copied text to the end of a text file: the one you saved last, or any file you pick. |
+| Replace | Write the clipboard over a file, keeping its name and place: the one you saved last, or any file you pick. The old version goes to the Trash, so you can get it back. |
 | Copy a File’s Contents | The reverse of a save: put a file’s text, image or PDF on the clipboard. |
-| Batch Mode | Save every copy automatically, each as its own file in a dated folder, or all of them into one document that grows as you copy. **Start Batch Mode Into** picks the way for one run. Two shortcuts can be set: one that follows Settings and one that always collects into a document. |
+| Batch Mode | Save every copy automatically, each as its own file in a dated folder, or all of them into one document that grows as you copy. It runs until you stop it. **Start Batch Mode Into** picks the way for one run. Two shortcuts can be set: one that follows Settings and one that always collects into a document. |
 | Pause | Stop adding copies to Recent Copies and stop Batch Mode saving, until you switch it back. |
 | Recent Saves | Reopen something you saved. |
+
+### Save a screenshot from the clipboard
+
+macOS copies a screenshot to the clipboard when you add Control: **⌃⇧⌘4** for an area, **⌃⇧⌘3** for the whole screen. Press **⌃⌥⌘V** next and NeoPaste saves it as a `.png` in your folder. Use **Save As** to pick JPEG, HEIC, TIFF, GIF, BMP, PDF or ICO, or to save the text in the image as a `.txt` file. **Review and Edit** lets you crop, rotate or resize it first. From Terminal:
+
+```bash
+screencapture -c -i && neopaste save --format png
+```
+
+### Without the menu-bar icon
+
+You can turn the icon off in Settings → General and work with the keyboard shortcuts alone. To get back to Settings, open NeoPaste again from Applications or Spotlight.
 
 ## Settings
 
@@ -175,8 +193,8 @@ Everything else is in the menu-bar menu:
 | Images | Format, quality for JPEG and HEIC, and a maximum size. |
 | Text | Plain text, Markdown, RTF, HTML or PDF; smart formats can be switched off. |
 | After saving | Leave the clipboard, put the saved file on it, or clear it. Optionally open the file. |
-| Batch Mode | A file per copy or one document (rich text with images, web page, Markdown or plain text); label copies with time and app; skip repeats; save everything or only text, images or files; ask for a folder; stop after 10 min, 30 min, an hour or never. |
-| Menu-bar icon | Always the same, or showing what is on the clipboard. |
+| Batch Mode | A file per copy or one document (rich text with images, web page, Markdown or plain text); label copies with time and app; skip repeats; save everything or only text, images or files; ask for a folder. It runs until you stop it, or it can stop by itself after 10 minutes, 30 minutes or an hour without a copy. |
+| Menu-bar icon | Always the same, or showing what is on the clipboard. It can be turned off (Settings → General). |
 | Formats | Optionally remember the format you picked last for images and for text. |
 | Apps to ignore | Copies made in these apps are never kept or auto-saved (Settings → Privacy). |
 | Language | English, French, German, Spanish and Turkish, following the language of your Mac. |
@@ -191,7 +209,7 @@ Link_2026-12-06_17.12.18.webloc
 
 A save never overwrites an existing file.
 
-## Automation
+## Automation: Shortcuts, Terminal (pbpaste to file) and URLs
 
 There are four ways to drive NeoPaste without the menu:
 
@@ -202,7 +220,7 @@ There are four ways to drive NeoPaste without the menu:
 | URLs | `neopaste://save`, `neopaste://replace`, `neopaste://copy`, `neopaste://batch`, `neopaste://pause` |
 | Finder services | Right-click a folder → Services → **Save Clipboard Here**; a file → **Copy Contents to Clipboard** |
 
-The command-line tool ships inside the app. Homebrew links it for you; otherwise Settings → Shortcuts → **Copy Install Command** gives you the one line to run.
+The `neopaste` command works like `pbpaste > file`, but it also saves images, rich text and copied files. It ships inside the app. Homebrew links it for you; otherwise Settings → Shortcuts → **Copy Install Command** gives you the one line to run.
 
 ```bash
 neopaste save --format md
@@ -212,11 +230,63 @@ neopaste save --format md
 git diff | neopaste save - --to ~/Desktop
 ```
 
-```bash
-screencapture -c -i && neopaste save --format png
-```
-
 Full reference: [docs/AUTOMATION.md](docs/AUTOMATION.md).
+
+## How NeoPaste compares
+
+| | NeoPaste | `pbpaste > file` | Preview → New from Clipboard | PowerToys Advanced Paste | Paste Into File | clipboard-to-file (web) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Platform | macOS 13+ | macOS (built in) | macOS (built in) | Windows | Windows | Browser |
+| Text and code | Yes, file type picked from the content | Plain text (or RTF) | No | Yes (.txt, .html) | Yes | Yes |
+| Images and screenshots | PNG, JPEG, HEIC, TIFF, GIF, BMP, PDF, ICO | No | Yes, then Save | Yes (.png) | Yes | Depends on the site |
+| Tables, links, contacts, events | .csv or .json, .webloc, .vcf, .ics | No | No | No | CSV, URL | Depends on the site |
+| Copied files | A copy, a .zip or a folder | No | No | No | Yes | No |
+| Save with one key | Yes (⌃⌥⌘V), no dialog | With a script | No | From its paste menu | Yes | No |
+| Save every copy automatically | Batch Mode | No | No | No | Batch mode | No |
+| Append to or replace a file | Yes, any file you pick | `>>` and `>`, text only | No | No | Yes | No |
+| Scriptable | Shortcuts, command line, URLs, Finder services | Yes | No | No | Command line | No |
+| Content stays on your computer | Yes | Yes | Yes | Yes, except the optional AI paste | Yes | Depends on the site |
+| Price and license | Free; source available (PolyForm Noncommercial) | Free | Free | Free, MIT | Free, MIT | Depends on the site |
+
+On Windows, Paste Into File and PowerToys Advanced Paste are good choices. NeoPaste is for people who want that on a Mac.
+
+## FAQ
+
+### How do I save the clipboard as a file on a Mac?
+
+Install NeoPaste, copy something, and press ⌃⌥⌘V. The clipboard is saved as a file in Downloads (or a folder you choose), named like `Text_2026-12-06_17.12.12.txt`. Without an app, `pbpaste > note.txt` in Terminal saves copied text, and Preview → File → New from Clipboard opens a copied image that you can then save.
+
+### How do I paste into a file on a Mac, like Paste Into File on Windows?
+
+Right-click a folder in Finder and choose Services → Save Clipboard Here, or press ⌃⌥⌘V to save into your save folder. The direct-download version can also save into the frontmost Finder window.
+
+### Is there a PowerToys Advanced Paste alternative for Mac?
+
+Yes: PowerToys is Windows-only, and NeoPaste covers its “paste as file” part on macOS. Text becomes .txt, .md, .rtf, .html or .pdf, an image becomes .png or another image format, and a table becomes .csv or .json. NeoPaste has no AI transforms.
+
+### How do I use pbpaste to save to a file, including images?
+
+`pbpaste > file.txt` only handles text, so use NeoPaste’s command-line tool: `neopaste save` writes whatever is on the clipboard, images included, and `neopaste save --format png` or `--format md` picks the type. `some-command | neopaste save -` puts standard input on the clipboard and then saves it.
+
+### How do I save a screenshot from the clipboard on a Mac?
+
+Take it with ⌃⇧⌘4 so it goes to the clipboard, then press ⌃⌥⌘V. It is saved as PNG unless you choose another format.
+
+### Can I add the clipboard to a file I already have?
+
+Yes. Append adds the copied text to the end of a text file, and Replace writes the clipboard over a file: the one you saved last, or any file you pick. Replace moves the old version to the Trash first.
+
+### Can it save every copy automatically?
+
+Yes. Batch Mode saves each copy as its own file in a dated folder, or collects all of them into one growing document (rich text with images, web page, Markdown or plain text). It runs until you stop it; an automatic stop after a quiet period is optional.
+
+### Does my clipboard leave my Mac?
+
+No. There is no account and no analytics. Recent copies are kept in memory only, and copies marked secret by password managers are never kept or saved.
+
+### Which Macs does it run on?
+
+macOS 13 Ventura through macOS 26 Tahoe, on Apple silicon and Intel.
 
 ## Permissions and privacy
 
@@ -287,7 +357,7 @@ How releases, the DMG and the App Store upload are produced: [packaging/README.m
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md) |
 | Getting help | [SUPPORT.md](SUPPORT.md) |
 | Reporting a vulnerability | [SECURITY.md](SECURITY.md) |
-| Website | [neopaste.replit.app](https://neopaste.replit.app/) |
+| Website | [ariomoniri.github.io/NeoPaste](https://ariomoniri.github.io/NeoPaste/) |
 
 ## License
 

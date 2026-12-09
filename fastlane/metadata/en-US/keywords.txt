@@ -1,1 +1,1 @@
-clipboard,paste,save,file,screenshot,snippet,pasteboard,markdown,json,csv,heic,png,pdf,menu bar
+paste into file,pbpaste,screenshot,snippet,markdown,json,csv,png,heic,pdf,ocr,batch,append,menu bar

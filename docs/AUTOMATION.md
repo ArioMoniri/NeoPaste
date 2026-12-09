@@ -1,3 +1,8 @@
+---
+title: NeoPaste automation – save the clipboard to a file from Terminal, Shortcuts and URLs
+description: Use the neopaste command (a pbpaste to file that also handles images), Shortcuts actions, neopaste:// URLs and Finder services to save the Mac clipboard as a file.
+---
+
 # Automation
 
 NeoPaste can be driven without its menu in four ways. They all do the same thing as the matching menu item, and they start NeoPaste if it is not running.
