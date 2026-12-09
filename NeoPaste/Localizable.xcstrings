@@ -85,30 +85,30 @@
         }
       }
     },
-    "%@ put the icon in its Hidden section. Drag NeoPaste to the Visible section in %@’s layout, and it stays in view from then on.": {
+    "%@ put the icon in its Hidden section. In %@’s settings, open %@ and drag NeoPaste up to the items that are shown. It stays in view from then on.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ hat das Symbol in seinen Bereich „Ausgeblendet“ gelegt. Zieh NeoPaste im Layout von %2$@ in den Bereich „Sichtbar“, dann bleibt es ab sofort zu sehen."
+            "value": "%1$@ hat das Symbol in seinen Bereich „Ausgeblendet“ gelegt. Öffne in den Einstellungen von %2$@ den Bereich „%3$@“ und zieh NeoPaste zu den angezeigten Symbolen. Danach bleibt es zu sehen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ puso el icono en su sección Ocultos. Arrastra NeoPaste a la sección Visibles en la disposición de %2$@ y seguirá a la vista desde entonces."
+            "value": "%1$@ puso el icono en su sección Ocultos. En los ajustes de %2$@, abre «%3$@» y arrastra NeoPaste a los elementos que se muestran. Seguirá a la vista desde entonces."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ a placé l’icône dans sa section Masqués. Faites glisser NeoPaste vers la section Visibles dans la disposition de %2$@ : il restera visible ensuite."
+            "value": "%1$@ a placé l’icône dans sa section Masqués. Dans les réglages de %2$@, ouvrez « %3$@ » et faites glisser NeoPaste vers les éléments affichés. Il restera visible ensuite."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ simgeyi Gizli bölümüne koydu. %2$@ düzeninde NeoPaste’i Görünür bölümüne sürükleyin; o andan itibaren görünür kalır."
+            "value": "%1$@ simgeyi Gizli bölümüne koydu. %2$@ ayarlarında “%3$@” bölümünü açın ve NeoPaste’i gösterilen öğelerin yanına sürükleyin. O andan itibaren görünür kalır."
           }
         }
       }
