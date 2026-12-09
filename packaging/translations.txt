@@ -34,7 +34,7 @@ Atajo de «%@»
 %lld archivos
 %lld dosya
 = %lld items
-%lld Objekte
+%lld Einträge
 %lld éléments
 %lld elementos
 %lld öğe
@@ -54,7 +54,7 @@ yüzde %lld
 1 archivo
 1 dosya
 = 1 item
-1 Objekt
+1 Eintrag
 1 élément
 1 elemento
 1 öğe
@@ -388,16 +388,26 @@ Inhalt von %@ kopiert
 Contenu de %@ copié
 Contenido de %@ copiado
 %@ içeriği kopyalandı
-= Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself.
-Kopien, die entstehen, während eine dieser Apps im Vordergrund ist, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Manuelles Sichern bleibt möglich.
-Les copies faites lorsqu’une de ces apps est au premier plan ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Vous pouvez toujours les enregistrer vous-même.
-Las copias hechas mientras una de estas apps está en primer plano no se añaden a Copias recientes y el modo Lote no las guarda. Puedes guardarlas tú igualmente.
-Bu uygulamalardan biri öndeyken yapılan kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Yine de kendiniz kaydedebilirsiniz.
+= Copies made while one of these apps is in front are not added to Recent Copies and Batch Mode does not save them. You can still save them yourself. Copies from an iPhone or iPad through Universal Clipboard are not affected.
+Kopien, die entstehen, während eine dieser Apps im Vordergrund ist, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Manuelles Sichern bleibt möglich. Kopien, die per universeller Zwischenablage von einem iPhone oder iPad kommen, sind nicht betroffen.
+Les copies faites lorsqu’une de ces apps est au premier plan ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Vous pouvez toujours les enregistrer vous-même. Les copies venues d’un iPhone ou d’un iPad par le presse-papiers universel ne sont pas concernées.
+Las copias hechas mientras una de estas apps está en primer plano no se añaden a Copias recientes y el modo Lote no las guarda. Puedes guardarlas tú igualmente. Las copias que llegan de un iPhone o iPad mediante el Portapapeles Universal no se ven afectadas.
+Bu uygulamalardan biri öndeyken yapılan kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Yine de kendiniz kaydedebilirsiniz. Evrensel Pano ile iPhone veya iPad’den gelen kopyalar bundan etkilenmez.
 = Copies marked as secret by password managers are never kept or auto-saved.
 Kopien, die Passwortmanager als geheim kennzeichnen, werden nie behalten oder automatisch gesichert.
 Les copies marquées comme secrètes par les gestionnaires de mots de passe ne sont jamais gardées ni enregistrées automatiquement.
 Las copias que los gestores de contraseñas marcan como secretas nunca se conservan ni se guardan automáticamente.
 Parola yöneticilerinin gizli olarak işaretlediği kopyalar asla saklanmaz veya otomatik kaydedilmez.
+= Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.
+Kopien, die wie ein Einmalcode aus Nachrichten oder Mail, eine Kartennummer, ein API-Schlüssel oder ein privater Schlüssel aussehen, werden nicht zu „Letzte Kopien“ hinzugefügt und vom Stapelmodus nicht gesichert. Das Menü zeigt sie trotzdem an, und Sichern funktioniert weiterhin.
+Les copies qui ressemblent à un code à usage unique de Messages ou Mail, à un numéro de carte, à une clé d’API ou à une clé privée ne sont pas ajoutées aux copies récentes et le mode Lot ne les enregistre pas. Le menu les affiche toujours et Enregistrer fonctionne toujours.
+Las copias que parecen un código de un solo uso de Mensajes o Mail, un número de tarjeta, una clave de API o una clave privada no se añaden a Copias recientes y el modo Lote no las guarda. El menú las sigue mostrando y Guardar sigue funcionando.
+Mesajlar veya Mail’den gelen tek kullanımlık kod, kart numarası, API anahtarı ya da özel anahtar gibi görünen kopyalar Son Kopyalar’a eklenmez ve Toplu Mod bunları kaydetmez. Menü bunları yine gösterir ve Kaydet yine çalışır.
+= Copies that look like codes, keys or card numbers are not kept or auto-saved either.
+Kopien, die wie Codes, Schlüssel oder Kartennummern aussehen, werden ebenfalls nicht behalten oder automatisch gesichert.
+Les copies qui ressemblent à des codes, des clés ou des numéros de carte ne sont pas non plus gardées ni enregistrées automatiquement.
+Las copias que parecen códigos, claves o números de tarjeta tampoco se conservan ni se guardan automáticamente.
+Kod, anahtar veya kart numarası gibi görünen kopyalar da saklanmaz veya otomatik kaydedilmez.
 = Copy
 Kopieren
 Copier
@@ -598,11 +608,6 @@ Ordner mit Kopien
 Dossier de copies
 Carpeta de copias
 Kopyalar Klasörü
-= For example png, jpg, pdf, txt or md. Leave empty for the usual format.
-Zum Beispiel png, jpg, pdf, txt oder md. Leer lassen für das übliche Format.
-Par exemple png, jpg, pdf, txt ou md. Laissez vide pour le format habituel.
-Por ejemplo png, jpg, pdf, txt o md. Déjalo vacío para el formato habitual.
-Örneğin png, jpg, pdf, txt veya md. Olağan biçim için boş bırakın.
 = Forget These Copies
 Diese Kopien vergessen
 Oublier ces copies
@@ -783,6 +788,11 @@ Längste Seite
 Côté le plus long
 Lado más largo
 En uzun kenar
+= Looks like a code or key, not saved
+Sieht nach einem Code oder Schlüssel aus, nicht gesichert
+Ressemble à un code ou une clé, non enregistré
+Parece un código o una clave, no se ha guardado
+Kod veya anahtar gibi görünüyor, kaydedilmedi
 = Lower quality makes smaller files.
 Geringere Qualität ergibt kleinere Dateien.
 Une qualité plus basse donne des fichiers plus petits.
@@ -813,11 +823,6 @@ NeoPaste-Einstellungen
 Réglages de NeoPaste
 Ajustes de NeoPaste
 NeoPaste Ayarları
-= NeoPaste adds its own actions to the Shortcuts app: save the clipboard as a file, copy a file’s contents, and switch Batch Mode.
-NeoPaste ergänzt die Kurzbefehle-App um eigene Aktionen: Zwischenablage als Datei sichern, Inhalt einer Datei kopieren und Stapelmodus umschalten.
-NeoPaste ajoute ses propres actions à l’app Raccourcis : enregistrer le presse-papiers dans un fichier, copier le contenu d’un fichier et basculer le mode Lot.
-NeoPaste añade sus propias acciones a la app Atajos: guardar el portapapeles como archivo, copiar el contenido de un archivo y cambiar el modo Lote.
-NeoPaste, Kestirmeler uygulamasına kendi eylemlerini ekler: panoyu dosya olarak kaydetme, bir dosyanın içeriğini kopyalama ve Toplu Mod’u değiştirme.
 = NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.
 NeoPaste fragt nur dann nach einer Berechtigung, wenn die Funktion eingeschaltet wird, die sie braucht. Bedienungshilfen oder Festplattenvollzugriff sind nie nötig.
 NeoPaste ne demande une autorisation que lorsque vous activez la fonction qui en a besoin. Il n’a jamais besoin de l’accessibilité ni de l’accès complet au disque.
@@ -1398,6 +1403,11 @@ Einstellungen …
 Réglages…
 Ajustes…
 Ayarlar…
+= Share Last Save
+Zuletzt Gesichertes teilen
+Partager le dernier enregistrement
+Compartir lo último guardado
+Son Kaydı Paylaş
 = Shell Script
 Shell-Skript
 Script shell
@@ -1433,6 +1443,11 @@ Karşılama kılavuzunu yeniden göster
 Passer
 Omitir
 Atla
+= Skip codes, keys and card numbers
+Codes, Schlüssel und Kartennummern überspringen
+Ignorer les codes, clés et numéros de carte
+Omitir códigos, claves y números de tarjeta
+Kodları, anahtarları ve kart numaralarını atla
 = Smaller
 Kleiner
 Plus petit
@@ -1703,6 +1718,11 @@ Mit dem Kurzbefehl
 Avec le raccourci
 Con el atajo
 Kısayolla
+= You can turn this off in Settings → Privacy.
+Das lässt sich unter Einstellungen → Datenschutz ausschalten.
+Vous pouvez désactiver ceci dans Réglages → Confidentialité.
+Puedes desactivarlo en Ajustes → Privacidad.
+Bunu Ayarlar → Gizlilik’ten kapatabilirsiniz.
 = Your data
 Deine Daten
 Vos données
@@ -1863,16 +1883,6 @@ Alles, was du kopierst, landet in einem Dokument.
 Tout ce que vous copiez va dans un seul document.
 Todo lo que copias va a un solo documento.
 Kopyaladığınız her şey tek bir belgeye girer.
-= 1 item
-1 Eintrag
-1 élément
-1 elemento
-1 öğe
-= %lld items
-%lld Einträge
-%lld éléments
-%lld elementos
-%lld öğe
 = Batch finished — %@ in %@
 Stapel beendet — %1$@ in %2$@
 Lot terminé — %1$@ dans %2$@
@@ -2608,3 +2618,138 @@ Ein Link oder Skript möchte, dass NeoPaste %@ ändert.
 Un lien ou un script demande à NeoPaste de modifier %@.
 Un enlace o script pidió a NeoPaste cambiar %@.
 Bir bağlantı veya betik, NeoPaste’ten %@ dosyasını değiştirmesini istedi.
+= Pause NeoPaste
+NeoPaste pausieren
+Mettre NeoPaste en pause
+Pausar NeoPaste
+NeoPaste’i Duraklat
+= Pauses or resumes Recent Copies and Batch Mode. While paused, NeoPaste keeps nothing you copy.
+Pausiert „Letzte Kopien“ und den Stapelmodus oder setzt sie fort. Während der Pause behält NeoPaste nichts, was kopiert wird.
+Met en pause ou reprend les copies récentes et le mode Lot. Pendant la pause, NeoPaste ne garde rien de ce que vous copiez.
+Pausa o reanuda Copias recientes y el modo Lote. Mientras está en pausa, NeoPaste no guarda nada de lo que copies.
+Son Kopyalar’ı ve Toplu Mod’u duraklatır veya sürdürür. Duraklatıldığında NeoPaste kopyaladığınız hiçbir şeyi saklamaz.
+= Paused
+Pausiert
+En pause
+En pausa
+Duraklatıldı
+= Not paused
+Nicht pausiert
+Pas en pause
+Sin pausa
+Duraklatılmadı
+= Add Clipboard to Last Text File
+Zwischenablage an letzte Textdatei anhängen
+Ajouter le presse-papiers au dernier fichier texte
+Añadir el portapapeles al último archivo de texto
+Panoyu Son Metin Dosyasına Ekle
+= Adds the clipboard to the end of the last text file NeoPaste saved or added to.
+Hängt die Zwischenablage an das Ende der letzten Textdatei an, die NeoPaste gesichert oder ergänzt hat.
+Ajoute le presse-papiers à la fin du dernier fichier texte que NeoPaste a enregistré ou complété.
+Añade el portapapeles al final del último archivo de texto que NeoPaste guardó o amplió.
+Panoyu, NeoPaste’in kaydettiği veya eklediği son metin dosyasının sonuna ekler.
+= There is no text file to add to yet. Save some text first.
+Noch keine Textdatei zum Anhängen. Zuerst Text sichern.
+Il n’y a pas encore de fichier texte auquel ajouter. Enregistrez d’abord du texte.
+Aún no hay ningún archivo de texto al que añadir. Guarda primero algo de texto.
+Henüz eklenecek bir metin dosyası yok. Önce biraz metin kaydedin.
+= Replace Last Saved File
+Zuletzt gesicherte Datei ersetzen
+Remplacer le dernier fichier enregistré
+Reemplazar el último archivo guardado
+Son Kaydedilen Dosyayı Değiştir
+= Replaces the last file NeoPaste saved with the clipboard. The old version goes to the Trash.
+Ersetzt die zuletzt von NeoPaste gesicherte Datei durch die Zwischenablage. Die alte Version kommt in den Papierkorb.
+Remplace le dernier fichier enregistré par NeoPaste par le presse-papiers. L’ancienne version va dans la Corbeille.
+Reemplaza el último archivo que guardó NeoPaste por el portapapeles. La versión anterior va a la Papelera.
+NeoPaste’in kaydettiği son dosyayı panoyla değiştirir. Eski sürüm Çöp Sepeti’ne gider.
+= Nothing to replace yet. Save something first.
+Noch nichts zu ersetzen. Zuerst etwas sichern.
+Rien à remplacer pour l’instant. Enregistrez d’abord quelque chose.
+Aún no hay nada que reemplazar. Guarda algo primero.
+Henüz değiştirilecek bir şey yok. Önce bir şey kaydedin.
+= Review and Edit Clipboard
+Zwischenablage prüfen und bearbeiten
+Vérifier et modifier le presse-papiers
+Revisar y editar el portapapeles
+Panoyu Gözden Geçir ve Düzenle
+= Opens the clipboard in NeoPaste’s Review and Edit window before saving.
+Öffnet die Zwischenablage vor dem Sichern im Fenster „Prüfen und Bearbeiten“ von NeoPaste.
+Ouvre le presse-papiers dans la fenêtre Vérifier et modifier de NeoPaste avant l’enregistrement.
+Abre el portapapeles en la ventana Revisar y editar de NeoPaste antes de guardar.
+Kaydetmeden önce panoyu NeoPaste’in Gözden Geçir ve Düzenle penceresinde açar.
+= Save the clipboard as ${format}
+Zwischenablage als ${format} sichern
+Enregistrer le presse-papiers en ${format}
+Guardar el portapapeles como ${format}
+Panoyu ${format} olarak kaydet
+= Set Batch Mode to ${on}
+Stapelmodus auf ${on} setzen
+Régler le mode Lot sur ${on}
+Poner el modo Lote en ${on}
+Toplu Mod’u ${on} yap
+= NeoPaste
+NeoPaste
+NeoPaste
+NeoPaste
+NeoPaste
+= Pause NeoPaste while this Focus is on.
+NeoPaste pausieren, solange dieser Fokus aktiv ist.
+Mettre NeoPaste en pause tant que cette concentration est activée.
+Pausar NeoPaste mientras este modo de concentración esté activado.
+Bu Odak açıkken NeoPaste’i duraklat.
+= Pause or Resume NeoPaste
+NeoPaste pausieren oder fortsetzen
+Suspendre ou reprendre NeoPaste
+Pausar o reanudar NeoPaste
+NeoPaste’i Duraklat veya Sürdür
+= Pause
+pausieren
+Suspendre
+Pausar
+duraklat
+= Resume
+fortsetzen
+Reprendre
+Reanudar
+sürdür
+= ${on} NeoPaste
+NeoPaste ${on}
+${on} NeoPaste
+${on} NeoPaste
+NeoPaste’i ${on}
+= Leave empty for the usual format. The action fails when the format doesn’t fit what is on the clipboard.
+Leer lassen für das übliche Format. Die Aktion schlägt fehl, wenn das Format nicht zum Inhalt der Zwischenablage passt.
+Laissez vide pour le format habituel. L’action échoue si le format ne convient pas au contenu du presse-papiers.
+Déjalo vacío para el formato habitual. La acción falla si el formato no encaja con lo que hay en el portapapeles.
+Olağan biçim için boş bırakın. Biçim panodakine uymazsa eylem başarısız olur.
+= The clipboard content can’t be added to %@.
+Der Inhalt der Zwischenablage kann nicht an %@ angehängt werden.
+Le contenu du presse-papiers ne peut pas être ajouté à %@.
+El contenido del portapapeles no se puede añadir a %@.
+Pano içeriği %@ dosyasına eklenemez.
+= The clipboard content doesn’t fit %@, so it was not replaced.
+Der Inhalt der Zwischenablage passt nicht zu %@, daher wurde nichts ersetzt.
+Le contenu du presse-papiers ne convient pas à %@, qui n’a donc pas été remplacé.
+El contenido del portapapeles no encaja con %@, así que no se ha reemplazado.
+Pano içeriği %@ dosyasına uymuyor, bu yüzden değiştirilmedi.
+= NeoPaste couldn’t change %@. It may have been moved or locked.
+NeoPaste konnte %@ nicht ändern. Die Datei wurde vielleicht bewegt oder geschützt.
+NeoPaste n’a pas pu modifier %@. Le fichier a peut-être été déplacé ou verrouillé.
+NeoPaste no pudo cambiar %@. Puede que se haya movido o bloqueado.
+NeoPaste %@ dosyasını değiştiremedi. Taşınmış veya kilitlenmiş olabilir.
+= Review and Edit can’t open what is on the clipboard. Copy text, an image or files.
+„Prüfen und Bearbeiten“ kann den Inhalt der Zwischenablage nicht öffnen. Bitte Text, ein Bild oder Dateien kopieren.
+Vérifier et modifier ne peut pas ouvrir le contenu du presse-papiers. Copiez du texte, une image ou des fichiers.
+Revisar y editar no puede abrir lo que hay en el portapapeles. Copia texto, una imagen o archivos.
+Gözden Geçir ve Düzenle panodakini açamıyor. Metin, bir görüntü veya dosyalar kopyalayın.
+= NeoPaste adds actions to Shortcuts: save the clipboard as a file, add it to your last text file, replace the last save, pause or resume, review, copy a file’s contents and switch Batch Mode. Most of them also show up in Spotlight.
+NeoPaste ergänzt Kurzbefehle um Aktionen: Zwischenablage als Datei sichern, an die letzte Textdatei anhängen, die letzte Sicherung ersetzen, pausieren oder fortsetzen, prüfen, Inhalt einer Datei kopieren und Stapelmodus umschalten. Die meisten davon erscheinen auch in Spotlight.
+NeoPaste ajoute des actions à Raccourcis : enregistrer le presse-papiers dans un fichier, l’ajouter à votre dernier fichier texte, remplacer le dernier enregistrement, suspendre ou reprendre, vérifier, copier le contenu d’un fichier et basculer le mode Lot. La plupart apparaissent aussi dans Spotlight.
+NeoPaste añade acciones a Atajos: guardar el portapapeles como archivo, añadirlo a tu último archivo de texto, reemplazar lo último guardado, pausar o reanudar, revisar, copiar el contenido de un archivo y cambiar el modo Lote. La mayoría también aparecen en Spotlight.
+NeoPaste, Kestirmeler’e eylemler ekler: panoyu dosya olarak kaydetme, son metin dosyanıza ekleme, son kaydı değiştirme, duraklatma veya sürdürme, gözden geçirme, bir dosyanın içeriğini kopyalama ve Toplu Mod’u değiştirme. Çoğu Spotlight’ta da görünür.
+= To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.
+Um NeoPaste während eines Fokus zu pausieren, Systemeinstellungen → Fokus öffnen, einen Fokus wählen, den NeoPaste-Filter hinzufügen und „NeoPaste pausieren“ einschalten.
+Pour mettre NeoPaste en pause pendant une concentration, ouvrez Réglages Système → Concentration, choisissez-en une, ajoutez le filtre NeoPaste et activez « Mettre NeoPaste en pause ».
+Para pausar NeoPaste durante un modo de concentración, abre Ajustes del Sistema → Concentración, elige uno, añade el filtro de NeoPaste y activa «Pausar NeoPaste».
+NeoPaste’i bir Odak sırasında duraklatmak için Sistem Ayarları → Odak’ı açın, bir Odak seçin, NeoPaste filtresini ekleyin ve “NeoPaste’i Duraklat”ı açın.

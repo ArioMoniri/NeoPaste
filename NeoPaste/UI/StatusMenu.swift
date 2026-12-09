@@ -20,7 +20,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private var flashing = false
     private var flashTask: Task<Void, Never>?
     private var shownSymbol: String?
-    /// Quick Look's data source, kept alive while the preview is open.
+    /// The share menu's picker for the newest save, kept alive while the menu shows its item.
+    private var sharePicker: NSSharingServicePicker?
+    private var shareAccess: ShareAccess?
 
     private func makeItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -397,6 +399,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
 
         let recents = saver.recents
+        sharePicker = nil
+        shareAccess = nil
         if !recents.isEmpty {
             let recentSaves = NSMenuItem(title: String(localized: "Recent Saves"), action: nil, keyEquivalent: "")
             recentSaves.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: nil)
@@ -412,6 +416,17 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 open.keyEquivalentModifierMask = .option
             }
             sub.addItem(.separator())
+            if let url = saver.lastSave {
+                let picker = NSSharingServicePicker(items: [url])
+                let access = ShareAccess(scopes: SaveLocation.accessScopes(for: url))
+                picker.delegate = access
+                let share = picker.standardShareMenuItem
+                share.title = String(localized: "Share Last Save")
+                share.toolTip = url.lastPathComponent
+                sub.addItem(share)
+                sharePicker = picker
+                shareAccess = access
+            }
             add(sub, String(localized: "Clear List"), #selector(clearRecents))
             recentSaves.submenu = sub
             menu.addItem(recentSaves)
@@ -565,4 +580,45 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     #if !APPSTORE
     @objc private func showUpdate() { Windows.showWhatsNew() }
     #endif
+}
+
+/// Keeps a shared file readable while the sharing service chosen for it works. The App Store build
+/// reaches a file outside its container only inside a security scope, and a service such as AirDrop,
+/// Mail or Messages reads the file after the menu has closed, so the scope opens when a service is
+/// chosen and closes when it has shared or failed.
+final class ShareAccess: NSObject, NSSharingServicePickerDelegate, NSSharingServiceDelegate {
+    private let scopes: [URL]
+    private var started: [URL] = []
+    /// Holds on to itself while a service works, since the picker and service delegates are weak.
+    private var keepAlive: ShareAccess?
+
+    init(scopes: [URL]) {
+        self.scopes = scopes
+    }
+
+    func sharingServicePicker(_ sharingServicePicker: NSSharingServicePicker,
+                              delegateFor sharingService: NSSharingService) -> NSSharingServiceDelegate? {
+        self
+    }
+
+    func sharingServicePicker(_ sharingServicePicker: NSSharingServicePicker, didChoose service: NSSharingService?) {
+        end()
+        guard service != nil else { return }
+        started = scopes.filter { $0.startAccessingSecurityScopedResource() }
+        keepAlive = self
+    }
+
+    func sharingService(_ sharingService: NSSharingService, didShareItems items: [Any]) {
+        end()
+    }
+
+    func sharingService(_ sharingService: NSSharingService, didFailToShareItems items: [Any], error: Error) {
+        end()
+    }
+
+    private func end() {
+        for url in started { url.stopAccessingSecurityScopedResource() }
+        started = []
+        keepAlive = nil
+    }
 }

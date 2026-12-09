@@ -47,6 +47,7 @@ final class SaveCoordinator: ObservableObject {
         let paths = UserDefaults.standard.stringArray(forKey: Keys.recentFiles) ?? []
         recents = paths.map { URL(fileURLWithPath: $0) }
         monitor.onNewCopy = { [weak self] content in self?.handleNewCopy(content) }
+        monitor.onSkippedSecret = { [weak self] in self?.handleSkippedSecret() }
     }
 
     // MARK: Saving
@@ -81,8 +82,10 @@ final class SaveCoordinator: ObservableObject {
     }
 
     /// What is on the clipboard, or nil after saying that it is empty.
-    private func clipboard() -> ClipboardContent? {
-        let content = monitor.content
+    /// `given` is content a Shortcuts action has just read itself: the monitor only catches up on its next poll,
+    /// so a "Copy to Clipboard" step right before would otherwise be missed.
+    private func clipboard(_ given: ClipboardContent? = nil) -> ClipboardContent? {
+        let content = given ?? monitor.content
         guard content.isEmpty else { return content }
         HUD.shared.info(String(localized: "Clipboard is empty"), subtitle: String(localized: "Copy something first, then save."),
                         symbol: "doc.on.clipboard")
@@ -118,13 +121,15 @@ final class SaveCoordinator: ObservableObject {
     }
 
     /// Replaces the last saved file with the clipboard, keeping its name and place.
-    func replaceLastSave() {
-        guard let content = clipboard() else { return }
+    /// Returns whether the file was replaced.
+    @discardableResult
+    func replaceLastSave(with given: ClipboardContent? = nil) -> Bool {
+        guard let content = clipboard(given) else { return false }
         guard let url = lastSave else {
             HUD.shared.info(String(localized: "Nothing to replace yet"), subtitle: String(localized: "Save something first."), symbol: "arrow.triangle.2.circlepath")
-            return
+            return false
         }
-        replace(url, with: content)
+        return replace(url, with: content)
     }
 
     /// Asks for any file, then replaces it with the clipboard.
@@ -141,14 +146,16 @@ final class SaveCoordinator: ObservableObject {
     }
 
     /// Adds the clipboard to the end of the last text file saved or added to.
-    func appendToLastTextFile() {
-        guard let content = clipboard() else { return }
+    /// Returns whether it was added.
+    @discardableResult
+    func appendToLastTextFile(_ given: ClipboardContent? = nil) -> Bool {
+        guard let content = clipboard(given) else { return false }
         guard let url = lastTextFile else {
             HUD.shared.info(String(localized: "No text file yet"), subtitle: String(localized: "Save some text first, then append to it."),
                             symbol: "text.append")
-            return
+            return false
         }
-        append(content, to: url)
+        return append(content, to: url)
     }
 
     /// Asks for any file, then adds the clipboard to its end.
@@ -164,16 +171,17 @@ final class SaveCoordinator: ObservableObject {
         append(content, to: target)
     }
 
-    private func replace(_ url: URL, with content: ClipboardContent) {
+    @discardableResult
+    private func replace(_ url: URL, with content: ClipboardContent) -> Bool {
         guard let format = Self.replacementFormat(for: url, content: content) else {
             HUD.shared.error(String(localized: "Can’t replace \(url.lastPathComponent)"),
                              hint: String(localized: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file."))
-            return
+            return false
         }
         guard SaveLocation.withFileAccess(to: url, { FileManager.default.fileExists(atPath: url.path) }) else {
             HUD.shared.error(String(localized: "Can’t replace \(url.lastPathComponent)"),
                              hint: String(localized: "That file doesn’t exist any more."))
-            return
+            return false
         }
         var trashed = false
         do {
@@ -192,7 +200,7 @@ final class SaveCoordinator: ObservableObject {
                 HUD.shared.error(String(localized: "Couldn’t move \(url.lastPathComponent) to the Trash"),
                                  hint: String(localized: "It was left as it is, so nothing was replaced."))
             }
-            return
+            return false
         }
         remember(url)
         applyAfterSave(url)
@@ -200,20 +208,22 @@ final class SaveCoordinator: ObservableObject {
                         subtitle: String(localized: "The old version is in the Trash."),
                         symbol: "arrow.triangle.2.circlepath", url: url)
         Sound.saved()
+        return true
     }
 
-    private func append(_ content: ClipboardContent, to url: URL) {
+    @discardableResult
+    private func append(_ content: ClipboardContent, to url: URL) -> Bool {
         guard FileSaver.canAppend(content, to: url) else {
             let hint = FileSaver.appendKind(for: url) == .refused
                 ? String(localized: "Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.")
                 : String(localized: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file.")
             HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"), hint: hint)
-            return
+            return false
         }
         guard SaveLocation.withFileAccess(to: url, { FileManager.default.fileExists(atPath: url.path) }) else {
             HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"),
                              hint: String(localized: "That file doesn’t exist any more."))
-            return
+            return false
         }
         do {
             try SaveLocation.withFileAccess(to: url) {
@@ -227,8 +237,10 @@ final class SaveCoordinator: ObservableObject {
             UserDefaults.standard.set(url.path, forKey: Keys.lastTextFile)
             HUD.shared.saved(url, title: String(localized: "Added to \(url.lastPathComponent)"))
             Sound.saved()
+            return true
         } catch {
             report(error, file: url)
+            return false
         }
     }
 
@@ -295,13 +307,17 @@ final class SaveCoordinator: ObservableObject {
         copyContents(of: url)
     }
 
-    func review() {
-        let content = monitor.content
+    /// Opens the clipboard, or `given` content an action read itself, in Review and Edit.
+    /// Returns whether there was something to review.
+    @discardableResult
+    func review(_ given: ClipboardContent? = nil) -> Bool {
+        let content = given ?? monitor.content
         guard ReviewWindowController.canReview(content) else {
             HUD.shared.info(String(localized: "Nothing to review"), subtitle: String(localized: "Copy text or an image first."), symbol: "doc.on.clipboard")
-            return
+            return false
         }
         ReviewWindowController.shared.show(content, format: SmartFormat.defaultFormat(for: content))
+        return true
     }
 
     /// Saves without asking. `batch` is for Batch Mode's own copies, which go into the run's folder;
@@ -589,6 +605,17 @@ final class SaveCoordinator: ObservableObject {
             HUD.shared.saved(url, title: String(localized: "Batch Mode · \(batchCount) saved"))
         }
         Sound.saved()
+    }
+
+    /// A copy left out because it looks like a code, card number or key: the user is still at work,
+    /// and a run should say why nothing was saved.
+    private func handleSkippedSecret() {
+        guard batchActive else { return }
+        restartBatchIdleTimer()
+        guard Date().timeIntervalSince(lastSkipNotice) > 4 else { return }
+        lastSkipNotice = Date()
+        HUD.shared.info(String(localized: "Looks like a code or key, not saved"),
+                        subtitle: String(localized: "You can turn this off in Settings → Privacy."), symbol: "lock")
     }
 
     private static func isPicture(_ content: ClipboardContent) -> Bool {

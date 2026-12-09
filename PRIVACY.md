@@ -10,6 +10,8 @@ NeoPaste does not collect, store or share any personal information. There are no
 - Reading the text in an image uses Apple’s Vision framework on your Mac. The image is not sent anywhere.
 - Recent clipboard items are kept in memory only and are cleared when you quit NeoPaste.
 - Items that a password manager marks as concealed are never saved automatically and are never kept in the recent items.
+- Unless you turn this off in Settings → Privacy, items that look like a one-time code copied in Messages or Mail, a payment card number, an API key or a private key are not saved automatically and not kept in the recent items either. The check runs on your Mac.
+- Apps you choose to ignore apply to copies made on your Mac. Items that arrive from your iPhone or iPad through Universal Clipboard are treated like any other copy, whichever app is in front.
 
 ## Preferences
 

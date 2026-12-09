@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.10.0] - 2026-12-09
+
+### Added
+
+- New Shortcuts actions: Add Clipboard to Last Text File, Replace Last Saved File, Pause or Resume NeoPaste and Review and Edit Clipboard. They use what is on the clipboard at that moment, even right after a Copy to Clipboard step, and stop the shortcut with a message when they can't do their job. Save Clipboard as a File has a Format menu with every format NeoPaste can save.
+- Save, add, replace, pause, review and Batch Mode also show up in Spotlight and work with Siri (English phrases).
+- A NeoPaste Focus filter: in System Settings → Focus, add it to a Focus and turn on Pause NeoPaste to stop keeping copies while that Focus is on. Ending the Focus never undoes a pause or resume you made yourself.
+- Copies that look like a one-time code from Messages or Mail, a payment card number, an API key or a private key stay out of Recent Copies and Batch Mode. The menu still shows them and Save still works. Batch Mode says when it leaves one out. Turn it off in Settings → Privacy → Skip codes, keys and card numbers.
+- Recent Saves has Share Last Save, to send the newest file with AirDrop, Mail, Messages and other services.
+
+### Changed
+
+- With Reduce Transparency on, floating panels and pop-up cards use a solid background on macOS 13 to 15. With Increase Contrast on, cards and panels get a stronger outline.
+- Apps to ignore apply only to copies made on this Mac. A copy that arrives from an iPhone or iPad through Universal Clipboard is kept even if an ignored app is in front.
+
 ## [1.9.1] - 2026-12-09
 
 ### Changed

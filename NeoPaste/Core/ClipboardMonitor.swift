@@ -87,10 +87,31 @@ final class ClipboardMonitor: ObservableObject {
     @Published private(set) var history: [HistoryItem] = []
 
     /// While paused, new copies are neither kept in the recent list nor saved by Batch Mode.
-    @Published var paused = false
+    @Published var paused = false {
+        didSet {
+            // Paused or resumed by hand (menu, Settings, a Shortcut, a link, Batch Mode): the pause is the
+            // user's from now on, so a Focus that ends later leaves it as it is.
+            guard paused != oldValue, !changingForFocus else { return }
+            UserDefaults.standard.set(false, forKey: Keys.focusPaused)
+        }
+    }
+
+    /// True while the pause comes from the NeoPaste Focus filter rather than from the user.
+    var pausedByFocus: Bool { UserDefaults.standard.bool(forKey: Keys.focusPaused) }
+    private var changingForFocus = false
+
+    /// Pauses or resumes for a Focus, remembering that the Focus, not the user, made the change.
+    func setPausedForFocus(_ on: Bool) {
+        changingForFocus = true
+        defer { changingForFocus = false }
+        paused = on
+        UserDefaults.standard.set(on, forKey: Keys.focusPaused)
+    }
 
     /// Called for every new copy the user makes while the app runs.
     var onNewCopy: ((ClipboardContent) -> Void)?
+    /// Called for a new copy left out because it looks like a code, card number or key.
+    var onSkippedSecret: (() -> Void)?
 
     private let pasteboard = NSPasteboard.general
     private var changeCount = -1
@@ -175,6 +196,25 @@ final class ClipboardMonitor: ObservableObject {
         return true
     }
 
+    /// The app that made a copy: the one in front, unless the copy came from an iPhone or iPad
+    /// through Universal Clipboard, so an excluded Mac app in front does not block it.
+    nonisolated static func copyingApp(types: [NSPasteboard.PasteboardType], frontApp: String?) -> String? {
+        types.contains(NSPasteboard.PasteboardType("com.apple.is-remote-clipboard")) ? nil : frontApp
+    }
+
+    /// The text to check for secrets, without parsing large rich text a second time:
+    /// a secret is short, so long copies are not looked at.
+    nonisolated static func secretCandidate(_ content: ClipboardContent) -> String? {
+        switch content {
+        case .text(let text):
+            return text.utf16.count <= SecretFilter.maxLength ? text : nil
+        case .richText(let data):
+            return data.count <= SecretFilter.maxLength ? content.plainText : nil
+        default:
+            return nil
+        }
+    }
+
     private func adoptCurrentChange() {
         changeCount = pasteboard.changeCount
         content = Self.read(pasteboard)
@@ -188,9 +228,14 @@ final class ClipboardMonitor: ObservableObject {
         content = new
         guard !new.isEmpty else { return }
         // The app in front when the clipboard changed is, in practice, the one that copied.
-        guard Self.keeps(types: pasteboard.types ?? [],
-                         frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
-                         excluded: Prefs.excludedApps, paused: paused) else { return }
+        let types = pasteboard.types ?? []
+        let app = Self.copyingApp(types: types, frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
+        guard Self.keeps(types: types, frontApp: app, excluded: Prefs.excludedApps, paused: paused) else { return }
+        // Likely one-time codes, card numbers and keys are shown in the header but never kept.
+        if Prefs.skipLikelySecrets, let text = Self.secretCandidate(new), SecretFilter.looksSecret(text, sourceApp: app) {
+            onSkippedSecret?()
+            return
+        }
         history.insert(HistoryItem(content: new, date: Date()), at: 0)
         if history.count > historyLimit { history.removeLast(history.count - historyLimit) }
         onNewCopy?(new)

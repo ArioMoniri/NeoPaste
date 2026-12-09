@@ -67,7 +67,7 @@ Full reference: [Automation](AUTOMATION.md).
 
 ## Private by design
 
-Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are held in memory only, copies that password managers mark as secret are never kept or saved automatically, and you can list apps whose copies are ignored.
+Clipboard content stays on your Mac. There is no account and no analytics. Recent copies are held in memory only, copies that password managers mark as secret are never kept or saved automatically, nor are copies that look like one-time codes, card numbers or keys, and you can list apps whose copies are ignored.
 
 ## NeoPaste vs pbpaste, PowerToys Advanced Paste, Paste Into File and clipboard-to-file
 
@@ -119,7 +119,7 @@ Yes. Batch Mode saves each copy as its own file in a dated folder, or collects a
 
 ### Does my clipboard leave my Mac?
 
-No. There is no account and no analytics. Recent copies are kept in memory only, and copies marked secret by password managers are never kept or saved automatically.
+No. There is no account and no analytics. Recent copies are kept in memory only. Copies marked secret by password managers, and copies that look like one-time codes, card numbers or keys, are never kept or saved automatically.
 
 ### Which Macs does it run on?
 

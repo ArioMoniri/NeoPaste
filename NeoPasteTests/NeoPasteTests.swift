@@ -341,6 +341,20 @@ struct CodecTests {
         #expect(!ClipboardMonitor.keeps(types: secret, frontApp: nil, excluded: [], paused: false))
     }
 
+    @Test func offersEveryFormatToShortcuts() {
+        let all = SmartFormat.allFormats
+        #expect(Set(all).count == all.count)
+        let samples: [ClipboardContent] = [
+            .image(samplePNG()), .text("hi"), .text("https://example.com"), .text("SELECT id\nFROM users\nWHERE id = 1;"),
+            .text("#!/bin/bash\necho hi"), .text("BEGIN:VCARD\nEND:VCARD"), .text("<!DOCTYPE html><html></html>"),
+            .text("a,b,c\n1,2,3\n3,4,5"), .pdf(Data()),
+            .files([URL(fileURLWithPath: "/tmp/a")]), .files([URL(fileURLWithPath: "/tmp/a"), URL(fileURLWithPath: "/tmp/b")])
+        ]
+        for content in samples {
+            for format in SmartFormat.formats(for: content) { #expect(all.contains(format), "\(format)") }
+        }
+    }
+
     @Test func modifiersChangeOneSave() {
         #expect(StatusMenuController.override(for: []) == .none)
         #expect(StatusMenuController.override(for: [.option]) == .askWhere)
