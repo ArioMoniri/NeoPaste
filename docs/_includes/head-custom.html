@@ -1,0 +1,131 @@
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NeoPaste",
+  "description": "Menu-bar app for macOS that saves the clipboard as a file with one shortcut: text, code, screenshots and images, tables, links, contacts, calendar events and copied files, in a matching format.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13 Ventura or later",
+  "processorRequirements": "Apple silicon or Intel (universal)",
+  "softwareVersion": "1.8.5",
+  "url": "https://ariomoniri.github.io/NeoPaste/",
+  "downloadUrl": "https://github.com/ArioMoniri/NeoPaste/releases/latest",
+  "installUrl": "https://github.com/ArioMoniri/NeoPaste#homebrew",
+  "screenshot": "https://ariomoniri.github.io/NeoPaste/media/captures/menu.png",
+  "image": "https://ariomoniri.github.io/NeoPaste/media/header.png",
+  "inLanguage": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "tr"
+  ],
+  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Ariorad Moniri",
+    "url": "https://github.com/ArioMoniri"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "sameAs": [
+    "https://github.com/ArioMoniri/NeoPaste"
+  ],
+  "featureList": [
+    "Save the clipboard as a file with a global shortcut (Control-Option-Command-V by default)",
+    "Automatic file type: txt, md, rtf, html, pdf, json, csv, xml, svg, webloc, ics, vcf, png, jpeg, heic, tiff, gif, bmp, ico",
+    "Text recognition from copied images to .txt",
+    "Review and Edit window: rotate, flip, crop and resize images, edit text, drag the clipboard out as a file",
+    "Batch Mode: save every copy, or collect copies into one document, until you stop it",
+    "Append to or replace any file you pick; Replace keeps the old version in the Trash",
+    "Copy a file's contents to the clipboard",
+    "Works without the menu-bar icon, from keyboard shortcuts",
+    "Shortcuts actions, neopaste command-line tool, neopaste:// URLs, Finder services"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I save the clipboard as a file on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install NeoPaste, copy something, and press ⌃⌥⌘V. The clipboard is saved as a file in Downloads (or a folder you choose), named like Text_2026-12-06_17.12.12.txt. Without an app, pbpaste > note.txt in Terminal saves copied text, and Preview → File → New from Clipboard opens a copied image that you can then save."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I paste into a file on a Mac, like Paste Into File on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click a folder in Finder and choose Services → Save Clipboard Here, or press ⌃⌥⌘V to save into your save folder. The direct-download version can also save into the frontmost Finder window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a PowerToys Advanced Paste alternative for Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes: PowerToys is Windows-only, and NeoPaste covers its “paste as file” part on macOS. Text becomes .txt, .md, .rtf, .html or .pdf, an image becomes .png or another image format, and a table becomes .csv or .json. NeoPaste has no AI transforms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use pbpaste to save to a file, including images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "pbpaste > file.txt only handles text, so use NeoPaste’s command-line tool: neopaste save writes whatever is on the clipboard, images included, and neopaste save --format png or --format md picks the type. some-command | neopaste save - puts standard input on the clipboard and then saves it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save a screenshot from the clipboard on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take it with ⌃⇧⌘4 so it goes to the clipboard, then press ⌃⌥⌘V. It is saved as PNG unless you choose another format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add the clipboard to a file I already have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Append adds the copied text to the end of a text file, and Replace writes the clipboard over a file: the one you saved last, or any file you pick. Replace moves the old version to the Trash first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it save every copy automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Batch Mode saves each copy as its own file in a dated folder, or collects all of them into one growing document (rich text with images, web page, Markdown or plain text). It runs until you stop it; an automatic stop after a quiet period is optional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my clipboard leave my Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no account and no analytics. Recent copies are kept in memory only, and copies marked secret by password managers are never kept or saved automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Macs does it run on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS 13 Ventura through macOS 26 Tahoe, on Apple silicon and Intel."
+      }
+    }
+  ]
+}
+</script>
+{% endif %}

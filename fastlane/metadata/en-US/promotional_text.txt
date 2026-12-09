@@ -1,1 +1,1 @@
-Copy anything, press Command-Shift-S, and it is saved as a file. Text, code, images, PDFs and copied files, in the format you choose. Everything stays on your Mac.
+Copy anything, press ⌃⌥⌘V, and it is saved as a file: text, code, screenshots, tables, links and copied files, in the right format. Everything stays on your Mac.
