@@ -5881,6 +5881,34 @@
         }
       }
     },
+    "Icon next to Paste as File shows": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol neben „Als Datei einsetzen“ zeigt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El icono junto a «Pegar como archivo» muestra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’icône à côté de « Coller comme fichier » montre"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Dosya olarak yapıştır” yanındaki simge"
+          }
+        }
+      }
+    },
     "Ignore This App": {
       "localizations": {
         "de": {
@@ -6941,6 +6969,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "Like the menu bar icon, it can change with the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie das Menüleistensymbol kann es sich mit der Zwischenablage ändern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como el icono de la barra de menús, puede cambiar con el portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme l’icône de la barre des menus, elle peut changer avec le presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu simgesi gibi, panoya göre değişebilir."
           }
         }
       }

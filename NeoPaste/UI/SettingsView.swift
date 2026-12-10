@@ -377,6 +377,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.shortcutSaveStyle) private var shortcutStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuSaveStyle) private var menuStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuBarIcon) private var menuBarIcon = MenuBarIcon.fixed.rawValue
+    @AppStorage(Keys.finderMenuIcon) private var finderMenuIcon = MenuBarIcon.fixed.rawValue
     @AppStorage(Keys.showMenuBarIcon) private var showMenuBarIcon = true
     @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
     @AppStorage(Keys.showHUD) private var showHUD = true
@@ -606,6 +607,15 @@ private struct GeneralSettings: View {
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
+                FinderMenuToggle()
+                    .settingAnchor(.finderMenu)
+                Picker(selection: $finderMenuIcon) {
+                    ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
+                } label: {
+                    Text("Icon next to Paste as File shows")
+                    Text("Like the menu bar icon, it can change with the clipboard.")
+                }
+                .onChangeCompat(of: finderMenuIcon) { _ in SharedState.updateFinderSymbol() }
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
@@ -815,8 +825,6 @@ private struct ShortcutSettings: View {
             }
 
             Section("Automation") {
-                FinderMenuToggle()
-                    .settingAnchor(.finderMenu)
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }

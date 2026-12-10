@@ -32,6 +32,7 @@ enum SharedState {
     }
 
     private static var subscription: AnyCancellable?
+    private static var clipboardSubscription: AnyCancellable?
     private static let observer = CommandObserver()
     private static var shown: Shown?
     private static var lastReload = Date.distantPast
@@ -45,6 +46,9 @@ enum SharedState {
             .sink { paused, batch, count, recents in
                 update(Shown(paused: paused, batch: batch, count: count, last: recents.first))
             }
+        clipboardSubscription = monitor.$content
+            .removeDuplicates()
+            .sink { _ in Task { @MainActor in updateFinderSymbol() } }
         let center = DistributedNotificationCenter.default()
         for command in Command.allCases {
             // Delivered at once: a menu-bar app is never the active app, and would otherwise only
@@ -62,6 +66,14 @@ enum SharedState {
         guard let command = Command(rawValue: name), let date, Date().timeIntervalSince(date) < 30 else { return }
         // After launch finishes, once the menu-bar icon is in place.
         Task { run(command) }
+    }
+
+    /// The symbol Paste as File shows in Finder's right-click menu: like the menu bar icon, it can
+    /// follow what is on the clipboard. Only the symbol's name is shared, never the clipboard.
+    static func updateFinderSymbol() {
+        let content = ClipboardMonitor.shared.content
+        let follows = Prefs.finderMenuIcon == .content && !content.isEmpty
+        UserDefaults(suiteName: group)?.set(follows ? StatusMenuController.symbol(for: content) : nil, forKey: "finderSymbol")
     }
 
     /// Lets the widgets say that NeoPaste isn't running, so their buttons start it.
