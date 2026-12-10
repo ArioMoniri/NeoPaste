@@ -24,6 +24,7 @@ enum Keys {
     static let hudPosition = "hudPosition"
     static let postNotifications = "showNotifications"
     static let playSound = "playSound"
+    static let hapticFeedback = "hapticFeedback"
     static let askedForNotifications = "askedForNotifications"
     static let onboardingDone = "onboardingDone"
     static let recentFiles = "RecentFiles"
@@ -226,6 +227,7 @@ struct Prefs {
             Keys.hudPosition: HUDPosition.notch.rawValue,
             Keys.postNotifications: false,
             Keys.playSound: false,
+            Keys.hapticFeedback: false,
             Keys.batchSubfolder: true,
             Keys.batchAskFolder: false,
             Keys.menuBarIcon: MenuBarIcon.fixed.rawValue,
@@ -265,6 +267,7 @@ struct Prefs {
     static var hudPosition: HUDPosition { HUDPosition(rawValue: d.string(forKey: Keys.hudPosition) ?? "") ?? .notch }
     static var postNotifications: Bool { d.bool(forKey: Keys.postNotifications) }
     static var playSound: Bool { d.bool(forKey: Keys.playSound) }
+    static var hapticFeedback: Bool { d.bool(forKey: Keys.hapticFeedback) }
     static var batchSubfolder: Bool { d.bool(forKey: Keys.batchSubfolder) }
     static var batchAskFolder: Bool { d.bool(forKey: Keys.batchAskFolder) }
     static var showMenuBarIcon: Bool { d.bool(forKey: Keys.showMenuBarIcon) }

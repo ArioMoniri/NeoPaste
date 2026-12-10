@@ -207,7 +207,7 @@ final class SaveCoordinator: ObservableObject {
         HUD.shared.info(String(localized: "Replaced \(url.lastPathComponent)"),
                         subtitle: String(localized: "The old version is in the Trash."),
                         symbol: "arrow.triangle.2.circlepath", url: url)
-        Sound.saved()
+        Cue.saved()
         return true
     }
 
@@ -236,7 +236,7 @@ final class SaveCoordinator: ObservableObject {
             // The menu's Append goes to this file from now on.
             UserDefaults.standard.set(url.path, forKey: Keys.lastTextFile)
             HUD.shared.saved(url, title: String(localized: "Added to \(url.lastPathComponent)"))
-            Sound.saved()
+            Cue.saved()
             return true
         } catch {
             report(error, file: url)
@@ -394,7 +394,7 @@ final class SaveCoordinator: ObservableObject {
         }
         HUD.shared.saved(last, title: String(localized: "Saved \(saved.count) recent copies"))
         Notifier.shared.saved(last, title: String(localized: "Saved \(saved.count) recent copies"))
-        Sound.saved()
+        Cue.saved()
     }
 
     func clearRecents() {
@@ -604,7 +604,7 @@ final class SaveCoordinator: ObservableObject {
         } else {
             HUD.shared.saved(url, title: String(localized: "Batch Mode · \(batchCount) saved"))
         }
-        Sound.saved()
+        Cue.saved(batch: true)
     }
 
     /// A copy left out because it looks like a code, card number or key: the user is still at work,
@@ -683,7 +683,7 @@ final class SaveCoordinator: ObservableObject {
         applyAfterSave(url)
         HUD.shared.saved(url)
         Notifier.shared.saved(url)
-        Sound.saved()
+        Cue.saved()
     }
 
     /// The "After saving" choices. Skipped in Batch Mode, where the clipboard keeps changing anyway.

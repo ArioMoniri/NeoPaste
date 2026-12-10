@@ -36,7 +36,8 @@ enum SaveLocation {
         // Later, not now: this can run while a view is being drawn.
         Task { @MainActor in
             HUD.shared.error(String(localized: "Your save folder isn’t available"),
-                             hint: String(localized: "Saving to Downloads until it’s back. Choose it again in Settings → General."))
+                             hint: String(localized: "Saving to Downloads until it’s back. Choose it again in Settings → General."),
+                             failed: false)
         }
     }
 

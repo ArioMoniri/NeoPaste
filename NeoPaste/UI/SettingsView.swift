@@ -139,7 +139,8 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 2) {
             // Room for the window buttons.
             Color.clear.frame(height: 38)
-            SettingsSearchField(text: $selection.query, focusRequest: focusSearch, onMove: moveHighlight, onSubmit: openHighlighted)
+            SettingsSearchField(text: $selection.query, focusRequest: focusSearch, covered: selection.sheet != nil,
+                                onMove: moveHighlight, onSubmit: openHighlighted)
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 6)
             if searching {
@@ -384,6 +385,7 @@ private struct GeneralSettings: View {
     @AppStorage(Keys.postNotifications) private var postNotifications = false
     @AppStorage(Keys.hudPosition) private var hudPosition = HUDPosition.notch.rawValue
     @AppStorage(Keys.playSound) private var playSound = false
+    @AppStorage(Keys.hapticFeedback) private var hapticFeedback = false
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
     @ObservedObject private var permissions = PermissionCenter.shared
     @ObservedObject private var saver = SaveCoordinator.shared
@@ -391,6 +393,16 @@ private struct GeneralSettings: View {
     @ObservedObject private var shortcuts = ShortcutManager.shared
     /// Turning the icon off was refused because no Save shortcut is set.
     @State private var iconNeedsShortcut = false
+
+    /// The haptics toggle. Turning it on taps once, as a preview; a change from iCloud or a reset doesn't.
+    private var hapticFeedbackOn: Binding<Bool> {
+        Binding {
+            hapticFeedback
+        } set: { on in
+            hapticFeedback = on
+            if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
+        }
+    }
 
     /// Without the icon the Save shortcut is the only way in, so the icon stays until one is set.
     private var menuBarIconShown: Binding<Bool> {
@@ -493,13 +505,13 @@ private struct GeneralSettings: View {
                     Text("Save into the frontmost Finder window")
                     Text("Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.")
                 }
+                .settingAnchor(.finderWindow)
                 .onChangeCompat(of: useFinderWindow) { on in
                     guard on else { return }
                     Task {
                         if await permissions.requestFinder() == .denied { useFinderWindow = false }
                     }
                 }
-                .settingAnchor(.finderWindow)
                 #endif
             }
 
@@ -553,6 +565,11 @@ private struct GeneralSettings: View {
                 .settingAnchor(.confirmPosition)
                 Toggle("Play a sound", isOn: $playSound)
                     .settingAnchor(.sound)
+                Toggle(isOn: hapticFeedbackOn) {
+                    Text("Haptic feedback")
+                    Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it only while a finger rests on the trackpad. A mouse or keyboard can’t tap, so keep the sound on too.")
+                }
+                .settingAnchor(.haptics)
             }
 
             Section("App") {
@@ -573,24 +590,26 @@ private struct GeneralSettings: View {
                         Text("Menu bar icon shows")
                         Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
                     }
+                    .id(SettingsItem.iconStyle)
                     LabeledContent {
                         Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
                     } label: {
                         Text("Can’t see the menu bar icon?")
                         Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
                     }
+                    .id(SettingsItem.iconMissing)
                 }
                 Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
+                    .settingAnchor(.launchAtLogin)
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
-                    .settingAnchor(.launchAtLogin)
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .pickerStyle(.segmented)
-                .onChangeCompat(of: theme) { _ in Appearance.apply() }
                 .settingAnchor(.appearance)
+                .onChangeCompat(of: theme) { _ in Appearance.apply() }
                 SyncSettingsRow()
                     .settingAnchor(.syncSettings)
             }

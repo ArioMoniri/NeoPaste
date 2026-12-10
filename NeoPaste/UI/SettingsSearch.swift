@@ -13,7 +13,7 @@ import SwiftUI
 enum SettingsItem: String, CaseIterable, Identifiable {
     // General
     case batchMode, pause, saveFolder, finderWindow, saveStyle, menuStyle, review
-    case confirmStyle, confirmPosition, sound, menuBarIcon, iconStyle, iconMissing, launchAtLogin, appearance, syncSettings
+    case confirmStyle, confirmPosition, sound, haptics, menuBarIcon, iconStyle, iconMissing, launchAtLogin, appearance, syncSettings
     // Saving
     case imageFormat, textFormat, smartFormats, rememberFormat, imageQuality, imageSize, fileName, organise
     case afterSave, openAfterSave, batchSave, batchInto, batchDocument, batchLabels, batchRepeats, batchIdle
@@ -61,7 +61,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     var tab: SettingsTab {
         switch self {
         case .batchMode, .pause, .saveFolder, .finderWindow, .saveStyle, .menuStyle, .review, .confirmStyle,
-             .confirmPosition, .sound, .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .appearance, .syncSettings:
+             .confirmPosition, .sound, .haptics, .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .appearance, .syncSettings:
             return .general
         case .imageFormat, .textFormat, .smartFormats, .rememberFormat, .imageQuality, .imageSize, .fileName,
              .organise, .afterSave, .openAfterSave, .batchSave, .batchInto, .batchDocument, .batchLabels,
@@ -100,6 +100,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .confirmStyle: return String(localized: "Show each save")
         case .confirmPosition: return String(localized: "Position on screen")
         case .sound: return String(localized: "Play a sound")
+        case .haptics: return String(localized: "Haptic feedback")
         case .menuBarIcon: return String(localized: "Show NeoPaste in the menu bar")
         case .iconStyle: return String(localized: "Menu bar icon shows")
         case .iconMissing: return String(localized: "Can’t see the menu bar icon?")
@@ -164,6 +165,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .confirmStyle: return "bell"
         case .confirmPosition: return "rectangle.topthird.inset.filled"
         case .sound: return "speaker.wave.2"
+        case .haptics: return "hand.tap"
         case .menuBarIcon, .iconStyle: return "menubar.rectangle"
         case .iconMissing: return "eye"
         case .launchAtLogin: return "power"
@@ -226,6 +228,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
                                        "notch", "position", "place", "where", "corner", "top right", "bottom",
                                        "menu bar icon", "preview"]
         case .sound: return ["sound", "audio", "pop", "beep", "chime"]
+        case .haptics: return ["haptic", "haptics", "vibration", "vibrate", "trackpad", "force touch", "tap", "feel"]
         case .menuBarIcon: return ["icon", "status item", "hide", "menu bar", "tray"]
         case .iconStyle: return ["icon", "clipboard", "changes"]
         case .iconMissing: return ["icon", "missing", "hidden", "lost", "bring back", "bartender", "ice", "thaw"]
@@ -308,6 +311,9 @@ struct SettingsSearchField: NSViewRepresentable {
     @Binding var text: String
     /// Goes up each time ⌘F asks for the field.
     let focusRequest: Int
+    /// While a card covers Settings, the field gives up the keyboard and is disabled: its focus
+    /// ring is drawn by AppKit above SwiftUI and would show through the card.
+    let covered: Bool
     let onMove: (Int) -> Void
     let onSubmit: () -> Void
 
@@ -328,6 +334,8 @@ struct SettingsSearchField: NSViewRepresentable {
     func updateNSView(_ field: NSSearchField, context: Context) {
         context.coordinator.parent = self
         if field.stringValue != text { field.stringValue = text }
+        if covered, field.currentEditor() != nil { field.window?.makeFirstResponder(nil) }
+        field.isEnabled = !covered
         if context.coordinator.focusRequest != focusRequest {
             context.coordinator.focusRequest = focusRequest
             DispatchQueue.main.async { field.window?.makeFirstResponder(field) }
@@ -433,7 +441,8 @@ struct SettingsReveal: Equatable {
 }
 
 extension View {
-    /// Marks a row search can scroll to and light up.
+    /// Marks a row search can scroll to and light up. Put it before `onChangeCompat`: after it, the form
+    /// can't find the row.
     func settingAnchor(_ item: SettingsItem) -> some View {
         modifier(SettingAnchor(item: item))
     }
@@ -478,6 +487,13 @@ struct RevealsSettings: ViewModifier {
             // Lets a pane that is just arriving lay out its rows first.
             try? await Task.sleep(nanoseconds: 120_000_000)
             guard selection.reveal == target else { return }
+            // A grouped form only builds the rows near what is on screen, and scrolling to a row not built yet
+            // does nothing. So it steps down through the rows above the target, each one building the next.
+            let rows = SettingsItem.allCases.filter { $0.tab == tab }
+            for row in rows.prefix(while: { $0 != target.item }) + [target.item] {
+                proxy.scrollTo(row, anchor: .bottom)
+                try? await Task.sleep(nanoseconds: 30_000_000)
+            }
             withAnimation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion)) {
                 proxy.scrollTo(target.item.anchor, anchor: .center)
             }

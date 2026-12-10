@@ -2993,3 +2993,13 @@ Finder
 Finder
 Finder
 Finder
+= Haptic feedback
+Haptisches Feedback
+Retour haptique
+Respuesta háptica
+Dokunsal geri bildirim
+= A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it only while a finger rests on the trackpad. A mouse or keyboard can’t tap, so keep the sound on too.
+Ein Tippen auf einem Force-Touch-Trackpad nach jedem Sichern, ein leichteres im Stapelmodus und zwei, wenn das Sichern fehlschlägt. Du spürst es nur, solange ein Finger auf dem Trackpad liegt. Maus und Tastatur können nicht tippen, lass also auch den Ton an.
+Une pulsation sur un trackpad Force Touch après chaque enregistrement, une plus légère en Mode Lot, et deux si l’enregistrement échoue. Vous ne la sentez que si un doigt reste posé sur le trackpad. Une souris ou un clavier ne peuvent pas vibrer : gardez aussi le son.
+Un toque en un trackpad Force Touch tras cada guardado, uno más suave en Modo Lote y dos si el guardado falla. Solo lo notas mientras un dedo descansa en el trackpad. Un ratón o un teclado no pueden vibrar, así que deja también el sonido.
+Her kaydetmeden sonra Force Touch izleme dörtgeninde bir dokunuş, Toplu Mod’da daha hafif bir dokunuş ve kaydetme başarısız olduğunda iki dokunuş. Yalnızca bir parmağınız izleme dörtgeninde dururken hissedersiniz. Fare veya klavye titreşim veremez, bu yüzden sesi de açık tutun.

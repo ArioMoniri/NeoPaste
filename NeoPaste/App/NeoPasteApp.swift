@@ -231,6 +231,7 @@ final class ServiceProvider: NSObject {
         do {
             let url = try FileSaver.save(content, format: SmartFormat.defaultFormat(for: content), into: folder)
             HUD.shared.saved(url)
+            Cue.saved()
         } catch {
             HUD.shared.error(String(localized: "Couldn’t save into \(folder.lastPathComponent)"),
                              hint: String(localized: "NeoPaste may not have access to that folder."))
