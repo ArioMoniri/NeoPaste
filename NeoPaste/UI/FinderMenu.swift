@@ -58,7 +58,7 @@ struct FinderMenuToggle: View {
             }
         } label: {
             Text("Paste as File in Finder")
-            Text("Right-click in a Finder window or on a folder and choose Paste as File. NeoPaste asks where to save, starting in that folder.")
+            Text("Right-click in a Finder window, on a folder or on a file and choose Paste as File. NeoPaste asks where to save, starting in that folder.")
             if !on {
                 Text("Turn on NeoPaste under Finder in System Settings → General → Login Items & Extensions.")
             }
@@ -81,7 +81,7 @@ struct FinderMenuToggle: View {
         }) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Paste as File in Finder")
-                Text("Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.")
+                Text("Right-click in a Finder window, on a folder or on a file and choose Paste as File to save the clipboard there as a new file. On a text file or PDF, Add Clipboard to… adds to it instead.")
                     .font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

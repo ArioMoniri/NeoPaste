@@ -12181,58 +12181,58 @@
         }
       }
     },
-    "Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.": {
+    "Right-click in a Finder window, on a folder or on a file and choose Paste as File to save the clipboard there as a new file. On a text file or PDF, Add Clipboard to… adds to it instead.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen, um die Zwischenablage dort zu sichern."
+            "value": "Im Finder-Fenster, auf einem Ordner oder einer Datei rechtsklicken und „Als Datei einsetzen“ wählen, um die Zwischenablage dort als neue Datei zu sichern. Auf einer Textdatei oder einem PDF hängt „Zwischenablage an … anhängen“ sie stattdessen an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo» para guardar ahí el portapapeles."
+            "value": "Haz clic derecho en una ventana del Finder, en una carpeta o en un archivo y elige «Pegar como archivo» para guardar ahí el portapapeles como archivo nuevo. En un archivo de texto o un PDF, «Añadir el portapapeles a…» lo añade a ese archivo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier » pour y enregistrer le presse-papiers."
+            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder, sur un dossier ou sur un fichier et choisissez « Coller comme fichier » pour y enregistrer le presse-papiers dans un nouveau fichier. Sur un fichier texte ou un PDF, « Ajouter le presse-papiers à… » l’y ajoute."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçerek panoyu oraya kaydedin."
+            "value": "Bir Finder penceresinde, bir klasörde veya bir dosyada sağ tıklayıp “Dosya olarak yapıştır”ı seçerek panoyu oraya yeni dosya olarak kaydedin. Bir metin dosyasında veya PDF’de “Panoyu … dosyasına ekle” onu o dosyaya ekler."
           }
         }
       }
     },
-    "Right-click in a Finder window or on a folder and choose Paste as File. NeoPaste asks where to save, starting in that folder.": {
+    "Right-click in a Finder window, on a folder or on a file and choose Paste as File. NeoPaste asks where to save, starting in that folder.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen. NeoPaste fragt, wo gesichert werden soll, und beginnt in diesem Ordner."
+            "value": "Im Finder-Fenster, auf einem Ordner oder einer Datei rechtsklicken und „Als Datei einsetzen“ wählen. NeoPaste fragt, wo gesichert werden soll, und beginnt in diesem Ordner."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo». NeoPaste pregunta dónde guardar, empezando en esa carpeta."
+            "value": "Haz clic derecho en una ventana del Finder, en una carpeta o en un archivo y elige «Pegar como archivo». NeoPaste pregunta dónde guardar, empezando en esa carpeta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier ». NeoPaste demande où enregistrer, en partant de ce dossier."
+            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder, sur un dossier ou sur un fichier et choisissez « Coller comme fichier ». NeoPaste demande où enregistrer, en partant de ce dossier."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçin. NeoPaste, o klasörden başlayarak nereye kaydedileceğini sorar."
+            "value": "Bir Finder penceresinde, bir klasörde veya bir dosyada sağ tıklayıp “Dosya olarak yapıştır”ı seçin. NeoPaste, o klasörden başlayarak nereye kaydedileceğini sorar."
           }
         }
       }
