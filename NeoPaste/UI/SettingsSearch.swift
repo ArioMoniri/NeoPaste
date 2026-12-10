@@ -13,14 +13,14 @@ import SwiftUI
 enum SettingsItem: String, CaseIterable, Identifiable {
     // General
     case batchMode, pause, saveFolder, finderWindow, saveStyle, menuStyle, review
-    case confirmStyle, confirmPosition, sound, haptics, menuBarIcon, iconStyle, iconMissing, launchAtLogin, appearance, syncSettings
+    case confirmStyle, confirmPosition, sound, haptics, menuBarIcon, iconStyle, iconMissing, launchAtLogin, finderMenu, appearance, syncSettings
     // Saving
     case imageFormat, textFormat, smartFormats, rememberFormat, imageQuality, imageSize, fileName, organise
     case afterSave, openAfterSave, batchSave, batchInto, batchDocument, batchLabels, batchRepeats, batchIdle
     case batchAskFolder, batchSubfolder
     // Shortcuts
     case shortcutSave, shortcutSaveAsking, shortcutBatch, shortcutBatchDocument
-    case finderMenu, urlScheme, shortcutsApp, focusFilter, commandLine
+    case urlScheme, shortcutsApp, focusFilter, commandLine
     // Privacy
     case notifications, folderAccess, finderAccess, ignoredApps, skipSecrets, yourData
     // About
@@ -61,13 +61,13 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     var tab: SettingsTab {
         switch self {
         case .batchMode, .pause, .saveFolder, .finderWindow, .saveStyle, .menuStyle, .review, .confirmStyle,
-             .confirmPosition, .sound, .haptics, .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .appearance, .syncSettings:
+             .confirmPosition, .sound, .haptics, .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .finderMenu, .appearance, .syncSettings:
             return .general
         case .imageFormat, .textFormat, .smartFormats, .rememberFormat, .imageQuality, .imageSize, .fileName,
              .organise, .afterSave, .openAfterSave, .batchSave, .batchInto, .batchDocument, .batchLabels,
              .batchRepeats, .batchIdle, .batchAskFolder, .batchSubfolder:
             return .saving
-        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .finderMenu, .urlScheme, .shortcutsApp,
+        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .urlScheme, .shortcutsApp,
              .focusFilter, .commandLine:
             return .shortcuts
         case .notifications, .folderAccess, .finderAccess, .ignoredApps, .skipSecrets, .yourData:

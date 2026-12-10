@@ -606,6 +606,8 @@ private struct GeneralSettings: View {
                     .onChangeCompat(of: launchAtLogin) { on in
                         if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
                     }
+                FinderMenuToggle()
+                    .settingAnchor(.finderMenu)
                 Picker("Appearance", selection: $theme) {
                     ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
                 }
@@ -815,8 +817,6 @@ private struct ShortcutSettings: View {
             }
 
             Section("Automation") {
-                FinderMenuToggle()
-                    .settingAnchor(.finderMenu)
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }

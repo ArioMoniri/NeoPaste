@@ -134,7 +134,7 @@ The App Store version may only write where you have given it access. A file it h
 
 ## Finder
 
-Right-click in a Finder window, or on a folder, and choose **Paste as File** to save the clipboard there. Turn it on with the switch in the welcome window or in Settings → Shortcuts → Paste as File in Finder. The App Store version can't switch it on by itself: its Turn On… button opens System Settings → General → Login Items & Extensions, where you switch on NeoPaste under Finder. It asks where to save, starting in that folder.
+Right-click in a Finder window, or on a folder, and choose **Paste as File** to save the clipboard there. Turn it on with the switch in the welcome window or in Settings → General → Paste as File in Finder. The App Store version can't switch it on by itself: its Turn On… button opens System Settings → General → Login Items & Extensions, where you switch on NeoPaste under Finder. It asks where to save, starting in that folder.
 
 ### Finder services
 

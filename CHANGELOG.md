@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.1] - 2026-12-10
+
+### Fixed
+
+- Paste as File in Finder is in Settings → General, next to Open NeoPaste when I log in, as well as in the welcome window.
+- The Paste as File switch keeps its knob while it turns on, and the welcome window's Back button no longer shows a stray focus ring.
+- The welcome window's notification hint is no longer cut off.
+
 ## [1.12.0] - 2026-12-10
 
 ### Added

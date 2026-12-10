@@ -28,19 +28,22 @@ enum FinderMenu {
         return isOn
     }
 
+    /// pluginkit, given a few seconds at most so a stuck one can't hold the switch.
     private static func run(_ arguments: [String]) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/pluginkit")
         process.arguments = arguments
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
-        try? process.run()
-        process.waitUntilExit()
+        let done = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in done.signal() }
+        guard (try? process.run()) != nil else { return }
+        if done.wait(timeout: .now() + 5) == .timedOut { process.terminate() }
     }
     #endif
 }
 
-/// The switch for it, in Settings → Shortcuts and in the welcome window.
+/// The switch for it, in Settings → General and in the welcome window.
 struct FinderMenuToggle: View {
     @State private var on = FinderMenu.isOn
     @State private var busy = false
@@ -67,6 +70,8 @@ struct FinderMenuToggle: View {
         Toggle(isOn: Binding {
             on
         } set: { wanted in
+            // Not disabled while it works: a disabled switch loses its knob and sends focus elsewhere.
+            guard !busy else { return }
             on = wanted
             busy = true
             Task {
@@ -83,7 +88,6 @@ struct FinderMenuToggle: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .toggleStyle(.switch)
-        .disabled(busy)
         // Changed in System Settings meanwhile.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             if !busy { on = FinderMenu.isOn }
