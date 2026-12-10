@@ -76,10 +76,47 @@ final class SaveCoordinator: ObservableObject {
         var style: SaveStyle = source == .shortcut ? Prefs.shortcutStyle : (source == .menu ? Prefs.menuStyle : .direct)
         if override == .askWhere { style = .dialog }
         switch style {
-        case .direct: saveDirectly(content, format: chosen, folder: folder)
+        case .direct:
+            #if !APPSTORE
+            // Set to add to the file selected in Finder. When the clipboard doesn't fit that file,
+            // a new file next to it is the better outcome than an error.
+            if folder == nil, format == nil, source != .automation, !batchActive, Prefs.useFinderWindow,
+               Prefs.finderFileAction == .append, let file = SaveLocation.frontFinderTarget()?.file {
+                if FileSaver.canAppend(content, to: file) {
+                    append(content, to: file)
+                } else {
+                    // Saving shouldn't fail because, say, a picture is selected. The message says plainly
+                    // that a new file was made instead, so it isn't mistaken for the selected one.
+                    saveDirectly(content, format: chosen, folder: file.deletingLastPathComponent(),
+                                 title: { String(localized: "Saved \($0.lastPathComponent), as \(file.lastPathComponent) can’t take this") })
+                }
+                return
+            }
+            #endif
+            saveDirectly(content, format: chosen, folder: folder)
         case .dialog: saveWithPanel(content, format: chosen, startIn: folder)
         }
     }
+
+    #if !APPSTORE
+    /// The other choice from Settings → Location → "When a file is selected", for the file selected in Finder:
+    /// adds the clipboard to it, or saves a new file next to it.
+    func saveForFinderSelection(append wanted: Bool) {
+        guard let content = clipboard() else { return }
+        let target = SaveLocation.frontFinderTarget()
+        guard wanted else {
+            saveDirectly(content, format: SmartFormat.defaultFormat(for: content), folder: target?.folder,
+                         title: target?.file.map { file in { (saved: URL) in String(localized: "Saved \(saved.lastPathComponent) next to \(file.lastPathComponent)") } })
+            return
+        }
+        guard let file = target?.file else {
+            HUD.shared.info(String(localized: "Select a file in Finder first"),
+                            subtitle: String(localized: "Then the clipboard can be added to it."), symbol: "text.append")
+            return
+        }
+        append(content, to: file)
+    }
+    #endif
 
     /// What is on the clipboard, or nil after saying that it is empty.
     /// `given` is content a Shortcuts action has just read itself: the monitor only catches up on its next poll,
@@ -116,7 +153,7 @@ final class SaveCoordinator: ObservableObject {
         if case .files = content { return nil }
         if SmartFormat.formats(for: content).contains(ext) { return ext }
         // Text fits any plain-text file, such as code, a log or a CSV table, and is written as it is.
-        if content.plainText != nil, [FileSaver.AppendKind.text, .table].contains(FileSaver.appendKind(for: url)) { return ext }
+        if content.plainText != nil, [AppendKind.text, .table].contains(FileSaver.appendKind(for: url)) { return ext }
         return nil
     }
 
@@ -215,7 +252,7 @@ final class SaveCoordinator: ObservableObject {
     private func append(_ content: ClipboardContent, to url: URL) -> Bool {
         guard FileSaver.canAppend(content, to: url) else {
             let hint = FileSaver.appendKind(for: url) == .refused
-                ? String(localized: "Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.")
+                ? String(localized: "Adding to its end would break it. Text, Markdown, CSV, RTF, code and PDF files work, and pictures combine into a PDF.")
                 : String(localized: "The clipboard holds \(content.kind.lowercased()), which doesn’t fit that file.")
             HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"), hint: hint)
             return false
@@ -224,6 +261,10 @@ final class SaveCoordinator: ObservableObject {
             HUD.shared.error(String(localized: "Can’t add to \(url.lastPathComponent)"),
                              hint: String(localized: "That file doesn’t exist any more."))
             return false
+        }
+        let kind = FileSaver.appendKind(for: url)
+        if kind == .pdf || kind == .image {
+            return appendPages(content, to: url)
         }
         do {
             try SaveLocation.withFileAccess(to: url) {
@@ -244,6 +285,33 @@ final class SaveCoordinator: ObservableObject {
         }
     }
 
+    /// A picture or PDF onto a PDF as new pages; onto a picture, into a new PDF that starts with it.
+    /// That PDF becomes the menu's Append target, so more can be added one copy at a time.
+    private func appendPages(_ content: ClipboardContent, to url: URL) -> Bool {
+        do {
+            let pdf = try SaveLocation.withFileAccess(to: url) { try FileSaver.appendPages(content, to: url) }
+            UserDefaults.standard.set(pdf.path, forKey: Keys.lastTextFile)
+            if pdf == url {
+                HUD.shared.saved(pdf, title: String(localized: "Added a page to \(pdf.lastPathComponent)"))
+            } else {
+                remember(pdf)
+                HUD.shared.saved(pdf, title: String(localized: "Made \(pdf.lastPathComponent) from \(url.lastPathComponent) and the clipboard"))
+            }
+            Cue.saved()
+            return true
+        } catch {
+            report(error, file: url)
+            return false
+        }
+    }
+
+    /// What adding the clipboard to `url` is called in menus: a picture isn't changed, it is combined into a new PDF.
+    static func appendTitle(for url: URL) -> String {
+        FileSaver.appendKind(for: url) == .image
+            ? String(localized: "Combine “\(url.lastPathComponent)” and Clipboard into a PDF")
+            : String(localized: "Add to “\(url.lastPathComponent)”")
+    }
+
     /// Asks for an existing file to append to or replace. In the App Store build, picking it is what gives access.
     private func chooseTarget(_ purpose: Target, near file: URL? = nil) -> URL? {
         let panel = NSOpenPanel()
@@ -253,7 +321,7 @@ final class SaveCoordinator: ObservableObject {
         switch purpose {
         case .append:
             panel.prompt = String(localized: "Add Clipboard")
-            panel.message = String(localized: "Choose a file to add the clipboard to. Text, Markdown, CSV, RTF and code files work.")
+            panel.message = String(localized: "Choose a file to add the clipboard to. Text, Markdown, CSV, RTF, code and PDF files work.")
         case .replace:
             panel.prompt = String(localized: "Replace")
             panel.message = String(localized: "Choose a file to replace with the clipboard. The old version goes to the Trash.")
@@ -324,7 +392,7 @@ final class SaveCoordinator: ObservableObject {
     /// everything else lands in the usual place.
     @discardableResult
     func saveDirectly(_ content: ClipboardContent, format: String, name: String? = nil, quiet: Bool = false,
-                      folder override: URL? = nil, batch: Bool = false) -> URL? {
+                      folder override: URL? = nil, batch: Bool = false, title: ((URL) -> String)? = nil) -> URL? {
         do {
             let folder = override
                 ?? FileSaver.destinationFolder(for: content, batchFolder: batch ? batchFolder : nil)
@@ -340,7 +408,7 @@ final class SaveCoordinator: ObservableObject {
             } else {
                 url = try FileSaver.save(content, format: format, into: folder, counter: batch ? batchCount + 1 : 1)
             }
-            finish(url, quiet: quiet)
+            finish(url, quiet: quiet, title: title)
             return url
         } catch {
             report(error)
@@ -676,12 +744,12 @@ final class SaveCoordinator: ObservableObject {
     /// For saves performed elsewhere (the review window) that still need recents and feedback.
     func didSave(_ url: URL) { finish(url, quiet: false) }
 
-    private func finish(_ url: URL, quiet: Bool) {
+    private func finish(_ url: URL, quiet: Bool, title: ((URL) -> String)? = nil) {
         // Batch Mode's quiet saves stay out of Recent Saves; the run is added once, when it ends.
         guard !quiet else { return }
         remember(url)
         applyAfterSave(url)
-        HUD.shared.saved(url)
+        HUD.shared.saved(url, title: title?(url))
         Notifier.shared.saved(url)
         Cue.saved()
     }
@@ -702,7 +770,8 @@ final class SaveCoordinator: ObservableObject {
         list.insert(url, at: 0)
         recents = Array(list.prefix(8))
         UserDefaults.standard.set(recents.map(\.path), forKey: Keys.recentFiles)
-        if FileSaver.appendKind(for: url) != .refused {
+        // A saved picture doesn't take over from the last text file; combining one into a PDF is asked for by name.
+        if ![.refused, .image].contains(FileSaver.appendKind(for: url)) {
             UserDefaults.standard.set(url.path, forKey: Keys.lastTextFile)
         }
     }
@@ -712,7 +781,7 @@ final class SaveCoordinator: ObservableObject {
         if let saveError = error as? SaveError, saveError == .cancelled { return }
         let cocoa = error as NSError
         let message: String
-        var hint = String(localized: "Choose a save folder in Settings → General.")
+        var hint = String(localized: "Choose a save folder in Settings → Location.")
         if cocoa.domain == NSCocoaErrorDomain,
            [NSFileWriteNoPermissionError, NSFileReadNoPermissionError, NSFileWriteVolumeReadOnlyError].contains(cocoa.code) {
             if let file {

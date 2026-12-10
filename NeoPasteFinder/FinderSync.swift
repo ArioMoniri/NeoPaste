@@ -6,9 +6,12 @@
 import AppKit
 import FinderSync
 
-/// Adds "Paste as File" to Finder's right-click menu, in a window and on a folder. It hands the folder
-/// to NeoPaste with a `neopaste://save` link, so the save works and looks like any other.
+/// Adds "Paste as File" to Finder's right-click menu, in a window, on a folder and on a file. It hands the
+/// folder to NeoPaste with a `neopaste://save` link, so the save works and looks like any other. On one file
+/// that can take more, a separate "Add Clipboard to …" adds to that file instead of making a new one.
 final class FinderSync: FIFinderSync {
+    private static let group = UserDefaults(suiteName: "FF68N39FU5.com.Falcon.NeoPaste")
+
     override init() {
         super.init()
         // Every folder: the menu is wanted wherever the user right-clicks.
@@ -19,12 +22,45 @@ final class FinderSync: FIFinderSync {
         guard menuKind == .contextualMenuForContainer || menuKind == .contextualMenuForItems else { return nil }
         let menu = NSMenu()
         let item = NSMenuItem(title: String(localized: "Paste as File"), action: #selector(pasteAsFile(_:)), keyEquivalent: "")
-        // NeoPaste shares the symbol when it follows the clipboard (Settings → General).
-        let symbol = UserDefaults(suiteName: "FF68N39FU5.com.Falcon.NeoPaste")?.string(forKey: "finderSymbol") ?? "doc.on.clipboard"
+        // NeoPaste shares the symbol when it follows the clipboard (Settings → Location).
+        let symbol = Self.group?.string(forKey: "finderSymbol") ?? "doc.on.clipboard"
         item.image = Self.menuGlyph(symbol) ?? Self.menuGlyph("doc.on.clipboard")
         menu.addItem(item)
+        #if !APPSTORE
+        // The App Store build may only change a file the user picks in a panel, so it doesn't offer this.
+        if menuKind == .contextualMenuForItems, let file = Self.appendableSelection() {
+            // A picture isn't changed: it and the clipboard make a new PDF, and the item says so.
+            let title = AppendKind(for: file) == .image
+                ? String(localized: "Combine with Clipboard into a PDF")
+                : String(localized: "Add Clipboard to “\(file.lastPathComponent)”")
+            let add = NSMenuItem(title: title, action: #selector(addToFile(_:)), keyEquivalent: "")
+            add.image = Self.menuGlyph("text.append")
+            menu.addItem(add)
+        }
+        #endif
         return menu
     }
+
+    #if !APPSTORE
+    /// The one selected file, when it is a kind NeoPaste can add to: text, a PDF or a picture.
+    private static func appendableSelection() -> URL? {
+        let selected = FIFinderSyncController.default().selectedItemURLs() ?? []
+        guard selected.count == 1, let file = selected.first, AppendKind(for: file) != .refused else { return nil }
+        // An RTFD is a folder on disk but one document to the user.
+        guard !file.hasDirectoryPath || file.pathExtension.lowercased() == "rtfd" else { return nil }
+        return file
+    }
+
+    /// Leaves the file for NeoPaste to take once, then asks it to add the clipboard. The path isn't in the
+    /// link, so a web page opening the same link can't name a file.
+    @objc private func addToFile(_ sender: AnyObject?) {
+        guard let file = Self.appendableSelection(), let group = Self.group,
+              let link = URL(string: "neopaste://append?from=finder") else { return }
+        group.set(file.path, forKey: "finderAppendPath")
+        group.set(Date(), forKey: "finderAppendDate")
+        NSWorkspace.shared.open(link)
+    }
+    #endif
 
     /// A symbol drawn the way Finder's own menu icons are: a thin grey glyph for the current light or
     /// dark appearance. Drawn here, as Finder shows the menu's images as they are and would draw a
@@ -65,11 +101,14 @@ final class FinderSync: FIFinderSync {
         return bitmap
     }
 
-    /// Into the folder that was right-clicked, or else the folder the window shows.
+    /// Into the folder that was right-clicked, next to the file that was, or else into the folder the window shows.
     @objc private func pasteAsFile(_ sender: AnyObject?) {
         let controller = FIFinderSyncController.default()
         let selected = controller.selectedItemURLs() ?? []
-        let folder = selected.count == 1 && selected[0].hasDirectoryPath ? selected[0] : controller.targetedURL()
+        // Inside a selected folder; next to selected files, even in a list's expanded subfolder.
+        let isFolder = selected.count == 1 && selected[0].hasDirectoryPath
+            && (try? selected[0].resourceValues(forKeys: [.isPackageKey]).isPackage) != true
+        let folder = isFolder ? selected[0] : selected.first?.deletingLastPathComponent() ?? controller.targetedURL()
         guard let folder else { return }
         var link = URLComponents()
         link.scheme = "neopaste"

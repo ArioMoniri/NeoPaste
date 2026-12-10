@@ -43,7 +43,7 @@ enum FinderMenu {
     #endif
 }
 
-/// The switch for it, in Settings → General and in the welcome window.
+/// The switch for it, in Settings → Location and in the welcome window.
 struct FinderMenuToggle: View {
     @State private var on = FinderMenu.isOn
     @State private var busy = false

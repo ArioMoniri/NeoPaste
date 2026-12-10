@@ -575,7 +575,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 }
 
-/// What NeoPaste plays and taps after a save or a failure, as chosen in Settings → General.
+/// What NeoPaste plays and taps after a save or a failure, as chosen in Settings → Saving.
 enum Cue {
     /// Plays the taps. Tests swap in a recorder, since a Mac without a Force Touch trackpad can't be felt.
     #if APPSTORE

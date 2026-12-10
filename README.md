@@ -118,7 +118,7 @@ spctl --assess --type open --context context:primary-signature -v NeoPaste-*.dmg
 | ⏸️ Pause | Stop keeping copies until you switch it back. |
 | 🕘 Recent Saves | Reopen something you saved, or **Share Last Save** with AirDrop, Mail or Messages. |
 
-Also: right-click in a Finder window or on a folder → **Paste as File** (turn it on in Settings → General).
+Also: right-click in a Finder window or on a folder → **Paste as File** (turn it on in Settings → Location). On a text file or PDF, **Add Clipboard to “file”** adds to it instead.
 
 </details>
 

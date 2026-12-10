@@ -55,7 +55,7 @@ Turn on Batch Mode and every copy is saved, each as its own file in a dated fold
 
 ## Work from the keyboard, Terminal or Shortcuts
 
-The menu-bar icon can be turned off in Settings → General, and you work with the keyboard shortcuts alone. NeoPaste also has Shortcuts actions, `neopaste://` URLs, a Finder right-click item (**Paste as File**), Finder services and a `neopaste` command, a `pbpaste` to file that also handles images:
+The menu-bar icon can be turned off in Settings → General, and you work with the keyboard shortcuts alone. NeoPaste also has Shortcuts actions, `neopaste://` URLs, Finder right-click items (**Paste as File**, and **Add Clipboard to “file”** for text files and PDFs), Finder services and a `neopaste` command, a `pbpaste` to file that also handles images:
 
 ```bash
 neopaste save --format md

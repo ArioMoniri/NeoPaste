@@ -305,6 +305,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
 
         save.toolTip = String(localized: "Hold ⌥ to choose where, ⇧ to review and edit first")
+        #if !APPSTORE
+        addFinderSelectionItems(menu, save: save, content: content)
+        #endif
 
         let formats = SmartFormat.formats(for: content)
         let saveAs = NSMenuItem(title: String(localized: "Save As"), action: nil, keyEquivalent: "")
@@ -327,10 +330,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         add(menu, String(localized: "Review and Edit…"), #selector(review), enabled: ReviewWindowController.canReview(content),
             symbol: "eye")
 
-        if content.plainText != nil {
-            if let last = saver.lastTextFile {
-                add(menu, String(localized: "Append to “\(last.lastPathComponent)”"), #selector(append), symbol: "text.append")
-            }
+        if let last = saver.lastTextFile, FileSaver.canAppend(content, to: last) {
+            let title = FileSaver.appendKind(for: last) == .image ? SaveCoordinator.appendTitle(for: last)
+                : String(localized: "Append to “\(last.lastPathComponent)”")
+            add(menu, title, #selector(append), symbol: "text.append")
+        }
+        if content.plainText != nil || content.isPictureOrPDF {
             add(menu, String(localized: "Append to Other File…"), #selector(appendToChosen), symbol: "text.append")
         }
         let trashNote = String(localized: "The old version goes to the Trash.")
@@ -458,6 +463,38 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         quit.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quit)
     }
+
+    #if !APPSTORE
+    /// With a file selected in Finder, says by name what Save Now does to it, and offers the other choice:
+    /// adding to that file and saving a new file next to it are never the same item.
+    private func addFinderSelectionItems(_ menu: NSMenu, save: NSMenuItem, content: ClipboardContent) {
+        // Opening this menu leaves Finder in front, so this asks Finder only when it is the app in use.
+        // Only when Save Now saves straight away: the save panel and Review pick their own place.
+        guard Prefs.useFinderWindow, Prefs.menuStyle == .direct, !Prefs.reviewBeforeSave, !content.isEmpty, !saver.batchActive,
+              NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
+              let file = SaveLocation.frontFinderTarget()?.file else { return }
+        let name = file.lastPathComponent
+        let fits = FileSaver.canAppend(content, to: file)
+        let addTitle = SaveCoordinator.appendTitle(for: file)
+        let besideTitle = String(localized: "Save New File Next to “\(name)”")
+        let other: NSMenuItem
+        if Prefs.finderFileAction == .append, fits {
+            save.title = addTitle
+            save.image = NSImage(systemSymbolName: "text.append", accessibilityDescription: nil)
+            other = add(menu, besideTitle, #selector(saveBesideFinderFile), symbol: "square.and.arrow.down")
+        } else if Prefs.finderFileAction == .beside, fits {
+            save.title = besideTitle
+            other = add(menu, addTitle, #selector(addToFinderFile), symbol: "text.append")
+        } else {
+            save.title = besideTitle
+            return
+        }
+        setKey(of: other, to: .finderOther)
+    }
+
+    @objc private func addToFinderFile() { saver.saveForFinderSelection(append: true) }
+    @objc private func saveBesideFinderFile() { saver.saveForFinderSelection(append: false) }
+    #endif
 
     /// Shows the global shortcut for `action` next to `item`, when it is a single key.
     private func setKey(of item: NSMenuItem, to action: ShortcutAction) {

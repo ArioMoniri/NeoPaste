@@ -4,6 +4,7 @@
 //
 
 import AppKit
+import PDFKit
 import UniformTypeIdentifiers
 import ZIPFoundation
 
@@ -36,7 +37,7 @@ enum SaveLocation {
         // Later, not now: this can run while a view is being drawn.
         Task { @MainActor in
             HUD.shared.error(String(localized: "Your save folder isn’t available"),
-                             hint: String(localized: "Saving to Downloads until it’s back. Choose it again in Settings → General."),
+                             hint: String(localized: "Saving to Downloads until it’s back. Choose it again in Settings → Location."),
                              failed: false)
         }
     }
@@ -142,8 +143,12 @@ enum SaveLocation {
     #if !APPSTORE
     /// Where a save should land according to Finder: inside the selected folder, next to the
     /// selected file or app, or else in the folder the frontmost window shows.
-    /// The first call makes macOS ask once whether NeoPaste may talk to Finder.
-    static func frontFinderFolder() -> URL? {
+    static func frontFinderFolder() -> URL? { frontFinderTarget()?.folder }
+
+    /// The folder a save should land in according to Finder, and the file selected there when exactly
+    /// one file (not a folder) is selected. The first call makes macOS ask once whether NeoPaste may
+    /// talk to Finder.
+    static func frontFinderTarget() -> (folder: URL, file: URL?)? {
         let source = """
         tell application "Finder"
             if (count of Finder windows) is 0 then return ""
@@ -152,25 +157,30 @@ enum SaveLocation {
                 if (count of chosen) is 1 then
                     set theItem to item 1 of chosen
                     if class of theItem is folder then
-                        return POSIX path of (theItem as alias)
+                        return "D" & POSIX path of (theItem as alias)
                     else
-                        return POSIX path of ((container of theItem) as alias)
+                        return "F" & POSIX path of (theItem as alias)
                     end if
                 else if (count of chosen) > 1 then
-                    return POSIX path of ((container of item 1 of chosen) as alias)
+                    return "D" & POSIX path of ((container of item 1 of chosen) as alias)
                 end if
             end try
             try
-                return POSIX path of (target of front Finder window as alias)
+                return "D" & POSIX path of (target of front Finder window as alias)
             on error
                 return ""
             end try
         end tell
         """
         var error: NSDictionary?
-        guard let path = NSAppleScript(source: source)?.executeAndReturnError(&error).stringValue,
-              !path.isEmpty else { return nil }
-        return URL(fileURLWithPath: path, isDirectory: true)
+        guard let answer = NSAppleScript(source: source)?.executeAndReturnError(&error).stringValue,
+              answer.count > 1 else { return nil }
+        var path = String(answer.dropFirst())
+        guard answer.hasPrefix("F") else { return (URL(fileURLWithPath: path, isDirectory: true), nil) }
+        // A package such as an .rtfd ends in a slash; the file's own URL doesn't.
+        if path.count > 1, path.hasSuffix("/") { path.removeLast() }
+        let file = URL(fileURLWithPath: path)
+        return (file.deletingLastPathComponent(), file)
     }
     #endif
 }
@@ -309,31 +319,7 @@ enum FileSaver {
 
     // MARK: Appending
 
-    /// How the clipboard is added to the end of a file.
-    enum AppendKind: Equatable {
-        /// Plain text, Markdown and code: after a blank line.
-        case text
-        /// CSV: the rows, without a header the file already starts with.
-        case table
-        /// RTF and RTFD: the styled text, and in RTFD pictures too.
-        case rich
-        /// JSON, HTML, XML and anything that isn't text: adding to the end would break the file.
-        case refused
-    }
-
-    static func appendKind(for url: URL) -> AppendKind {
-        let ext = url.pathExtension.lowercased()
-        switch ext {
-        case "csv": return .table
-        case "rtf", "rtfd": return .rich
-        case "txt", "text", "md", "markdown", "log", "py", "js", "ts", "swift", "sh", "sql", "css", "c", "h": return .text
-        case "", "json", "html", "htm", "xhtml", "xml", "svg", "plist", "webloc", "ics", "vcf": return .refused
-        default:
-            guard let type = UTType(filenameExtension: ext), type.conforms(to: .text),
-                  ![UTType.json, .html, .xml, .propertyList].contains(where: { type.conforms(to: $0) }) else { return .refused }
-            return .text
-        }
-    }
+    static func appendKind(for url: URL) -> AppendKind { AppendKind(for: url) }
 
     /// Whether `content` can be added to the end of `url` without breaking it.
     static func canAppend(_ content: ClipboardContent, to url: URL) -> Bool {
@@ -343,6 +329,49 @@ enum FileSaver {
             if case .image = content { return url.pathExtension.lowercased() == "rtfd" }
             return content.plainText != nil
         case .text, .table: return content.plainText != nil
+        case .pdf: return content.isPictureOrPDF
+        case .image:
+            #if APPSTORE
+            // The new PDF goes next to the picture, and the sandbox only opens the picture itself.
+            return false
+            #else
+            return content.isPictureOrPDF
+            #endif
+        }
+    }
+
+    /// Adds the clipboard's picture or pages to the end of a PDF and returns it. For a picture, makes a new
+    /// PDF next to it, the picture first, and returns that; the picture itself is left as it is.
+    static func appendPages(_ content: ClipboardContent, to url: URL) throws -> URL {
+        let document: PDFDocument
+        let target: URL
+        if appendKind(for: url) == .image {
+            guard let image = NSImage(contentsOf: url), let page = PDFPage(image: image) else { throw SaveError.conversionFailed }
+            document = PDFDocument()
+            document.insert(page, at: 0)
+            target = FileNamer.unique(url.deletingPathExtension().appendingPathExtension("pdf"))
+        } else {
+            guard let existing = PDFDocument(url: url) else { throw SaveError.conversionFailed }
+            document = existing
+            target = url
+        }
+        for page in try pages(of: content) { document.insert(page, at: document.pageCount) }
+        // Written whole and then swapped in, so a failure leaves the old PDF as it was.
+        guard let data = document.dataRepresentation() else { throw SaveError.conversionFailed }
+        try data.write(to: target, options: .atomic)
+        return target
+    }
+
+    private static func pages(of content: ClipboardContent) throws -> [PDFPage] {
+        switch content {
+        case .image(let data):
+            guard let image = NSImage(data: data), let page = PDFPage(image: image) else { throw SaveError.conversionFailed }
+            return [page]
+        case .pdf(let data):
+            guard let pdf = PDFDocument(data: data) else { throw SaveError.conversionFailed }
+            return (0..<pdf.pageCount).compactMap { pdf.page(at: $0)?.copy() as? PDFPage }
+        default:
+            throw SaveError.conversionFailed
         }
     }
 

@@ -89,7 +89,7 @@ screencapture -c -i && neopaste save --format png
 | `neopaste://batch?on=1&into=document&format=html` | Starts a run into one document. `into` is `files` or `document`; `format` is `rtfd`, `html`, `md` or `txt` and implies `into=document` |
 | `neopaste://pause?on=1` | Stops keeping copies (`on=0` resumes; without `on`, switches) |
 | `neopaste://review` | Opens Review and Edit |
-| `neopaste://settings` | Opens Settings |
+| `neopaste://settings` | Opens Settings. `?tab=` picks a pane: `general`, `saving`, `location`, `formats`, `batch`, `shortcuts`, `privacy` or `about` |
 
 Query values must be percent-encoded: a space is `%20`. The command-line tool does this for you.
 
@@ -134,7 +134,13 @@ The App Store version may only write where you have given it access. A file it h
 
 ## Finder
 
-Right-click in a Finder window, or on a folder, and choose **Paste as File** to save the clipboard there. Turn it on with the switch in the welcome window or in Settings → General → Paste as File in Finder. The App Store version can't switch it on by itself: its Turn On… button opens System Settings → General → Login Items & Extensions, where you switch on NeoPaste under Finder. It asks where to save, starting in that folder.
+Right-click in a Finder window, on a folder or on a file, and choose **Paste as File** to save the clipboard there as a new file. Turn it on with the switch in the welcome window or in Settings → Location → Paste as File in Finder. The App Store version can't switch it on by itself: its Turn On… button opens System Settings → General → Login Items & Extensions, where you switch on NeoPaste under Finder. It asks where to save, starting in that folder.
+
+On a single text, Markdown, CSV, RTF, code or PDF file, a separate **Add Clipboard to “file”** item adds the clipboard to that file instead: text at the end, or a copied picture or PDF as new pages of a PDF. On a picture, **Combine with Clipboard into a PDF** makes a new PDF next to it with the picture and the clipboard, and leaves the picture as it is. These two are in the direct-download version only.
+
+### A file selected in Finder
+
+With **Save into the frontmost Finder window** on (Settings → Location, direct-download version), **When a file is selected** decides what saving does when one file is selected in Finder: **Save a new file next to it** (the default) or **Add the clipboard to it**. The other choice is always at hand: with Finder in front, the menu bar names the selected file, such as Add to “notes.txt” or Save New File Next to “notes.txt”, and you can record a shortcut for it in Settings → Shortcuts. When the clipboard can't go into the selected file, such as a picture onto a .txt file, a new file is saved next to it and the message says so.
 
 ### Finder services
 

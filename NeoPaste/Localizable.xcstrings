@@ -1065,6 +1065,34 @@
         }
       }
     },
+    "Add the clipboard to it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage daran anhängen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadirle el portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Y ajouter le presse-papiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu ona ekle"
+          }
+        }
+      }
+    },
     "Add the clipboard to “%@”?": {
       "localizations": {
         "de": {
@@ -1089,6 +1117,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pano “%@” dosyasına eklensin mi?"
+          }
+        }
+      }
+    },
+    "Add to the file selected in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An die im Finder ausgewählte Datei anhängen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir al archivo seleccionado en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter au fichier sélectionné dans le Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder’da seçili dosyaya ekle"
+          }
+        }
+      }
+    },
+    "Add to “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu „%@“ hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a «%@»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à « %@ »"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” dosyasına ekle"
+          }
+        }
+      }
+    },
+    "Added a page to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite zu %@ hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se añadió una página a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page ajoutée à %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ dosyasına bir sayfa eklendi"
           }
         }
       }
@@ -1121,30 +1233,30 @@
         }
       }
     },
-    "Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.": {
+    "Adding to its end would break it. Text, Markdown, CSV, RTF, code and PDF files work, and pictures combine into a PDF.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Etwas am Ende anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen."
+            "value": "Etwas anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF-, Code- und PDF-Dateien gehen, und Bilder werden zu einem PDF kombiniert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir al final lo estropearía. Sirven archivos de texto, Markdown, CSV, RTF y código."
+            "value": "Añadir al final lo estropearía. Funcionan los archivos de texto, Markdown, CSV, RTF, código y PDF, y las imágenes se combinan en un PDF."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF et de code conviennent."
+            "value": "Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF, code et PDF fonctionnent, et les images se combinent en PDF."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonuna ekleme yapmak dosyayı bozar. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur."
+            "value": "Sonuna eklemek onu bozar. Metin, Markdown, CSV, RTF, kod ve PDF dosyaları olur; resimler bir PDF’de birleştirilir."
           }
         }
       }
@@ -1233,34 +1345,6 @@
         }
       }
     },
-    "After Saving": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nach dem Sichern"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Después de guardar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Après l’enregistrement"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydettikten Sonra"
-          }
-        }
-      }
-    },
     "After an hour": {
       "localizations": {
         "de": {
@@ -1285,6 +1369,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir saat sonra"
+          }
+        }
+      }
+    },
+    "After saving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après l’enregistrement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydettikten sonra"
           }
         }
       }
@@ -1681,6 +1793,34 @@
         }
       }
     },
+    "Ask for a folder when it starts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Start nach einem Ordner fragen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedir una carpeta al empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander un dossier au démarrage"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlarken klasör sor"
+          }
+        }
+      }
+    },
     "Ask where to save": {
       "localizations": {
         "de": {
@@ -1705,34 +1845,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nereye kaydedileceğini sor"
-          }
-        }
-      }
-    },
-    "Ask where to save when Batch Mode starts": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Start des Stapelmodus nach dem Speicherort fragen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preguntar dónde guardar al iniciar el modo Lote"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demander où enregistrer au démarrage du mode Lot"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toplu Mod başlarken nereye kaydedileceğini sor"
           }
         }
       }
@@ -2773,30 +2885,30 @@
         }
       }
     },
-    "Choose a file to add the clipboard to. Text, Markdown, CSV, RTF and code files work.": {
+    "Choose a file to add the clipboard to. Text, Markdown, CSV, RTF, code and PDF files work.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte eine Datei wählen, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen."
+            "value": "Wähle eine Datei, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF-, Code- und PDF-Dateien gehen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un archivo al que añadir el portapapeles. Sirven archivos de texto, Markdown, CSV, RTF y código."
+            "value": "Elige un archivo al que añadir el portapapeles. Funcionan los archivos de texto, Markdown, CSV, RTF, código y PDF."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF et de code conviennent."
+            "value": "Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF, code et PDF fonctionnent."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panonun ekleneceği bir dosya seçin. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur."
+            "value": "Panonun ekleneceği dosyayı seçin. Metin, Markdown, CSV, RTF, kod ve PDF dosyaları olur."
           }
         }
       }
@@ -2829,30 +2941,30 @@
         }
       }
     },
-    "Choose a save folder in Settings → General.": {
+    "Choose a save folder in Settings → Location.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte einen Speicherordner unter Einstellungen → Allgemein wählen."
+            "value": "Wähle in Einstellungen → Speicherort einen Ordner zum Sichern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige una carpeta de guardado en Ajustes → General."
+            "value": "Elige una carpeta de guardado en Ajustes → Ubicación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un dossier d’enregistrement dans Réglages → Général."
+            "value": "Choisissez un dossier d’enregistrement dans Réglages → Emplacement."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayarlar → Genel’den bir kayıt klasörü seçin."
+            "value": "Ayarlar → Konum’dan bir kayıt klasörü seçin."
           }
         }
       }
@@ -3249,6 +3361,34 @@
         }
       }
     },
+    "Clipboard after saving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage nach dem Sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portapapeles después de guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presse-papiers après l’enregistrement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydettikten sonra pano"
+          }
+        }
+      }
+    },
     "Clipboard content stays on this Mac. There is no account and no analytics.": {
       "localizations": {
         "de": {
@@ -3413,6 +3553,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oturumu her kopya için bir dosya yerine tek belgede topla. Ayarları izlemek için boş bırakın."
+          }
+        }
+      }
+    },
+    "Combine “%@” and Clipboard into a PDF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ und Zwischenablage zu PDF kombinieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combinar «%@» y el portapapeles en un PDF"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combiner « %@ » et le presse-papiers en PDF"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ve panoyu PDF’de birleştir"
           }
         }
       }
@@ -5153,6 +5321,34 @@
         }
       }
     },
+    "File types, image size and file names": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateitypen, Bildgröße und Dateinamen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipos de archivo, tamaño de imagen y nombres de archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Types de fichier, taille des images et noms de fichier"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya türleri, resim boyutu ve dosya adları"
+          }
+        }
+      }
+    },
     "Files only": {
       "localizations": {
         "de": {
@@ -5489,30 +5685,30 @@
         }
       }
     },
-    "Formats, image size, file names and Batch Mode": {
+    "Formats & Names": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formate, Bildgröße, Dateinamen und Stapelmodus"
+            "value": "Formate & Namen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formatos, tamaño de imagen, nombres de archivo y modo Lote"
+            "value": "Formatos y nombres"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formats, taille des images, noms de fichiers et mode Lot"
+            "value": "Formats et noms"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biçimler, resim boyutu, dosya adları ve Toplu Mod"
+            "value": "Biçimler ve Adlar"
           }
         }
       }
@@ -5713,34 +5909,6 @@
         }
       }
     },
-    "Give each Batch Mode run its own folder": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jedem Stapeldurchlauf einen eigenen Ordner geben"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dar a cada lote su propia carpeta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Donner à chaque lot son propre dossier"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her Toplu Mod oturumuna kendi klasörünü ver"
-          }
-        }
-      }
-    },
     "Hangs from the notch. On other displays, at the top centre.": {
       "localizations": {
         "de": {
@@ -5881,30 +6049,58 @@
         }
       }
     },
-    "Icon next to Paste as File shows": {
+    "How to save": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Symbol neben „Als Datei einsetzen“ zeigt"
+            "value": "So wird gesichert"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El icono junto a «Pegar como archivo» muestra"
+            "value": "Cómo guardar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’icône à côté de « Coller comme fichier » montre"
+            "value": "Comment enregistrer"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Dosya olarak yapıştır” yanındaki simge"
+            "value": "Nasıl kaydedilir"
+          }
+        }
+      }
+    },
+    "How you save, how it’s confirmed and what happens after": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie du sicherst, wie es bestätigt wird und was danach passiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo guardas, cómo se confirma y qué pasa después"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment enregistrer, comment c’est confirmé et ce qui se passe ensuite"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl kaydettiğiniz, nasıl onaylandığı ve sonrasında ne olduğu"
           }
         }
       }
@@ -6469,30 +6665,30 @@
         }
       }
     },
-    "Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.": {
+    "Into the folder that is open or selected there. Uses the save folder when no Finder window is open.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In den ausgewählten Ordner oder neben die ausgewählte Datei. Ist kein Finder-Fenster offen, wird der Speicherordner verwendet."
+            "value": "In den Ordner, der dort offen oder ausgewählt ist. Ohne offenes Finder-Fenster wird der Sicherungsordner genutzt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En la carpeta seleccionada o junto al archivo seleccionado. Usa la carpeta de guardado si no hay ninguna ventana del Finder abierta."
+            "value": "En la carpeta abierta o seleccionada allí. Usa la carpeta de guardado si no hay ninguna ventana del Finder abierta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans le dossier sélectionné, ou à côté du fichier sélectionné. Utilise le dossier d’enregistrement si aucune fenêtre du Finder n’est ouverte."
+            "value": "Dans le dossier ouvert ou sélectionné. Utilise le dossier d’enregistrement si aucune fenêtre du Finder n’est ouverte."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seçili klasörün içine veya seçili dosyanın yanına. Açık Finder penceresi yoksa kayıt klasörünü kullanır."
+            "value": "Orada açık ya da seçili klasöre. Açık Finder penceresi yoksa kayıt klasörü kullanılır."
           }
         }
       }
@@ -6693,30 +6889,30 @@
         }
       }
     },
-    "Keyboard shortcuts that work in every app": {
+    "Keyboard shortcuts and automation": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kurzbefehle, die in jeder App funktionieren"
+            "value": "Tastaturkurzbefehle und Automatisierung"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atajos de teclado que funcionan en todas las apps"
+            "value": "Atajos de teclado y automatización"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Des raccourcis clavier qui fonctionnent dans toutes les apps"
+            "value": "Raccourcis clavier et automatisation"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her uygulamada çalışan klavye kısayolları"
+            "value": "Klavye kısayolları ve otomasyon"
           }
         }
       }
@@ -7085,30 +7281,30 @@
         }
       }
     },
-    "Longest side": {
+    "Location": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Längste Seite"
+            "value": "Speicherort"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lado más largo"
+            "value": "Ubicación"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Côté le plus long"
+            "value": "Emplacement"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En uzun kenar"
+            "value": "Konum"
           }
         }
       }
@@ -7169,6 +7365,34 @@
         }
       }
     },
+    "Made %@ from %@ and the clipboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ aus %2$@ und der Zwischenablage erstellt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se creó %1$@ con %2$@ y el portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ créé à partir de %2$@ et du presse-papiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ ve panodan oluşturuldu"
+          }
+        }
+      }
+    },
     "Markdown": {
       "localizations": {
         "de": {
@@ -7197,6 +7421,34 @@
         }
       }
     },
+    "Menu bar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre des menus"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu"
+          }
+        }
+      }
+    },
     "Menu bar icon shows": {
       "localizations": {
         "de": {
@@ -7221,6 +7473,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menü çubuğu simgesi şunu gösterir"
+          }
+        }
+      }
+    },
+    "Menu bar, startup, appearance and sync": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste, Start, Darstellung und Synchronisierung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra de menús, inicio, apariencia y sincronización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre des menus, démarrage, apparence et synchronisation"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu, başlangıç, görünüm ve eşzamanlama"
           }
         }
       }
@@ -7277,34 +7557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "“NeoPaste Batch” adıyla, başladığı tarih ve saatle adlandırılır."
-          }
-        }
-      }
-    },
-    "Names and folders": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namen und Ordner"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombres y carpetas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noms et dossiers"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adlar ve klasörler"
           }
         }
       }
@@ -7953,34 +8205,6 @@
         }
       }
     },
-    "NeoPaste writes to %@. Choosing a folder is what grants access to it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NeoPaste schreibt in %@. Die Wahl eines Ordners gewährt den Zugriff darauf."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NeoPaste escribe en %@. Elegir una carpeta es lo que le da acceso a ella."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NeoPaste écrit dans %@. C’est le choix d’un dossier qui en donne l’accès."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NeoPaste %@ konumuna yazar. Bir klasör seçmek ona erişim verir."
-          }
-        }
-      }
-    },
     "NeoPaste — Batch Mode is saving every copy": {
       "localizations": {
         "de": {
@@ -8229,6 +8453,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni"
+          }
+        }
+      }
+    },
+    "New folder for each run": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Ordner für jeden Durchgang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta nueva para cada sesión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau dossier à chaque session"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her çalışma için yeni klasör"
           }
         }
       }
@@ -9325,30 +9577,30 @@
         }
       }
     },
-    "Open the file": {
+    "Open the saved file": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datei öffnen"
+            "value": "Gesicherte Datei öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir el archivo"
+            "value": "Abrir el archivo guardado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le fichier"
+            "value": "Ouvrir le fichier enregistré"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosyayı aç"
+            "value": "Kaydedilen dosyayı aç"
           }
         }
       }
@@ -9377,6 +9629,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metni düzenlemek, resimleri kırpmak veya döndürmek, dosya listesini kısaltmak ve sonucu adlandırmak için bir pencere açar."
+          }
+        }
+      }
+    },
+    "Opens it in its usual app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet sie in ihrer üblichen App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo abre en su app habitual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ouvre dans son app habituelle."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onu her zamanki uygulamasında açar."
           }
         }
       }
@@ -9461,34 +9741,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İsteğe bağlı. Her durumda menü çubuğunun altında küçük bir onay görünür."
-          }
-        }
-      }
-    },
-    "Organise into": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ordnen in"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Organizar en"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Organiser en"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şuna göre düzenle"
           }
         }
       }
@@ -9629,6 +9881,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yapıştır"
+          }
+        }
+      }
+    },
+    "Paste as File icon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol für „Als Datei einsetzen“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icono de «Pegar como archivo»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icône de « Coller comme fichier »"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Dosya olarak yapıştır” simgesi"
           }
         }
       }
@@ -9969,6 +10249,34 @@
         }
       }
     },
+    "Pausing, apps to ignore, permissions and your data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausieren, zu ignorierende Apps, Berechtigungen und deine Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa, apps que ignorar, permisos y tus datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause, apps à ignorer, autorisations et vos données"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatma, yok sayılacak uygulamalar, izinler ve verileriniz"
+          }
+        }
+      }
+    },
     "Permissions": {
       "localizations": {
         "de": {
@@ -9993,34 +10301,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzinler"
-          }
-        }
-      }
-    },
-    "Permissions, apps to ignore and what happens to your data": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berechtigungen, zu ignorierende Apps und was mit den Daten geschieht"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permisos, apps que ignorar y qué ocurre con tus datos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autorisations, apps à ignorer et ce qu’il advient de vos données"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İzinler, yok sayılacak uygulamalar ve verilerinize ne olduğu"
           }
         }
       }
@@ -10385,34 +10665,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik politikası"
-          }
-        }
-      }
-    },
-    "Put copies in": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopien ablegen in"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar las copias en"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Placer les copies dans"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopyaları şuraya koy"
           }
         }
       }
@@ -10833,6 +11085,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önce bir Kaydet kısayolu kaydedin. Simge olmadan kaydetmenin tek yolu budur."
+          }
+        }
+      }
+    },
+    "Recording copies": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopien aufzeichnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro de copias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement des copies"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyaları kaydetme"
           }
         }
       }
@@ -12293,6 +12573,34 @@
         }
       }
     },
+    "Save New File Next to “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Datei neben „%@“ sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar un archivo nuevo junto a «%@»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer un nouveau fichier à côté de « %@ »"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” yanına yeni dosya kaydet"
+          }
+        }
+      }
+    },
     "Save Now": {
       "localizations": {
         "de": {
@@ -12317,6 +12625,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi Kaydet"
+          }
+        }
+      }
+    },
+    "Save a new file next to it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Datei daneben sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar un archivo nuevo junto a él"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer un nouveau fichier à côté"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanına yeni dosya kaydet"
           }
         }
       }
@@ -12377,6 +12713,34 @@
         }
       }
     },
+    "Save copies as": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopien sichern als"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar las copias como"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les copies en"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyaları şöyle kaydet"
+          }
+        }
+      }
+    },
     "Save folder": {
       "localizations": {
         "de": {
@@ -12405,34 +12769,6 @@
         }
       }
     },
-    "Save folder, confirmation, menu bar and startup": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speicherordner, Bestätigung, Menüleiste und Start"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carpeta de guardado, confirmación, barra de menús e inicio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dossier d’enregistrement, confirmation, barre des menus et démarrage"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıt klasörü, onay, menü çubuğu ve başlangıç"
-          }
-        }
-      }
-    },
     "Save into the frontmost Finder window": {
       "localizations": {
         "de": {
@@ -12457,6 +12793,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "En öndeki Finder penceresine kaydet"
+          }
+        }
+      }
+    },
+    "Save next to the file selected in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neben der im Finder ausgewählten Datei sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar junto al archivo seleccionado en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer à côté du fichier sélectionné dans le Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder’da seçili dosyanın yanına kaydet"
           }
         }
       }
@@ -12741,6 +13105,62 @@
         }
       }
     },
+    "Saved %@ next to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ neben %2$@ gesichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó %1$@ junto a %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ enregistré à côté de %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ dosyasının yanına kaydedildi"
+          }
+        }
+      }
+    },
+    "Saved %@, as %@ can’t take this": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ gesichert, da %2$@ das nicht aufnehmen kann"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardó %1$@, porque %2$@ no admite esto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ enregistré, car %2$@ ne peut pas le recevoir"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kaydedildi, çünkü %2$@ bunu alamıyor"
+          }
+        }
+      }
+    },
     "Saved %lld recent copies": {
       "localizations": {
         "de": {
@@ -12793,6 +13213,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlar burada onaylanır"
+          }
+        }
+      }
+    },
+    "Saves every copy until you stop it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichert jede Kopie, bis du es beendest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cada copia hasta que lo detengas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre chaque copie jusqu’à ce que vous l’arrêtiez"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz durdurana kadar her kopyayı kaydeder"
           }
         }
       }
@@ -12909,30 +13357,86 @@
         }
       }
     },
-    "Saving to Downloads until it’s back. Choose it again in Settings → General.": {
+    "Saving adds the clipboard to the selected text, Markdown, CSV, RTF, code or PDF file, and combines a selected picture with a copied one into a new PDF. When the file can’t take what you copied, a new file is saved next to it and the message says so. Save New File Next to… is in the menu bar, and you can give it a shortcut in Shortcuts.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bis er wieder da ist, wird in „Downloads“ gesichert. Bitte unter Einstellungen → Allgemein erneut wählen."
+            "value": "Sichern hängt die Zwischenablage an die ausgewählte Text-, Markdown-, CSV-, RTF-, Code- oder PDF-Datei an und kombiniert ein ausgewähltes Bild mit einem kopierten zu einem neuen PDF. Passt das Kopierte nicht zur Datei, wird daneben eine neue Datei gesichert, und die Meldung sagt es. „Neue Datei neben … sichern“ ist in der Menüleiste und kann unter „Kurzbefehle“ einen Kurzbefehl bekommen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se guardará en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → General."
+            "value": "Al guardar se añade el portapapeles al archivo de texto, Markdown, CSV, RTF, código o PDF seleccionado, y una imagen seleccionada se combina con una copiada en un PDF nuevo. Si el archivo no admite lo que copiaste, se guarda un archivo nuevo junto a él y el mensaje lo indica. «Guardar un archivo nuevo junto a…» está en la barra de menús y puedes darle un atajo en Atajos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrement dans Téléchargements en attendant. Choisissez-le à nouveau dans Réglages → Général."
+            "value": "L’enregistrement ajoute le presse-papiers au fichier texte, Markdown, CSV, RTF, code ou PDF sélectionné, et combine une image sélectionnée avec une image copiée en un nouveau PDF. Si le fichier ne peut pas recevoir ce que vous avez copié, un nouveau fichier est enregistré à côté et le message le dit. « Enregistrer un nouveau fichier à côté de… » se trouve dans la barre des menus et peut recevoir un raccourci dans Raccourcis."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Genel’den yeniden seçin."
+            "value": "Kaydetmek, panoyu seçili metin, Markdown, CSV, RTF, kod veya PDF dosyasına ekler; seçili bir resmi kopyalanan resimle yeni bir PDF’de birleştirir. Dosya kopyaladığınızı alamazsa yanına yeni bir dosya kaydedilir ve mesaj bunu söyler. “Yanına yeni dosya kaydet” menü çubuğundadır; Kısayollar’dan ona kısayol atayabilirsiniz."
+          }
+        }
+      }
+    },
+    "Saving makes a new file in the same folder and leaves the selected file as it is. Add to… is in the menu bar and in Finder’s right-click menu, and you can give it a shortcut in Shortcuts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern erstellt eine neue Datei im selben Ordner und lässt die ausgewählte Datei, wie sie ist. „Hinzufügen zu …“ ist in der Menüleiste und im Rechtsklickmenü des Finders und kann unter „Kurzbefehle“ einen Kurzbefehl bekommen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al guardar se crea un archivo nuevo en la misma carpeta y el archivo seleccionado queda como está. «Añadir a…» está en la barra de menús y en el menú contextual del Finder, y puedes darle un atajo en Atajos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement crée un nouveau fichier dans le même dossier et laisse le fichier sélectionné tel quel. « Ajouter à… » se trouve dans la barre des menus et dans le menu contextuel du Finder, et peut recevoir un raccourci dans Raccourcis."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydetmek aynı klasörde yeni bir dosya oluşturur ve seçili dosyayı olduğu gibi bırakır. “Ekle” menü çubuğunda ve Finder’ın sağ tık menüsündedir; Kısayollar’dan ona kısayol atayabilirsiniz."
+          }
+        }
+      }
+    },
+    "Saving to Downloads until it’s back. Choose it again in Settings → Location.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis er wieder da ist, wird in „Downloads“ gesichert. Wähle ihn in Einstellungen → Speicherort erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guarda en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → Ubicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement dans Téléchargements en attendant son retour. Choisissez-le à nouveau dans Réglages → Emplacement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Konum’dan yeniden seçin."
           }
         }
       }
@@ -13157,6 +13661,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tümünü Seç"
+          }
+        }
+      }
+    },
+    "Select a file in Finder first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle zuerst eine Datei im Finder aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona primero un archivo en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez d’abord un fichier dans le Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce Finder’da bir dosya seçin"
           }
         }
       }
@@ -14057,6 +14589,34 @@
         }
       }
     },
+    "Startup and appearance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start und Darstellung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio y apariencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage et apparence"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç ve görünüm"
+          }
+        }
+      }
+    },
     "Step %lld of %lld": {
       "localizations": {
         "de": {
@@ -14137,6 +14697,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplu Mod’u Durdur (%lld kaydedildi)"
+          }
+        }
+      }
+    },
+    "Stop after inactivity": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Inaktivität beenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener tras inactividad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter après une inactivité"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketsizlikten sonra durdur"
+          }
+        }
+      }
+    },
+    "Stopping": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detención"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurma"
+          }
+        }
+      }
+    },
+    "Subfolders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subcarpetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous-dossiers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt klasörler"
           }
         }
       }
@@ -15037,6 +15681,34 @@
         }
       }
     },
+    "Then the clipboard can be added to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann kann die Zwischenablage daran angehängt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Así se podrá añadir el portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le presse-papiers pourra alors y être ajouté."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardından pano ona eklenebilir."
+          }
+        }
+      }
+    },
     "There is no text file to add to yet. Save some text first.": {
       "localizations": {
         "de": {
@@ -15481,34 +16153,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca klavye kısayollarıyla çalışmak için kapatın. Buraya dönmek için NeoPaste’i Uygulamalar’dan veya Spotlight’tan yeniden açın."
-          }
-        }
-      }
-    },
-    "Turn off when idle": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bei Inaktivität ausschalten"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactivar tras inactividad"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désactiver après inactivité"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boştayken kapat"
           }
         }
       }
@@ -16241,6 +16885,34 @@
         }
       }
     },
+    "What to save": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was gesichert wird"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quoi enregistrer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kaydedilecek"
+          }
+        }
+      }
+    },
     "What’s New": {
       "localizations": {
         "de": {
@@ -16353,30 +17025,30 @@
         }
       }
     },
-    "When I save": {
+    "When a file is selected": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beim Sichern"
+            "value": "Wenn eine Datei ausgewählt ist"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Al guardar"
+            "value": "Cuando hay un archivo seleccionado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lorsque j’enregistre"
+            "value": "Quand un fichier est sélectionné"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederken"
+            "value": "Bir dosya seçiliyken"
           }
         }
       }
@@ -16405,6 +17077,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simge gizliyse onun yerine sağ üstte."
+          }
+        }
+      }
+    },
+    "Where copies go": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wohin Kopien kommen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adónde van las copias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où vont les copies"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalar nereye gider"
+          }
+        }
+      }
+    },
+    "Where files go, and NeoPaste in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wohin Dateien kommen, und NeoPaste im Finder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adónde van los archivos, y NeoPaste en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où vont les fichiers, et NeoPaste dans le Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaların gittiği yer ve Finder’da NeoPaste"
           }
         }
       }
@@ -16881,6 +17609,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "ZIP Arşivi"
+          }
+        }
+      }
+    },
+    "iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
           }
         }
       }

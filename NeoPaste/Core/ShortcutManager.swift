@@ -12,6 +12,10 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     case saveAsking
     case toggleBatch
     case batchDocument
+    #if !APPSTORE
+    /// Whichever of "add to it" and "save next to it" the setting for a file selected in Finder isn't.
+    case finderOther
+    #endif
 
     var id: String { rawValue }
 
@@ -21,6 +25,9 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .saveAsking: return Keys.shortcutSaveAsking
         case .toggleBatch: return Keys.shortcutBatch
         case .batchDocument: return Keys.shortcutBatchDocument
+        #if !APPSTORE
+        case .finderOther: return Keys.shortcutFinderOther
+        #endif
         }
     }
 
@@ -30,6 +37,11 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
         case .saveAsking: return String(localized: "Save and ask where")
         case .toggleBatch: return String(localized: "Turn Batch Mode on or off")
         case .batchDocument: return String(localized: "Batch Mode into one document")
+        #if !APPSTORE
+        case .finderOther:
+            return Prefs.finderFileAction == .append ? String(localized: "Save next to the file selected in Finder")
+                : String(localized: "Add to the file selected in Finder")
+        #endif
         }
     }
 
@@ -37,7 +49,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     var defaultCombo: KeyCombo? {
         switch self {
         case .save: return KeyCombo(key: .v, modifiers: [.control, .option, .command])
-        case .saveAsking, .toggleBatch, .batchDocument: return nil
+        default: return nil
         }
     }
 

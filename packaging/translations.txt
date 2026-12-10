@@ -88,11 +88,6 @@ Zu %@ hinzugefügt
 Ajouté à %@
 Añadido a %@
 %@ dosyasına eklendi
-= After Saving
-Nach dem Sichern
-Après l’enregistrement
-Después de guardar
-Kaydettikten Sonra
 = After you pick a format from Save As, the save panel or Review and Edit, the next image or text is saved the same way.
 Nach der Wahl eines Formats unter „Sichern als“, im Sichern-Dialog oder unter „Prüfen und Bearbeiten“ wird das nächste Bild oder der nächste Text genauso gesichert.
 Après avoir choisi un format dans Enregistrer sous, la zone d’enregistrement ou Vérifier et modifier, l’image ou le texte suivant est enregistré de la même façon.
@@ -153,11 +148,6 @@ Speicherort erfragen
 Demander où enregistrer
 Preguntar dónde guardar
 Nereye kaydedileceğini sor
-= Ask where to save when Batch Mode starts
-Beim Start des Stapelmodus nach dem Speicherort fragen
-Demander où enregistrer au démarrage du mode Lot
-Preguntar dónde guardar al iniciar el modo Lote
-Toplu Mod başlarken nereye kaydedileceğini sor
 = At most 1280 px
 Höchstens 1280 px
 1280 px au plus
@@ -273,11 +263,6 @@ Suche läuft …
 Recherche…
 Buscando…
 Denetleniyor…
-= Choose a save folder in Settings → General.
-Bitte einen Speicherordner unter Einstellungen → Allgemein wählen.
-Choisissez un dossier d’enregistrement dans Réglages → Général.
-Elige una carpeta de guardado en Ajustes → General.
-Ayarlar → Genel’den bir kayıt klasörü seçin.
 = Choose a text file, an image or a PDF. Its contents go on the clipboard.
 Eine Textdatei, ein Bild oder ein PDF wählen. Der Inhalt kommt in die Zwischenablage.
 Choisissez un fichier texte, une image ou un PDF. Son contenu est placé dans le presse-papiers.
@@ -623,11 +608,6 @@ Formate
 Formats
 Formatos
 Biçimler
-= Formats, image size, file names and Batch Mode
-Formate, Bildgröße, Dateinamen und Stapelmodus
-Formats, taille des images, noms de fichiers et mode Lot
-Formatos, tamaño de imagen, nombres de archivo y modo Lote
-Biçimler, resim boyutu, dosya adları ve Toplu Mod
 = Formatting is kept for RTF, HTML and PDF.
 Die Formatierung bleibt bei RTF, HTML und PDF erhalten.
 La mise en forme est conservée pour RTF, HTML et PDF.
@@ -648,11 +628,6 @@ Allgemein
 Général
 General
 Genel
-= Give each Batch Mode run its own folder
-Jedem Stapeldurchlauf einen eigenen Ordner geben
-Donner à chaque lot son propre dossier
-Dar a cada lote su propia carpeta
-Her Toplu Mod oturumuna kendi klasörünü ver
 = Help
 Hilfe
 Aide
@@ -733,11 +708,6 @@ Kurulum komutu kopyalandı
 Installation de %@…
 Instalando %@…
 %@ yükleniyor…
-= Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.
-In den ausgewählten Ordner oder neben die ausgewählte Datei. Ist kein Finder-Fenster offen, wird der Speicherordner verwendet.
-Dans le dossier sélectionné, ou à côté du fichier sélectionné. Utilise le dossier d’enregistrement si aucune fenêtre du Finder n’est ouverte.
-En la carpeta seleccionada o junto al archivo seleccionado. Usa la carpeta de guardado si no hay ninguna ventana del Finder abierta.
-Seçili klasörün içine veya seçili dosyanın yanına. Açık Finder penceresi yoksa kayıt klasörünü kullanır.
 = It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.
 Es kann sich mit der Zwischenablage ändern: ein Foto für ein Bild, Zeilen für Text, ein Link, ein Dokument für Dateien.
 Elle peut changer selon le presse-papiers : une photo pour une image, des lignes pour du texte, un lien, un document pour des fichiers.
@@ -748,11 +718,6 @@ Kursiv
 Italique
 Cursiva
 İtalik
-= Keyboard shortcuts that work in every app
-Kurzbefehle, die in jeder App funktionieren
-Des raccourcis clavier qui fonctionnent dans toutes les apps
-Atajos de teclado que funcionan en todas las apps
-Her uygulamada çalışan klavye kısayolları
 = Larger
 Größer
 Plus grand
@@ -783,11 +748,6 @@ Links werden zu .webloc, Tabellen zu .csv, und JSON, SVG, HTML, XML und Markdown
 Les liens deviennent des .webloc, les tableaux des .csv, et JSON, SVG, HTML, XML et Markdown reçoivent leur propre extension.
 Los enlaces se guardan como .webloc, las tablas como .csv, y JSON, SVG, HTML, XML y Markdown reciben su propia extensión.
 Bağlantılar .webloc, tablolar .csv olur; JSON, SVG, HTML, XML ve Markdown kendi uzantısını alır.
-= Longest side
-Längste Seite
-Côté le plus long
-Lado más largo
-En uzun kenar
 = Looks like a code or key, not saved
 Sieht nach einem Code oder Schlüssel aus, nicht gesichert
 Ressemble à un code ou une clé, non enregistré
@@ -808,11 +768,6 @@ Benannt „NeoPaste Batch“ mit Datum und Uhrzeit des Starts.
 Nommé « NeoPaste Batch » avec la date et l’heure de début.
 Se llama «NeoPaste Batch» con la fecha y la hora de inicio.
 “NeoPaste Batch” adıyla, başladığı tarih ve saatle adlandırılır.
-= Names and folders
-Namen und Ordner
-Noms et dossiers
-Nombres y carpetas
-Adlar ve klasörler
 = NeoPaste %@ is available
 NeoPaste %@ ist verfügbar
 NeoPaste %@ est disponible
@@ -868,11 +823,6 @@ NeoPaste öffnet sich danach wieder.
 NeoPaste se rouvrira une fois terminé.
 NeoPaste se volverá a abrir al terminar.
 NeoPaste bittiğinde yeniden açılacak.
-= NeoPaste writes to %@. Choosing a folder is what grants access to it.
-NeoPaste schreibt in %@. Die Wahl eines Ordners gewährt den Zugriff darauf.
-NeoPaste écrit dans %@. C’est le choix d’un dossier qui en donne l’accès.
-NeoPaste escribe en %@. Elegir una carpeta es lo que le da acceso a ella.
-NeoPaste %@ konumuna yazar. Bir klasör seçmek ona erişim verir.
 = NeoPaste — Batch Mode is saving every copy
 NeoPaste — der Stapelmodus sichert jede Kopie
 NeoPaste — le mode Lot enregistre chaque copie
@@ -1003,11 +953,6 @@ Systemeinstellungen öffnen
 Ouvrir Réglages Système
 Abrir Ajustes del Sistema
 Sistem Ayarları’nı Aç
-= Open the file
-Datei öffnen
-Ouvrir le fichier
-Abrir el archivo
-Dosyayı aç
 = Opens a window to edit text, crop or rotate images, trim a list of files, and name the result.
 Öffnet ein Fenster, um Text zu bearbeiten, Bilder zuzuschneiden oder zu drehen, eine Dateiliste zu kürzen und das Ergebnis zu benennen.
 Ouvre une fenêtre pour modifier le texte, rogner ou faire pivoter les images, réduire une liste de fichiers et nommer le résultat.
@@ -1018,11 +963,6 @@ Optional. Eine kleine Bestätigung erscheint in jedem Fall unter der Menüleiste
 Facultatif. Une petite confirmation apparaît de toute façon sous la barre des menus.
 Opcional. De todos modos aparece una pequeña confirmación bajo la barra de menús.
 İsteğe bağlı. Her durumda menü çubuğunun altında küçük bir onay görünür.
-= Organise into
-Ordnen in
-Organiser en
-Organizar en
-Şuna göre düzenle
 = Original size
 Originalgröße
 Taille d’origine
@@ -1058,11 +998,6 @@ Berechtigungen
 Autorisations
 Permisos
 İzinler
-= Permissions, apps to ignore and what happens to your data
-Berechtigungen, zu ignorierende Apps und was mit den Daten geschieht
-Autorisations, apps à ignorer et ce qu’il advient de vos données
-Permisos, apps que ignorar y qué ocurre con tus datos
-İzinler, yok sayılacak uygulamalar ve verilerinize ne olduğu
 = Plain Text
 Reiner Text
 Texte brut
@@ -1313,11 +1248,6 @@ Speicherordner
 Dossier d’enregistrement
 Carpeta de guardado
 Kayıt klasörü
-= Save folder, confirmation, menu bar and startup
-Speicherordner, Bestätigung, Menüleiste und Start
-Dossier d’enregistrement, confirmation, barre des menus et démarrage
-Carpeta de guardado, confirmación, barra de menús e inicio
-Kayıt klasörü, onay, menü çubuğu ve başlangıç
 = Save into the frontmost Finder window
 Im vordersten Finder-Fenster sichern
 Enregistrer dans la fenêtre du Finder au premier plan
@@ -1688,11 +1618,6 @@ Inhalt der Zwischenablage
 Le contenu du presse-papiers
 Lo que hay en el portapapeles
 Panoda ne olduğunu
-= When I save
-Beim Sichern
-Lorsque j’enregistre
-Al guardar
-Kaydederken
 = Where should files go?
 Wohin sollen die Dateien?
 Où placer les fichiers ?
@@ -1883,11 +1808,6 @@ Stapel beendet — %1$@ in %2$@
 Lot terminé — %1$@ dans %2$@
 Lote terminado — %1$@ en %2$@
 Toplu işlem bitti — %2$@ içinde %1$@
-= Put copies in
-Kopien ablegen in
-Placer les copies dans
-Guardar las copias en
-Kopyaları şuraya koy
 = Document
 Dokument
 Document
@@ -1913,11 +1833,6 @@ Wird dasselbe zweimal hintereinander kopiert, wird es nur einmal gesichert.
 Copier deux fois de suite la même chose ne l’enregistre qu’une fois.
 Copiar lo mismo dos veces seguidas lo guarda una sola vez.
 Aynı şeyi art arda iki kez kopyalamak onu bir kez kaydeder.
-= Turn off when idle
-Bei Inaktivität ausschalten
-Désactiver après inactivité
-Desactivar tras inactividad
-Boştayken kapat
 = Text keeps its styling and pictures sit in line. Opens in TextEdit, Pages and Word.
 Text behält seine Formatierung, Bilder stehen im Text. Öffnet sich in TextEdit, Pages und Word.
 Le texte garde sa mise en forme et les images sont dans le texte. S’ouvre dans TextEdit, Pages et Word.
@@ -2248,11 +2163,6 @@ Der Speicherordner ist nicht verfügbar
 Votre dossier d’enregistrement n’est pas disponible
 Tu carpeta de guardado no está disponible
 Kayıt klasörünüz kullanılamıyor
-= Saving to Downloads until it’s back. Choose it again in Settings → General.
-Bis er wieder da ist, wird in „Downloads“ gesichert. Bitte unter Einstellungen → Allgemein erneut wählen.
-Enregistrement dans Téléchargements en attendant. Choisissez-le à nouveau dans Réglages → Général.
-Se guardará en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → General.
-Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Genel’den yeniden seçin.
 = Link
 Link
 Lien
@@ -2303,11 +2213,6 @@ Die alte Version liegt im Papierkorb.
 L’ancienne version est dans la Corbeille.
 La versión anterior está en la Papelera.
 Eski sürüm Çöp Sepeti’nde.
-= Adding to its end would break it. Text, Markdown, CSV, RTF and code files work.
-Etwas am Ende anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen.
-Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF et de code conviennent.
-Añadir al final lo estropearía. Sirven archivos de texto, Markdown, CSV, RTF y código.
-Sonuna ekleme yapmak dosyayı bozar. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur.
 = Can’t add to %@
 An %@ kann nichts angehängt werden
 Impossible d’ajouter à %@
@@ -2318,11 +2223,6 @@ Zwischenablage anhängen
 Ajouter le presse-papiers
 Añadir portapapeles
 Panoyu Ekle
-= Choose a file to add the clipboard to. Text, Markdown, CSV, RTF and code files work.
-Bitte eine Datei wählen, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF- und Code-Dateien gehen.
-Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF et de code conviennent.
-Elige un archivo al que añadir el portapapeles. Sirven archivos de texto, Markdown, CSV, RTF y código.
-Panonun ekleneceği bir dosya seçin. Metin, Markdown, CSV, RTF ve kod dosyaları uygundur.
 = Replace
 Ersetzen
 Remplacer
@@ -3033,13 +2933,248 @@ Einschalten …
 Activer…
 Activar…
 Aç…
-= Icon next to Paste as File shows
-Symbol neben „Als Datei einsetzen“ zeigt
-L’icône à côté de « Coller comme fichier » montre
-El icono junto a «Pegar como archivo» muestra
-“Dosya olarak yapıştır” yanındaki simge
 = Like the menu bar icon, it can change with the clipboard.
 Wie das Menüleistensymbol kann es sich mit der Zwischenablage ändern.
 Comme l’icône de la barre des menus, elle peut changer avec le presse-papiers.
 Como el icono de la barra de menús, puede cambiar con el portapapeles.
 Menü çubuğu simgesi gibi, panoya göre değişebilir.
+= Saving to Downloads until it’s back. Choose it again in Settings → Location.
+Bis er wieder da ist, wird in „Downloads“ gesichert. Wähle ihn in Einstellungen → Speicherort erneut.
+Enregistrement dans Téléchargements en attendant son retour. Choisissez-le à nouveau dans Réglages → Emplacement.
+Se guarda en Descargas hasta que vuelva. Vuelve a elegirla en Ajustes → Ubicación.
+Geri gelene kadar İndirilenler’e kaydediliyor. Ayarlar → Konum’dan yeniden seçin.
+= Choose a save folder in Settings → Location.
+Wähle in Einstellungen → Speicherort einen Ordner zum Sichern.
+Choisissez un dossier d’enregistrement dans Réglages → Emplacement.
+Elige una carpeta de guardado en Ajustes → Ubicación.
+Ayarlar → Konum’dan bir kayıt klasörü seçin.
+= Saved %@, as %@ can’t take this
+%1$@ gesichert, da %2$@ das nicht aufnehmen kann
+%1$@ enregistré, car %2$@ ne peut pas le recevoir
+Se guardó %1$@, porque %2$@ no admite esto
+%1$@ kaydedildi, çünkü %2$@ bunu alamıyor
+= Saved %@ next to %@
+%1$@ neben %2$@ gesichert
+%1$@ enregistré à côté de %2$@
+Se guardó %1$@ junto a %2$@
+%1$@, %2$@ dosyasının yanına kaydedildi
+= Select a file in Finder first
+Wähle zuerst eine Datei im Finder aus
+Sélectionnez d’abord un fichier dans le Finder
+Selecciona primero un archivo en el Finder
+Önce Finder’da bir dosya seçin
+= Then the clipboard can be added to it.
+Dann kann die Zwischenablage daran angehängt werden.
+Le presse-papiers pourra alors y être ajouté.
+Así se podrá añadir el portapapeles.
+Ardından pano ona eklenebilir.
+= Adding to its end would break it. Text, Markdown, CSV, RTF, code and PDF files work, and pictures combine into a PDF.
+Etwas anzuhängen würde sie beschädigen. Text-, Markdown-, CSV-, RTF-, Code- und PDF-Dateien gehen, und Bilder werden zu einem PDF kombiniert.
+Ajouter à la fin l’abîmerait. Les fichiers texte, Markdown, CSV, RTF, code et PDF fonctionnent, et les images se combinent en PDF.
+Añadir al final lo estropearía. Funcionan los archivos de texto, Markdown, CSV, RTF, código y PDF, y las imágenes se combinan en un PDF.
+Sonuna eklemek onu bozar. Metin, Markdown, CSV, RTF, kod ve PDF dosyaları olur; resimler bir PDF’de birleştirilir.
+= Added a page to %@
+Seite zu %@ hinzugefügt
+Page ajoutée à %@
+Se añadió una página a %@
+%@ dosyasına bir sayfa eklendi
+= Made %@ from %@ and the clipboard
+%1$@ aus %2$@ und der Zwischenablage erstellt
+%1$@ créé à partir de %2$@ et du presse-papiers
+Se creó %1$@ con %2$@ y el portapapeles
+%1$@, %2$@ ve panodan oluşturuldu
+= Combine “%@” and Clipboard into a PDF
+„%@“ und Zwischenablage zu PDF kombinieren
+Combiner « %@ » et le presse-papiers en PDF
+Combinar «%@» y el portapapeles en un PDF
+“%@” ve panoyu PDF’de birleştir
+= Add to “%@”
+Zu „%@“ hinzufügen
+Ajouter à « %@ »
+Añadir a «%@»
+“%@” dosyasına ekle
+= Save New File Next to “%@”
+Neue Datei neben „%@“ sichern
+Enregistrer un nouveau fichier à côté de « %@ »
+Guardar un archivo nuevo junto a «%@»
+“%@” yanına yeni dosya kaydet
+= Choose a file to add the clipboard to. Text, Markdown, CSV, RTF, code and PDF files work.
+Wähle eine Datei, an die die Zwischenablage angehängt wird. Text-, Markdown-, CSV-, RTF-, Code- und PDF-Dateien gehen.
+Choisissez un fichier auquel ajouter le presse-papiers. Les fichiers texte, Markdown, CSV, RTF, code et PDF fonctionnent.
+Elige un archivo al que añadir el portapapeles. Funcionan los archivos de texto, Markdown, CSV, RTF, código y PDF.
+Panonun ekleneceği dosyayı seçin. Metin, Markdown, CSV, RTF, kod ve PDF dosyaları olur.
+= Save a new file next to it
+Neue Datei daneben sichern
+Enregistrer un nouveau fichier à côté
+Guardar un archivo nuevo junto a él
+Yanına yeni dosya kaydet
+= Add the clipboard to it
+Zwischenablage daran anhängen
+Y ajouter le presse-papiers
+Añadirle el portapapeles
+Panoyu ona ekle
+= Save next to the file selected in Finder
+Neben der im Finder ausgewählten Datei sichern
+Enregistrer à côté du fichier sélectionné dans le Finder
+Guardar junto al archivo seleccionado en el Finder
+Finder’da seçili dosyanın yanına kaydet
+= Add to the file selected in Finder
+An die im Finder ausgewählte Datei anhängen
+Ajouter au fichier sélectionné dans le Finder
+Añadir al archivo seleccionado en el Finder
+Finder’da seçili dosyaya ekle
+= When a file is selected
+Wenn eine Datei ausgewählt ist
+Quand un fichier est sélectionné
+Cuando hay un archivo seleccionado
+Bir dosya seçiliyken
+= Saving adds the clipboard to the selected text, Markdown, CSV, RTF, code or PDF file, and combines a selected picture with a copied one into a new PDF. When the file can’t take what you copied, a new file is saved next to it and the message says so. Save New File Next to… is in the menu bar, and you can give it a shortcut in Shortcuts.
+Sichern hängt die Zwischenablage an die ausgewählte Text-, Markdown-, CSV-, RTF-, Code- oder PDF-Datei an und kombiniert ein ausgewähltes Bild mit einem kopierten zu einem neuen PDF. Passt das Kopierte nicht zur Datei, wird daneben eine neue Datei gesichert, und die Meldung sagt es. „Neue Datei neben … sichern“ ist in der Menüleiste und kann unter „Kurzbefehle“ einen Kurzbefehl bekommen.
+L’enregistrement ajoute le presse-papiers au fichier texte, Markdown, CSV, RTF, code ou PDF sélectionné, et combine une image sélectionnée avec une image copiée en un nouveau PDF. Si le fichier ne peut pas recevoir ce que vous avez copié, un nouveau fichier est enregistré à côté et le message le dit. « Enregistrer un nouveau fichier à côté de… » se trouve dans la barre des menus et peut recevoir un raccourci dans Raccourcis.
+Al guardar se añade el portapapeles al archivo de texto, Markdown, CSV, RTF, código o PDF seleccionado, y una imagen seleccionada se combina con una copiada en un PDF nuevo. Si el archivo no admite lo que copiaste, se guarda un archivo nuevo junto a él y el mensaje lo indica. «Guardar un archivo nuevo junto a…» está en la barra de menús y puedes darle un atajo en Atajos.
+Kaydetmek, panoyu seçili metin, Markdown, CSV, RTF, kod veya PDF dosyasına ekler; seçili bir resmi kopyalanan resimle yeni bir PDF’de birleştirir. Dosya kopyaladığınızı alamazsa yanına yeni bir dosya kaydedilir ve mesaj bunu söyler. “Yanına yeni dosya kaydet” menü çubuğundadır; Kısayollar’dan ona kısayol atayabilirsiniz.
+= Saving makes a new file in the same folder and leaves the selected file as it is. Add to… is in the menu bar and in Finder’s right-click menu, and you can give it a shortcut in Shortcuts.
+Sichern erstellt eine neue Datei im selben Ordner und lässt die ausgewählte Datei, wie sie ist. „Hinzufügen zu …“ ist in der Menüleiste und im Rechtsklickmenü des Finders und kann unter „Kurzbefehle“ einen Kurzbefehl bekommen.
+L’enregistrement crée un nouveau fichier dans le même dossier et laisse le fichier sélectionné tel quel. « Ajouter à… » se trouve dans la barre des menus et dans le menu contextuel du Finder, et peut recevoir un raccourci dans Raccourcis.
+Al guardar se crea un archivo nuevo en la misma carpeta y el archivo seleccionado queda como está. «Añadir a…» está en la barra de menús y en el menú contextual del Finder, y puedes darle un atajo en Atajos.
+Kaydetmek aynı klasörde yeni bir dosya oluşturur ve seçili dosyayı olduğu gibi bırakır. “Ekle” menü çubuğunda ve Finder’ın sağ tık menüsündedir; Kısayollar’dan ona kısayol atayabilirsiniz.
+= Paste as File icon
+Symbol für „Als Datei einsetzen“
+Icône de « Coller comme fichier »
+Icono de «Pegar como archivo»
+“Dosya olarak yapıştır” simgesi
+= Subfolders
+Unterordner
+Sous-dossiers
+Subcarpetas
+Alt klasörler
+= Clipboard after saving
+Zwischenablage nach dem Sichern
+Presse-papiers après l’enregistrement
+Portapapeles después de guardar
+Kaydettikten sonra pano
+= Open the saved file
+Gesicherte Datei öffnen
+Ouvrir le fichier enregistré
+Abrir el archivo guardado
+Kaydedilen dosyayı aç
+= Opens it in its usual app.
+Öffnet sie in ihrer üblichen App.
+L’ouvre dans son app habituelle.
+Lo abre en su app habitual.
+Onu her zamanki uygulamasında açar.
+= Save copies as
+Kopien sichern als
+Enregistrer les copies en
+Guardar las copias como
+Kopyaları şöyle kaydet
+= Stop after inactivity
+Bei Inaktivität beenden
+Arrêter après une inactivité
+Detener tras inactividad
+Hareketsizlikten sonra durdur
+= Ask for a folder when it starts
+Beim Start nach einem Ordner fragen
+Demander un dossier au démarrage
+Pedir una carpeta al empezar
+Başlarken klasör sor
+= New folder for each run
+Neuer Ordner für jeden Durchgang
+Nouveau dossier à chaque session
+Carpeta nueva para cada sesión
+Her çalışma için yeni klasör
+= Location
+Speicherort
+Emplacement
+Ubicación
+Konum
+= Formats & Names
+Formate & Namen
+Formats et noms
+Formatos y nombres
+Biçimler ve Adlar
+= Menu bar, startup, appearance and sync
+Menüleiste, Start, Darstellung und Synchronisierung
+Barre des menus, démarrage, apparence et synchronisation
+Barra de menús, inicio, apariencia y sincronización
+Menü çubuğu, başlangıç, görünüm ve eşzamanlama
+= How you save, how it’s confirmed and what happens after
+Wie du sicherst, wie es bestätigt wird und was danach passiert
+Comment enregistrer, comment c’est confirmé et ce qui se passe ensuite
+Cómo guardas, cómo se confirma y qué pasa después
+Nasıl kaydettiğiniz, nasıl onaylandığı ve sonrasında ne olduğu
+= Where files go, and NeoPaste in Finder
+Wohin Dateien kommen, und NeoPaste im Finder
+Où vont les fichiers, et NeoPaste dans le Finder
+Adónde van los archivos, y NeoPaste en el Finder
+Dosyaların gittiği yer ve Finder’da NeoPaste
+= File types, image size and file names
+Dateitypen, Bildgröße und Dateinamen
+Types de fichier, taille des images et noms de fichier
+Tipos de archivo, tamaño de imagen y nombres de archivo
+Dosya türleri, resim boyutu ve dosya adları
+= Saves every copy until you stop it
+Sichert jede Kopie, bis du es beendest
+Enregistre chaque copie jusqu’à ce que vous l’arrêtiez
+Guarda cada copia hasta que lo detengas
+Siz durdurana kadar her kopyayı kaydeder
+= Keyboard shortcuts and automation
+Tastaturkurzbefehle und Automatisierung
+Raccourcis clavier et automatisation
+Atajos de teclado y automatización
+Klavye kısayolları ve otomasyon
+= Pausing, apps to ignore, permissions and your data
+Pausieren, zu ignorierende Apps, Berechtigungen und deine Daten
+Pause, apps à ignorer, autorisations et vos données
+Pausa, apps que ignorar, permisos y tus datos
+Duraklatma, yok sayılacak uygulamalar, izinler ve verileriniz
+= Menu bar
+Menüleiste
+Barre des menus
+Barra de menús
+Menü çubuğu
+= Startup and appearance
+Start und Darstellung
+Démarrage et apparence
+Inicio y apariencia
+Başlangıç ve görünüm
+= iCloud
+iCloud
+iCloud
+iCloud
+iCloud
+= How to save
+So wird gesichert
+Comment enregistrer
+Cómo guardar
+Nasıl kaydedilir
+= After saving
+Nach dem Sichern
+Après l’enregistrement
+Después de guardar
+Kaydettikten sonra
+= Into the folder that is open or selected there. Uses the save folder when no Finder window is open.
+In den Ordner, der dort offen oder ausgewählt ist. Ohne offenes Finder-Fenster wird der Sicherungsordner genutzt.
+Dans le dossier ouvert ou sélectionné. Utilise le dossier d’enregistrement si aucune fenêtre du Finder n’est ouverte.
+En la carpeta abierta o seleccionada allí. Usa la carpeta de guardado si no hay ninguna ventana del Finder abierta.
+Orada açık ya da seçili klasöre. Açık Finder penceresi yoksa kayıt klasörü kullanılır.
+= What to save
+Was gesichert wird
+Quoi enregistrer
+Qué guardar
+Ne kaydedilecek
+= Where copies go
+Wohin Kopien kommen
+Où vont les copies
+Adónde van las copias
+Kopyalar nereye gider
+= Stopping
+Beenden
+Arrêt
+Detención
+Durdurma
+= Recording copies
+Kopien aufzeichnen
+Enregistrement des copies
+Registro de copias
+Kopyaları kaydetme

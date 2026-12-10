@@ -76,6 +76,21 @@ enum SharedState {
         UserDefaults(suiteName: group)?.set(follows ? StatusMenuController.symbol(for: content) : nil, forKey: "finderSymbol")
     }
 
+    #if !APPSTORE
+    /// The file Finder's "Add Clipboard to …" was just chosen on. The extension leaves it here and then
+    /// opens `neopaste://append?from=finder`; it is taken once and only while fresh. A web page can open
+    /// that link but can't write here, so it can't make NeoPaste change a file of its choosing.
+    static func takeFinderAppend() -> URL? {
+        guard let defaults = UserDefaults(suiteName: group),
+              let path = defaults.string(forKey: "finderAppendPath") else { return nil }
+        let date = defaults.object(forKey: "finderAppendDate") as? Date
+        defaults.removeObject(forKey: "finderAppendPath")
+        defaults.removeObject(forKey: "finderAppendDate")
+        guard let date, abs(date.timeIntervalSinceNow) < 10 else { return nil }
+        return URL(fileURLWithPath: path)
+    }
+    #endif
+
     /// Lets the widgets say that NeoPaste isn't running, so their buttons start it.
     static func stop() {
         UserDefaults(suiteName: group)?.set(false, forKey: "running")

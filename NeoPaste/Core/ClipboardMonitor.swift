@@ -62,6 +62,14 @@ enum ClipboardContent: Equatable {
     }
 
     /// Plain text of the content, when it has any.
+    /// A picture or a PDF: what can go on as new pages of a PDF.
+    var isPictureOrPDF: Bool {
+        switch self {
+        case .image, .pdf: return true
+        default: return false
+        }
+    }
+
     var plainText: String? {
         switch self {
         case .text(let text): return text
