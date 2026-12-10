@@ -33,27 +33,36 @@ final class FinderSync: FIFinderSync {
         guard let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
             .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)) else { return nil }
         let size = NSSize(width: 16, height: 16)
-        let scale: CGFloat = 2
+        // One picture for ordinary displays and one for Retina, so it is sharp on both.
+        // Retina first: Finder may only use the first picture it is given.
+        let reps = [2, 1].compactMap { glyph(symbol, size: size, scale: CGFloat($0)) }
+        guard !reps.isEmpty else { return nil }
+        let image = NSImage(size: size)
+        reps.forEach(image.addRepresentation)
+        return image
+    }
+
+    private static func glyph(_ symbol: NSImage, size: NSSize, scale: CGFloat) -> NSBitmapImageRep? {
         guard let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale), pixelsHigh: Int(size.height * scale),
                                             bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
                                             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return nil }
-        // Sized in points before drawing, so the drawing is in points too, at twice the pixels.
+        // Sized in points before drawing, so the drawing is in points at `scale` pixels each.
         bitmap.size = size
         guard let context = NSGraphicsContext(bitmapImageRep: bitmap) else { return nil }
         NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
         NSGraphicsContext.current = context
+        context.imageInterpolation = .high
         NSApplication.shared.effectiveAppearance.performAsCurrentDrawingAppearance {
             let fitted = symbol.size
-            let rect = NSRect(x: (size.width - fitted.width) / 2, y: (size.height - fitted.height) / 2,
-                              width: fitted.width, height: fitted.height)
-            symbol.draw(in: rect)
+            // On whole pixels, so edges don't blur across two.
+            let x = ((size.width - fitted.width) / 2 * scale).rounded() / scale
+            let y = ((size.height - fitted.height) / 2 * scale).rounded() / scale
+            symbol.draw(in: NSRect(x: x, y: y, width: fitted.width, height: fitted.height))
             NSColor.secondaryLabelColor.set()
             NSRect(origin: .zero, size: size).fill(using: .sourceIn)
         }
-        NSGraphicsContext.restoreGraphicsState()
-        let image = NSImage(size: size)
-        image.addRepresentation(bitmap)
-        return image
+        return bitmap
     }
 
     /// Into the folder that was right-clicked, or else the folder the window shows.
