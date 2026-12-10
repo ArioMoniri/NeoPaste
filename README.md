@@ -118,7 +118,7 @@ spctl --assess --type open --context context:primary-signature -v NeoPaste-*.dmg
 | ⏸️ Pause | Stop keeping copies until you switch it back. |
 | 🕘 Recent Saves | Reopen something you saved, or **Share Last Save** with AirDrop, Mail or Messages. |
 
-Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
+Also: right-click in a Finder window or on a folder → **Paste as File** (turn it on in Settings → Shortcuts).
 
 </details>
 
@@ -138,7 +138,7 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 | 🎛️ Menu bar icon | Fixed, showing what's on the clipboard, or off. |
 | 🙈 Apps to ignore | Copies from these apps are never kept or saved. |
 | 📍 Confirmations | At the notch, under the menu bar icon, top right, bottom centre, or as a notification. |
-| 👆 Haptic feedback | A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, two when a save fails. |
+| 👆 Haptic feedback | A tap on the trackpad after each save, even from a keyboard shortcut; a lighter one in Batch Mode, two when a save fails. |
 | ☁️ Sync | Keep settings the same on all your Macs through iCloud. The save folder stays per Mac. |
 
 </details>
@@ -155,7 +155,7 @@ Also: right-click a folder in Finder → **Services → Save Clipboard Here**.
 | 🧩 Widget &amp; controls | Desktop widget; Control Center and menu-bar controls on macOS 26 |
 | 🖥️ Terminal | `neopaste save`, `neopaste append notes.md`, `neopaste batch on --document html` |
 | 🔗 URLs | `neopaste://save`, `append`, `replace`, `copy`, `batch`, `pause` |
-| 🗂️ Finder | Services → **Save Clipboard Here** / **Copy Contents to Clipboard** |
+| 🗂️ Finder | Right-click → **Paste as File**; Services → **Save Clipboard Here** / **Copy Contents to Clipboard** |
 
 `neopaste` is `pbpaste > file` that also handles images, rich text and files:
 

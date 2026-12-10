@@ -7,12 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1D6A20B2F00000000A0B0C0 /* NeoPasteFinder.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1D6A2022F00000000A0B0C0 /* NeoPasteFinder.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E1D6A10D2F00000000A0B0C0 /* NeoPasteWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		05EAD6AA2D2BEB3F00FDF0A3 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 05EAD6A92D2BEB3F00FDF0A3 /* ZIPFoundation */; };
 		05EAD6AD2D2BEB5E00FDF0A3 /* HotKey in Frameworks */ = {isa = PBXBuildFile; productRef = 05EAD6AC2D2BEB5E00FDF0A3 /* HotKey */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		E1D6A20C2F00000000A0B0C0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05EAD6572D2BEA3B00FDF0A3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1D6A2012F00000000A0B0C0;
+			remoteInfo = NeoPasteFinder;
+		};
 		05EAD6712D2BEA3C00FDF0A3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 05EAD6572D2BEA3B00FDF0A3 /* Project object */;
@@ -44,6 +52,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				E1D6A10D2F00000000A0B0C0 /* NeoPasteWidgets.appex in Embed Foundation Extensions */,
+				E1D6A20B2F00000000A0B0C0 /* NeoPasteFinder.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -51,6 +60,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E1D6A2022F00000000A0B0C0 /* NeoPasteFinder.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NeoPasteFinder.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		05EAD65F2D2BEA3B00FDF0A3 /* NeoPaste.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NeoPaste.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		05EAD6702D2BEA3C00FDF0A3 /* NeoPasteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NeoPasteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		05EAD67A2D2BEA3C00FDF0A3 /* NeoPasteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NeoPasteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -58,6 +68,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E1D6A2042F00000000A0B0C0 /* Exceptions for "NeoPasteFinder" folder in "NeoPasteFinder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				NeoPasteFinder.entitlements,
+			);
+			target = E1D6A2012F00000000A0B0C0 /* NeoPasteFinder */;
+		};
 		05EAD7252D313F4900FDF0A3 /* Exceptions for "NeoPaste" folder in "NeoPaste" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -78,6 +96,14 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		E1D6A2032F00000000A0B0C0 /* NeoPasteFinder */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E1D6A2042F00000000A0B0C0 /* Exceptions for "NeoPasteFinder" folder in "NeoPasteFinder" target */,
+			);
+			path = NeoPasteFinder;
+			sourceTree = "<group>";
+		};
 		05EAD6612D2BEA3B00FDF0A3 /* NeoPaste */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -107,6 +133,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		E1D6A2062F00000000A0B0C0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		05EAD65C2D2BEA3B00FDF0A3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -147,6 +180,7 @@
 				05EAD6732D2BEA3C00FDF0A3 /* NeoPasteTests */,
 				05EAD67D2D2BEA3C00FDF0A3 /* NeoPasteUITests */,
 				E1D6A1032F00000000A0B0C0 /* NeoPasteWidgets */,
+				E1D6A2032F00000000A0B0C0 /* NeoPasteFinder */,
 				05EAD6602D2BEA3B00FDF0A3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -158,6 +192,7 @@
 				05EAD6702D2BEA3C00FDF0A3 /* NeoPasteTests.xctest */,
 				05EAD67A2D2BEA3C00FDF0A3 /* NeoPasteUITests.xctest */,
 				E1D6A1022F00000000A0B0C0 /* NeoPasteWidgets.appex */,
+				E1D6A2022F00000000A0B0C0 /* NeoPasteFinder.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -165,6 +200,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		E1D6A2012F00000000A0B0C0 /* NeoPasteFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1D6A2082F00000000A0B0C0 /* Build configuration list for PBXNativeTarget "NeoPasteFinder" */;
+			buildPhases = (
+				E1D6A2052F00000000A0B0C0 /* Sources */,
+				E1D6A2062F00000000A0B0C0 /* Frameworks */,
+				E1D6A2072F00000000A0B0C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1D6A2032F00000000A0B0C0 /* NeoPasteFinder */,
+			);
+			name = NeoPasteFinder;
+			packageProductDependencies = (
+			);
+			productName = NeoPasteFinder;
+			productReference = E1D6A2022F00000000A0B0C0 /* NeoPasteFinder.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		05EAD65E2D2BEA3B00FDF0A3 /* NeoPaste */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 05EAD6842D2BEA3C00FDF0A3 /* Build configuration list for PBXNativeTarget "NeoPaste" */;
@@ -178,6 +235,7 @@
 			);
 			dependencies = (
 				E1D6A10C2F00000000A0B0C0 /* PBXTargetDependency */,
+				E1D6A20D2F00000000A0B0C0 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				05EAD6612D2BEA3B00FDF0A3 /* NeoPaste */,
@@ -283,6 +341,9 @@
 					E1D6A1012F00000000A0B0C0 = {
 						CreatedOnToolsVersion = 16.2;
 					};
+					E1D6A2012F00000000A0B0C0 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 				};
 			};
 			buildConfigurationList = 05EAD65A2D2BEA3B00FDF0A3 /* Build configuration list for PBXProject "NeoPaste" */;
@@ -311,11 +372,19 @@
 				05EAD66F2D2BEA3C00FDF0A3 /* NeoPasteTests */,
 				05EAD6792D2BEA3C00FDF0A3 /* NeoPasteUITests */,
 				E1D6A1012F00000000A0B0C0 /* NeoPasteWidgets */,
+				E1D6A2012F00000000A0B0C0 /* NeoPasteFinder */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		E1D6A2072F00000000A0B0C0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		05EAD65D2D2BEA3B00FDF0A3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -347,6 +416,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		E1D6A2052F00000000A0B0C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		05EAD65B2D2BEA3B00FDF0A3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -378,6 +454,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		E1D6A20D2F00000000A0B0C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1D6A2012F00000000A0B0C0 /* NeoPasteFinder */;
+			targetProxy = E1D6A20C2F00000000A0B0C0 /* PBXContainerItemProxy */;
+		};
 		05EAD6722D2BEA3C00FDF0A3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 05EAD65E2D2BEA3B00FDF0A3 /* NeoPaste */;
@@ -396,6 +477,57 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		E1D6A2092F00000000A0B0C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NeoPasteFinder/NeoPasteFinder.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FF68N39FU5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoPasteFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NeoPaste;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025-2026 Ariorad Moniri";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste.Finder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E1D6A20A2F00000000A0B0C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NeoPasteFinder/NeoPasteFinder.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FF68N39FU5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoPasteFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NeoPaste;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025-2026 Ariorad Moniri";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Falcon.NeoPaste.Finder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		05EAD6822D2BEA3C00FDF0A3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -430,7 +562,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1111;
+				CURRENT_PROJECT_VERSION = 1120;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -451,7 +583,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.11.1;
+				MARKETING_VERSION = 1.12.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -495,7 +627,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1111;
+				CURRENT_PROJECT_VERSION = 1120;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -510,7 +642,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.11.1;
+				MARKETING_VERSION = 1.12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -703,6 +835,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		E1D6A2082F00000000A0B0C0 /* Build configuration list for PBXNativeTarget "NeoPasteFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D6A2092F00000000A0B0C0 /* Debug */,
+				E1D6A20A2F00000000A0B0C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		05EAD65A2D2BEA3B00FDF0A3 /* Build configuration list for PBXProject "NeoPaste" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

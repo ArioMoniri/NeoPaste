@@ -20,7 +20,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
     case batchAskFolder, batchSubfolder
     // Shortcuts
     case shortcutSave, shortcutSaveAsking, shortcutBatch, shortcutBatchDocument
-    case urlScheme, shortcutsApp, focusFilter, commandLine
+    case finderMenu, urlScheme, shortcutsApp, focusFilter, commandLine
     // Privacy
     case notifications, folderAccess, finderAccess, ignoredApps, skipSecrets, yourData
     // About
@@ -67,7 +67,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
              .organise, .afterSave, .openAfterSave, .batchSave, .batchInto, .batchDocument, .batchLabels,
              .batchRepeats, .batchIdle, .batchAskFolder, .batchSubfolder:
             return .saving
-        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .urlScheme, .shortcutsApp,
+        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .finderMenu, .urlScheme, .shortcutsApp,
              .focusFilter, .commandLine:
             return .shortcuts
         case .notifications, .folderAccess, .finderAccess, .ignoredApps, .skipSecrets, .yourData:
@@ -129,6 +129,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .shortcutSaveAsking: return ShortcutAction.saveAsking.title
         case .shortcutBatch: return ShortcutAction.toggleBatch.title
         case .shortcutBatchDocument: return ShortcutAction.batchDocument.title
+        case .finderMenu: return String(localized: "Paste as File in Finder")
         case .urlScheme: return String(localized: "URL scheme")
         case .shortcutsApp: return String(localized: "Shortcuts app")
         case .focusFilter: return String(localized: "Pause during a Focus")
@@ -188,6 +189,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .batchAskFolder: return "questionmark.folder"
         case .batchSubfolder: return "folder"
         case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument: return "keyboard"
+        case .finderMenu: return "contextualmenu.and.cursorarrow"
         case .urlScheme: return "link"
         case .shortcutsApp: return "square.stack.3d.up"
         case .focusFilter: return "moon"
@@ -255,6 +257,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .batchSubfolder: return ["subfolder", "run", "own folder"]
         case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument:
             return ["hotkey", "shortcut", "keyboard", "key", "combo"]
+        case .finderMenu: return ["right click", "right-click", "context menu", "finder", "paste", "extension", "services"]
         case .urlScheme: return ["url", "deep link", "terminal", "open", "raycast", "alfred", "launcher", "automation"]
         case .shortcutsApp: return ["shortcuts", "siri", "spotlight", "automation", "actions", "workflow"]
         case .focusFilter: return ["focus", "do not disturb", "dnd", "filter"]

@@ -55,7 +55,7 @@ Turn on Batch Mode and every copy is saved, each as its own file in a dated fold
 
 ## Work from the keyboard, Terminal or Shortcuts
 
-The menu-bar icon can be turned off in Settings → General, and you work with the keyboard shortcuts alone. NeoPaste also has Shortcuts actions, `neopaste://` URLs, Finder services (right-click a folder → Services → **Save Clipboard Here**) and a `neopaste` command, a `pbpaste` to file that also handles images:
+The menu-bar icon can be turned off in Settings → General, and you work with the keyboard shortcuts alone. NeoPaste also has Shortcuts actions, `neopaste://` URLs, a Finder right-click item (**Paste as File**), Finder services and a `neopaste` command, a `pbpaste` to file that also handles images:
 
 ```bash
 neopaste save --format md
@@ -95,7 +95,7 @@ Install NeoPaste, copy something, and press ⌃⌥⌘V. The clipboard is saved a
 
 ### How do I paste into a file on a Mac, like Paste Into File on Windows?
 
-Right-click a folder in Finder and choose Services → Save Clipboard Here, or press ⌃⌥⌘V to save into your save folder. The direct-download version can also save into the frontmost Finder window.
+Right-click in a Finder window or on a folder and choose Paste as File, or press ⌃⌥⌘V to save into your save folder. The direct-download version can also save into the frontmost Finder window.
 
 ### Is there a PowerToys Advanced Paste alternative for Mac?
 

@@ -925,6 +925,34 @@
         }
       }
     },
+    "A tap on your MacBook’s trackpad or Magic Trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it even when you save with a keyboard shortcut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Tippen auf dem Trackpad deines MacBook oder dem Magic Trackpad nach jedem Sichern, ein leichteres im Stapelmodus und zwei, wenn das Sichern fehlschlägt. Du spürst es auch, wenn du per Tastaturkurzbefehl sicherst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toque en el trackpad de tu MacBook o en el Magic Trackpad tras cada guardado, uno más suave en Modo Lote y dos si el guardado falla. Lo notas incluso cuando guardas con un atajo de teclado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une pulsation sur le trackpad de votre MacBook ou le Magic Trackpad après chaque enregistrement, une plus légère en Mode Lot, et deux si l’enregistrement échoue. Vous la sentez même quand vous enregistrez avec un raccourci clavier."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her kaydetmeden sonra MacBook’unuzun izleme dörtgeninde veya Magic Trackpad’de bir dokunuş, Toplu Mod’da daha hafif bir dokunuş ve kaydetme başarısız olduğunda iki dokunuş. Klavye kısayoluyla kaydettiğinizde bile hissedersiniz."
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "de": {
@@ -9549,6 +9577,34 @@
         }
       }
     },
+    "Paste as File in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Als Datei einsetzen“ im Finder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Pegar como archivo» en el Finder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Coller comme fichier » dans le Finder"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder’da “Dosya olarak yapıştır”"
+          }
+        }
+      }
+    },
     "Paste it into Terminal and press Return.": {
       "localizations": {
         "de": {
@@ -11785,6 +11841,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görselli zengin metin (RTFD)"
+          }
+        }
+      }
+    },
+    "Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen, um die Zwischenablage dort zu sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo» para guardar ahí el portapapeles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier » pour y enregistrer le presse-papiers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçerek panoyu oraya kaydedin."
+          }
+        }
+      }
+    },
+    "Right-click in a Finder window or on a folder and choose Paste as File. NeoPaste asks where to save, starting in that folder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen. NeoPaste fragt, wo gesichert werden soll, und beginnt in diesem Ordner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo». NeoPaste pregunta dónde guardar, empezando en esa carpeta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier ». NeoPaste demande où enregistrer, en partant de ce dossier."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçin. NeoPaste, o klasörden başlayarak nereye kaydedileceğini sorar."
           }
         }
       }
@@ -15233,6 +15345,34 @@
         }
       }
     },
+    "Turn On…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einschalten …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç…"
+          }
+        }
+      }
+    },
     "Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.": {
       "localizations": {
         "de": {
@@ -15313,6 +15453,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boştayken kapat"
+          }
+        }
+      }
+    },
+    "Turn on NeoPaste under Finder in System Settings → General → Login Items & Extensions.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte NeoPaste unter „Finder“ in Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa NeoPaste en Finder, en Ajustes del Sistema → General → Ítems de inicio y extensiones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez NeoPaste sous Finder dans Réglages Système → Général → Ouverture et extensions."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları → Genel → Giriş Öğeleri ve Uzantılar’da Finder altında NeoPaste’i açın."
           }
         }
       }
@@ -15709,30 +15877,30 @@
         }
       }
     },
-    "Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.": {
+    "Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a file and choose Services → Copy Contents to Clipboard.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Terminal (`open neopaste://save`) oder mit einem Launcher verwenden. `neopaste://batch` schaltet den Stapelmodus um. Im Finder per Rechtsklick auf einen Ordner Dienste → Save Clipboard Here wählen, oder auf eine Datei Copy Contents to Clipboard."
+            "value": "Im Terminal (`open neopaste://save`) oder mit einem Launcher verwenden. `neopaste://batch` schaltet den Stapelmodus um. Im Finder per Rechtsklick auf eine Datei Dienste → Copy Contents to Clipboard wählen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Úsalo desde Terminal (`open neopaste://save`) o un lanzador. `neopaste://batch` cambia el modo Lote. En el Finder, haz clic derecho en una carpeta y elige Servicios → Save Clipboard Here, o en un archivo, Copy Contents to Clipboard."
+            "value": "Úsalo desde Terminal (`open neopaste://save`) o un lanzador. `neopaste://batch` cambia el modo Lote. En el Finder, haz clic derecho en un archivo y elige Servicios → Copy Contents to Clipboard."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisez-le depuis Terminal (`open neopaste://save`) ou un lanceur. `neopaste://batch` bascule le mode Lot. Dans le Finder, cliquez avec le bouton droit sur un dossier et choisissez Services → Save Clipboard Here, ou sur un fichier, Copy Contents to Clipboard."
+            "value": "Utilisez-le depuis Terminal (`open neopaste://save`) ou un lanceur. `neopaste://batch` bascule le mode Lot. Dans le Finder, cliquez avec le bouton droit sur un fichier et choisissez Services → Copy Contents to Clipboard."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir klasöre sağ tıklayıp Servisler → Save Clipboard Here’ı, bir dosyada ise Copy Contents to Clipboard’ı seçin."
+            "value": "Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir dosyaya sağ tıklayıp Servisler → Copy Contents to Clipboard’ı seçin."
           }
         }
       }

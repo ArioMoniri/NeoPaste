@@ -1638,11 +1638,11 @@ Diesen Ordner verwenden
 Utiliser ce dossier
 Usar esta carpeta
 Bu Klasörü Kullan
-= Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.
-Im Terminal (`open neopaste://save`) oder mit einem Launcher verwenden. `neopaste://batch` schaltet den Stapelmodus um. Im Finder per Rechtsklick auf einen Ordner Dienste → Save Clipboard Here wählen, oder auf eine Datei Copy Contents to Clipboard.
-Utilisez-le depuis Terminal (`open neopaste://save`) ou un lanceur. `neopaste://batch` bascule le mode Lot. Dans le Finder, cliquez avec le bouton droit sur un dossier et choisissez Services → Save Clipboard Here, ou sur un fichier, Copy Contents to Clipboard.
-Úsalo desde Terminal (`open neopaste://save`) o un lanzador. `neopaste://batch` cambia el modo Lote. En el Finder, haz clic derecho en una carpeta y elige Servicios → Save Clipboard Here, o en un archivo, Copy Contents to Clipboard.
-Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir klasöre sağ tıklayıp Servisler → Save Clipboard Here’ı, bir dosyada ise Copy Contents to Clipboard’ı seçin.
+= Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a file and choose Services → Copy Contents to Clipboard.
+Im Terminal (`open neopaste://save`) oder mit einem Launcher verwenden. `neopaste://batch` schaltet den Stapelmodus um. Im Finder per Rechtsklick auf eine Datei Dienste → Copy Contents to Clipboard wählen.
+Utilisez-le depuis Terminal (`open neopaste://save`) ou un lanceur. `neopaste://batch` bascule le mode Lot. Dans le Finder, cliquez avec le bouton droit sur un fichier et choisissez Services → Copy Contents to Clipboard.
+Úsalo desde Terminal (`open neopaste://save`) o un lanzador. `neopaste://batch` cambia el modo Lote. En el Finder, haz clic derecho en un archivo y elige Servicios → Copy Contents to Clipboard.
+Terminal’den (`open neopaste://save`) veya bir başlatıcıdan kullanın. `neopaste://batch` Toplu Mod’u değiştirir. Finder’da bir dosyaya sağ tıklayıp Servisler → Copy Contents to Clipboard’ı seçin.
 = Version
 Version
 Version
@@ -3003,3 +3003,33 @@ Ein Tippen auf einem Force-Touch-Trackpad nach jedem Sichern, ein leichteres im 
 Une pulsation sur un trackpad Force Touch après chaque enregistrement, une plus légère en Mode Lot, et deux si l’enregistrement échoue. Vous ne la sentez que si un doigt reste posé sur le trackpad. Une souris ou un clavier ne peuvent pas vibrer : gardez aussi le son.
 Un toque en un trackpad Force Touch tras cada guardado, uno más suave en Modo Lote y dos si el guardado falla. Solo lo notas mientras un dedo descansa en el trackpad. Un ratón o un teclado no pueden vibrar, así que deja también el sonido.
 Her kaydetmeden sonra Force Touch izleme dörtgeninde bir dokunuş, Toplu Mod’da daha hafif bir dokunuş ve kaydetme başarısız olduğunda iki dokunuş. Yalnızca bir parmağınız izleme dörtgeninde dururken hissedersiniz. Fare veya klavye titreşim veremez, bu yüzden sesi de açık tutun.
+= A tap on your MacBook’s trackpad or Magic Trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it even when you save with a keyboard shortcut.
+Ein Tippen auf dem Trackpad deines MacBook oder dem Magic Trackpad nach jedem Sichern, ein leichteres im Stapelmodus und zwei, wenn das Sichern fehlschlägt. Du spürst es auch, wenn du per Tastaturkurzbefehl sicherst.
+Une pulsation sur le trackpad de votre MacBook ou le Magic Trackpad après chaque enregistrement, une plus légère en Mode Lot, et deux si l’enregistrement échoue. Vous la sentez même quand vous enregistrez avec un raccourci clavier.
+Un toque en el trackpad de tu MacBook o en el Magic Trackpad tras cada guardado, uno más suave en Modo Lote y dos si el guardado falla. Lo notas incluso cuando guardas con un atajo de teclado.
+Her kaydetmeden sonra MacBook’unuzun izleme dörtgeninde veya Magic Trackpad’de bir dokunuş, Toplu Mod’da daha hafif bir dokunuş ve kaydetme başarısız olduğunda iki dokunuş. Klavye kısayoluyla kaydettiğinizde bile hissedersiniz.
+= Paste as File in Finder
+„Als Datei einsetzen“ im Finder
+« Coller comme fichier » dans le Finder
+«Pegar como archivo» en el Finder
+Finder’da “Dosya olarak yapıştır”
+= Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.
+Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen, um die Zwischenablage dort zu sichern.
+Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier » pour y enregistrer le presse-papiers.
+Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo» para guardar ahí el portapapeles.
+Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçerek panoyu oraya kaydedin.
+= Right-click in a Finder window or on a folder and choose Paste as File. NeoPaste asks where to save, starting in that folder.
+Im Finder-Fenster oder auf einem Ordner rechtsklicken und „Als Datei einsetzen“ wählen. NeoPaste fragt, wo gesichert werden soll, und beginnt in diesem Ordner.
+Cliquez avec le bouton droit dans une fenêtre du Finder ou sur un dossier et choisissez « Coller comme fichier ». NeoPaste demande où enregistrer, en partant de ce dossier.
+Haz clic derecho en una ventana del Finder o en una carpeta y elige «Pegar como archivo». NeoPaste pregunta dónde guardar, empezando en esa carpeta.
+Bir Finder penceresinde veya bir klasörde sağ tıklayıp “Dosya olarak yapıştır”ı seçin. NeoPaste, o klasörden başlayarak nereye kaydedileceğini sorar.
+= Turn on NeoPaste under Finder in System Settings → General → Login Items & Extensions.
+Schalte NeoPaste unter „Finder“ in Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen ein.
+Activez NeoPaste sous Finder dans Réglages Système → Général → Ouverture et extensions.
+Activa NeoPaste en Finder, en Ajustes del Sistema → General → Ítems de inicio y extensiones.
+Sistem Ayarları → Genel → Giriş Öğeleri ve Uzantılar’da Finder altında NeoPaste’i açın.
+= Turn On…
+Einschalten …
+Activer…
+Activar…
+Aç…

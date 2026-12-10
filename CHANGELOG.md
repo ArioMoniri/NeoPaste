@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.0] - 2026-12-10
+
+### Added
+
+- Paste as File in Finder's right-click menu, in a window or on a folder. Turn it on with one switch in the welcome window or in Settings → Shortcuts, with no trip to System Settings. The App Store version opens System Settings to turn it on, and asks where to save, starting in that folder.
+
+### Changed
+
+- Haptic feedback in the direct-download version taps the trackpad itself, so you feel it after a save from a keyboard shortcut too, not only while a finger rests on the trackpad.
+
+### Fixed
+
+- Pop-up cards in Settings start below the window's close, minimise and zoom buttons, and open and close smoothly.
+
 ## [1.11.1] - 2026-12-10
 
 ### Added
