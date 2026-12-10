@@ -36,6 +36,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .saveAsking: SaveCoordinator.shared.saveNow(source: .shortcut, override: .askWhere)
             case .toggleBatch: SaveCoordinator.shared.toggleBatch()
             case .batchDocument: SaveCoordinator.shared.toggleBatchDocument()
+            #if !APPSTORE
+            case .finderOther: SaveCoordinator.shared.saveForFinderSelection(append: Prefs.finderFileAction != .append)
+            #endif
             }
         }
         ShortcutManager.shared.start()
@@ -159,6 +162,12 @@ enum URLCommands {
                 SaveCoordinator.shared.replaceLastSave()
             }
         case "append":
+            #if !APPSTORE
+            if value("from") == "finder" {
+                if let file = SharedState.takeFinderAppend() { SaveCoordinator.shared.appendClipboard(to: file) }
+                return
+            }
+            #endif
             if let file = file() {
                 guard confirmed(.append, file) else { return }
                 SaveCoordinator.shared.appendClipboard(to: file)
@@ -189,7 +198,7 @@ enum URLCommands {
         case "review":
             SaveCoordinator.shared.review()
         case "settings":
-            Windows.showSettings(tab: value("tab").flatMap(SettingsTab.init(rawValue:)))
+            Windows.showSettings(tab: value("tab").flatMap(SettingsTab.init(link:)))
         case "onboarding":
             Windows.showOnboarding()
         default:

@@ -19,11 +19,11 @@ final class SettingsSync: ObservableObject {
         Keys.imageFormat, Keys.textFormat, Keys.smartFormats, Keys.imageQuality, Keys.imageMaxDimension,
         Keys.rememberFormat, Keys.nameTemplate, Keys.folderOrganisation,
         Keys.afterSave, Keys.openAfterSave, Keys.showHUD, Keys.playSound, Keys.hapticFeedback, Keys.theme,
-        Keys.menuBarIcon, Keys.finderMenuIcon, Keys.showMenuBarIcon,
+        Keys.menuBarIcon, Keys.finderMenuIcon, Keys.finderFileAction, Keys.showMenuBarIcon,
         Keys.batchSubfolder, Keys.batchAskFolder, Keys.batchFilter, Keys.batchInto, Keys.batchDocument,
         Keys.batchLabels, Keys.batchSkipRepeats, Keys.batchIdle,
         Keys.excludedApps, Keys.skipLikelySecrets,
-        Keys.shortcutSave, Keys.shortcutSaveAsking, Keys.shortcutBatch, Keys.shortcutBatchDocument
+        Keys.shortcutSave, Keys.shortcutSaveAsking, Keys.shortcutBatch, Keys.shortcutBatchDocument, Keys.shortcutFinderOther
     ]
 
     /// Whether iCloud can be used right now.

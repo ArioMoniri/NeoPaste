@@ -9,6 +9,7 @@ import Foundation
 enum Keys {
     static let saveFolderBookmark = "saveFolderBookmark"
     static let useFinderWindow = "useFinderWindow"
+    static let finderFileAction = "finderFileAction"
     static let shortcutSaveStyle = "shortcutSaveStyle"
     static let menuSaveStyle = "menuBarSaveStyle"
     static let reviewBeforeSave = "previewBeforeSave"
@@ -59,6 +60,7 @@ enum Keys {
     static let shortcutSave = "SaveClipboardShortcut"
     static let shortcutBatch = "ToggleBatchShortcut"
     static let shortcutBatchDocument = "BatchDocumentShortcut"
+    static let shortcutFinderOther = "FinderOtherShortcut"
     static let shortcutSaveAsking = "SaveAskingShortcut"
     static let syncSettings = "syncSettingsWithICloud"
     /// When the synced settings last changed, here or on another Mac.
@@ -76,6 +78,18 @@ enum SaveStyle: String, CaseIterable, Identifiable {
 }
 
 /// What the menu-bar icon shows.
+/// What a save does with the one file selected in Finder.
+enum FinderFileAction: String, CaseIterable, Identifiable {
+    /// A new file in the same folder.
+    case beside
+    /// The clipboard goes on the end of that file.
+    case append
+    var id: String { rawValue }
+    var title: String {
+        self == .beside ? String(localized: "Save a new file next to it") : String(localized: "Add the clipboard to it")
+    }
+}
+
 enum MenuBarIcon: String, CaseIterable, Identifiable {
     case fixed, content
     var id: String { rawValue }
@@ -233,6 +247,7 @@ struct Prefs {
             Keys.batchAskFolder: false,
             Keys.menuBarIcon: MenuBarIcon.fixed.rawValue,
             Keys.finderMenuIcon: MenuBarIcon.fixed.rawValue,
+            Keys.finderFileAction: FinderFileAction.beside.rawValue,
             Keys.showMenuBarIcon: true,
             Keys.afterSave: AfterSave.nothing.rawValue,
             Keys.openAfterSave: false,
@@ -252,6 +267,9 @@ struct Prefs {
     static var menuStyle: SaveStyle { SaveStyle(rawValue: d.string(forKey: Keys.menuSaveStyle) ?? "") ?? .direct }
     static var reviewBeforeSave: Bool { d.bool(forKey: Keys.reviewBeforeSave) }
     static var useFinderWindow: Bool { d.bool(forKey: Keys.useFinderWindow) }
+    static var finderFileAction: FinderFileAction {
+        FinderFileAction(rawValue: d.string(forKey: Keys.finderFileAction) ?? "") ?? .beside
+    }
     static var imageFormat: String { d.string(forKey: Keys.imageFormat) ?? "png" }
     static var textFormat: String { d.string(forKey: Keys.textFormat) ?? "txt" }
     static var smartFormats: Bool { d.bool(forKey: Keys.smartFormats) }

@@ -43,7 +43,7 @@ enum FinderMenu {
     #endif
 }
 
-/// The switch for it, in Settings → General and in the welcome window.
+/// The switch for it, in Settings → Location and in the welcome window.
 struct FinderMenuToggle: View {
     @State private var on = FinderMenu.isOn
     @State private var busy = false
@@ -58,7 +58,7 @@ struct FinderMenuToggle: View {
             }
         } label: {
             Text("Paste as File in Finder")
-            Text("Right-click in a Finder window or on a folder and choose Paste as File. NeoPaste asks where to save, starting in that folder.")
+            Text("Right-click in a Finder window, on a folder or on a file and choose Paste as File. NeoPaste asks where to save, starting in that folder.")
             if !on {
                 Text("Turn on NeoPaste under Finder in System Settings → General → Login Items & Extensions.")
             }
@@ -81,7 +81,7 @@ struct FinderMenuToggle: View {
         }) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Paste as File in Finder")
-                Text("Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.")
+                Text("Right-click in a Finder window, on a folder or on a file and choose Paste as File to save the clipboard there as a new file. On a text file or PDF, Add Clipboard to… adds to it instead.")
                     .font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

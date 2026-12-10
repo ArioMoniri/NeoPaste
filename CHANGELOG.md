@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.13.0] - 2026-12-10
+
+### Added
+
+- With a file selected in Finder, choose what saving does: save a new file next to it, or add the clipboard to it. It's in Settings → Location → When a file is selected, shown when Save into the frontmost Finder window is on. The two are always separate: the menu bar names the file and offers the other choice, and a new shortcut in Settings → Shortcuts does the other choice. When the clipboard can't go into the selected file, a new file is saved next to it and the message says so.
+- Finder's right-click menu on a text, Markdown, CSV, RTF, code or PDF file has its own Add Clipboard to “file” item, separate from Paste as File. On a picture, Combine with Clipboard into a PDF makes a new PDF with both and leaves the picture as it is.
+- Add to a PDF: a copied picture or PDF goes on as new pages. A picture and a copied one combine into a new PDF, and the menu's Append keeps adding pages to it, one copy at a time.
+
+### Changed
+
+- Settings has clearer panes: General, Saving, Location, Formats & Names, Batch Mode, Shortcuts, Privacy and About. Batch Mode has its own pane, everything about where files go is in Location, and Pause is in Privacy. Some labels are plainer, such as Subfolders, Image size and Stop after inactivity. Search and `neopaste://settings?tab=` links follow the new panes; old tab names still work.
+
 ## [1.12.1] - 2026-12-10
 
 ### Added

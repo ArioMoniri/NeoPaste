@@ -6,13 +6,33 @@
 import SwiftUI
 
 enum SettingsTab: String, CaseIterable, Identifiable {
-    case general, saving, shortcuts, privacy, about
+    case general, saving, location, formats, batch, shortcuts, privacy, about
+
+    /// The pane a `neopaste://settings?tab=` link names, including names from before the panes were split.
+    init?(link: String) {
+        let name = link.lowercased()
+        if let tab = SettingsTab(rawValue: name) {
+            self = tab
+            return
+        }
+        switch name {
+        case "folder", "destination", "where", "finder": self = .location
+        case "batchmode", "batch-mode": self = .batch
+        case "format", "files", "names": self = .formats
+        case "automation": self = .shortcuts
+        case "confirmation", "feedback": self = .saving
+        default: return nil
+        }
+    }
 
     var id: String { rawValue }
     var title: String {
         switch self {
         case .general: return String(localized: "General")
         case .saving: return String(localized: "Saving")
+        case .location: return String(localized: "Location")
+        case .formats: return String(localized: "Formats & Names")
+        case .batch: return String(localized: "Batch Mode")
         case .shortcuts: return String(localized: "Shortcuts")
         case .privacy: return String(localized: "Privacy")
         case .about: return String(localized: "About")
@@ -20,10 +40,13 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     }
     var subtitle: String {
         switch self {
-        case .general: return String(localized: "Save folder, confirmation, menu bar and startup")
-        case .saving: return String(localized: "Formats, image size, file names and Batch Mode")
-        case .shortcuts: return String(localized: "Keyboard shortcuts that work in every app")
-        case .privacy: return String(localized: "Permissions, apps to ignore and what happens to your data")
+        case .general: return String(localized: "Menu bar, startup, appearance and sync")
+        case .saving: return String(localized: "How you save, how it’s confirmed and what happens after")
+        case .location: return String(localized: "Where files go, and NeoPaste in Finder")
+        case .formats: return String(localized: "File types, image size and file names")
+        case .batch: return String(localized: "Saves every copy until you stop it")
+        case .shortcuts: return String(localized: "Keyboard shortcuts and automation")
+        case .privacy: return String(localized: "Pausing, apps to ignore, permissions and your data")
         case .about: return String(localized: "Version, updates and help")
         }
     }
@@ -31,6 +54,9 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: return "gearshape"
         case .saving: return "square.and.arrow.down"
+        case .location: return "folder"
+        case .formats: return "doc.badge.gearshape"
+        case .batch: return "square.stack.3d.down.right"
         case .shortcuts: return "keyboard"
         case .privacy: return "hand.raised"
         case .about: return "info.circle"
@@ -260,6 +286,9 @@ struct SettingsView: View {
         switch tab {
         case .general: GeneralSettings()
         case .saving: SavingSettings()
+        case .location: LocationSettings()
+        case .formats: FormatSettings()
+        case .batch: BatchSettings()
         case .shortcuts: ShortcutSettings()
         case .privacy: PrivacySettings()
         case .about: AboutSettings()
@@ -371,37 +400,13 @@ private extension View {
 // MARK: - General
 
 private struct GeneralSettings: View {
-    @State private var folder = SaveLocation.folder()
     @State private var launchAtLogin = LoginItem.isEnabled
-    @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
-    @AppStorage(Keys.shortcutSaveStyle) private var shortcutStyle = SaveStyle.direct.rawValue
-    @AppStorage(Keys.menuSaveStyle) private var menuStyle = SaveStyle.direct.rawValue
     @AppStorage(Keys.menuBarIcon) private var menuBarIcon = MenuBarIcon.fixed.rawValue
-    @AppStorage(Keys.finderMenuIcon) private var finderMenuIcon = MenuBarIcon.fixed.rawValue
     @AppStorage(Keys.showMenuBarIcon) private var showMenuBarIcon = true
-    @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
-    @AppStorage(Keys.showHUD) private var showHUD = true
-    @AppStorage(Keys.postNotifications) private var postNotifications = false
-    @AppStorage(Keys.hudPosition) private var hudPosition = HUDPosition.notch.rawValue
-    @AppStorage(Keys.playSound) private var playSound = false
-    @AppStorage(Keys.hapticFeedback) private var hapticFeedback = false
     @AppStorage(Keys.theme) private var theme = Theme.system.rawValue
-    @ObservedObject private var permissions = PermissionCenter.shared
-    @ObservedObject private var saver = SaveCoordinator.shared
-    @ObservedObject private var monitor = ClipboardMonitor.shared
     @ObservedObject private var shortcuts = ShortcutManager.shared
     /// Turning the icon off was refused because no Save shortcut is set.
     @State private var iconNeedsShortcut = false
-
-    /// The haptics toggle. Turning it on taps once, as a preview; a change from iCloud or a reset doesn't.
-    private var hapticFeedbackOn: Binding<Bool> {
-        Binding {
-            hapticFeedback
-        } set: { on in
-            hapticFeedback = on
-            if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
-        }
-    }
 
     /// Without the icon the Save shortcut is the only way in, so the icon stays until one is set.
     private var menuBarIconShown: Binding<Bool> {
@@ -418,10 +423,83 @@ private struct GeneralSettings: View {
         }
     }
 
-    private var batchStatus: String {
-        saver.batchActive
-            ? String(localized: "On — \(saver.batchCount) saved")
-            : String(localized: "Saves every copy until you stop it.")
+    var body: some View {
+        Form {
+            Section("Menu bar") {
+                Toggle(isOn: menuBarIconShown) {
+                    Text("Show NeoPaste in the menu bar")
+                    Text("Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.")
+                }
+                .settingAnchor(.menuBarIcon)
+                if iconNeedsShortcut, shortcuts.combos[.save] == nil {
+                    Text("Record a Save shortcut first. Without the icon, it’s the only way to save.")
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                }
+                if showMenuBarIcon {
+                    Picker(selection: $menuBarIcon) {
+                        ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Text("Menu bar icon shows")
+                        Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
+                    }
+                    .id(SettingsItem.iconStyle)
+                    LabeledContent {
+                        Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
+                    } label: {
+                        Text("Can’t see the menu bar icon?")
+                        Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
+                    }
+                    .id(SettingsItem.iconMissing)
+                }
+            }
+
+            Section("Startup and appearance") {
+                Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
+                    .settingAnchor(.launchAtLogin)
+                    .onChangeCompat(of: launchAtLogin) { on in
+                        if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
+                    }
+                Picker("Appearance", selection: $theme) {
+                    ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                .pickerStyle(.segmented)
+                .settingAnchor(.appearance)
+                .onChangeCompat(of: theme) { _ in Appearance.apply() }
+            }
+
+            Section("iCloud") {
+                SyncSettingsRow()
+                    .settingAnchor(.syncSettings)
+            }
+        }
+        .settingsPane(.general)
+    }
+}
+
+// MARK: - Saving
+
+private struct SavingSettings: View {
+    @AppStorage(Keys.shortcutSaveStyle) private var shortcutStyle = SaveStyle.direct.rawValue
+    @AppStorage(Keys.menuSaveStyle) private var menuStyle = SaveStyle.direct.rawValue
+    @AppStorage(Keys.reviewBeforeSave) private var reviewBeforeSave = false
+    @AppStorage(Keys.showHUD) private var showHUD = true
+    @AppStorage(Keys.postNotifications) private var postNotifications = false
+    @AppStorage(Keys.hudPosition) private var hudPosition = HUDPosition.notch.rawValue
+    @AppStorage(Keys.playSound) private var playSound = false
+    @AppStorage(Keys.hapticFeedback) private var hapticFeedback = false
+    @AppStorage(Keys.afterSave) private var afterSave = AfterSave.nothing.rawValue
+    @AppStorage(Keys.openAfterSave) private var openAfterSave = false
+    @ObservedObject private var permissions = PermissionCenter.shared
+
+    /// The haptics toggle. Turning it on taps once, as a preview; a change from iCloud or a reset doesn't.
+    private var hapticFeedbackOn: Binding<Bool> {
+        Binding {
+            hapticFeedback
+        } set: { on in
+            hapticFeedback = on
+            if on { Cue.performer.perform(.levelChange, performanceTime: .now) }
+        }
     }
 
     private var hasNotch: Bool { HUD.anyNotch }
@@ -465,56 +543,7 @@ private struct GeneralSettings: View {
 
     var body: some View {
         Form {
-            Section {
-                LabeledContent {
-                    Button(saver.batchActive ? String(localized: "Stop") : String(localized: "Start")) {
-                        saver.setBatch(!saver.batchActive)
-                    }
-                } label: {
-                    Text("Batch Mode")
-                    Text(batchStatus)
-                }
-                .settingAnchor(.batchMode)
-                Toggle(isOn: $monitor.paused) {
-                    Text("Pause history and Batch Mode")
-                    Text("While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
-                }
-                .settingAnchor(.pause)
-            }
-
-            Section("Save folder") {
-                LabeledContent {
-                    HStack {
-                        if SaveLocation.isCustom {
-                            Button("Use Downloads") {
-                                SaveLocation.reset()
-                                folder = SaveLocation.folder()
-                            }
-                        }
-                        Button("Choose…") {
-                            if let url = SaveLocation.choose() { folder = url }
-                        }
-                    }
-                } label: {
-                    FolderPathLabel(url: folder)
-                }
-                .settingAnchor(.saveFolder)
-                #if !APPSTORE
-                Toggle(isOn: $useFinderWindow) {
-                    Text("Save into the frontmost Finder window")
-                    Text("Into the selected folder, or next to the selected file. Uses the save folder when no Finder window is open.")
-                }
-                .settingAnchor(.finderWindow)
-                .onChangeCompat(of: useFinderWindow) { on in
-                    guard on else { return }
-                    Task {
-                        if await permissions.requestFinder() == .denied { useFinderWindow = false }
-                    }
-                }
-                #endif
-            }
-
-            Section("When I save") {
+            Section("How to save") {
                 Picker("With the shortcut", selection: $shortcutStyle) {
                     ForEach(SaveStyle.allCases) { Text($0.title).tag($0.rawValue) }
                 }
@@ -575,64 +604,113 @@ private struct GeneralSettings: View {
                 .settingAnchor(.haptics)
             }
 
-            Section("App") {
-                Toggle(isOn: menuBarIconShown) {
-                    Text("Show NeoPaste in the menu bar")
-                    Text("Turn it off to work with the keyboard shortcuts alone. It still shows while Batch Mode or Pause is on. To get back here, open NeoPaste again from Applications or Spotlight.")
+            Section("After saving") {
+                Picker(selection: $afterSave) {
+                    ForEach(AfterSave.allCases) { Text($0.title).tag($0.rawValue) }
+                } label: {
+                    Text("Clipboard after saving")
+                    Text("With a file on the clipboard, ⌘V in Finder, Mail or a chat pastes the file itself.")
                 }
-                .settingAnchor(.menuBarIcon)
-                if iconNeedsShortcut, shortcuts.combos[.save] == nil {
-                    Text("Record a Save shortcut first. Without the icon, it’s the only way to save.")
-                        .font(.callout)
-                        .foregroundStyle(.orange)
+                .settingAnchor(.afterSave)
+                Toggle(isOn: $openAfterSave) {
+                    Text("Open the saved file")
+                    Text("Opens it in its usual app.")
                 }
-                if showMenuBarIcon {
-                    Picker(selection: $menuBarIcon) {
-                        ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
+                .settingAnchor(.openAfterSave)
+            }
+        }
+        .settingsPane(.saving)
+    }
+}
+
+// MARK: - Location
+
+private struct LocationSettings: View {
+    @State private var folder = SaveLocation.folder()
+    @AppStorage(Keys.folderOrganisation) private var organisation = FolderOrganisation.none.rawValue
+    @AppStorage(Keys.finderMenuIcon) private var finderMenuIcon = MenuBarIcon.fixed.rawValue
+    #if !APPSTORE
+    @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
+    @AppStorage(Keys.finderFileAction) private var finderFileAction = FinderFileAction.beside.rawValue
+    @ObservedObject private var permissions = PermissionCenter.shared
+    #endif
+
+    var body: some View {
+        Form {
+            Section("Save folder") {
+                LabeledContent {
+                    HStack {
+                        if SaveLocation.isCustom {
+                            Button("Use Downloads") {
+                                SaveLocation.reset()
+                                folder = SaveLocation.folder()
+                            }
+                        }
+                        Button("Choose…") {
+                            if let url = SaveLocation.choose() { folder = url }
+                        }
+                    }
+                } label: {
+                    FolderPathLabel(url: folder)
+                }
+                .settingAnchor(.saveFolder)
+                Picker("Subfolders", selection: $organisation) {
+                    ForEach(FolderOrganisation.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                .settingAnchor(.organise)
+            }
+
+            Section("Finder") {
+                #if !APPSTORE
+                Toggle(isOn: $useFinderWindow) {
+                    Text("Save into the frontmost Finder window")
+                    Text("Into the folder that is open or selected there. Uses the save folder when no Finder window is open.")
+                }
+                .settingAnchor(.finderWindow)
+                .onChangeCompat(of: useFinderWindow) { on in
+                    guard on else { return }
+                    Task {
+                        if await permissions.requestFinder() == .denied { useFinderWindow = false }
+                    }
+                }
+                if useFinderWindow {
+                    Picker(selection: $finderFileAction) {
+                        ForEach(FinderFileAction.allCases) { Text($0.title).tag($0.rawValue) }
                     } label: {
-                        Text("Menu bar icon shows")
-                        Text("It can change with the clipboard: a photo for an image, lines for text, a link, a document for files.")
+                        Text("When a file is selected")
+                        Text(finderFileHint)
                     }
-                    .id(SettingsItem.iconStyle)
-                    LabeledContent {
-                        Button("Bring It Back") { StatusMenuController.shared.resetIcon() }
-                    } label: {
-                        Text("Can’t see the menu bar icon?")
-                        Text("Puts it back at the left of the menu bar icons. If an app such as Thaw, Ice or Bartender manages your menu bar, show NeoPaste there too. You can always open Settings by opening NeoPaste again.")
-                    }
-                    .id(SettingsItem.iconMissing)
+                    .id(SettingsItem.finderSelection)
                 }
-                Toggle("Open NeoPaste when I log in", isOn: $launchAtLogin)
-                    .settingAnchor(.launchAtLogin)
-                    .onChangeCompat(of: launchAtLogin) { on in
-                        if !LoginItem.set(on) { launchAtLogin = LoginItem.isEnabled }
-                    }
+                #endif
                 FinderMenuToggle()
                     .settingAnchor(.finderMenu)
                 Picker(selection: $finderMenuIcon) {
                     ForEach(MenuBarIcon.allCases) { Text($0.title).tag($0.rawValue) }
                 } label: {
-                    Text("Icon next to Paste as File shows")
+                    Text("Paste as File icon")
                     Text("Like the menu bar icon, it can change with the clipboard.")
                 }
+                .settingAnchor(.finderMenuIcon)
                 .onChangeCompat(of: finderMenuIcon) { _ in SharedState.updateFinderSymbol() }
-                Picker("Appearance", selection: $theme) {
-                    ForEach(Theme.allCases) { Text($0.title).tag($0.rawValue) }
-                }
-                .pickerStyle(.segmented)
-                .settingAnchor(.appearance)
-                .onChangeCompat(of: theme) { _ in Appearance.apply() }
-                SyncSettingsRow()
-                    .settingAnchor(.syncSettings)
             }
         }
-        .settingsPane(.general)
+        .settingsPane(.location)
     }
+
+    #if !APPSTORE
+    private var finderFileHint: String {
+        if finderFileAction == FinderFileAction.append.rawValue {
+            return String(localized: "Saving adds the clipboard to the selected text, Markdown, CSV, RTF, code or PDF file, and combines a selected picture with a copied one into a new PDF. When the file can’t take what you copied, a new file is saved next to it and the message says so. Save New File Next to… is in the menu bar, and you can give it a shortcut in Shortcuts.")
+        }
+        return String(localized: "Saving makes a new file in the same folder and leaves the selected file as it is. Add to… is in the menu bar and in Finder’s right-click menu, and you can give it a shortcut in Shortcuts.")
+    }
+    #endif
 }
 
-// MARK: - Saving
+// MARK: - Formats & Names
 
-private struct SavingSettings: View {
+private struct FormatSettings: View {
     @AppStorage(Keys.imageFormat) private var imageFormat = "png"
     @AppStorage(Keys.textFormat) private var textFormat = "txt"
     @AppStorage(Keys.smartFormats) private var smartFormats = true
@@ -640,17 +718,6 @@ private struct SavingSettings: View {
     @AppStorage(Keys.imageQuality) private var imageQuality = 0.85
     @AppStorage(Keys.imageMaxDimension) private var imageMaxDimension = 0
     @AppStorage(Keys.nameTemplate) private var nameTemplate = AppInfo.defaultTemplate
-    @AppStorage(Keys.afterSave) private var afterSave = AfterSave.nothing.rawValue
-    @AppStorage(Keys.openAfterSave) private var openAfterSave = false
-    @AppStorage(Keys.batchFilter) private var batchFilter = BatchFilter.everything.rawValue
-    @AppStorage(Keys.folderOrganisation) private var organisation = FolderOrganisation.none.rawValue
-    @AppStorage(Keys.batchSubfolder) private var batchSubfolder = true
-    @AppStorage(Keys.batchAskFolder) private var batchAskFolder = false
-    @AppStorage(Keys.batchInto) private var batchInto = BatchInto.files.rawValue
-    @AppStorage(Keys.batchDocument) private var batchDocument = BatchDocument.Kind.rtfd.rawValue
-    @AppStorage(Keys.batchLabels) private var batchLabels = true
-    @AppStorage(Keys.batchSkipRepeats) private var batchSkipRepeats = true
-    @AppStorage(Keys.batchIdle) private var batchIdle = BatchIdle.never.rawValue
 
     private var lossy: Bool { imageFormat == "jpg" || imageFormat == "heic" }
 
@@ -677,19 +744,22 @@ private struct SavingSettings: View {
                 .settingAnchor(.rememberFormat)
             }
 
-            Section("Image size") {
-                LabeledContent("Image quality") {
+            Section("Images") {
+                LabeledContent {
                     HStack {
                         Slider(value: $imageQuality, in: 0.3...1.0, step: 0.05)
                             .frame(width: 200)
                             .accessibilityValue("\(Int(imageQuality * 100)) percent")
                         Text("\(Int(imageQuality * 100))%").monospacedDigit().frame(width: 40, alignment: .trailing)
                     }
+                } label: {
+                    Text("Image quality")
+                    Text(lossy ? String(localized: "Lower quality makes smaller files.")
+                         : String(localized: "Quality applies to JPEG and HEIC. Choose one of them above for the smallest files."))
                 }
                 .disabled(!lossy)
-                .help(lossy ? String(localized: "Lower quality makes smaller files.") : String(localized: "Quality applies to JPEG and HEIC."))
                 .settingAnchor(.imageQuality)
-                Picker("Longest side", selection: $imageMaxDimension) {
+                Picker("Image size", selection: $imageMaxDimension) {
                     Text("Original size").tag(0)
                     Text("At most 3840 px").tag(3840)
                     Text("At most 2560 px").tag(2560)
@@ -697,13 +767,9 @@ private struct SavingSettings: View {
                     Text("At most 1280 px").tag(1280)
                 }
                 .settingAnchor(.imageSize)
-                if !lossy {
-                    Text("Quality applies to JPEG and HEIC. Choose one of them above for the smallest files.")
-                        .font(.callout).foregroundStyle(.secondary)
-                }
             }
 
-            Section("Names and folders") {
+            Section("File name") {
                 LabeledContent("File name") {
                     VStack(alignment: .trailing, spacing: 4) {
                         TextField("File name", text: $nameTemplate, prompt: Text(AppInfo.defaultTemplate))
@@ -726,30 +792,64 @@ private struct SavingSettings: View {
                     Button("Reset") { nameTemplate = AppInfo.defaultTemplate }
                         .controlSize(.small)
                 }
-                Picker("Organise into", selection: $organisation) {
-                    ForEach(FolderOrganisation.allCases) { Text($0.title).tag($0.rawValue) }
+            }
+        }
+        .settingsPane(.formats)
+    }
+
+    private var example: String {
+        let template = nameTemplate.trimmingCharacters(in: .whitespaces).isEmpty ? AppInfo.defaultTemplate : nameTemplate
+        return FileNamer.name(template: template, type: "Image") + "." + imageFormat
+    }
+}
+
+// MARK: - Batch Mode
+
+private struct BatchSettings: View {
+    @ObservedObject private var saver = SaveCoordinator.shared
+    @AppStorage(Keys.batchFilter) private var batchFilter = BatchFilter.everything.rawValue
+    @AppStorage(Keys.batchSubfolder) private var batchSubfolder = true
+    @AppStorage(Keys.batchAskFolder) private var batchAskFolder = false
+    @AppStorage(Keys.batchInto) private var batchInto = BatchInto.files.rawValue
+    @AppStorage(Keys.batchDocument) private var batchDocument = BatchDocument.Kind.rtfd.rawValue
+    @AppStorage(Keys.batchLabels) private var batchLabels = true
+    @AppStorage(Keys.batchSkipRepeats) private var batchSkipRepeats = true
+    @AppStorage(Keys.batchIdle) private var batchIdle = BatchIdle.never.rawValue
+
+    private var batchStatus: String {
+        saver.batchActive
+            ? String(localized: "On — \(saver.batchCount) saved")
+            : String(localized: "Saves every copy until you stop it.")
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent {
+                    Button(saver.batchActive ? String(localized: "Stop") : String(localized: "Start")) {
+                        saver.setBatch(!saver.batchActive)
+                    }
+                } label: {
+                    Text("Batch Mode")
+                    Text(batchStatus)
                 }
-                .settingAnchor(.organise)
+                .settingAnchor(.batchMode)
             }
 
-            Section("After Saving") {
-                Picker("Clipboard", selection: $afterSave) {
-                    ForEach(AfterSave.allCases) { Text($0.title).tag($0.rawValue) }
-                }
-                .settingAnchor(.afterSave)
-                Toggle(isOn: $openAfterSave) {
-                    Text("Open the file")
-                    Text("With a file on the clipboard, ⌘V in Finder, Mail or a chat pastes the file itself.")
-                }
-                .settingAnchor(.openAfterSave)
-            }
-
-            Section("Batch Mode") {
+            Section("What to save") {
                 Picker("What Batch Mode saves", selection: $batchFilter) {
                     ForEach(BatchFilter.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .settingAnchor(.batchSave)
-                Picker("Put copies in", selection: $batchInto) {
+                Toggle(isOn: $batchSkipRepeats) {
+                    Text("Skip repeated copies")
+                    Text("Copying the same thing twice in a row saves it once.")
+                }
+                .settingAnchor(.batchRepeats)
+            }
+
+            Section("Where copies go") {
+                Picker("Save copies as", selection: $batchInto) {
                     ForEach(BatchInto.allCases) { Text($0.title).tag($0.rawValue) }
                 }
                 .settingAnchor(.batchInto)
@@ -765,17 +865,8 @@ private struct SavingSettings: View {
                     }
                     .settingAnchor(.batchLabels)
                 }
-                Toggle(isOn: $batchSkipRepeats) {
-                    Text("Skip repeated copies")
-                    Text("Copying the same thing twice in a row saves it once.")
-                }
-                .settingAnchor(.batchRepeats)
-                Picker("Turn off when idle", selection: $batchIdle) {
-                    ForEach(BatchIdle.allCases) { Text($0.title).tag($0.rawValue) }
-                }
-                .settingAnchor(.batchIdle)
                 Toggle(isOn: $batchAskFolder) {
-                    Text("Ask where to save when Batch Mode starts")
+                    Text("Ask for a folder when it starts")
                     #if APPSTORE
                     Text("Otherwise it uses the save folder.")
                     #else
@@ -785,13 +876,21 @@ private struct SavingSettings: View {
                 .settingAnchor(.batchAskFolder)
                 if batchInto == BatchInto.files.rawValue {
                     Toggle(isOn: $batchSubfolder) {
-                        Text("Give each Batch Mode run its own folder")
+                        Text("New folder for each run")
                         Text("Named “NeoPaste Batch” with the date and time it started.")
                     }
+                    .id(SettingsItem.batchSubfolder)
                 }
             }
+
+            Section("Stopping") {
+                Picker("Stop after inactivity", selection: $batchIdle) {
+                    ForEach(BatchIdle.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                .settingAnchor(.batchIdle)
+            }
         }
-        .settingsPane(.saving)
+        .settingsPane(.batch)
     }
 
     private var documentHint: String {
@@ -801,11 +900,6 @@ private struct SavingSettings: View {
         case .md: return String(localized: "Pictures and PDFs go in a folder next to the document and are linked from it.")
         case .txt: return String(localized: "Text only. Pictures and PDFs are noted by size, not kept.")
         }
-    }
-
-    private var example: String {
-        let template = nameTemplate.trimmingCharacters(in: .whitespaces).isEmpty ? AppInfo.defaultTemplate : nameTemplate
-        return FileNamer.name(template: template, type: "Image") + "." + imageFormat
     }
 }
 
@@ -839,12 +933,6 @@ private struct ShortcutSettings: View {
                 .settingAnchor(.shortcutsApp)
                 Text("NeoPaste adds actions to Shortcuts: save the clipboard as a file, add it to your last text file, replace the last save, pause or resume, review, copy a file’s contents and switch Batch Mode. Most of them also show up in Spotlight.")
                     .font(.callout).foregroundStyle(.secondary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Pause during a Focus")
-                    Text("To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.")
-                        .font(.callout).foregroundStyle(.secondary)
-                }
-                .settingAnchor(.focusFilter)
                 LabeledContent("Command line") {
                     Button("Copy Install Command") { CommandLineTool.copyInstallCommand() }
                         .disabled(CommandLineTool.url == nil)
@@ -862,9 +950,9 @@ private struct ShortcutSettings: View {
 
 private struct PrivacySettings: View {
     @ObservedObject private var permissions = PermissionCenter.shared
+    @ObservedObject private var monitor = ClipboardMonitor.shared
     @AppStorage(Keys.postNotifications) private var postNotifications = false
     @AppStorage(Keys.useFinderWindow) private var useFinderWindow = false
-    @State private var folder = SaveLocation.folder()
     @State private var excluded = Prefs.excludedApps
     @AppStorage(Keys.skipLikelySecrets) private var skipLikelySecrets = true
 
@@ -875,34 +963,23 @@ private struct PrivacySettings: View {
 
     var body: some View {
         Form {
-            Section {
-                PermissionRow(symbol: "bell", title: String(localized: "Notifications"),
-                              reason: String(localized: "Show a banner when a file is saved. Optional."),
-                              state: permissions.notifications,
-                              allow: {
-                                  Task {
-                                      if await permissions.requestNotifications() == .granted { postNotifications = true }
-                                  }
-                              },
-                              openSettings: permissions.openNotificationSettings)
-                .settingAnchor(.notifications)
-                PermissionRow(symbol: "folder", title: String(localized: "Save folder"),
-                              reason: String(localized: "NeoPaste writes to \(SaveLocation.displayPath(folder)). Choosing a folder is what grants access to it."),
-                              state: .granted, allow: {}, openSettings: {})
-                .settingAnchor(.folderAccess)
-                #if !APPSTORE
-                PermissionRow(symbol: "macwindow", title: String(localized: "Finder"),
-                              reason: String(localized: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open."),
-                              state: permissions.finder, needed: useFinderWindow || permissions.finder != .notAsked,
-                              allow: { Task { await permissions.requestFinder() } },
-                              openSettings: permissions.openAutomationSettings)
-                .settingAnchor(.finderAccess)
-                #endif
-            } header: {
-                Text("Permissions")
-            } footer: {
-                Text("NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.")
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            Section("Recording copies") {
+                Toggle(isOn: $monitor.paused) {
+                    Text("Pause history and Batch Mode")
+                    Text("While paused, copies are not added to Recent Copies and Batch Mode saves nothing.")
+                }
+                .settingAnchor(.pause)
+                Toggle(isOn: $skipLikelySecrets) {
+                    Text("Skip codes, keys and card numbers")
+                    Text("Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.")
+                }
+                .settingAnchor(.skipSecrets)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Pause during a Focus")
+                    Text("To pause NeoPaste during a Focus, open System Settings → Focus, pick a Focus, add the NeoPaste filter and turn on Pause NeoPaste.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .settingAnchor(.focusFilter)
             }
 
             Section {
@@ -933,10 +1010,28 @@ private struct PrivacySettings: View {
             }
 
             Section {
-                Toggle("Skip codes, keys and card numbers", isOn: $skipLikelySecrets)
-                    .settingAnchor(.skipSecrets)
+                PermissionRow(symbol: "bell", title: String(localized: "Notifications"),
+                              reason: String(localized: "Show a banner when a file is saved. Optional."),
+                              state: permissions.notifications,
+                              allow: {
+                                  Task {
+                                      if await permissions.requestNotifications() == .granted { postNotifications = true }
+                                  }
+                              },
+                              openSettings: permissions.openNotificationSettings)
+                .settingAnchor(.notifications)
+                #if !APPSTORE
+                PermissionRow(symbol: "macwindow", title: String(localized: "Finder"),
+                              reason: String(localized: "Only for “Save into the frontmost Finder window”: asks Finder which folder is open."),
+                              state: permissions.finder, needed: useFinderWindow || permissions.finder != .notAsked,
+                              allow: { Task { await permissions.requestFinder() } },
+                              openSettings: permissions.openAutomationSettings)
+                .settingAnchor(.finderAccess)
+                #endif
+            } header: {
+                Text("Permissions")
             } footer: {
-                Text("Copies that look like a one-time code from Messages or Mail, a card number, an API key or a private key are not added to Recent Copies and Batch Mode does not save them. The menu still shows them, and Save still works.")
+                Text("NeoPaste asks for a permission only when you turn on the feature that needs it. It never needs Accessibility or Full Disk Access.")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
@@ -962,10 +1057,7 @@ private struct PrivacySettings: View {
             }
         }
         .settingsPane(.privacy)
-        .onAppear {
-            permissions.refresh()
-            folder = SaveLocation.folder()
-        }
+        .onAppear { permissions.refresh() }
     }
 }
 

@@ -5,6 +5,7 @@
 
 import AppKit
 import Foundation
+import PDFKit
 import Testing
 @testable import NeoPaste
 
@@ -505,14 +506,44 @@ struct AppendTests {
         #expect(FileSaver.appendKind(for: file("data.csv")) == .table)
         #expect(FileSaver.appendKind(for: file("letter.rtf")) == .rich)
         #expect(FileSaver.appendKind(for: file("Run.rtfd")) == .rich)
-        for name in ["data.json", "page.html", "feed.xml", "icon.svg", "shot.png", "Report.pdf", "Makefile"] {
+        #expect(FileSaver.appendKind(for: file("Report.pdf")) == .pdf)
+        #expect(FileSaver.appendKind(for: file("shot.png")) == .image)
+        #expect(FileSaver.appendKind(for: file("photo.JPEG")) == .image)
+        for name in ["data.json", "page.html", "feed.xml", "icon.svg", "Makefile"] {
             #expect(FileSaver.appendKind(for: file(name)) == .refused)
         }
+        #expect(FileSaver.canAppend(.image(Data()), to: file("Report.pdf")))
+        #expect(FileSaver.canAppend(.pdf(Data()), to: file("Report.pdf")))
+        #expect(!FileSaver.canAppend(.text("a"), to: file("Report.pdf")))
+        #expect(!FileSaver.canAppend(.text("a"), to: file("shot.png")))
         #expect(FileSaver.canAppend(.text("a"), to: file("notes.txt")))
         #expect(!FileSaver.canAppend(.image(Data()), to: file("notes.txt")))
         #expect(FileSaver.canAppend(.image(Data()), to: file("Run.rtfd")))
         #expect(!FileSaver.canAppend(.image(Data()), to: file("letter.rtf")))
         #expect(!FileSaver.canAppend(.text("a"), to: file("data.json")))
+    }
+
+    @Test func combinesPicturesIntoAPDF() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let image = NSImage(size: NSSize(width: 40, height: 30), flipped: false) { rect in
+            NSColor.red.setFill()
+            rect.fill()
+            return true
+        }
+        let tiff = try #require(image.tiffRepresentation)
+        let png = try #require(NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]))
+        let picture = folder.appendingPathComponent("shot.png")
+        try png.write(to: picture)
+        let pdf = try FileSaver.appendPages(.image(png), to: picture)
+        #expect(pdf.lastPathComponent == "shot.pdf")
+        #expect(PDFDocument(url: pdf)?.pageCount == 2)
+        // The picture is left as it was.
+        #expect(try Data(contentsOf: picture) == png)
+        let again = try FileSaver.appendPages(.image(png), to: pdf)
+        #expect(again == pdf)
+        #expect(PDFDocument(url: pdf)?.pageCount == 3)
     }
 
     @Test func separatesAppendedText() {

@@ -11,18 +11,22 @@ import SwiftUI
 /// Every setting Search can find: where it lives, how it is shown and the other words people use for it.
 /// The raw value is also the row's id, so its pane can scroll to it.
 enum SettingsItem: String, CaseIterable, Identifiable {
+    // In each pane, in the order the rows show: search scrolls down through the ones above.
     // General
-    case batchMode, pause, saveFolder, finderWindow, saveStyle, menuStyle, review
-    case confirmStyle, confirmPosition, sound, haptics, menuBarIcon, iconStyle, iconMissing, launchAtLogin, finderMenu, appearance, syncSettings
+    case menuBarIcon, iconStyle, iconMissing, launchAtLogin, appearance, syncSettings
     // Saving
-    case imageFormat, textFormat, smartFormats, rememberFormat, imageQuality, imageSize, fileName, organise
-    case afterSave, openAfterSave, batchSave, batchInto, batchDocument, batchLabels, batchRepeats, batchIdle
-    case batchAskFolder, batchSubfolder
+    case saveStyle, menuStyle, review, confirmStyle, confirmPosition, sound, haptics, afterSave, openAfterSave
+    // Location
+    case saveFolder, organise, finderWindow, finderSelection, finderMenu, finderMenuIcon
+    // Formats & Names
+    case imageFormat, textFormat, smartFormats, rememberFormat, imageQuality, imageSize, fileName
+    // Batch Mode
+    case batchMode, batchSave, batchRepeats, batchInto, batchDocument, batchLabels, batchAskFolder, batchSubfolder, batchIdle
     // Shortcuts
-    case shortcutSave, shortcutSaveAsking, shortcutBatch, shortcutBatchDocument
-    case urlScheme, shortcutsApp, focusFilter, commandLine
+    case shortcutSave, shortcutSaveAsking, shortcutBatch, shortcutBatchDocument, shortcutFinderOther
+    case urlScheme, shortcutsApp, commandLine
     // Privacy
-    case notifications, folderAccess, finderAccess, ignoredApps, skipSecrets, yourData
+    case pause, skipSecrets, focusFilter, ignoredApps, notifications, finderAccess, yourData
     // About
     case version, license, updates, whatsNew, feedback, helpSupport, helpPrivacy, helpSecurity, helpRoadmap
     case welcome, sourceCode, reset
@@ -35,6 +39,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .saveAsking: return .shortcutSaveAsking
         case .toggleBatch: return .shortcutBatch
         case .batchDocument: return .shortcutBatchDocument
+        #if !APPSTORE
+        case .finderOther: return .shortcutFinderOther
+        #endif
         }
     }
 
@@ -52,7 +59,9 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         #if APPSTORE
         // The App Store build has no Finder automation, and keeps its source link and licence terms
         // out of the app.
-        return allCases.filter { ![.finderWindow, .finderAccess, .sourceCode, .license].contains($0) }
+        return allCases.filter {
+            ![.finderWindow, .finderSelection, .finderAccess, .shortcutFinderOther, .sourceCode, .license].contains($0)
+        }
         #else
         return allCases
         #endif
@@ -60,17 +69,21 @@ enum SettingsItem: String, CaseIterable, Identifiable {
 
     var tab: SettingsTab {
         switch self {
-        case .batchMode, .pause, .saveFolder, .finderWindow, .saveStyle, .menuStyle, .review, .confirmStyle,
-             .confirmPosition, .sound, .haptics, .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .finderMenu, .appearance, .syncSettings:
+        case .menuBarIcon, .iconStyle, .iconMissing, .launchAtLogin, .appearance, .syncSettings:
             return .general
-        case .imageFormat, .textFormat, .smartFormats, .rememberFormat, .imageQuality, .imageSize, .fileName,
-             .organise, .afterSave, .openAfterSave, .batchSave, .batchInto, .batchDocument, .batchLabels,
-             .batchRepeats, .batchIdle, .batchAskFolder, .batchSubfolder:
+        case .saveStyle, .menuStyle, .review, .confirmStyle, .confirmPosition, .sound, .haptics, .afterSave, .openAfterSave:
             return .saving
-        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .urlScheme, .shortcutsApp,
-             .focusFilter, .commandLine:
+        case .saveFolder, .organise, .finderWindow, .finderSelection, .finderMenu, .finderMenuIcon:
+            return .location
+        case .imageFormat, .textFormat, .smartFormats, .rememberFormat, .imageQuality, .imageSize, .fileName:
+            return .formats
+        case .batchMode, .batchSave, .batchRepeats, .batchInto, .batchDocument, .batchLabels, .batchAskFolder,
+             .batchSubfolder, .batchIdle:
+            return .batch
+        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .shortcutFinderOther,
+             .urlScheme, .shortcutsApp, .commandLine:
             return .shortcuts
-        case .notifications, .folderAccess, .finderAccess, .ignoredApps, .skipSecrets, .yourData:
+        case .pause, .skipSecrets, .focusFilter, .ignoredApps, .notifications, .finderAccess, .yourData:
             return .privacy
         case .version, .license, .updates, .whatsNew, .feedback, .helpSupport, .helpPrivacy, .helpSecurity,
              .helpRoadmap, .welcome, .sourceCode, .reset:
@@ -84,6 +97,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .iconStyle, .iconMissing: return .menuBarIcon
         case .batchDocument, .batchLabels: return .batchInto
         case .batchSubfolder: return .batchAskFolder
+        case .finderSelection: return .finderWindow
         default: return self
         }
     }
@@ -92,8 +106,10 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         switch self {
         case .batchMode: return String(localized: "Batch Mode")
         case .pause: return String(localized: "Pause history and Batch Mode")
-        case .saveFolder, .folderAccess: return String(localized: "Save folder")
+        case .saveFolder: return String(localized: "Save folder")
         case .finderWindow: return String(localized: "Save into the frontmost Finder window")
+        case .finderSelection: return String(localized: "When a file is selected")
+        case .finderMenuIcon: return String(localized: "Paste as File icon")
         case .saveStyle: return String(localized: "With the shortcut")
         case .menuStyle: return String(localized: "From the menu bar")
         case .review: return String(localized: "Review and edit first")
@@ -112,23 +128,29 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .smartFormats: return String(localized: "Recognise what I copied")
         case .rememberFormat: return String(localized: "Remember the format I chose last")
         case .imageQuality: return String(localized: "Image quality")
-        case .imageSize: return String(localized: "Longest side")
+        case .imageSize: return String(localized: "Image size")
         case .fileName: return String(localized: "File name")
-        case .organise: return String(localized: "Organise into")
-        case .afterSave: return String(localized: "After Saving")
-        case .openAfterSave: return String(localized: "Open the file")
+        case .organise: return String(localized: "Subfolders")
+        case .afterSave: return String(localized: "Clipboard after saving")
+        case .openAfterSave: return String(localized: "Open the saved file")
         case .batchSave: return String(localized: "What Batch Mode saves")
-        case .batchInto: return String(localized: "Put copies in")
+        case .batchInto: return String(localized: "Save copies as")
         case .batchDocument: return String(localized: "Document")
         case .batchLabels: return String(localized: "Label each copy with the time and app")
         case .batchRepeats: return String(localized: "Skip repeated copies")
-        case .batchIdle: return String(localized: "Turn off when idle")
-        case .batchAskFolder: return String(localized: "Ask where to save when Batch Mode starts")
-        case .batchSubfolder: return String(localized: "Give each Batch Mode run its own folder")
+        case .batchIdle: return String(localized: "Stop after inactivity")
+        case .batchAskFolder: return String(localized: "Ask for a folder when it starts")
+        case .batchSubfolder: return String(localized: "New folder for each run")
         case .shortcutSave: return ShortcutAction.save.title
         case .shortcutSaveAsking: return ShortcutAction.saveAsking.title
         case .shortcutBatch: return ShortcutAction.toggleBatch.title
         case .shortcutBatchDocument: return ShortcutAction.batchDocument.title
+        case .shortcutFinderOther:
+            #if APPSTORE
+            return ""
+            #else
+            return ShortcutAction.finderOther.title
+            #endif
         case .finderMenu: return String(localized: "Paste as File in Finder")
         case .urlScheme: return String(localized: "URL scheme")
         case .shortcutsApp: return String(localized: "Shortcuts app")
@@ -160,6 +182,8 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .pause: return "pause.circle"
         case .saveFolder: return "folder"
         case .finderWindow, .finderAccess: return "macwindow"
+        case .finderSelection: return "text.append"
+        case .finderMenuIcon: return "contextualmenu.and.cursorarrow"
         case .saveStyle: return "keyboard"
         case .menuStyle: return "menubar.arrow.down.rectangle"
         case .review: return "pencil"
@@ -188,14 +212,13 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .batchIdle: return "timer"
         case .batchAskFolder: return "questionmark.folder"
         case .batchSubfolder: return "folder"
-        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument: return "keyboard"
+        case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument, .shortcutFinderOther: return "keyboard"
         case .finderMenu: return "contextualmenu.and.cursorarrow"
         case .urlScheme: return "link"
         case .shortcutsApp: return "square.stack.3d.up"
         case .focusFilter: return "moon"
         case .commandLine: return "terminal"
         case .notifications: return "bell.badge"
-        case .folderAccess: return "folder"
         case .ignoredApps: return "nosign"
         case .skipSecrets: return "key"
         case .yourData: return "lock.shield"
@@ -220,8 +243,10 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         switch self {
         case .batchMode: return ["batch", "collect", "every copy", "record", "auto save", "start", "stop"]
         case .pause: return ["pause", "resume", "history", "recent copies"]
-        case .saveFolder: return ["folder", "location", "destination", "downloads", "directory", "path", "where"]
-        case .finderWindow: return ["finder", "window", "current folder", "selected"]
+        case .saveFolder: return ["folder", "location", "destination", "downloads", "directory", "path", "where", "access", "permission"]
+        case .finderWindow: return ["finder", "window", "frontmost", "current folder", "selected"]
+        case .finderSelection: return ["finder", "selected file", "append", "add to", "next to", "beside", "same folder", "merge"]
+        case .finderMenuIcon: return ["icon", "right click", "right-click", "finder", "paste as file", "clipboard"]
         case .saveStyle: return ["when i save", "ask", "dialog", "save panel", "straight away", "hotkey"]
         case .menuStyle: return ["when i save", "ask", "dialog", "save panel", "straight away", "menu bar", "menu"]
         case .review: return ["edit", "crop", "rotate", "preview", "review", "rename"]
@@ -242,28 +267,28 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .smartFormats: return ["smart", "detect", "link", "webloc", "csv", "json", "svg", "recognize"]
         case .rememberFormat: return ["last", "remember", "format"]
         case .imageQuality: return ["jpeg", "heic", "compression", "quality", "smaller files"]
-        case .imageSize: return ["resize", "scale", "pixels", "px", "dimension", "image size", "shrink"]
+        case .imageSize: return ["resize", "scale", "pixels", "px", "dimension", "longest side", "shrink"]
         case .fileName: return ["name", "template", "rename", "pattern", "date", "time", "naming"]
-        case .organise: return ["subfolder", "organize", "per day", "per type", "sort"]
-        case .afterSave: return ["clipboard", "clear", "copy file", "put file"]
+        case .organise: return ["subfolder", "organise", "organize", "per day", "per type", "sort"]
+        case .afterSave: return ["after saving", "clear", "copy file", "put file"]
         case .openAfterSave: return ["open", "launch", "show"]
         case .batchSave: return ["batch", "filter", "text only", "images only", "files only"]
-        case .batchInto: return ["batch", "one document", "single file", "combine", "merge"]
+        case .batchInto: return ["batch", "put copies in", "one document", "single file", "combine", "merge"]
         case .batchDocument: return ["batch", "rtfd", "rich text", "html", "markdown", "md", "txt", "type"]
         case .batchLabels: return ["batch", "label", "heading", "timestamp", "time", "app", "source"]
         case .batchRepeats: return ["batch", "duplicate", "repeat", "twice"]
-        case .batchIdle: return ["batch", "idle", "timeout", "minutes", "auto off"]
-        case .batchAskFolder: return ["ask", "folder", "batch"]
-        case .batchSubfolder: return ["subfolder", "run", "own folder"]
+        case .batchIdle: return ["batch", "idle", "turn off", "timeout", "minutes", "auto off"]
+        case .batchAskFolder: return ["ask where", "folder", "batch"]
+        case .batchSubfolder: return ["batch", "subfolder", "run", "own folder"]
         case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument:
             return ["hotkey", "shortcut", "keyboard", "key", "combo"]
+        case .shortcutFinderOther: return ["hotkey", "shortcut", "finder", "selected file", "append", "add to", "next to"]
         case .finderMenu: return ["right click", "right-click", "context menu", "finder", "paste", "extension", "services", "icon"]
         case .urlScheme: return ["url", "deep link", "terminal", "open", "raycast", "alfred", "launcher", "automation"]
         case .shortcutsApp: return ["shortcuts", "siri", "spotlight", "automation", "actions", "workflow"]
         case .focusFilter: return ["focus", "do not disturb", "dnd", "filter"]
         case .commandLine: return ["cli", "terminal", "script", "install", "shell"]
         case .notifications: return ["permission", "allow", "notification center", "banner", "alert"]
-        case .folderAccess: return ["access", "permission", "sandbox"]
         case .finderAccess: return ["automation", "permission", "apple events", "finder"]
         case .ignoredApps: return ["exclude", "ignore", "block", "password manager", "app"]
         case .skipSecrets: return ["secret", "password", "one-time", "otp", "2fa", "code", "credit card", "api key",
