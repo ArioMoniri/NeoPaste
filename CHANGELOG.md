@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
-- Paste as File in Finder's right-click menu, in a window or on a folder. Turn it on in Settings → Shortcuts. The App Store version asks where to save, starting in that folder.
+- Paste as File in Finder's right-click menu, in a window or on a folder. Turn it on with one switch in the welcome window or in Settings → Shortcuts, with no trip to System Settings. The App Store version opens System Settings to turn it on, and asks where to save, starting in that folder.
 
 ### Changed
 

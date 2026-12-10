@@ -815,7 +815,7 @@ private struct ShortcutSettings: View {
             }
 
             Section("Automation") {
-                FinderMenuRow()
+                FinderMenuToggle()
                     .settingAnchor(.finderMenu)
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)

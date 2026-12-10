@@ -169,6 +169,8 @@ struct OnboardingView: View {
                     }
                 }
                 Divider()
+                FinderMenuToggle()
+                Divider()
                 Toggle(isOn: $launchAtLogin) {
                     Text("Open NeoPaste when I log in").frame(maxWidth: .infinity, alignment: .leading)
                 }
