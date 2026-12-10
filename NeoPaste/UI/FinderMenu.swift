@@ -78,6 +78,7 @@ struct FinderMenuToggle: View {
                 Text("Paste as File in Finder")
                 Text("Right-click in a Finder window or on a folder and choose Paste as File to save the clipboard there.")
                     .font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
