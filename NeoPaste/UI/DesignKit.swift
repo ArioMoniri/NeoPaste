@@ -149,32 +149,72 @@ extension EnvironmentValues {
 /// A card that rises over a window's content, which dims behind it, as in System Settings.
 /// Esc, the close button or a click outside closes it.
 struct PopupSheet<Content: View>: View {
+    let isPresented: Bool
     let dismiss: () -> Void
     @ViewBuilder let content: () -> Content
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { proxy in
             ZStack {
-                Rectangle()
-                    .fill(.black.opacity(colorScheme == .dark ? 0.45 : 0.25))
-                    .contentShape(Rectangle())
-                    .onTapGesture(perform: dismiss)
-                    .accessibilityHidden(true)
-                content()
-                    .environment(\.sheetDismiss, dismiss)
-                    .frame(width: min(640, proxy.size.width - 56), height: max(320, proxy.size.height - 56))
-                    .modifier(PopupSurface())
-                    .shadow(color: .black.opacity(0.35), radius: 30, y: 14)
-                    .accessibilityAddTraits(.isModal)
-                Button("Close", action: dismiss)
-                    .keyboardShortcut(.cancelAction)
-                    .opacity(0)
-                    .frame(width: 0, height: 0)
-                    .accessibilityHidden(true)
+                // The dimming fades on its own, so it never scales with the card.
+                if isPresented {
+                    Rectangle()
+                        .fill(.black.opacity(colorScheme == .dark ? 0.45 : 0.25))
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: dismiss)
+                        .accessibilityHidden(true)
+                        .transition(.opacity)
+                }
+                if isPresented {
+                    content()
+                        .environment(\.sheetDismiss, dismiss)
+                        // Starts below the title bar, so the close, minimise and zoom buttons stay clear.
+                        .frame(width: min(640, proxy.size.width - 56), height: max(320, proxy.size.height - 64))
+                        .modifier(PopupSurface())
+                        .offset(y: 12)
+                        .shadow(color: .black.opacity(0.35), radius: 30, y: 14)
+                        .accessibilityAddTraits(.isModal)
+                        .transition(cardTransition)
+                    Button("Close", action: dismiss)
+                        .keyboardShortcut(.cancelAction)
+                        .opacity(0)
+                        .frame(width: 0, height: 0)
+                        .accessibilityHidden(true)
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        // Arrives with a soft spring, leaves with a short ease so closing feels immediate.
+        .animation(isPresented ? Motion.resolve(Motion.standard, reduceMotion: reduceMotion)
+                               : Motion.resolve(.easeOut(duration: 0.16), reduceMotion: reduceMotion),
+                   value: isPresented)
+    }
+
+    /// Grows in from slightly smaller and lower; shrinks a little less on the way out. The card fades
+    /// as one layer, so its text never shows through its background mid-fade.
+    private var cardTransition: AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        return .asymmetric(
+            insertion: .modifier(active: PopupMotion(scale: 0.95, y: 10, opacity: 0),
+                                 identity: PopupMotion(scale: 1, y: 0, opacity: 1)),
+            removal: .modifier(active: PopupMotion(scale: 0.97, y: 6, opacity: 0),
+                               identity: PopupMotion(scale: 1, y: 0, opacity: 1)))
+    }
+}
+
+private struct PopupMotion: ViewModifier {
+    let scale: CGFloat
+    let y: CGFloat
+    let opacity: Double
+
+    func body(content: Content) -> some View {
+        content
+            .compositingGroup()
+            .scaleEffect(scale)
+            .offset(y: y)
+            .opacity(opacity)
     }
 }
 

@@ -115,13 +115,11 @@ struct SettingsView: View {
         .ignoresSafeArea(.container, edges: .top)
         .accessibilityHidden(selection.sheet != nil)
         .overlay {
-            if let sheet = selection.sheet {
-                PopupSheet(dismiss: closeSheet) { sheetContent(sheet) }
-                    .ignoresSafeArea()
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+            PopupSheet(isPresented: selection.sheet != nil, dismiss: closeSheet) {
+                if let sheet = selection.sheet { sheetContent(sheet) }
             }
+            .ignoresSafeArea()
         }
-        .animation(Motion.resolve(Motion.standard, reduceMotion: reduceMotion), value: selection.sheet)
     }
 
     private func closeSheet() { selection.sheet = nil }
