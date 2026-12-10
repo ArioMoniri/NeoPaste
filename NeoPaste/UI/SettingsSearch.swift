@@ -257,7 +257,7 @@ enum SettingsItem: String, CaseIterable, Identifiable {
         case .batchSubfolder: return ["subfolder", "run", "own folder"]
         case .shortcutSave, .shortcutSaveAsking, .shortcutBatch, .shortcutBatchDocument:
             return ["hotkey", "shortcut", "keyboard", "key", "combo"]
-        case .finderMenu: return ["right click", "right-click", "context menu", "finder", "paste", "extension", "services"]
+        case .finderMenu: return ["right click", "right-click", "context menu", "finder", "paste", "extension", "services", "icon"]
         case .urlScheme: return ["url", "deep link", "terminal", "open", "raycast", "alfred", "launcher", "automation"]
         case .shortcutsApp: return ["shortcuts", "siri", "spotlight", "automation", "actions", "workflow"]
         case .focusFilter: return ["focus", "do not disturb", "dnd", "filter"]

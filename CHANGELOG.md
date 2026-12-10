@@ -4,7 +4,13 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [1.12.1] - 2026-12-10
 
+### Added
+
+- The icon next to Paste as File in Finder's menu can follow what's on the clipboard, like the menu bar icon. Choose it in Settings → General.
+
 ### Fixed
+
+- The Paste as File icon in Finder's menu is a thin grey glyph like Finder's own, in light and dark mode.
 
 - Paste as File in Finder is in Settings → General, next to Open NeoPaste when I log in, as well as in the welcome window.
 - The Paste as File switch keeps its knob while it turns on, and the welcome window's Back button no longer shows a stray focus ring.

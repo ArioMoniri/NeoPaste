@@ -3033,3 +3033,13 @@ Einschalten …
 Activer…
 Activar…
 Aç…
+= Icon next to Paste as File shows
+Symbol neben „Als Datei einsetzen“ zeigt
+L’icône à côté de « Coller comme fichier » montre
+El icono junto a «Pegar como archivo» muestra
+“Dosya olarak yapıştır” yanındaki simge
+= Like the menu bar icon, it can change with the clipboard.
+Wie das Menüleistensymbol kann es sich mit der Zwischenablage ändern.
+Comme l’icône de la barre des menus, elle peut changer avec le presse-papiers.
+Como el icono de la barra de menús, puede cambiar con el portapapeles.
+Menü çubuğu simgesi gibi, panoya göre değişebilir.

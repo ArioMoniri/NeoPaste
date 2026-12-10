@@ -33,6 +33,7 @@ enum Keys {
     static let batchSubfolder = "batchSubfolder"
     static let batchAskFolder = "batchAskFolder"
     static let menuBarIcon = "menuBarIcon"
+    static let finderMenuIcon = "finderMenuIcon"
     static let showMenuBarIcon = "showMenuBarIcon"
     static let hiddenIconNoteOff = "hiddenIconNoteOff"
     static let afterSave = "afterSave"
@@ -231,6 +232,7 @@ struct Prefs {
             Keys.batchSubfolder: true,
             Keys.batchAskFolder: false,
             Keys.menuBarIcon: MenuBarIcon.fixed.rawValue,
+            Keys.finderMenuIcon: MenuBarIcon.fixed.rawValue,
             Keys.showMenuBarIcon: true,
             Keys.afterSave: AfterSave.nothing.rawValue,
             Keys.openAfterSave: false,
@@ -272,6 +274,7 @@ struct Prefs {
     static var batchAskFolder: Bool { d.bool(forKey: Keys.batchAskFolder) }
     static var showMenuBarIcon: Bool { d.bool(forKey: Keys.showMenuBarIcon) }
     static var menuBarIcon: MenuBarIcon { MenuBarIcon(rawValue: d.string(forKey: Keys.menuBarIcon) ?? "") ?? .fixed }
+    static var finderMenuIcon: MenuBarIcon { MenuBarIcon(rawValue: d.string(forKey: Keys.finderMenuIcon) ?? "") ?? .fixed }
     static var afterSave: AfterSave { AfterSave(rawValue: d.string(forKey: Keys.afterSave) ?? "") ?? .nothing }
     static var openAfterSave: Bool { d.bool(forKey: Keys.openAfterSave) }
     static var batchFilter: BatchFilter { BatchFilter(rawValue: d.string(forKey: Keys.batchFilter) ?? "") ?? .everything }
