@@ -578,7 +578,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 /// What NeoPaste plays and taps after a save or a failure, as chosen in Settings → General.
 enum Cue {
     /// Plays the taps. Tests swap in a recorder, since a Mac without a Force Touch trackpad can't be felt.
+    #if APPSTORE
     @MainActor static var performer: NSHapticFeedbackPerformer = NSHapticFeedbackManager.defaultPerformer
+    #else
+    @MainActor static var performer: NSHapticFeedbackPerformer = TrackpadActuator.shared
+    #endif
 
     /// After a save. A Batch Mode save gets a lighter tap, as it comes while the user is busy elsewhere.
     @MainActor static func saved(batch: Bool = false) {
@@ -595,8 +599,8 @@ enum Cue {
         }
     }
 
-    /// A tap on a Force Touch trackpad. macOS plays it only while a finger rests on the trackpad, and
-    /// not at all when "Force Click and haptic feedback" is off in System Settings → Trackpad.
+    /// A tap on a Force Touch trackpad. Through NSHapticFeedbackManager (the App Store build) macOS plays it
+    /// only while a finger rests on the trackpad; the direct download taps the trackpad itself.
     @MainActor private static func tap(_ pattern: NSHapticFeedbackManager.FeedbackPattern) {
         guard Prefs.hapticFeedback else { return }
         performer.perform(pattern, performanceTime: .now)

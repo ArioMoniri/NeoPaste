@@ -140,13 +140,15 @@ enum URLCommands {
         case "save":
             let format = value("format")?.lowercased()
             var folder: URL?
-            #if !APPSTORE
-            // The sandboxed build can only write where the user has pointed it, so it ignores this.
             if let path = value("folder"), !path.isEmpty {
                 folder = URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true)
             }
-            #endif
+            #if APPSTORE
+            // The sandboxed build can only write where the user has pointed it, so it asks, starting in that folder.
+            let asks = folder != nil || ["1", "true", "yes"].contains(value("ask") ?? "")
+            #else
             let asks = ["1", "true", "yes"].contains(value("ask") ?? "")
+            #endif
             SaveCoordinator.shared.saveNow(source: .automation, format: format == "jpeg" ? "jpg" : format,
                                            override: asks ? .askWhere : .none, folder: folder)
         case "replace":

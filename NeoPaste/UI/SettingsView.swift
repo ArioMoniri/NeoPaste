@@ -565,7 +565,11 @@ private struct GeneralSettings: View {
                     .settingAnchor(.sound)
                 Toggle(isOn: hapticFeedbackOn) {
                     Text("Haptic feedback")
+                    #if APPSTORE
                     Text("A tap on a Force Touch trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it only while a finger rests on the trackpad. A mouse or keyboard can’t tap, so keep the sound on too.")
+                    #else
+                    Text("A tap on your MacBook’s trackpad or Magic Trackpad after each save, a lighter one in Batch Mode, and two when a save fails. You feel it even when you save with a keyboard shortcut.")
+                    #endif
                 }
                 .settingAnchor(.haptics)
             }
@@ -811,11 +815,13 @@ private struct ShortcutSettings: View {
             }
 
             Section("Automation") {
+                FinderMenuRow()
+                    .settingAnchor(.finderMenu)
                 LabeledContent("URL scheme") {
                     Text("neopaste://save?format=png").font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 }
                 .settingAnchor(.urlScheme)
-                Text("Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a folder and choose Services → Save Clipboard Here, or a file and Copy Contents to Clipboard.")
+                Text("Use it from Terminal (`open neopaste://save`) or a launcher. `neopaste://batch` switches Batch Mode. In Finder, right-click a file and choose Services → Copy Contents to Clipboard.")
                     .font(.callout).foregroundStyle(.secondary)
                 LabeledContent("Shortcuts app") {
                     Button("Open Shortcuts") {

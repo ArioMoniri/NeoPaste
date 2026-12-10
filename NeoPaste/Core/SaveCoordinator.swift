@@ -77,7 +77,7 @@ final class SaveCoordinator: ObservableObject {
         if override == .askWhere { style = .dialog }
         switch style {
         case .direct: saveDirectly(content, format: chosen, folder: folder)
-        case .dialog: saveWithPanel(content, format: chosen)
+        case .dialog: saveWithPanel(content, format: chosen, startIn: folder)
         }
     }
 
@@ -348,12 +348,12 @@ final class SaveCoordinator: ObservableObject {
         }
     }
 
-    func saveWithPanel(_ content: ClipboardContent, format: String, suggestedName: String? = nil) {
+    func saveWithPanel(_ content: ClipboardContent, format: String, suggestedName: String? = nil, startIn folder: URL? = nil) {
         let formats = SmartFormat.formats(for: content)
         let panel = NSSavePanel()
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
-        panel.directoryURL = FileSaver.destinationFolder(for: content)
+        panel.directoryURL = folder ?? FileSaver.destinationFolder(for: content)
         panel.nameFieldStringValue = suggestedName ?? FileSaver.suggestedName(for: content, format: format)
 
         let picker = FormatPicker(formats: formats, selected: format, content: content, panel: panel)

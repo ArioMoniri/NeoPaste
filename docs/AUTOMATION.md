@@ -132,7 +132,11 @@ Replace never loses the old file: it goes to the Trash first, so you can put it 
 
 The App Store version may only write where you have given it access. A file it has not been given before is shown in a panel first: choose it there, and NeoPaste remembers it for later.
 
-## Finder services
+## Finder
+
+Right-click in a Finder window, or on a folder, and choose **Paste as File** to save the clipboard there. Turn it on once: Settings → Shortcuts → Paste as File in Finder → Turn On…, which opens System Settings → General → Login Items & Extensions, where you switch on NeoPaste under Finder. The App Store version asks where to save, starting in that folder.
+
+### Finder services
 
 | Right-click | Choose | What it does |
 | --- | --- | --- |
