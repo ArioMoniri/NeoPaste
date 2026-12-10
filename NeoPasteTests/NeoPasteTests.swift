@@ -532,8 +532,8 @@ struct AppendTests {
             rect.fill()
             return true
         }
-        let png = try #require(NSBitmapImageRep(data: try #require(image.tiffRepresentation))?
-            .representation(using: .png, properties: [:]))
+        let tiff = try #require(image.tiffRepresentation)
+        let png = try #require(NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]))
         let picture = folder.appendingPathComponent("shot.png")
         try png.write(to: picture)
         let pdf = try FileSaver.appendPages(.image(png), to: picture)
