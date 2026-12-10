@@ -8,7 +8,7 @@
 <sub>Text · code · screenshots · tables · links · files &nbsp;—&nbsp; free · private · macOS 13 to 26 · Apple silicon &amp; Intel</sub></p>
 
 <p align="center">
-  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.12.1/NeoPaste-1.12.1.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="80"></a>
+  <a href="https://github.com/ArioMoniri/NeoPaste/releases/download/v1.13.0/NeoPaste-1.13.0.dmg"><img src="docs/media/badges/download-dmg.svg" alt="Download the Mac DMG" height="80"></a>
   &nbsp;&nbsp;
   <a href="#-install"><img src="docs/media/badges/mac-app-store.svg" alt="Download on the Mac App Store" height="80"></a>
   &nbsp;&nbsp;
@@ -76,7 +76,7 @@ NeoPaste picks the right file type for what you copied:
 
 | | How | Updates |
 | :-- | :-- | :-- |
-| 💿 **Download** | [**Latest DMG**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.12.1/NeoPaste-1.12.1.dmg) → drag to Applications. Signed &amp; notarized. | In the app |
+| 💿 **Download** | [**Latest DMG**](https://github.com/ArioMoniri/NeoPaste/releases/download/v1.13.0/NeoPaste-1.13.0.dmg) → drag to Applications. Signed &amp; notarized. | In the app |
 | 🍺 **Homebrew** | `brew tap ariomoniri/neopaste https://github.com/ArioMoniri/NeoPaste`<br>`brew install --cask neopaste` | `brew upgrade --cask neopaste` |
 | 🛍️ **Mac App Store** | Waiting for Apple's review. Sandboxed. | By the App Store |
 
