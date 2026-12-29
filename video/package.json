@@ -8,14 +8,11 @@
     "render:preview": "remotion render src/index.ts AppPreview out/neopaste-app-preview.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.548",
-    "@types/react": "^19.3.3",
+    "@remotion/cli": "^4.0.552",
+    "@types/react": "^19.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.548",
-    "typescript": "^7.0.2"
-  },
-  "overrides": {
-    "ws": "^8.23.0"
+    "remotion": "^4.0.552",
+    "typescript": "^7.1.2"
   }
 }

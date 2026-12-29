@@ -17,19 +17,19 @@ jobs:
       actions: read
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Required to get full history for better context
 
       - name: Neopaste Auth Step
         id: generate-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.NEOPASTE_APP_ID }}
           private-key: ${{ secrets.NEOPASTE_APP_PRIVATE_KEY }}          
 
       - name: ✨ Neopaste Code Review, PhD
-        uses: theboringhumane/cori-ai@1.2.10 # Uses the action from the current repository
+        uses: theboringhumane/cori-ai@1.2.12 # Uses the action from the current repository
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           openai_base_url: ${{ secrets.OPENAI_BASE_URL }}

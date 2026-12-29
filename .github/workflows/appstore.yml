@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check inputs and secrets
         env:
@@ -236,7 +236,7 @@ jobs:
 
       - name: Upload xcodebuild logs
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: xcodebuild-logs
           path: build/logs
