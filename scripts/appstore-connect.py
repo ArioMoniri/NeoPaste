@@ -79,6 +79,25 @@ for version in (versions or {}).get("data", []):
     attributes = version["attributes"]
     print(f"  {attributes['versionString']}: {attributes.get('appVersionState') or attributes.get('appStoreState')}")
 
+print("\n== Review submissions ==")
+submissions = get(f"/v1/reviewSubmissions?filter[app]={app['id']}&include=items,appStoreVersionForReview&limit=10")
+for submission in (submissions or {}).get("data", []):
+    attributes = submission["attributes"]
+    version = (submission["relationships"].get("appStoreVersionForReview", {}).get("data") or {}).get("id")
+    versions_by_id = {v["id"]: v["attributes"]["versionString"] for v in (versions or {}).get("data", [])}
+    print(f"  {attributes.get('state')}: version {versions_by_id.get(version, version)}, "
+          f"submitted {attributes.get('submittedDate') or 'never'}, platform {attributes.get('platform')}")
+    items = get(f"/v1/reviewSubmissions/{submission['id']}/items") or {}
+    for item in items.get("data", []):
+        print(f"    item {item['attributes'].get('state')}")
+for version in (versions or {}).get("data", []):
+    build = (get(f"/v1/appStoreVersions/{version['id']}/build", quiet=True) or {}).get("data")
+    if build:
+        attributes = build["attributes"]
+        print(f"  {version['attributes']['versionString']} uses build {attributes['version']}: "
+              f"{attributes.get('processingState')}, export compliance "
+              f"{'answered' if attributes.get('usesNonExemptEncryption') is not None else 'not answered'}")
+
 print("\n== Builds ==")
 builds = get(f"/v1/builds?filter[app]={app['id']}&sort=-uploadedDate&limit=5")
 for build in (builds or {}).get("data", []):
